@@ -3,6 +3,7 @@ import "server-only";
 import { Prisma } from "@/generated/prisma/client";
 import { db } from "@/server/db";
 import { itemUnitHistoryInputSchema } from "@/server/item-unit-input";
+import { retirementPhotoIds } from "@/server/retire-unit-input";
 
 function visibleNewValues(
   action: string,
@@ -11,6 +12,10 @@ function visibleNewValues(
   if (
     ![
       "ITEM_UNIT_DAMAGE_REPORTED",
+      "ITEM_UNIT_MISSING_REPORTED",
+      "ITEM_UNIT_LOST_CONFIRMED",
+      "ITEM_UNIT_PHYSICALLY_RECOVERED",
+      "ITEM_UNIT_RETIRED",
       "ITEM_UNIT_CONDITION_UPDATED",
       "ITEM_UNIT_SENT_TO_ENGINEERING",
       "ITEM_UNIT_MAINTENANCE_COMPLETED",
@@ -99,6 +104,23 @@ export async function getItemUnitHistory(rawInput: unknown) {
         tx.auditEvent.count({ where }),
       ]);
 
+      const referencedIds = [...new Set(
+        events
+          .filter((event) => event.action === "ITEM_UNIT_RETIRED")
+          .flatMap((event) => retirementPhotoIds(event.newValues)),
+      )];
+      const referencedPhotos = referencedIds.length === 0
+        ? []
+        : await tx.itemUnitPhoto.findMany({
+            where: {
+              id: { in: referencedIds },
+              unitId,
+              auditEvent: { entityType: "ITEM_UNIT", entityId: unitId },
+            },
+            select: { id: true },
+          });
+      const availableReferences = new Set(referencedPhotos.map((photo) => photo.id));
+
       return {
         unit: {
           id: unit.id,
@@ -109,9 +131,14 @@ export async function getItemUnitHistory(rawInput: unknown) {
         events: events.map((event) => ({
           ...event,
           newValues: visibleNewValues(event.action, event.newValues),
-          photos: event.photos.map((photo) => ({
-            id: photo.id,
-            url: `/api/item-units/${unitId}/photos/${photo.id}`,
+          photos: [...new Set([
+            ...event.photos.map((photo) => photo.id),
+            ...(event.action === "ITEM_UNIT_RETIRED"
+              ? retirementPhotoIds(event.newValues).filter((id) => availableReferences.has(id))
+              : []),
+          ])].map((id) => ({
+            id,
+            url: `/api/item-units/${unitId}/photos/${id}`,
           })),
         })),
         pagination: {

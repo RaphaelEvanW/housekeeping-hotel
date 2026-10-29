@@ -17,7 +17,11 @@ import {
   storeUnitPhoto,
 } from "@/server/unit-photo";
 
-const BATCH_ACTION = "UNIT_VERIFICATION_BATCH_SAVED";
+type VerificationMode = "INSPECTION" | "REACTIVATION";
+const BATCH_ACTION = {
+  INSPECTION: "UNIT_VERIFICATION_BATCH_SAVED",
+  REACTIVATION: "UNIT_REACTIVATION_BATCH_SAVED",
+} as const;
 const UNIT_ACTION = "ITEM_UNIT_VERIFIED";
 
 type VerificationResult = "FIT_FOR_USE" | "UNFIT_FOR_USE";
@@ -58,6 +62,7 @@ async function findReplay(
   input: VerifyUnitsInput,
   actorId: string,
   requestHash: string,
+  mode: VerificationMode,
 ) {
   const batch = await client.auditEvent.findUnique({
     where: { id: input.requestId },
@@ -78,7 +83,7 @@ async function findReplay(
   const values = batch.newValues;
 
   if (
-    batch.action !== BATCH_ACTION ||
+    batch.action !== BATCH_ACTION[mode] ||
     batch.entityType !== "UNIT_VERIFICATION_BATCH" ||
     batch.entityId !== input.requestId ||
     batch.actorId !== actorId ||
@@ -143,12 +148,18 @@ async function findReplay(
           throw new Error("Saved verification result is invalid");
         }
 
+        const lifecycle = result === "FIT_FOR_USE" ? "ACTIVE" : "RETIRED";
+        if (mode === "REACTIVATION" && state.lifecycle !== lifecycle) {
+          throw new Error("Saved reactivation lifecycle is invalid");
+        }
+
         return {
           eventId: event.id,
           unitId: event.entityId,
           result: result as VerificationResult,
           condition: state.condition,
           readiness: readiness as VerificationReadiness,
+          ...(mode === "REACTIVATION" ? { lifecycle } : {}),
           notes: event.reason,
           ...(typeof state.maintenanceHandoverId === "string" ? { maintenanceHandoverId: state.maintenanceHandoverId } : {}),
           photos: event.photos.map((photo) => ({
@@ -166,6 +177,7 @@ export async function verifyUnits(
   rawInput: unknown,
   actorId: string,
   photos: File[][] = [],
+  mode: VerificationMode = "INSPECTION",
 ) {
   const input = verifyUnitsInputSchema.parse(rawInput);
 
@@ -217,12 +229,13 @@ export async function verifyUnits(
           notes: line.notes,
           ...(line.maintenanceHandoverId ? { maintenanceHandoverId: line.maintenanceHandoverId } : {}),
           photoHashes: line.photoHashes,
+          ...(mode === "REACTIVATION" ? { operation: "REACTIVATION" } : {}),
         })),
       ),
     )
     .digest("hex");
 
-  const existing = await findReplay(db, input, actorId, requestHash);
+  const existing = await findReplay(db, input, actorId, requestHash, mode);
   if (existing) return existing;
 
   const storedKeys: string[] = [];
@@ -254,7 +267,7 @@ export async function verifyUnits(
             FROM pg_advisory_xact_lock(hashtextextended(${lockKey}, 0))
           `;
 
-          const replay = await findReplay(tx, input, actorId, requestHash);
+          const replay = await findReplay(tx, input, actorId, requestHash, mode);
           if (replay) return replay;
 
           const unitIds = lines.map((line) => line.unitId);
@@ -311,10 +324,10 @@ export async function verifyUnits(
             }
 
             if (
-              unit.lifecycle !== "ACTIVE" ||
+              unit.lifecycle !== (mode === "REACTIVATION" ? "RETIRED" : "ACTIVE") ||
               unit.lossState !== "NONE" ||
               unit.custody === "GUEST" ||
-              unit.readiness === "CLEAR"
+              (mode === "INSPECTION" && unit.readiness === "CLEAR")
             ) {
               throw new VerifyUnitsError(
                 "UNIT_STATE_CONFLICT",
@@ -333,7 +346,7 @@ export async function verifyUnits(
             data: {
               id: input.requestId,
               actorId,
-              action: BATCH_ACTION,
+              action: BATCH_ACTION[mode],
               entityType: "UNIT_VERIFICATION_BATCH",
               entityId: input.requestId,
               newValues: { requestHash },
@@ -344,11 +357,14 @@ export async function verifyUnits(
             const unit = byId.get(line.unitId)!;
             const readiness =
               line.result === "FIT_FOR_USE" ? "CLEAR" : "ON_HOLD";
+            const lifecycle =
+              line.result === "FIT_FOR_USE" ? "ACTIVE" : "RETIRED";
 
             await tx.itemUnit.update({
               where: { id: unit.id },
               data: {
                 readiness,
+                ...(mode === "REACTIVATION" ? { lifecycle } : {}),
                 updatedById: actorId,
                 updatedAt: new Date(
                   Math.max(Date.now(), unit.updatedAt.getTime() + 1),
@@ -366,6 +382,7 @@ export async function verifyUnits(
                 oldValues: {
                   condition: unit.condition,
                   readiness: unit.readiness,
+                  ...(mode === "REACTIVATION" ? { lifecycle: unit.lifecycle } : {}),
                 },
                 newValues: {
                   verificationId: input.requestId,
@@ -373,6 +390,9 @@ export async function verifyUnits(
                   result: line.result,
                   condition: unit.condition,
                   readiness,
+                  ...(mode === "REACTIVATION"
+                    ? { operation: "REACTIVATION", lifecycle }
+                    : {}),
                 },
               },
               select: { id: true },
@@ -387,7 +407,7 @@ export async function verifyUnits(
             });
           }
 
-          const saved = await findReplay(tx, input, actorId, requestHash);
+          const saved = await findReplay(tx, input, actorId, requestHash, mode);
           if (!saved) throw new Error("Verification was not persisted");
 
           return { ...saved, replayed: false };
@@ -419,7 +439,7 @@ export async function verifyUnits(
 
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
       if (error.code === "P2002") {
-        const replay = await findReplay(db, input, actorId, requestHash);
+        const replay = await findReplay(db, input, actorId, requestHash, mode);
         if (replay) return replay;
       }
 

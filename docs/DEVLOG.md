@@ -1218,3 +1218,75 @@ Retrospective entry based on the implementation and verification recorded when S
 
 - Panel menjadi Status pinjaman dan barang; label penyelesaian, kondisi/kesiapan tercatat dan pemegang barang memakai bahasa operasional yang disetujui owner. Penanganan kehilangan menampilkan keputusan laporan atau penerimaan fisik yang tercatat, termasuk Menunggu keputusan laporan pada pending; tidak lagi menyebut Tidak tercatat hilang pada kasus itu.
 - Perubahan FE pada detail kehilangan, tanpa mutasi atau perubahan aturan BE. Lint file dan whitespace diff lolos; browser belum diuji ulang. Humanizer/Ponytail mengarahkan bahasa dan perubahan terfokus.
+
+## 2026-10-29 — BE riwayat global; owner mengonfirmasi test passed
+
+- Diperiksa feature/backend HEAD f25fc9f; lima file BE/tes riwayat global masih baru dan belum committed. GET /api/history memakai history:view, pagination10/max1000, filter aktivitas/pencarian barang/tanggal WIB, urutan waktu/id stabil, dan hanya mengembalikan proyeksi yang diperlukan FE. Unit retired/jenis nonaktif tetap terbaca; payload audit mentah tidak diekspos. Tidak ada schema/dependency/migrasi baru.
+- Owner melaporkan semua test passed setelah penerapan; perintah/totals tidak diberikan, agent tidak mengulang test. Lint terarah dan typecheck agent sebelumnya passed setelah koreksi fallback bigint untuk target TypeScript existing. Browser/build/performa query belum dibuktikan pada langkah ini.
+- PROJECT/CONTEXT diperbarui untuk status tersebut. Owner meminta BE maju lebih dahulu, paket berikutnya digenerate di chat dan diterapkan/diuji owner. Pilihan berikutnya adalah ringkasan dashboard dari records nyata; FE Riwayat belum disambungkan dan dashboard masih demonstrasi. Kode dashboard belum diterapkan. Skills Housekeeping Context, Humanizer dan Ponytail dipakai sesuai lingkup.
+
+## 2026-10-29 — BE dashboard; owner mengonfirmasi test passed
+
+- Diperiksa feature/backend HEAD f25fc9f dengan pekerjaan Riwayat/MD existing tetap dipertahankan. Tiga file dashboard baru belum committed: dashboard-summary.ts, API dashboard/summary dan tes integrasi. Hitungan memakai satu snapshot SQL dan filter ready yang sama dengan item-units.ts; settlement tidak menghapus LOST unit asli atau dihitung sebagai OUTSTANDING. Akses dashboard:view/no-store, tanpa schema/migrasi/dependency baru.
+- Owner melaporkan semua test passed setelah penerapan dashboard; perintah/totals tidak disuplai, agent tidak menjalankan ulang test. Lint terarah dan typecheck agent sebelumnya passed. Browser/build/performa query belum diverifikasi untuk paket ini. FE dashboard masih demonstrasi dan FE Riwayat belum tersambung.
+- PROJECT/CONTEXT diperbarui. Berikutnya generate BE pencatatan MISSING stok Housekeeping sesuai PROJECT8.1, dengan ON_HOLD langsung, lokasi terakhir dipertahankan dan tanpa kewajiban tamu. Kode berikutnya belum diterapkan. Housekeeping Context/Humanizer/Ponytail mengarahkan dokumentasi dan batas scope.
+
+## 2026-10-29 — Pelaporan stok MISSING dan batas hasil test owner
+
+- Diperiksa feature/backend HEAD f25fc9f; source MISSING lokal meliputi input/service/route, permission Staff/Supervisor, aksi pada dua layanan history dan unit test input. Row lock/replay/version check mencegah pencatatan baru pada state tidak sesuai; perubahan unit dan audit satu transaksi, kondisi/custody/lokasi tidak diganti. Tanpa schema/migrasi baru.
+- Owner melaporkan semua test passed; perintah/totals tidak disuplai, agent tidak mengulang. Lint terarah/typecheck agent sebelumnya passed. Tes integrasi yang pernah digenerate belum diterapkan; hanya unit test input ada di repository. Belum ada bukti terpisah API transaksi, replay, rollback atau konkurensi. Jangan menyamakan laporan ini dengan verifikasi manual seluruh skenario.
+- Catatan progres diperbarui; paket BE berikutnya digenerate untuk konfirmasi LOST Supervisor atas laporan MISSING stok terbaru. Kode konfirmasi belum diterapkan/diuji; FE tetap ditunda. Housekeeping Context/Humanizer/Ponytail dipakai sesuai lingkup.
+
+## 2026-10-29 — Konfirmasi LOST stok MISSING
+
+- Menambahkan `POST /api/item-unit-loss-confirmations`, khusus Supervisor. Request memuat `requestId`, ID laporan MISSING terbaru, versi `updatedAt`, dan catatan wajib. Service mengunci request dan unit, memvalidasi ulang laporan terbaru, keadaan ACTIVE/HOUSEKEEPING/MISSING/ON_HOLD serta ketiadaan pinjaman OUTSTANDING, lalu mengubah lossState menjadi LOST dan mencatat audit dalam satu transaksi. Replay mengembalikan hasil terdahulu; ID yang sama dengan payload berbeda ditolak. Kondisi, custody, lokasi, readiness, dan lifecycle tidak ditulis ulang.
+- Riwayat global mengelompokkan aksi konfirmasi sebagai Kehilangan; riwayat unit menampilkan fakta konfirmasi tanpa `requestHash`. Permission hanya HK Supervisor. Tidak ada perubahan schema, migrasi, FE, atau dependency.
+- Agent menjalankan lint terarah, `npm.cmd run typecheck`, dan test terarah untuk input MISSING serta konfirmasi LOST; hasil akhir 2 file/12 tes passed, termasuk 6 tes API integrasi. Satu kegagalan awal berasal dari test yang mengirim page/pageSize sebagai number ke service yang menerima string; argumen test dikoreksi mengikuti schema. Tes API memeriksa RBAC, perubahan state/fakta fisik, replay/konflik ID, hash riwayat, request bersamaan, dan versi stale. Karena paket test/implementasi telah digenerate sebelum diminta diterapkan, siklus red/green fitur tidak dijalankan. Suite penuh dan browser tidak dijalankan; laporan test owner untuk paket sebelumnya tetap terpisah.
+- Source serta catatan progres masih lokal dan belum committed; perubahan lokal sebelum slice ini dipertahankan. Langkah BE berikutnya adalah pemulihan fisik unit LOST tanpa pinjaman. Housekeeping Context, Ponytail, TDD, Postgres Best Practices, Prisma CLI, Humanizer dan Verification mengarahkan inspeksi, reuse, transaksi/lock, cakupan tes, catatan, serta batas klaim. Panduan Route Handler Next yang terpasang turut diperiksa.
+
+## 2026-10-29 — Konfirmasi hasil owner dan persiapan recovery stok
+
+- Owner melaporkan semua test passed setelah konfirmasi LOST; tidak ada output command/totals tambahan. Agent tidak mengulang checks. Branch feature/backend/HEAD f25fc9f dan perubahan lokal diperiksa; belum committed.
+- Modul berikutnya digenerate di chat: penerimaan fisik stok LOST tanpa pinjaman oleh Staff/Supervisor, lokasi aktif, kondisi aktual, waktu/catatan, replay/versi/lock/audit, serta mempertahankan pembatas kesiapan sebelum MISSING. Source recovery belum diterapkan atau diuji; FE tetap ditunda. Housekeeping Context/Ponytail mengarahkan scope, Postgres Best Practices pola transaksi, Humanizer catatan dan Verification batas klaim.
+
+## 2026-10-29 — Penerimaan fisik stok LOST tanpa pinjaman
+
+- Menerapkan POST /api/item-unit-recoveries untuk Staff/Supervisor. Recovery memakai konfirmasi LOST terbaru, menolak unit dengan pinjaman OUTSTANDING, versi/state berubah, kondisi rusak yang hendak dipulihkan tanpa perbaikan, waktu tidak valid, serta lokasi nonaktif. Unit kembali ke custody Housekeeping dan lossState NONE; readiness mengikuti pembatas sebelum MISSING dan kondisi aktual. Request replay, lock, dan audit disimpan dalam transaksi. Aksi masuk kategori Kehilangan; requestHash disaring dari history unit.
+- Agent menjalankan lint terarah, typecheck, dan unit input recovery: 7/7 passed. Test integrasi recovery belum tersedia; full suite dan browser tidak dijalankan. Tidak ada schema/migrasi. Perubahan masih lokal, belum committed.
+
+## 2026-10-29 — Hasil owner recovery dan persiapan retirement
+
+- Owner melaporkan semua test passed setelah recovery stok; output command/totals tambahan tidak disuplai. Agent memeriksa Git/source dan tidak mengulang checks; file tes integrasi recovery belum tersedia. feature/backend HEAD f25fc9f dengan pekerjaan lokal tetap dipertahankan.
+- Tahap BE berikutnya retirement satu unit. Owner mengonfirmasi hanya ACTIVE/HOUSEKEEPING/loss NONE/tanpa OUTSTANDING; aturan kelayakan ditambahkan ke PROJECT9. Pilihan bukti baru versus tersimpan masih menunggu jawaban. Source retirement belum diterapkan; reactivation/FE tetap tahap berikutnya. Housekeeping Context/Ponytail, Humanizer dan Verification dipakai untuk scope, progres, serta batas klaim.
+
+## 2026-10-29 — Keputusan bukti retirement
+
+- Owner membolehkan foto tersimpan atau foto opsional. Paket BE memakai alasan wajib dan daftar ID foto opsional milik unit yang sama; bukti hanya direferensikan, tanpa memindahkan asosiasi atau menyalin file. PROJECT9 diperbarui menggantikan kewajiban supporting evidence sebelumnya.
+- Retirement diterapkan lokal di POST /api/item-unit-retirements. Endpoint Supervisor mewajibkan alasan; foto opsional direferensikan dari foto unit yang sama tanpa mengubah event asal. Status unit, permission, aksi global history dan penyajian foto riwayat unit diperbarui; tidak ada schema/migrasi/dependency.
+
+## Verifikasi BE retirement
+
+- Lint terarah dan typecheck passed; tests/unit/retire-unit-input.test.ts lulus 4/4. Tes API transaksi, role, replay, konflik foto lintas unit dan konkurensi belum ditambahkan/dijalankan. Full suite dan browser tidak dijalankan. Perubahan tetap lokal dan belum committed.
+
+## 2026-10-29 — Hasil owner retirement dan paket reactivation
+
+- Owner melaporkan semua test passed setelah retirement; output command/totals tambahan tidak disuplai. Agent memeriksa branch feature/backend HEAD f25fc9f, status/diff serta source, tanpa mengulang checks. File tes integrasi retirement belum tersedia; jangan menganggap laporan owner sebagai bukti skenario API yang belum ada.
+- Paket berikutnya digenerate di chat: endpoint Supervisor khusus reactivation dengan engine verify-units existing, Result/Notes/foto baru per unit, atomic batch/replay/versi/lock dan audit lifecycle. FIT_FOR_USE menjadi ACTIVE, UNFIT_FOR_USE tetap RETIRED. Event ITEM_UNIT_VERIFIED tetap mendukung riwayat serta konteks maintenance existing. Kode belum diterapkan/diuji; FE tetap ditunda. Housekeeping Context/Ponytail untuk scope/reuse, Postgres Best Practices untuk transaksi, Humanizer/Verification untuk catatan dan batas bukti.
+
+## 2026-10-29 — Reaktivasi diterapkan dan hasil test owner
+
+- Diperiksa feature/backend HEAD f25fc9f, status/diff dan source terbaru. POST /api/item-unit-reactivations serta permission Supervisor tersedia; engine verify-units membedakan mode inspection/reactivation, menjaga hash inspection existing, menyimpan lifecycle pada audit dan respons reactivation, serta mempertahankan lock/replay/foto dan atomic batch. FIT mengaktifkan unit yang sama, UNFIT tetap RETIRED. Seluruh perubahan masih lokal/uncommitted.
+- Owner melaporkan semua test passed; command/output/totals tidak diberikan. Agent tidak mengulang lint/typecheck/test. Tes API khusus reactivation dan retirement belum tersedia; laporan ini tidak membuktikan skenario yang belum dicakup tes. Tidak ada schema/migrasi/FE baru.
+- Tahap berikutnya digenerate di chat: GET detail unit berdasarkan ID dengan inventory:view, proyeksi status/lokasi/jenis dan petugas pencatat/pembaruan; route existing hanya memiliki PATCH. Kode read endpoint belum diterapkan/diuji. Housekeeping Context/Ponytail untuk scope, Humanizer untuk catatan dan Verification untuk batas klaim.
+
+## 2026-10-29 — Detail unit BE dan hasil test owner
+
+- Diperiksa feature/backend HEAD f25fc9f, status/diff dan source. GET /api/item-units/[unitId] sudah tersedia melalui item-unit-detail.ts: inventory:view, validasi UUID, 400/404, no-store, status fisik/jenis/lokasi serta identitas terbatas createdBy/updatedBy. PATCH existing dipertahankan. Source tetap lokal/uncommitted.
+- Owner melaporkan semua test passed; output command/totals tidak disuplai. Agent tidak mengulang lint/typecheck/test. Tes API khusus GET detail unit belum tersedia; hasil ini tidak membuktikan seluruh QA endpoint. Tidak ada perubahan schema/migrasi/FE.
+- Paket BE berikutnya digenerate di chat: registrationPhotos pada GET detail unit, hanya referensi foto STOCK_UNIT_CREATED milik unit yang sama, termasuk unit pengganti; memakai URL foto privat existing. FE unit-history.tsx saat ini mencari foto awal melalui pagination riwayat. Kode foto detail belum diterapkan/diuji. Housekeeping Context/Ponytail untuk scope/reuse, Humanizer/Verification untuk catatan dan batas bukti.
+
+## 2026-10-29 — Isolasi tes agregat dashboard dan riwayat
+
+- Kegagalan owner menunjukkan perubahan fixture paralel masuk ke hitungan global dashboard dan hasil riwayat (termasuk aktor Issue test). Dashboard kini membandingkan baseline/fixture/hasil pada snapshot RepeatableRead yang sama. Referensi query transaksi diambil sebelum pemasangan spy; urutan awal yang salah sempat menyebabkan recursion, lalu dikoreksi dan dua tes dashboard passed.
+- Helper GET pada global-history-api.test.ts kini memakai q nama barang fixture unik sebagai default; pencarian eksplisit tetap menggantinya. Query dan aturan BE produksi tidak diubah, ekspektasi jumlah tetap dipertahankan.
+- Agent menjalankan tiga file integrasi riwayat/dashboard/peminjaman bersamaan dengan paralelisme default: 3 file/258 tes passed. ESLint kedua file tes passed. Full suite/typecheck/browser tidak diulang. Systematic Debugging/Ponytail untuk penyebab/perubahan terbatas, Verification/Humanizer untuk bukti dan catatan.
