@@ -1175,3 +1175,46 @@ Retrospective entry based on the implementation and verification recorded when S
 - Git menunjukkan HEAD91de3a7 pada feature/backend sudah menyimpan kehilangan pinjaman, pemulihan dan tiga metode settlement. Snapshot sebelumnya masih menyebut HEAD6979527 dan menunggu commit; CONTEXT.md serta status implementasi PROJECT.md diperbarui. Saat awal audit hanya kedua MD tersebut berubah lokal; source tidak memiliki perubahan pending.
 - CONTEXT.md kini memuat urutan baca, fungsi tiap dokumen, dan pemisahan standar aktif dari panduan/arsip historis. FE kehilangan/settlement/recovery tetap langkah berikutnya; MISSING/lifecycle dan E2E nyata tetap belum selesai.
 - Perubahan hanya dokumentasi. Status/log/stat commit dan diff diperiksa; tests tidak diulang. Laporan test passed dari owner tetap terpisah dari bukti agent; penerapan migrasi DB dev belum dikonfirmasi. Skills Housekeeping Context, Humanizer dan Verification dipakai untuk checkpoint, bahasa dan batas klaim.
+
+## 2026-10-29 — FE pengajuan kehilangan dari Detail tamu
+
+- Dialog pengajuan per baris pinjaman memakai loss:report, catatan wajib, respons yang dicocokkan dengan payload dan requestId tetap saat retry belum pasti. Riwayat menampilkan laporan terakhir; tes kontrak respons ditambahkan. Source masih lokal pada branch feature/frontend, HEAD2b2929f.
+- Owner melaporkan seluruh test passed. Agent tidak menjalankan ulang checks; lint/typecheck dan browser nyata belum dikonfirmasi terpisah. Keputusan Supervisor, settlement dan recovery FE belum diterapkan; kode keputusan berikutnya disiapkan di chat.
+- Skills Housekeeping Context/Ponytail menjaga tahap dan reuse; Design Taste/Antislop during serta UI/UX Pro Max mengarahkan konsistensi dialog; Humanizer/Verification menjaga bahasa dan batas bukti. Pencarian Python UI/UX Pro Max tidak tersedia; tidak ada hasil pencarian yang diklaim.
+
+## 2026-10-29 — FE keputusan laporan kehilangan
+
+- Dialog laporan yang sama kini memiliki mode tinjau Supervisor: keputusan wajib, catatan opsional, status sukses diverifikasi terhadap laporan/payload, dan retry mempertahankan requestId serta payload. Tombol hanya muncul untuk `loss:decide` pada laporan `PENDING`; riwayat diperbarui setelah kembali. Tidak ada perubahan BE.
+- Lint, typecheck, dan 6 unit test kontrak keputusan passed. Suite penuh: 580 gagal, 344 passed, 42 skipped; kegagalan integrasi menunjukkan tabel `public.user` tidak ada di database test. Browser lokal mencapai halaman login saja; alur dialog berbasis akun/riwayat belum diverifikasi.
+- Skills Housekeeping Context, Ponytail, Design Taste Frontend, Antislop (during), UI/UX Pro Max, React Best Practices, TDD, Playwright, Humanizer dan Verification digunakan sesuai cakupan. Python untuk pencarian UI/UX Pro Max tidak tersedia; tidak ada hasil pencarian yang diklaim.
+
+## 2026-10-29 — Verifikasi browser keputusan kehilangan
+
+- Dengan izin owner, prisma migrate deploy menerapkan empat migrasi recovery/compensation/replacement/write-off ke housekeeping_dev lokal. Detail tamu sebelumnya gagal karena kolom resolutionMethod belum ada. Login operator dari .env dan tiga akun role dari .env.local berhasil melalui localhost:3000; 127.0.0.1 ditolak origin Better Auth. Tidak mereset credential atau mengubah role.
+- Chrome nyata dengan data QA khusus memverifikasi Staff/Management tanpa tombol tinjau, Supervisor hanya pada pending, validasi inline keputusan kosong, approval/rejection dengan catatan kosong, riwayat hasil setelah kembali dan ringkasan outstanding tetap5. Keputusan stale setelah keputusan lain serta return yang dijalankan saat request keputusan berjalan ditolak tanpa sukses palsu.
+- Intersepsi jaringan memverifikasi 503 setelah commit dan koneksi putus sebelum commit: pilihan/catatan terkunci, retry mengirim body byte-identik termasuk requestId, lalu replay/save sukses. Pada390×500, dropdown/Tab/Escape berfungsi dan footer tetap terlihat saat isi bergulir. Skrip uji sempat gagal pada locator ambigu dan asumsi urutan unit; locator diikat ke nama unit QA, lalu seluruh skenario lulus. Ini perbaikan skrip, bukan source aplikasi.
+- Bukti lokal di output/playwright/loss-review-{results,extra-results}.json, loss-review-short-screen.png dan loss-review-return-conflict.png. Tiga set fixture QA tetap ada; tidak menyentuh pinjaman lama. DB test tidak dimigrasi; suite penuh/lint/typecheck tidak diulang karena source aplikasi tidak diubah dalam langkah ini. Skills Prisma CLI/Postgres, Playwright, Systematic Debugging, Housekeeping Context dan Verification dipakai sesuai lingkup.
+
+## 2026-10-29 — Audit seluruh FE kehilangan terhadap BE dan runner QA permanen
+
+- Owner menerapkan paket FE daftar/detail kehilangan, recovery, kompensasi, replacement, write-off, riwayat dan foto. Audit source memastikan endpoint/input/permission/response tersambung. Memperbaiki satu baris di borrowing-loss-report.ts: ID pemutus mengikuti ID autentikasi opaque, bukan wajib UUID. Tes baru gagal sebelum perbaikan dan passed sesudahnya. Tidak mengubah BE.
+- Dua skrip CJS QA sementara sebelumnya terhapus saat penanganan lint; cakupannya dipulihkan dan diperluas sebagai scripts/qa/loss-workflow.mjs, memakai ESM tanpa pengecualian ESLint/dependency baru/path runtime pribadi. Runner memakai Playwright CLI runtime yang sudah tersedia atau QA_PLAYWRIGHT_MODULE, menolak DB selain housekeeping_dev lokal, dan memerlukan --write-qa-data. Fixture berlabel QA disimpan; tidak menghapus/reset data. --resume=N melanjutkan langkah pada manifest terakhir setelah langkah sebelumnya lulus.
+- Lint/typecheck exit0. Unit suite40file/350tes passed, termasuk16tes kontrak/navigasi kehilangan. Chrome nyata12skenario passed: RBAC/validasi, kompensasi, unit replacement tepat1, write-off Management/alasan wajib, recovery langsung dan setelah ketiga settlement, penolakan pending setelah recovery, konflik keputusan/return, retry JSON/multipart byte-identik setelah503/putus, daftar/filter/pagination, keyboard/scroll390×500. Locator summary picker pada runner diperbaiki mengikuti komponen existing; itu kegagalan skrip, bukan produk.
+- Bukti results.json dan screenshot di output/playwright/loss-workflow-qa/. Integration suite/build/native file-picker cancel belum diuji ulang; DB test tidak dimigrasi. PROJECT.md/CONTEXT.md diselaraskan dengan status source dan bukti terbaru. Skills Housekeeping Context, Ponytail, Systematic Debugging, TDD, Playwright, React Best Practices, Humanizer dan Verification digunakan sesuai cakupan; standar desain existing dipertahankan.
+
+## 2026-10-29 — Penerapan FE Riwayat dan koreksi origin login lokal
+
+- FE Riwayat diterapkan: model props, filter aktivitas/tanggal dengan validasi inline, daftar/pagination, page/loading/error serta breadcrumb. Page menyatakan riwayat gabungan belum tersedia; belum ada endpoint/data BE baru dan menu sidebar belum diaktifkan.
+- Pemeriksaan DB read-only membuktikan akun admin aktif, credential tersedia dan password cocok dengan konfigurasi akun role lokal. Dugaan password berbeda tidak terbukti. Login HTTP localhost berhasil200;127.0.0.1 ditolak403 INVALID_ORIGIN. Halaman login kini mengarahkan alias loopback dengan port sama ke BETTER_AUTH_URL; teruji307 ke localhost dan200 pada canonical. Password/role tidak diubah. Tombol mata dipulihkan atas permintaan owner.
+- Typecheck dan lint terarah Riwayat/login diperiksa; bukti HTTP tidak membuktikan alur browser atau seluruh suite. Skills Housekeeping Context, Ponytail, Systematic Debugging, Better Auth, React Best Practices, Design Taste dan Antislop during mengarahkan perubahan dan batas klaim.
+- Koreksi navigasi: /history ditambahkan ke availableRoutes agar menu Riwayat tampil untuk role yang memiliki history:view. Halaman tetap menyatakan data gabungan belum tersedia sampai BE tersambung. Lint navigation.ts dan whitespace diff lolos; browser belum diperiksa ulang.
+
+## 2026-10-29 — Ikon menu operasional
+
+- Better Icons CLI mengambil Phosphor wrench untuk Inspeksi & Perawatan, warning-circle untuk Kehilangan, dan clock-counter-clockwise untuk Riwayat. Ditambahkan hanya tiga mapping pada workspace-icon.tsx, menggantikan fallback kubus. Ukuran20px/currentColor/aksesibilitas existing dipertahankan tanpa dependency baru.
+- Lint file dan whitespace diff diperiksa; browser belum diuji ulang. Skills Better Icons dan Ponytail mengarahkan pemilihan ikon serta perubahan minimal.
+
+## 2026-10-29 — Bahasa panel detail kehilangan
+
+- Panel menjadi Status pinjaman dan barang; label penyelesaian, kondisi/kesiapan tercatat dan pemegang barang memakai bahasa operasional yang disetujui owner. Penanganan kehilangan menampilkan keputusan laporan atau penerimaan fisik yang tercatat, termasuk Menunggu keputusan laporan pada pending; tidak lagi menyebut Tidak tercatat hilang pada kasus itu.
+- Perubahan FE pada detail kehilangan, tanpa mutasi atau perubahan aturan BE. Lint file dan whitespace diff lolos; browser belum diuji ulang. Humanizer/Ponytail mengarahkan bahasa dan perubahan terfokus.

@@ -17,11 +17,13 @@ import { ReceiveReturnDialog } from "../receive-return-dialog";
 import { CheckoutGuestDialog } from "../checkout-guest-dialog";
 import { EditGuestDialog } from "../edit-guest-dialog";
 import { ReportUnitDamageDialog } from "../report-unit-damage-dialog";
+import { ReportBorrowingLossDialog } from "../report-borrowing-loss-dialog";
 import { UnitHistoryPhoto } from "../../inventory/unit-history-photo";
 
 export const metadata: Metadata = { title: "Detail tamu | Housekeeping" };
 const statusLabels = { ALL: "Semua pinjaman", OUTSTANDING: "Masih dipinjam", RETURNED: "Dikembalikan", SETTLED: "Diselesaikan" } as const;
 const conditionLabels = { GOOD: "Baik", MINOR_DAMAGE: "Rusak ringan", DAMAGED: "Rusak", MISSING_PART: "Komponen kurang" };
+const lossReportLabels = { PENDING: "Menunggu keputusan Supervisor", APPROVED: "Disetujui", REJECTED: "Ditolak", CANCELLED: "Dibatalkan" } as const;
 const date = new Intl.DateTimeFormat("id-ID", { dateStyle: "medium", timeZone: "UTC" });
 const time = new Intl.DateTimeFormat("id-ID", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Jakarta" });
 
@@ -82,6 +84,24 @@ export default async function GuestDetailPage({ params, searchParams }: {
         <div className="flex items-start gap-3"><span className="w-6 shrink-0 text-xs leading-5 tabular-nums">{(page - 1) * 10 + index + 1}.</span><div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-start justify-between gap-3"><div className="min-w-0"><h3 className="break-words text-sm font-semibold text-ws-strong">{unitDisplayName(line.unit)}</h3><p className="mt-1 break-words text-xs">{line.unit.item.name} · {line.unit.unitCode}</p></div><span className={`shrink-0 rounded px-2 py-1 text-xs ${line.status === "OUTSTANDING" ? "bg-ws-warning/10 text-ws-warning" : "bg-ws-inset text-ws-strong"}`}>{statusLabels[line.status]}</span></div>
           <p className="mt-3 text-xs leading-5">Dipinjamkan {time.format(line.borrowing.issuedAt)} WIB · {line.borrowing.issuedBy.name}</p>
+          {hasPermission(user.roles, "loss:view") ? line.lossReports.map(report => <div key={report.id} className="mt-3 space-y-1 border-l-2 border-ws-control pl-3 text-xs leading-5">
+            <p className="font-medium text-ws-strong">Laporan kehilangan · {lossReportLabels[report.status]}</p>
+            <p>Dilaporkan {time.format(report.reportedAt)} WIB · {report.reportedBy.name}</p>
+            <p className="whitespace-pre-wrap break-words">{report.notes}</p>
+            {report.closedAt ? <p>Ditutup {time.format(report.closedAt)} WIB{report.closedBy ? ` · ${report.closedBy.name}` : ""}</p> : null}
+            {report.closureNotes ? <p className="whitespace-pre-wrap break-words">{report.closureNotes}</p> : null}
+            <Link href={"/loss/" + report.id} className="ws-button-secondary mt-2">Lihat penyelesaian &amp; penerimaan</Link>
+            {report.status === "PENDING" && hasPermission(user.roles, "loss:decide") ? <div className="pt-2">
+              <ReportBorrowingLossDialog
+                visit={visitIdentity}
+                line={{ id: line.id, displayName: unitDisplayName(line.unit), itemName: line.unit.item.name, unitCode: line.unit.unitCode }}
+                review={{ id: report.id, notes: report.notes }}
+              />
+            </div> : null}
+          </div>) : null}
+          {hasPermission(user.roles, "loss:report") && line.status === "OUTSTANDING" && line.unit.custody === "GUEST" && line.unit.lossState === "NONE" && !line.lossReports.some(report => report.status === "PENDING" || report.status === "APPROVED") ? <div className="mt-3">
+            <ReportBorrowingLossDialog visit={visitIdentity} line={{ id: line.id, displayName: unitDisplayName(line.unit), itemName: line.unit.item.name, unitCode: line.unit.unitCode }} />
+          </div> : null}
           <details className="mt-3 group"><summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-md text-xs text-ws-strong focus-visible:outline-2 focus-visible:outline-ws-primary [&::-webkit-details-marker]:hidden">Detail & foto<span className="rotate-90 group-open:-rotate-90"><WorkspaceControlIcon name="caretRight" /></span></summary>
             <dl className="grid gap-x-6 gap-y-3 py-3 text-xs sm:grid-cols-2"><div><dt>Tamu saat peminjaman</dt><dd className="mt-1 break-words text-ws-strong">{line.borrowing.primaryGuestNameSnapshot}</dd></div><div><dt>Kamar saat peminjaman</dt><dd className="mt-1 text-ws-strong">{line.borrowing.roomNumberSnapshot}</dd></div><div><dt>Kondisi saat dipinjamkan</dt><dd className="mt-1 text-ws-strong">{conditionLabels[line.conditionAtIssue]}</dd></div><div><dt>Nomor seri saat ini</dt><dd className="mt-1 break-words text-ws-strong">{line.unit.serialNumber || "Belum diisi"}</dd></div>{line.returnLine ? <><div><dt>Dikembalikan</dt><dd className="mt-1 text-ws-strong">{time.format(line.returnLine.returnBatch.receivedAt)} WIB</dd></div><div><dt>Diterima oleh</dt><dd className="mt-1 break-words text-ws-strong">{line.returnLine.returnBatch.receivedBy.name}</dd></div><div><dt>Kondisi saat dikembalikan</dt><dd className="mt-1 text-ws-strong">{conditionLabels[line.returnLine.condition]}</dd></div><div><dt>Lokasi penerimaan</dt><dd className="mt-1 break-words text-ws-strong">{line.returnLine.location.name}</dd></div></> : line.resolvedAt ? <div><dt>{line.status === "RETURNED" ? "Dikembalikan" : "Diselesaikan"}</dt><dd className="mt-1 text-ws-strong">{time.format(line.resolvedAt)} WIB</dd></div> : null}</dl>
             <div className="space-y-4 pb-2">

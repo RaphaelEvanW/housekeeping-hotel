@@ -1,0 +1,18 @@
+import { ZodError } from "zod";
+import { authorizeApi } from "@/server/authorize-api";
+import { maintenanceListInputSchema } from "@/server/maintenance-log";
+import { listMaintenance } from "@/server/maintenance-log";
+export async function GET(request: Request) {
+  const authorization = await authorizeApi("maintenance:view");
+  if (!authorization.authorized) return authorization.response;
+  const headers = { "Cache-Control": "no-store" };
+  try {
+    const params = Object.fromEntries(new URL(request.url).searchParams);
+    const parsed = maintenanceListInputSchema.parse(params);
+    const result = await listMaintenance({ ...params, page: String(parsed.page), pageSize: String(parsed.pageSize) });
+    return Response.json(result, { headers });
+  } catch (error) {
+    if (error instanceof ZodError) return Response.json({ error: "INVALID_INPUT", message: "Pencarian, status, atau halaman tidak valid." }, { status: 400, headers });
+    throw error;
+  }
+}

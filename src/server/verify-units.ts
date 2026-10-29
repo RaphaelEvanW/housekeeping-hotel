@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 
 import { Prisma, type ItemUnit } from "@/generated/prisma/client";
 import { db } from "@/server/db";
+import { maintenanceVerificationContext } from "@/server/maintenance-verification-context";
 import {
   verifyUnitsInputSchema,
   type VerifyUnitsInput,
@@ -149,6 +150,7 @@ async function findReplay(
           condition: state.condition,
           readiness: readiness as VerificationReadiness,
           notes: event.reason,
+          ...(typeof state.maintenanceHandoverId === "string" ? { maintenanceHandoverId: state.maintenanceHandoverId } : {}),
           photos: event.photos.map((photo) => ({
             id: photo.id,
             url: `/api/item-units/${event.entityId}/photos/${photo.id}`,
@@ -213,6 +215,7 @@ export async function verifyUnits(
           expectedUpdatedAt: line.expectedUpdatedAt,
           result: line.result,
           notes: line.notes,
+          ...(line.maintenanceHandoverId ? { maintenanceHandoverId: line.maintenanceHandoverId } : {}),
           photoHashes: line.photoHashes,
         })),
       ),
@@ -288,6 +291,7 @@ export async function verifyUnits(
           }
 
           const byId = new Map(units.map((unit) => [unit.id, unit]));
+          const maintenanceByUnit = new Map<string, string>();
 
           for (const line of lines) {
             const unit = byId.get(line.unitId);
@@ -317,6 +321,12 @@ export async function verifyUnits(
                 "Sebagian unit tidak berada dalam status yang dapat diverifikasi.",
               );
             }
+            const maintenanceId = await maintenanceVerificationContext(tx, unit.id);
+            if (line.maintenanceHandoverId &&
+              (unit.custody !== "HOUSEKEEPING" || maintenanceId !== line.maintenanceHandoverId)) {
+              throw new VerifyUnitsError("UNIT_STATE_CONFLICT", "Perawatan atau penerimaan unit sudah berubah. Muat ulang sebelum verifikasi.");
+            }
+            if (maintenanceId) maintenanceByUnit.set(unit.id, maintenanceId);
           }
 
           await tx.auditEvent.create({
@@ -359,6 +369,7 @@ export async function verifyUnits(
                 },
                 newValues: {
                   verificationId: input.requestId,
+                  ...(maintenanceByUnit.has(unit.id) ? { maintenanceHandoverId: maintenanceByUnit.get(unit.id)! } : {}),
                   result: line.result,
                   condition: unit.condition,
                   readiness,

@@ -47,6 +47,14 @@ export const receiveMaintainedUnitInputSchema = z
 
 export const maintenanceIdSchema = z.string().uuid();
 
+export const completeMaintenanceInputSchema = z.object({
+  requestId: common.requestId, expectedUpdatedAt: common.expectedUpdatedAt,
+  handoverId: maintenanceIdSchema,
+  condition: z.enum(["GOOD", "MINOR_DAMAGE", "DAMAGED", "MISSING_PART"]),
+  performedBy: person, workPerformed: description, workCompletedAt: timestamp,
+}).strict();
+export type CompleteMaintenanceInput = z.infer<typeof completeMaintenanceInputSchema>;
+
 export type HandoverUnitInput = z.infer<typeof handoverUnitInputSchema>;
 export type ReceiveMaintainedUnitInput = z.infer<
   typeof receiveMaintainedUnitInputSchema

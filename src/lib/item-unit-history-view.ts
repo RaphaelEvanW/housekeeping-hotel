@@ -92,6 +92,8 @@ export function historyEventTitle(action: string) {
       return "Unit diserahkan ke Engineering";
     case "ITEM_UNIT_RECEIVED_FROM_ENGINEERING":
       return "Unit diterima dari Engineering";
+    case "ITEM_UNIT_MAINTENANCE_COMPLETED":
+      return "Selesai maintenance";
     default:
       return "Aktivitas unit";
   }
@@ -114,6 +116,7 @@ const operationalActions = new Set([
   "ITEM_UNIT_CONDITION_UPDATED",
   "ITEM_UNIT_VERIFIED",
   "ITEM_UNIT_SENT_TO_ENGINEERING",
+  "ITEM_UNIT_MAINTENANCE_COMPLETED",
   "ITEM_UNIT_RECEIVED_FROM_ENGINEERING",
 ]);
 
@@ -194,7 +197,7 @@ export function historyEventDetails(event: UnitHistoryEvent) {
   if (event.action === "ITEM_UNIT_SENT_TO_ENGINEERING") {
     fields.unshift(["handedOverTo", "Penerima di Engineering"]);
   }
-  if (event.action === "ITEM_UNIT_RECEIVED_FROM_ENGINEERING") {
+  if (event.action === "ITEM_UNIT_RECEIVED_FROM_ENGINEERING" || event.action === "ITEM_UNIT_MAINTENANCE_COMPLETED") {
     fields.unshift(
       ["receivedFrom", "Diserahkan oleh"],
       ["performedBy", "Pelaksana perbaikan"],
@@ -223,7 +226,8 @@ export function historyEventDetails(event: UnitHistoryEvent) {
 
   if (
     event.action === "ITEM_UNIT_SENT_TO_ENGINEERING" ||
-    event.action === "ITEM_UNIT_RECEIVED_FROM_ENGINEERING"
+    event.action === "ITEM_UNIT_RECEIVED_FROM_ENGINEERING" ||
+    event.action === "ITEM_UNIT_MAINTENANCE_COMPLETED"
   ) {
     const timestamps: [string, string][] = [
       [

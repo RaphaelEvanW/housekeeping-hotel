@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image, { getImageProps } from "next/image";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 
 import { LoginForm } from "./login-form";
 
@@ -9,7 +11,17 @@ export const metadata: Metadata = {
     "Portal internal Housekeeping untuk peminjaman dan pengembalian barang hotel.",
 };
 
-export default function LoginPage() {
+export default async function LoginPage() {
+  const baseURL = process.env.BETTER_AUTH_URL;
+  if (baseURL) {
+    const canonical = new URL(baseURL);
+    const loopbackHosts = ["localhost", "127.0.0.1", "[::1]"];
+    const host = (await headers()).get("host");
+    const localHosts = loopbackHosts.map(name => `${name}${canonical.port ? `:${canonical.port}` : ""}`);
+    if (loopbackHosts.includes(canonical.hostname) && host && localHosts.includes(host) && host !== canonical.host) {
+      redirect(new URL("/login", canonical).toString());
+    }
+  }
   const common = {
     alt: "",
     fill: true,

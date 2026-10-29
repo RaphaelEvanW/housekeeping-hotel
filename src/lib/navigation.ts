@@ -24,16 +24,6 @@ const navigationItems = [
     permission: "guests:view",
   },
   {
-    label: "Peminjaman",
-    href: "/borrowings",
-    permission: "borrowing:view",
-  },
-  {
-    label: "Pengembalian",
-    href: "/returns",
-    permission: "returns:view",
-  },
-  {
     label: "Inspeksi & Perawatan",
     href: "/maintenance",
     permission: "maintenance:view",
@@ -59,6 +49,9 @@ const availableRoutes = new Set<string>([
   "/dashboard",
   "/inventory",
   "/guests",
+  "/loss",
+  "/maintenance",
+  "/history",
   "/administration",
 ]);
 

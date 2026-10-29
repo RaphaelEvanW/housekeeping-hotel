@@ -9,6 +9,7 @@ const verificationUnitInputSchema = z
       .transform((value) => new Date(value).toISOString()),
     result: z.enum(["FIT_FOR_USE", "UNFIT_FOR_USE"]),
     notes: z.string().trim().min(1).max(2000),
+    maintenanceHandoverId: z.string().uuid().optional(),
   })
   .strict();
 

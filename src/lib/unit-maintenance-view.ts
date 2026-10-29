@@ -7,7 +7,7 @@ export type UnitReceiptPayload = ReceiveMaintainedUnitInput;
 
 const handoverEventSchema = handoverResponseSchema.shape.event.extend({
   recordedAt: z.iso.datetime({ offset: true }),
-  recordedBy: z.object({ id: z.uuid(), name: z.string() }),
+  recordedBy: z.object({ id: z.string().min(1), name: z.string() }),
 });
 
 const receiptEventSchema = handoverEventSchema.extend({
@@ -64,7 +64,7 @@ export function maintenanceHandoverId(event: {
     return z.uuid().safeParse(event.id).success ? event.id : null;
   }
 
-  if (event.action !== "ITEM_UNIT_RECEIVED_FROM_ENGINEERING") return null;
+  if (event.action !== "ITEM_UNIT_RECEIVED_FROM_ENGINEERING" && event.action !== "ITEM_UNIT_MAINTENANCE_COMPLETED") return null;
 
   const values = z
     .object({ handoverId: z.uuid() })

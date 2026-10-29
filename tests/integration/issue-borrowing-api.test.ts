@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import sharp from "sharp";
-import { afterAll, afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
 
 import type { Prisma } from "../../src/generated/prisma/client";
 import { POST } from "../../src/app/api/borrowings/route";
@@ -31,6 +31,8 @@ import { POST as POST_VERIFICATION } from "../../src/app/api/unit-verifications/
 import { POST as POST_MAINTENANCE_HANDOVER } from "../../src/app/api/unit-maintenance/handover/route";
 import { POST as POST_MAINTENANCE_RECEIVE } from "../../src/app/api/unit-maintenance/receive/route";
 import { GET as GET_MAINTENANCE } from "../../src/app/api/unit-maintenance/[handoverId]/route";
+import { POST as POST_MAINTENANCE_COMPLETE } from "../../src/app/api/unit-maintenance/complete/route";
+import { listMaintenance } from "../../src/server/maintenance-log";
 import { GET as GET_UNIT_HISTORY } from "../../src/app/api/item-units/[unitId]/history/route";
 import { db } from "../../src/server/db";
 import { getActiveUser } from "../../src/server/get-active-user";
@@ -613,6 +615,13 @@ async function expectNoIssue() {
     }),
   ).toBe(0);
 }
+
+beforeAll(async () => {
+  await db.location.createMany({
+    data: [{ code: "HK_MAIN_STORAGE", name: "HK Main Storage" }],
+    skipDuplicates: true,
+  });
+});
 
 beforeEach(async () => {
   vi.stubEnv("BETTER_AUTH_URL", "http://localhost:3000");
@@ -4439,4 +4448,137 @@ it("refuses an unapproved loss report and preserves an approved write-off during
   expect(await db.itemUnit.count({ where: { createdById: actor.id } })).toBe(2);
   mockUser.mockResolvedValue({ ...actor, roles: ["HK_SUPERVISOR"] });
   expect((await postWriteOff(report.requestId, writeOffInput())).status).toBe(409);
+});
+
+async function maintenanceCompletionInputFor(handoverId: string) {
+  const unit = await db.itemUnit.findUniqueOrThrow({ where: { id: unitIds[0] } });
+  return { requestId: randomUUID(), handoverId, expectedUpdatedAt: unit.updatedAt.toISOString(),
+    condition: "GOOD" as const, performedBy: "Teknisi uji",
+    workPerformed: "Motor diperbaiki dan diuji.", workCompletedAt: new Date(Date.now() - 30_000).toISOString() };
+}
+function postMaintenanceCompletion(body: unknown) {
+  const form = new FormData(); form.set("data", JSON.stringify(body));
+  return POST_MAINTENANCE_COMPLETE(new Request("http://localhost/api/unit-maintenance/complete", {
+    method: "POST", headers: { Origin: "http://localhost:3000" }, body: form,
+  }));
+}
+async function startMaintenanceWorkflow() {
+  const handover = await maintenanceHandoverInput();
+  expect((await postMaintenance("HANDOVER", handover)).status).toBe(201);
+  return { handover, complete: await maintenanceCompletionInputFor(handover.requestId) };
+}
+async function maintenanceRowFor(handoverId: string) {
+  const item = await db.item.findUniqueOrThrow({ where: { id: itemId } });
+  const page = await listMaintenance({ q: item.name, status: "ALL", page: "1", pageSize: "10" });
+  return page.maintenance.find(row => row.id === handoverId);
+}
+async function verifyMaintenanceCycle(handoverId: string, result: "FIT_FOR_USE" | "UNFIT_FOR_USE") {
+  const unit = await db.itemUnit.findUniqueOrThrow({ where: { id: unitIds[0] } });
+  return postVerification({ requestId: randomUUID(), units: [{
+    unitId: unit.id, expectedUpdatedAt: unit.updatedAt.toISOString(),
+    maintenanceHandoverId: handoverId, result, notes: "Pemeriksaan hasil perawatan.",
+  }] }, [files[0]]);
+}
+it("separates the four maintenance states without releasing the unit before receipt and verification", async () => {
+  const { handover, complete } = await startMaintenanceWorkflow();
+  expect((await maintenanceRowFor(handover.requestId))?.status).toBe("MAINTENANCE");
+  expect((await postMaintenanceCompletion(complete)).status).toBe(201);
+  expect((await maintenanceRowFor(handover.requestId))?.status).toBe("WORK_COMPLETED");
+  expect(await db.itemUnit.findUniqueOrThrow({ where: { id: unitIds[0] } })).toMatchObject({
+    custody: "ENGINEERING", condition: "DAMAGED", readiness: "ON_HOLD",
+  });
+  const received = await maintenanceReceiveInput(handover.requestId);
+  expect((await postMaintenance("RECEIPT", received)).status).toBe(201);
+  expect((await maintenanceRowFor(handover.requestId))?.status).toBe("WAITING_VERIFICATION");
+  mockUser.mockResolvedValue({ ...actor, roles: ["HK_SUPERVISOR"] });
+  expect((await verifyMaintenanceCycle(handover.requestId, "UNFIT_FOR_USE")).status).toBe(201);
+  expect((await maintenanceRowFor(handover.requestId))?.status).toBe("WAITING_VERIFICATION");
+  expect((await verifyMaintenanceCycle(handover.requestId, "FIT_FOR_USE")).status).toBe(201);
+  expect((await maintenanceRowFor(handover.requestId))?.status).toBe("DONE");
+  const replay = await postMaintenanceCompletion(complete);
+  expect(replay.status).toBe(200);
+  expect(await replay.json()).toMatchObject({ replayed: true });
+  expect((await maintenanceRowFor(handover.requestId))?.status).toBe("DONE");
+});
+it("does not let a later generic verification reopen a completed maintenance cycle", async () => {
+  const { handover, complete } = await startMaintenanceWorkflow();
+  expect((await postMaintenanceCompletion(complete)).status).toBe(201);
+  expect((await postMaintenance("RECEIPT", await maintenanceReceiveInput(handover.requestId))).status).toBe(201);
+  mockUser.mockResolvedValue({ ...actor, roles: ["HK_SUPERVISOR"] });
+  expect((await verifyMaintenanceCycle(handover.requestId, "FIT_FOR_USE")).status).toBe(201);
+  await db.itemUnit.update({ where: { id: unitIds[0] }, data: { readiness: "ON_HOLD" } });
+  const unit = await db.itemUnit.findUniqueOrThrow({ where: { id: unitIds[0] } });
+  expect((await postVerification({ requestId: randomUUID(), units: [{
+    unitId: unit.id, expectedUpdatedAt: unit.updatedAt.toISOString(), result: "UNFIT_FOR_USE", notes: "Temuan pemeriksaan terpisah.",
+  }] }, [files[0]])).status).toBe(201);
+  expect((await maintenanceRowFor(handover.requestId))?.status).toBe("DONE");
+});
+it.each(["MANAGEMENT", "SYSTEM_ADMIN"] as const)("denies %s recording completed maintenance", async role => {
+  const { complete } = await startMaintenanceWorkflow();
+  mockUser.mockResolvedValue({ ...actor, roles: [role] });
+  expect((await postMaintenanceCompletion(complete)).status).toBe(403);
+  expect(await db.auditEvent.count({ where: { id: complete.requestId } })).toBe(0);
+});
+it("rejects stale unit versions, future work time and changed request payloads", async () => {
+  const { complete } = await startMaintenanceWorkflow();
+  expect((await postMaintenanceCompletion({ ...complete, workCompletedAt: new Date(Date.now() + 60_000).toISOString() })).status).toBe(400);
+  expect((await postMaintenanceCompletion({ ...complete, expectedUpdatedAt: "2000-01-01T00:00:00.000Z" })).status).toBe(409);
+  expect((await postMaintenanceCompletion(complete)).status).toBe(201);
+  expect((await postMaintenanceCompletion({ ...complete, workPerformed: "Payload berbeda" })).status).toBe(409);
+});
+it("records only one of concurrent completion requests", async () => {
+  const { handover, complete } = await startMaintenanceWorkflow();
+  const responses = await Promise.all([
+    postMaintenanceCompletion(complete),
+    postMaintenanceCompletion({ ...complete, requestId: randomUUID() }),
+  ]);
+  expect(responses.map(response => response.status).sort()).toEqual([201, 409]);
+  expect(await db.auditEvent.count({ where: { action: "ITEM_UNIT_MAINTENANCE_COMPLETED",
+    entityId: unitIds[0], newValues: { path: ["handoverId"], equals: handover.requestId } } })).toBe(1);
+});
+it("serializes completion against receipt and rejects the stale operation", async () => {
+  const { handover, complete } = await startMaintenanceWorkflow();
+  const receipt = await maintenanceReceiveInput(handover.requestId);
+  const responses = await Promise.all([
+    postMaintenanceCompletion(complete), postMaintenance("RECEIPT", receipt),
+  ]);
+  expect(responses.map(response => response.status).sort()).toEqual([201, 409]);
+});
+it("replays a committed completion when its response was lost", async () => {
+  const { complete } = await startMaintenanceWorkflow();
+  const transact = db.$transaction.bind(db);
+  vi.spyOn(db, "$transaction").mockImplementationOnce(async (callback: unknown) => {
+    if (typeof callback !== "function") throw new Error("Expected interactive transaction");
+    await transact(callback as (tx: Prisma.TransactionClient) => Promise<unknown>);
+    throw new Error("Lost completion response");
+  });
+  await expect(postMaintenanceCompletion(complete)).rejects.toThrow("Lost completion response");
+  const replay = await postMaintenanceCompletion(complete);
+  expect(replay.status).toBe(200);
+  expect(await replay.json()).toMatchObject({ replayed: true });
+  expect(await db.auditEvent.count({ where: { id: complete.requestId } })).toBe(1);
+});
+it("rolls back the unit version when completion audit persistence fails", async () => {
+  const { complete } = await startMaintenanceWorkflow();
+  const before = await db.itemUnit.findUniqueOrThrow({ where: { id: unitIds[0] } });
+  const failure = new Error("Completion audit failed"), transact = db.$transaction.bind(db);
+  vi.spyOn(db, "$transaction").mockImplementationOnce((callback, options) =>
+    transact(async tx => {
+      const broken = new Proxy(tx, {
+        get(target, key) {
+          if (key === "auditEvent") return new Proxy(target.auditEvent, {
+            get(delegate, action) {
+              if (action === "create") return async () => { throw failure; };
+              return Reflect.get(delegate, action);
+            },
+          });
+          return Reflect.get(target, key);
+        },
+      });
+      return callback(broken);
+    }, options),
+  );
+  await expect(postMaintenanceCompletion(complete)).rejects.toBe(failure);
+  expect(await db.itemUnit.findUniqueOrThrow({ where: { id: unitIds[0] } })).toEqual(before);
+  expect(await db.auditEvent.count({ where: { id: complete.requestId } })).toBe(0);
 });

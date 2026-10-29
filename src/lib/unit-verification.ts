@@ -28,10 +28,11 @@ const responseSchema = z.object({
   verification: z.object({
     id: z.string().uuid(),
     verifiedAt: z.iso.datetime({ offset: true }),
-    verifiedBy: z.object({ id: z.string().uuid(), name: z.string() }),
+    verifiedBy: z.object({ id: z.string().min(1), name: z.string() }),
     units: z.array(z.object({
       eventId: z.string().uuid(),
       unitId: z.string().uuid(),
+      maintenanceHandoverId: z.string().uuid().optional(),
       result: z.enum(["FIT_FOR_USE", "UNFIT_FOR_USE"]),
       condition: z.enum(["GOOD", "MINOR_DAMAGE", "DAMAGED", "MISSING_PART"]),
       readiness: z.enum(["CLEAR", "ON_HOLD"]),
@@ -95,6 +96,7 @@ export function confirmedUnitVerification(
     const result = savedById.get(input.unitId);
     const files = photos[index];
     if (!result || !files || result.result !== input.result || result.notes !== input.notes) return null;
+    if (input.maintenanceHandoverId && result.maintenanceHandoverId !== input.maintenanceHandoverId) return null;
     if (result.condition !== conditions.get(input.unitId)) return null;
     if (result.readiness !== (input.result === "FIT_FOR_USE" ? "CLEAR" : "ON_HOLD")) return null;
     if (result.photos.length !== files.length) return null;

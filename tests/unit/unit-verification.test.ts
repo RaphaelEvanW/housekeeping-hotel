@@ -104,3 +104,21 @@ describe("unit verification UI contract", () => {
     expect(confirmedUnitVerification({ ...response, verification: { ...response.verification, units: response.verification.units.map((saved) => saved.unitId === unitId ? { ...saved, photos: [{ id: photoId, url: "/unrelated" }] } : saved) } }, batch, photos, conditions)).toBeNull();
   });
 });
+
+it("binds a maintenance verification receipt to the requested cycle and accepts opaque actor IDs", () => {
+  const request: VerificationPayload = { ...payload,
+    units: payload.units.map(line => ({ ...line, maintenanceHandoverId: itemId })) };
+  const body = { replayed: false, verification: {
+    id: requestId, verifiedAt: "2026-10-29T03:00:00.000Z",
+    verifiedBy: { id: "opaque-auth-supervisor", name: "Supervisor" },
+    units: [{ eventId, unitId, maintenanceHandoverId: itemId, result: "FIT_FOR_USE",
+      condition: "GOOD", readiness: "CLEAR", notes: payload.units[0].notes,
+      photos: [{ id: photoId, url: "/api/item-units/" + unitId + "/photos/" + photoId }] }],
+  } };
+  const photos = [[new File(["photo"], "proof.webp", { type: "image/webp" })]];
+  const conditions = new Map([[unitId, "GOOD" as const]]);
+  expect(confirmedUnitVerification(body, request, photos, conditions)).not.toBeNull();
+  expect(confirmedUnitVerification({ ...body, verification: { ...body.verification,
+    units: body.verification.units.map(line => ({ ...line, maintenanceHandoverId: secondUnitId })) } },
+    request, photos, conditions)).toBeNull();
+});

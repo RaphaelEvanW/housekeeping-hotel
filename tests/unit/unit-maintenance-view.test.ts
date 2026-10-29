@@ -129,3 +129,11 @@ it("finds the handover for both handover and receipt activities", () => {
   expect(maintenanceHandoverId({ ...receipt(), newValues: { handoverId } })).toBe(handoverId);
   expect(maintenanceHandoverId({ ...receipt(), newValues: {} })).toBeNull();
 });
+
+it("accepts opaque authentication IDs in receipt evidence", () => {
+  const event = receipt();
+  event.recordedBy = { id: "opaque-auth-actor", name: "Petugas" };
+  expect(confirmedUnitReceipt({ handoverId, replayed: false, event }, payload, unitId, 1)).toBe(true);
+  event.recordedBy = { id: "", name: "Petugas" };
+  expect(confirmedUnitReceipt({ handoverId, replayed: false, event }, payload, unitId, 1)).toBe(false);
+});
