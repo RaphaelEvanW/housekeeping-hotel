@@ -12,6 +12,7 @@ import {
 } from "vitest";
 
 import { POST } from "../../src/app/api/stock-batches/route";
+import { POST as POST_ITEM_REACTIVATION } from "../../src/app/api/items/[itemId]/reactivations/route";
 import { db } from "../../src/server/db";
 import { getActiveUser } from "../../src/server/get-active-user";
 import { getStockLocations } from "../../src/server/stock-locations";
@@ -764,4 +765,41 @@ it("excludes the guest logical location and rejects it as a stock destination", 
   });
 
   await expectCounts(0, 0);
+});
+
+it("permits fresh stock registration after the item type is reactivated", async () => {
+  await db.item.update({
+    where: { id: itemId },
+    data: { isActive: false },
+  });
+  const stock = stockInput();
+  const blocked = await postStock(stock);
+  expect(blocked.status).toBe(409);
+  expect(await blocked.json()).toMatchObject({ error: "ITEM_INACTIVE" });
+  await expectCounts(0, 0);
+
+  const item = await db.item.findUniqueOrThrow({ where: { id: itemId } });
+  mockGetActiveUser.mockResolvedValue({
+    ...actor, roles: ["HK_SUPERVISOR"],
+  });
+  const reactivated = await POST_ITEM_REACTIVATION(
+    new Request(`http://localhost/api/items/${itemId}/reactivations`, {
+      method: "POST",
+      headers: {
+        Origin: "http://localhost:3000",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        requestId: randomUUID(),
+        expectedUpdatedAt: item.updatedAt.toISOString(),
+        reason: "Jenis barang digunakan kembali.",
+      }),
+    }),
+    { params: Promise.resolve({ itemId }) },
+  );
+  expect(reactivated.status).toBe(201);
+
+  mockGetActiveUser.mockResolvedValue(actor);
+  expect((await postStock(stock)).status).toBe(201);
+  await expectCounts(2, 1);
 });

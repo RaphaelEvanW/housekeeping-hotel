@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "dev:users": "node --conditions=react-server --import tsx scripts/create-dev-user.ts --all-roles",
+    "photos:audit": "node --conditions=react-server --import tsx scripts/audit-photo-storage.ts",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

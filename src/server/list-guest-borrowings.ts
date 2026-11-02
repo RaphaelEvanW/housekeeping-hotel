@@ -3,15 +3,41 @@ import "server-only";
 import { Prisma } from "@/generated/prisma/client";
 import { db } from "@/server/db";
 import { guestVisitSelect } from "@/server/guest-visits";
-import { listGuestBorrowingsInputSchema } from "@/server/list-guest-borrowings-input";
+import {
+  borrowingDetailInputSchema,
+  listGuestBorrowingsInputSchema,
+} from "@/server/list-guest-borrowings-input";
 import { borrowingLossReportSelect, borrowingLossReportView } from "@/server/borrowing-loss";
 
-export async function listGuestBorrowings(rawInput: unknown) {
-  const { visitId, status, page, pageSize } =
-    listGuestBorrowingsInputSchema.parse(rawInput);
+export async function listGuestBorrowings(
+  rawInput: unknown,
+  scope: "VISIT" | "BORROWING" = "VISIT",
+) {
+  const input = scope === "BORROWING"
+    ? borrowingDetailInputSchema.parse(rawInput)
+    : listGuestBorrowingsInputSchema.parse(rawInput);
+  const { status, page, pageSize } = input;
 
   return db.$transaction(
     async (tx) => {
+      const borrowing = "borrowingId" in input
+        ? await tx.borrowing.findUnique({
+            where: { id: input.borrowingId },
+            select: {
+              id: true,
+              guestVisitId: true,
+              issuedAt: true,
+              primaryGuestNameSnapshot: true,
+              roomNumberSnapshot: true,
+              issuedBy: { select: { id: true, name: true } },
+            },
+          })
+        : null;
+      const visitId = "visitId" in input
+        ? input.visitId
+        : borrowing?.guestVisitId;
+      if (!visitId) return null;
+
       const visit = await tx.guestVisit.findUnique({
         where: { id: visitId },
         select: guestVisitSelect,
@@ -21,6 +47,7 @@ export async function listGuestBorrowings(rawInput: unknown) {
 
       const visitWhere: Prisma.BorrowingLineWhereInput = {
         borrowing: { guestVisitId: visitId },
+        ...(borrowing ? { borrowingId: borrowing.id } : {}),
       };
       const groupedCounts = await tx.borrowingLine.groupBy({
         by: ["status"],
@@ -39,9 +66,11 @@ export async function listGuestBorrowings(rawInput: unknown) {
 
       const totalLines = counts.OUTSTANDING + counts.RETURNED + counts.SETTLED;
       const total = status === "ALL" ? totalLines : counts[status];
-      const totalOccasions = await tx.borrowing.count({
-        where: { guestVisitId: visitId },
-      });
+      const totalOccasions = borrowing
+        ? 1
+        : await tx.borrowing.count({
+            where: { guestVisitId: visitId },
+          });
       const lines = await tx.borrowingLine.findMany({
         where: {
           ...visitWhere,
@@ -123,6 +152,7 @@ export async function listGuestBorrowings(rawInput: unknown) {
       });
 
       return {
+        ...(borrowing ? { borrowing } : {}),
         visit,
         summary: {
           totalOccasions,

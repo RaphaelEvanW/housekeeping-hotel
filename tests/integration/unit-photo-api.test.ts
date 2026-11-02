@@ -3,11 +3,13 @@ import sharp from "sharp";
 import { afterAll, afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { GET } from "../../src/app/api/item-units/[unitId]/photos/[photoId]/route";
+import { GET as GET_UNIT_DETAIL } from "../../src/app/api/item-units/[unitId]/route";
 import { db } from "../../src/server/db";
 import { getActiveUser } from "../../src/server/get-active-user";
 import { getItemUnitHistory } from "../../src/server/item-unit-history";
 import {
   prepareUnitPhoto,
+  readUnitPhoto,
   removeUnitPhoto,
   storeUnitPhoto,
 } from "../../src/server/unit-photo";
@@ -36,6 +38,41 @@ function getPhoto(targetUnit = unitId, targetPhoto = photoId) {
       }),
     },
   );
+}
+
+function getDetail(targetUnit = unitId) {
+  return GET_UNIT_DETAIL(
+    new Request(`http://localhost:3000/api/item-units/${targetUnit}`),
+    { params: Promise.resolve({ unitId: targetUnit }) },
+  );
+}
+
+async function additionalPhoto(
+  action: string,
+  photoUnitId = unitId,
+  eventEntityId = photoUnitId,
+  entityType = "ITEM_UNIT",
+) {
+  if (!actorId) throw new Error("Missing fixture actor");
+
+  const key = await storeUnitPhoto(await readUnitPhoto(photoKey));
+  storedKeys.push(key);
+
+  const event = await db.auditEvent.create({
+    data: {
+      actorId,
+      action,
+      entityType,
+      entityId: eventEntityId,
+    },
+  });
+  return db.itemUnitPhoto.create({
+    data: {
+      unitId: photoUnitId,
+      auditEventId: event.id,
+      photoKey: key,
+    },
+  });
 }
 
 beforeEach(async () => {
@@ -215,4 +252,213 @@ it("includes private photo URLs in history without exposing storage keys", async
     },
   ]);
   expect(JSON.stringify(history)).not.toContain(photoKey);
+});
+
+it.each(["HK_STAFF", "HK_SUPERVISOR", "MANAGEMENT"] as const)(
+  "allows %s to read unit detail with private registration-photo references",
+  async role => {
+    if (!actorId) throw new Error("Missing fixture actor");
+    user.mockResolvedValueOnce({
+      id: actorId,
+      name: "Reader",
+      isActive: true,
+      roles: [role],
+    });
+    const before = await db.itemUnit.findUniqueOrThrow({
+      where: { id: unitId },
+    });
+    const auditCount = await db.auditEvent.count({ where: { actorId } });
+
+    const response = await getDetail();
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
+    const { unit } = await response.json();
+
+    expect(unit).toMatchObject({
+      id: unitId,
+      itemId: before.itemId,
+      unitNumber: before.unitNumber,
+      name: null,
+      serialNumber: null,
+      notes: null,
+      lifecycle: "ACTIVE",
+      custody: "HOUSEKEEPING",
+      condition: "GOOD",
+      readiness: "CLEAR",
+      lossState: "NONE",
+      location: null,
+      createdAt: before.createdAt.toISOString(),
+      updatedAt: before.updatedAt.toISOString(),
+      registrationPhotos: [{
+        id: photoId,
+        url: `/api/item-units/${unitId}/photos/${photoId}`,
+      }],
+    });
+    expect(unit.unitCode).toBe(
+      `HK-${String(before.unitNumber).padStart(6, "0")}`,
+    );
+    expect(unit.createdBy).toEqual({
+      id: actorId,
+      name: "Photo evidence test",
+    });
+    expect(unit.updatedBy).toEqual(unit.createdBy);
+    expect(unit).not.toHaveProperty("photos");
+    expect(unit).not.toHaveProperty("createdById");
+    expect(unit).not.toHaveProperty("updatedById");
+    expect(JSON.stringify(unit)).not.toContain(photoKey);
+
+    expect(await db.itemUnit.findUniqueOrThrow({
+      where: { id: unitId },
+    })).toEqual(before);
+    expect(await db.auditEvent.count({ where: { actorId } })).toBe(auditCount);
+  },
+);
+
+it("denies unauthenticated and IT-only access to unit detail", async () => {
+  user.mockResolvedValueOnce(null);
+  expect((await getDetail()).status).toBe(401);
+
+  if (!actorId) throw new Error("Missing fixture actor");
+  user.mockResolvedValueOnce({
+    id: actorId,
+    name: "IT",
+    isActive: true,
+    roles: ["SYSTEM_ADMIN"],
+  });
+  expect((await getDetail()).status).toBe(403);
+});
+
+it("distinguishes invalid and nonexistent unit-detail IDs", async () => {
+  const invalid = await getDetail("invalid");
+  expect(invalid.status).toBe(400);
+  expect(await invalid.json()).toMatchObject({ error: "INVALID_INPUT" });
+
+  const missing = await getDetail(randomUUID());
+  expect(missing.status).toBe(404);
+  expect(await missing.json()).toMatchObject({ error: "ITEM_UNIT_NOT_FOUND" });
+});
+
+it("keeps creator and updater identities distinct and limited", async () => {
+  if (!actorId) throw new Error("Missing fixture actor");
+  const editor = await db.user.create({
+    data: {
+      name: "Unit editor",
+      email: `${randomUUID()}@example.test`,
+    },
+  });
+
+  try {
+    await db.itemUnit.update({
+      where: { id: unitId },
+      data: { updatedById: editor.id },
+    });
+    const response = await getDetail();
+    expect(response.status).toBe(200);
+    const { unit } = await response.json();
+
+    expect(unit.createdBy).toEqual({
+      id: actorId,
+      name: "Photo evidence test",
+    });
+    expect(unit.updatedBy).toEqual({
+      id: editor.id,
+      name: "Unit editor",
+    });
+    expect(JSON.stringify(unit)).not.toContain(editor.email);
+  } finally {
+    await db.itemUnit.update({
+      where: { id: unitId },
+      data: { updatedById: actorId },
+    });
+    await db.user.delete({ where: { id: editor.id } });
+  }
+});
+
+it("selects only matching registration evidence and preserves all source associations", async () => {
+  if (!actorId) throw new Error("Missing fixture actor");
+  const existing = await db.itemUnit.findUniqueOrThrow({
+    where: { id: unitId },
+  });
+  const otherUnit = await db.itemUnit.create({
+    data: {
+      itemId: existing.itemId,
+      createdById: actorId,
+      updatedById: actorId,
+    },
+  });
+
+  const secondRegistration = await additionalPhoto("STOCK_UNIT_CREATED");
+  await additionalPhoto("BORROWING_ISSUED");
+  await additionalPhoto("BORROWING_RETURNED");
+  await additionalPhoto("ITEM_UNIT_CONDITION_UPDATED");
+  await additionalPhoto("STOCK_UNIT_CREATED", otherUnit.id, unitId);
+  await additionalPhoto("STOCK_UNIT_CREATED", unitId, otherUnit.id);
+  await additionalPhoto("STOCK_UNIT_CREATED", unitId, unitId, "ITEM");
+
+  const before = await db.itemUnitPhoto.findMany({
+    where: { unit: { createdById: actorId } },
+    orderBy: { id: "asc" },
+  });
+  const response = await getDetail();
+  expect(response.status).toBe(200);
+  const { unit } = await response.json();
+
+  expect(unit.registrationPhotos).toEqual(
+    [photoId, secondRegistration.id].sort().map(id => ({
+      id,
+      url: `/api/item-units/${unitId}/photos/${id}`,
+    })),
+  );
+  expect(await db.itemUnitPhoto.findMany({
+    where: { unit: { createdById: actorId } },
+    orderBy: { id: "asc" },
+  })).toEqual(before);
+
+  const photoResponse = await getPhoto(unitId, secondRegistration.id);
+  expect(photoResponse.status).toBe(200);
+  expect(photoResponse.headers.get("Cache-Control")).toBe("private, no-store");
+  const bytes = Buffer.from(await photoResponse.arrayBuffer());
+  expect((await sharp(bytes).metadata()).format).toBe("webp");
+});
+
+it("does not substitute operational photos when registration photos are absent", async () => {
+  await db.itemUnitPhoto.delete({ where: { id: photoId } });
+  await additionalPhoto("BORROWING_ISSUED");
+  await additionalPhoto("BORROWING_RETURNED");
+  await additionalPhoto("ITEM_UNIT_CONDITION_UPDATED");
+
+  const response = await getDetail();
+  expect(response.status).toBe(200);
+  expect(await response.json()).toMatchObject({
+    unit: { id: unitId, registrationPhotos: [] },
+  });
+});
+
+it("keeps retired units and their registration evidence readable under inactive types", async () => {
+  const existing = await db.itemUnit.findUniqueOrThrow({
+    where: { id: unitId },
+  });
+  await db.item.update({
+    where: { id: existing.itemId },
+    data: { isActive: false },
+  });
+  await db.itemUnit.update({
+    where: { id: unitId },
+    data: { lifecycle: "RETIRED" },
+  });
+
+  const response = await getDetail();
+  expect(response.status).toBe(200);
+  expect(await response.json()).toMatchObject({
+    unit: {
+      id: unitId,
+      lifecycle: "RETIRED",
+      item: { id: existing.itemId, isActive: false },
+      registrationPhotos: [{
+        id: photoId,
+        url: `/api/item-units/${unitId}/photos/${photoId}`,
+      }],
+    },
+  });
+  expect((await getPhoto()).status).toBe(200);
 });

@@ -12,7 +12,7 @@ export const MAX_CATALOG_FORM_BYTES = 16 * 1024 * 1024;
 export class InvalidItemPhotoError extends Error {}
 type PhotoScope = "item" | "unit";
 
-function photoPath(key: string, scope: PhotoScope = "item") {
+export function photoPath(key: string, scope: PhotoScope = "item") {
   if (!/^[0-9a-f-]{36}\.webp$/u.test(key))
     throw new InvalidItemPhotoError("Foto tidak valid.");
 
@@ -23,7 +23,7 @@ function photoPath(key: string, scope: PhotoScope = "item") {
   const root =
     process.env.NODE_ENV === "test"
       ? join(process.cwd(), ".data", `test-${directory}`)
-      : resolve(configuredDirectory || join(process.cwd(), ".data", directory));
+      : resolve(/* turbopackIgnore: true */ configuredDirectory || join(process.cwd(), ".data", directory));
   return { root, file: join(root, key) };
 }
 

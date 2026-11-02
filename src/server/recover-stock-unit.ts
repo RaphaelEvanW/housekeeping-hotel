@@ -3,7 +3,10 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { Prisma } from "@/generated/prisma/client";
 import { db } from "@/server/db";
-import { recoverStockUnitInputSchema } from "@/server/recover-stock-unit-input";
+import {
+  recoverMissingStockUnitInputSchema,
+  recoverStockUnitInputSchema,
+} from "@/server/recover-stock-unit-input";
 import { STOCK_MISSING_ACTION, StockMissingError } from "@/server/report-stock-missing";
 
 const ACTION = "ITEM_UNIT_PHYSICALLY_RECOVERED";
@@ -41,8 +44,20 @@ function recoveryView(event: SavedEvent) {
   };
 }
 
-export async function recoverStockUnit(rawInput: unknown, actorId: string) {
-  const input = recoverStockUnitInputSchema.parse(rawInput);
+export async function recoverStockUnit(
+  rawInput: unknown,
+  actorId: string,
+  lossState: "LOST" | "MISSING" = "LOST",
+) {
+  const input = lossState === "MISSING"
+    ? recoverMissingStockUnitInputSchema.parse(rawInput)
+    : recoverStockUnitInputSchema.parse(rawInput);
+  const sourceId = "lossConfirmationId" in input
+    ? input.lossConfirmationId
+    : input.missingReportId;
+  const sourceAction = lossState === "LOST"
+    ? "ITEM_UNIT_LOST_CONFIRMED"
+    : STOCK_MISSING_ACTION;
   const requestHash = createHash("sha256").update(JSON.stringify(input)).digest("hex");
 
   try {
@@ -56,7 +71,10 @@ export async function recoverStockUnit(rawInput: unknown, actorId: string) {
         const values = jsonObject(prior.newValues);
         if (
           prior.action !== ACTION || prior.entityType !== "ITEM_UNIT" ||
-          prior.actorId !== actorId || values.lossConfirmationId !== input.lossConfirmationId ||
+          prior.actorId !== actorId ||
+          (lossState === "LOST"
+            ? values.lossConfirmationId !== sourceId
+            : values.missingReportId !== sourceId || values.lossConfirmationId !== undefined) ||
           values.requestHash !== requestHash
         ) {
           throw new StockMissingError("REQUEST_CONFLICT", "ID permintaan sudah digunakan untuk pencatatan lain.");
@@ -64,20 +82,20 @@ export async function recoverStockUnit(rawInput: unknown, actorId: string) {
         return { recovery: recoveryView(prior), replayed: true };
       }
 
-      const confirmation = await tx.auditEvent.findUnique({
-        where: { id: input.lossConfirmationId },
+      const source = await tx.auditEvent.findUnique({
+        where: { id: sourceId },
         select: { action: true, entityType: true, entityId: true, createdAt: true, newValues: true },
       });
-      if (!confirmation || confirmation.action !== "ITEM_UNIT_LOST_CONFIRMED" || confirmation.entityType !== "ITEM_UNIT") {
-        throw new StockMissingError("REPORT_NOT_FOUND", "Konfirmasi kehilangan stok tidak ditemukan.");
+      if (!source || source.action !== sourceAction || source.entityType !== "ITEM_UNIT") {
+        throw new StockMissingError("REPORT_NOT_FOUND", "Laporan atau konfirmasi kehilangan stok tidak ditemukan.");
       }
 
-      await tx.$queryRaw`SELECT id FROM item_unit WHERE id = ${confirmation.entityId} FOR UPDATE`;
-      const unit = await tx.itemUnit.findUnique({ where: { id: confirmation.entityId } });
+      await tx.$queryRaw`SELECT id FROM item_unit WHERE id = ${source.entityId} FOR UPDATE`;
+      const unit = await tx.itemUnit.findUnique({ where: { id: source.entityId } });
       if (!unit) throw new StockMissingError("UNIT_NOT_FOUND", "Unit barang tidak ditemukan.");
       if (
         unit.lifecycle !== "ACTIVE" || unit.custody !== "HOUSEKEEPING" ||
-        unit.lossState !== "LOST" || unit.readiness !== "ON_HOLD"
+        unit.lossState !== lossState || unit.readiness !== "ON_HOLD"
       ) {
         throw new StockMissingError("UNIT_STATE_CONFLICT", "Keadaan unit sudah berubah. Muat ulang sebelum melanjutkan.");
       }
@@ -85,34 +103,39 @@ export async function recoverStockUnit(rawInput: unknown, actorId: string) {
         throw new StockMissingError("STALE_UNIT", "Data unit sudah berubah. Muat ulang sebelum melanjutkan.");
       }
 
-      const [latestConfirmation, previousRecovery, outstanding] = await Promise.all([
+      const [latestSource, previousRecovery, outstanding] = await Promise.all([
         tx.auditEvent.findFirst({
-          where: { action: "ITEM_UNIT_LOST_CONFIRMED", entityType: "ITEM_UNIT", entityId: unit.id },
+          where: { action: sourceAction, entityType: "ITEM_UNIT", entityId: unit.id },
           orderBy: [{ createdAt: "desc" }, { id: "desc" }],
           select: { id: true },
         }),
         tx.auditEvent.findFirst({
           where: {
             action: ACTION, entityType: "ITEM_UNIT", entityId: unit.id,
-            newValues: { path: ["lossConfirmationId"], equals: input.lossConfirmationId },
+            newValues: {
+              path: [lossState === "LOST" ? "lossConfirmationId" : "missingReportId"],
+              equals: sourceId,
+            },
           },
           select: { id: true },
         }),
         tx.borrowingLine.findFirst({ where: { unitId: unit.id, status: "OUTSTANDING" }, select: { id: true } }),
       ]);
-      if (latestConfirmation?.id !== input.lossConfirmationId || previousRecovery) {
-        throw new StockMissingError("UNIT_STATE_CONFLICT", "Konfirmasi kehilangan ini sudah tidak berlaku.");
+      if (latestSource?.id !== sourceId || previousRecovery) {
+        throw new StockMissingError("UNIT_STATE_CONFLICT", "Laporan atau konfirmasi kehilangan ini sudah tidak berlaku.");
       }
       if (outstanding) throw new StockMissingError("OUTSTANDING_BORROWING", "Unit masih memiliki kewajiban pinjaman.");
       if (unit.condition !== "GOOD" && input.condition !== unit.condition) {
         throw new StockMissingError("CONDITION_CONFLICT", "Kondisi rusak hanya dapat dipulihkan melalui pencatatan perbaikan.");
       }
       const occurredAt = new Date(input.occurredAt);
-      if (occurredAt < confirmation.createdAt || occurredAt > new Date()) {
-        throw new StockMissingError("INVALID_TIME", "Waktu penerimaan harus setelah konfirmasi dan tidak boleh di masa depan.");
+      if (occurredAt < source.createdAt || occurredAt > new Date()) {
+        throw new StockMissingError("INVALID_TIME", "Waktu penerimaan tidak boleh mendahului pencatatan kehilangan atau berada di masa depan.");
       }
 
-      const missingReportId = jsonObject(confirmation.newValues).missingReportId;
+      const missingReportId = lossState === "MISSING"
+        ? sourceId
+        : jsonObject(source.newValues).missingReportId;
       if (typeof missingReportId !== "string") {
         throw new StockMissingError("UNIT_STATE_CONFLICT", "Riwayat laporan kehilangan tidak lengkap.");
       }
@@ -156,7 +179,8 @@ export async function recoverStockUnit(rawInput: unknown, actorId: string) {
           reason: input.notes,
           oldValues: { lossState: unit.lossState, locationId: unit.locationId, condition: unit.condition, readiness: unit.readiness },
           newValues: {
-            lossConfirmationId: input.lossConfirmationId, missingReportId,
+            ...(lossState === "LOST" ? { lossConfirmationId: sourceId } : {}),
+            missingReportId,
             occurredAt: input.occurredAt, lossState: "NONE", locationId: location.id,
             condition: input.condition, readiness, requestHash,
           },

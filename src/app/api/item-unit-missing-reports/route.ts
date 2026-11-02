@@ -1,11 +1,51 @@
 import { ZodError } from "zod";
 
 import { authorizeApi } from "@/server/authorize-api";
+import { listStockMissingReports } from "@/server/list-stock-missing-reports";
 import { PayloadTooLargeError, readJsonBody } from "@/server/read-json-body";
 import { reportStockMissing, StockMissingError } from "@/server/report-stock-missing";
 import { validateMutationRequest } from "@/server/validate-mutation-request";
 
 const headers = { "Cache-Control": "no-store" };
+
+export async function GET(request: Request) {
+  const authorization = await authorizeApi("loss:view");
+  if (!authorization.authorized) return authorization.response;
+
+  const query = new URL(request.url).searchParams;
+  if ([...query.keys()].some(key => query.getAll(key).length > 1)) {
+    return Response.json(
+      {
+        error: "INVALID_INPUT",
+        message: "Parameter daftar laporan tidak boleh berulang.",
+      },
+      { status: 400, headers },
+    );
+  }
+
+  try {
+    return Response.json(
+      await listStockMissingReports(Object.fromEntries(query)),
+      { headers },
+    );
+  } catch (error) {
+    if (error instanceof ZodError) {
+      return Response.json(
+        {
+          error: "INVALID_INPUT",
+          message: "Parameter daftar laporan stok tidak valid.",
+          issues: error.issues.map(issue => ({
+            path: issue.path.join("."),
+            message: issue.message,
+          })),
+        },
+        { status: 400, headers },
+      );
+    }
+
+    throw error;
+  }
+}
 
 export async function POST(request: Request) {
   const authorization = await authorizeApi("inventory:unit:missing:report");

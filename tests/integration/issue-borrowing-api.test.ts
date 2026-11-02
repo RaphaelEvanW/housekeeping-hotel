@@ -25,6 +25,9 @@ import {
 import { POST as POST_CHECKOUT } from "../../src/app/api/guest-visits/[visitId]/checkout/route";
 import { PATCH as PATCH_VISIT } from "../../src/app/api/guest-visits/[visitId]/route";
 import { GET as GET_BORROWINGS } from "../../src/app/api/guest-visits/[visitId]/borrowings/route";
+import { GET as GET_BORROWING_DETAIL } from "../../src/app/api/borrowings/[borrowingId]/route";
+import { GET as GET_UNIT_DETAIL } from "../../src/app/api/item-units/[unitId]/route";
+import { POST as POST_ITEM_REACTIVATION } from "../../src/app/api/items/[itemId]/reactivations/route";
 import { POST as POST_DAMAGE_REPORT } from "../../src/app/api/item-unit-damage-reports/route";
 import { POST as POST_CONDITION_UPDATE } from "../../src/app/api/item-unit-condition-updates/route";
 import { POST as POST_VERIFICATION } from "../../src/app/api/unit-verifications/route";
@@ -588,6 +591,13 @@ function getBorrowings(
   return GET_BORROWINGS(new Request(url), {
     params: Promise.resolve({ visitId: targetVisitId }),
   });
+}
+
+function getBorrowingDetail(borrowingId: string, query = "") {
+  return GET_BORROWING_DETAIL(
+    new Request(`http://localhost/api/borrowings/${borrowingId}?${query}`),
+    { params: Promise.resolve({ borrowingId }) },
+  );
 }
 
 async function expectNoIssue() {
@@ -4009,6 +4019,17 @@ it("approves a replacement under a different registered item type and creates ex
   expect(evidence).toHaveLength(1);
   expect(evidence[0].auditEvent).toMatchObject({ action: "STOCK_UNIT_CREATED", newValues: { settlementId: proposal.requestId, originalUnitId: line.unitId, borrowingLineId: line.id } });
   expect(await unitPhotos.readUnitPhoto(evidence[0].photoKey)).toBeInstanceOf(Buffer);
+  const detailResponse = await GET_UNIT_DETAIL(
+    new Request(`http://localhost/api/item-units/${newUnit.id}`),
+    { params: Promise.resolve({ unitId: newUnit.id }) },
+  );
+  expect(detailResponse.status).toBe(200);
+  const { unit: replacementDetail } = await detailResponse.json();
+  expect(replacementDetail.registrationPhotos).toEqual([{
+    id: evidence[0].id,
+    url: `/api/item-units/${newUnit.id}/photos/${evidence[0].id}`,
+  }]);
+  expect(JSON.stringify(replacementDetail)).not.toContain(evidence[0].photoKey);
   expect((await postReplacementDecision(reportId, proposal.requestId, decision)).status).toBe(200);
   expect((await postReplacementDecision(reportId, proposal.requestId, { ...decision, requestId: randomUUID() })).status).toBe(409);
   expect(await db.itemUnit.count({ where: { createdById: actor.id } })).toBe(3);
@@ -4581,4 +4602,284 @@ it("rolls back the unit version when completion audit persistence fails", async 
   await expect(postMaintenanceCompletion(complete)).rejects.toBe(failure);
   expect(await db.itemUnit.findUniqueOrThrow({ where: { id: unitIds[0] } })).toEqual(before);
   expect(await db.auditEvent.count({ where: { id: complete.requestId } })).toBe(0);
+});
+
+it("scopes borrowing detail to one occasion and preserves return and guest snapshots", async () => {
+  const issued = await post(input());
+  expect(issued.status).toBe(201);
+  const first = await issued.json();
+  const firstLines = first.borrowing.lines as { id: string; unitId: string }[];
+  const returnedLine = firstLines.find(line => line.unitId === unitIds[0]);
+  if (!returnedLine) throw new Error("Expected the first unit's borrowing line");
+
+  expect((await postReturn(returnInput([returnedLine.id]))).status).toBe(201);
+
+  const reissued = await post(
+    { ...input(), unitIds: [unitIds[0]] },
+    [files[0]],
+  );
+  expect(reissued.status).toBe(201);
+  const second = await reissued.json();
+
+  await db.guestVisit.update({
+    where: { id: visitId },
+    data: {
+      primaryGuestName: "Updated Guest",
+      normalizedPrimaryGuestName: "updated guest",
+      roomNumber: "0202",
+      status: "CHECKED_OUT",
+      checkedOutAt: new Date(),
+    },
+  });
+  await db.item.update({
+    where: { id: itemId },
+    data: { isActive: false },
+  });
+
+  const auditCount = await db.auditEvent.count({ where: { actorId: actor.id } });
+  const response = await getBorrowingDetail(first.borrowing.id);
+  expect(response.status).toBe(200);
+  expect(response.headers.get("Cache-Control")).toBe("no-store");
+  const detail = await response.json();
+
+  expect(detail).toMatchObject({
+    borrowing: {
+      id: first.borrowing.id,
+      guestVisitId: visitId,
+      primaryGuestNameSnapshot: "Issue Guest",
+      roomNumberSnapshot: "0101",
+      issuedBy: { id: actor.id },
+    },
+    visit: {
+      id: visitId,
+      primaryGuestName: "Updated Guest",
+      roomNumber: "0202",
+      status: "CHECKED_OUT",
+    },
+    summary: {
+      totalOccasions: 1,
+      totalLines: 2,
+      outstandingLines: 1,
+      returnedLines: 1,
+      settledLines: 0,
+      hasOutstanding: true,
+    },
+    pagination: { total: 2 },
+  });
+  expect(detail.lines).toHaveLength(2);
+  expect(detail.lines.every(
+    (line: { borrowing: { id: string } }) =>
+      line.borrowing.id === first.borrowing.id,
+  )).toBe(true);
+
+  const returned = detail.lines.find(
+    (line: { id: string }) => line.id === returnedLine.id,
+  );
+  expect(returned).toMatchObject({
+    status: "RETURNED",
+    returnLine: {
+      condition: "GOOD",
+      location: { id: locationId },
+      returnBatch: { receivedBy: { id: actor.id } },
+    },
+    unit: { item: { isActive: false } },
+  });
+  expect(returned.photos).toEqual(expect.arrayContaining([
+    expect.objectContaining({
+      event: expect.objectContaining({ action: "BORROWING_ISSUED" }),
+      url: expect.stringMatching(/^\/api\/item-units\/.+\/photos\/.+$/u),
+    }),
+  ]));
+  expect(JSON.stringify(detail)).not.toContain("requestHash");
+  expect(JSON.stringify(detail)).not.toContain("photoKey");
+  expect(await db.auditEvent.count({ where: { actorId: actor.id } })).toBe(auditCount);
+
+  const nextDetail = await getBorrowingDetail(second.borrowing.id);
+  expect(nextDetail.status).toBe(200);
+  expect(await nextDetail.json()).toMatchObject({
+    borrowing: { id: second.borrowing.id },
+    summary: { totalOccasions: 1, totalLines: 1, outstandingLines: 1 },
+    pagination: { total: 1 },
+  });
+
+  const visitResponse = await getBorrowings();
+  expect(visitResponse.status).toBe(200);
+  const visitDetail = await visitResponse.json();
+  expect(visitDetail.summary).toMatchObject({ totalOccasions: 2, totalLines: 3 });
+  expect(visitDetail).not.toHaveProperty("borrowing");
+});
+
+it("paginates detail lines while keeping the complete transaction summary", async () => {
+  const issued = await post(input());
+  expect(issued.status).toBe(201);
+  const { borrowing } = await issued.json();
+  const lines = borrowing.lines as { id: string; unitId: string }[];
+  expect((await postReturn(returnInput([lines[0].id]))).status).toBe(201);
+
+  const pageOne = await getBorrowingDetail(borrowing.id, "pageSize=1");
+  const pageTwo = await getBorrowingDetail(borrowing.id, "pageSize=1&page=2");
+  expect(pageOne.status).toBe(200);
+  expect(pageTwo.status).toBe(200);
+  const first = await pageOne.json();
+  const second = await pageTwo.json();
+
+  expect(first.summary).toMatchObject({
+    totalLines: 2, outstandingLines: 1, returnedLines: 1, hasOutstanding: true,
+  });
+  expect(second.summary).toEqual(first.summary);
+  expect(first.pagination).toMatchObject({
+    total: 2, totalPages: 2, pageSize: 1, hasNextPage: true,
+  });
+  expect(second.pagination.hasNextPage).toBe(false);
+  expect(first.lines).toHaveLength(1);
+  expect(second.lines).toHaveLength(1);
+  expect(first.lines[0].id).not.toBe(second.lines[0].id);
+
+  const filteredResponse = await getBorrowingDetail(borrowing.id, "status=RETURNED");
+  expect(filteredResponse.status).toBe(200);
+  const filtered = await filteredResponse.json();
+  expect(filtered.summary).toEqual(first.summary);
+  expect(filtered.pagination.total).toBe(1);
+  expect(filtered.lines).toMatchObject([{ id: lines[0].id, status: "RETURNED" }]);
+
+  const emptyResponse = await getBorrowingDetail(borrowing.id, "page=3&pageSize=1");
+  expect(emptyResponse.status).toBe(200);
+  const empty = await emptyResponse.json();
+  expect(empty.lines).toEqual([]);
+  expect(empty.summary).toEqual(first.summary);
+});
+
+it("includes approved compensation without exposing internal request hashes", async () => {
+  const { reportId, line } = await prepareApprovedLossRecovery();
+  const proposal = compensationInput();
+  expect((await postCompensation(reportId, proposal)).status).toBe(201);
+  mockUser.mockResolvedValue({ ...actor, roles: ["HK_SUPERVISOR"] });
+  expect((await postCompensationDecision(reportId, proposal.requestId, {
+    requestId: randomUUID(),
+    decision: "APPROVE",
+    notes: "Kompensasi disetujui.",
+  })).status).toBe(200);
+
+  const savedLine = await db.borrowingLine.findUniqueOrThrow({
+    where: { id: line.id },
+  });
+  const response = await getBorrowingDetail(savedLine.borrowingId, "status=SETTLED");
+  expect(response.status).toBe(200);
+  const detail = await response.json();
+
+  expect(detail.summary).toMatchObject({
+    totalLines: 2,
+    outstandingLines: 1,
+    settledLines: 1,
+    hasOutstanding: true,
+  });
+  expect(detail.lines).toMatchObject([{
+    id: line.id,
+    status: "SETTLED",
+    resolutionMethod: "COMPENSATION",
+    unit: { lossState: "LOST" },
+    lossReports: [{
+      id: reportId,
+      settlements: [{
+        id: proposal.requestId,
+        method: "COMPENSATION",
+        status: "APPROVED",
+        amount: "250000.125",
+        currencyCode: "IDR",
+      }],
+    }],
+  }]);
+  expect(JSON.stringify(detail)).not.toContain("requestHash");
+});
+
+it.each(["HK_STAFF", "HK_SUPERVISOR", "MANAGEMENT"] as const)(
+  "allows %s to read one borrowing",
+  async role => {
+    const issued = await post(input());
+    expect(issued.status).toBe(201);
+    const { borrowing } = await issued.json();
+    mockUser.mockResolvedValue({ ...actor, roles: [role] });
+    expect((await getBorrowingDetail(borrowing.id)).status).toBe(200);
+  },
+);
+
+it("denies unauthenticated users and IT-only access to borrowing detail", async () => {
+  mockUser.mockResolvedValue(null);
+  expect((await getBorrowingDetail(randomUUID())).status).toBe(401);
+  mockUser.mockResolvedValue({ ...actor, roles: ["SYSTEM_ADMIN"] });
+  expect((await getBorrowingDetail(randomUUID())).status).toBe(403);
+});
+
+it.each([
+  "page=0",
+  "pageSize=51",
+  "status=INVALID",
+  "page=1&page=2",
+  "status=ALL&status=RETURNED",
+  "visitId=unexpected",
+])("rejects invalid borrowing-detail query %s", async query => {
+  const response = await getBorrowingDetail(randomUUID(), query);
+  expect(response.status).toBe(400);
+  expect(await response.json()).toMatchObject({ error: "INVALID_INPUT" });
+});
+
+it("distinguishes malformed and nonexistent borrowing IDs", async () => {
+  expect((await getBorrowingDetail("invalid")).status).toBe(400);
+  const response = await getBorrowingDetail(randomUUID());
+  expect(response.status).toBe(404);
+  expect(await response.json()).toMatchObject({ error: "NOT_FOUND" });
+});
+
+it("restores item eligibility after reactivation while preserving unit holds", async () => {
+  await db.item.update({
+    where: { id: itemId },
+    data: { isActive: false },
+  });
+  const inactive = await post(input());
+  expect(inactive.status).toBe(409);
+  expect(await inactive.json()).toMatchObject({ error: "ITEM_INACTIVE" });
+
+  await db.itemUnit.update({
+    where: { id: unitIds[1] },
+    data: { readiness: "ON_HOLD" },
+  });
+  const item = await db.item.findUniqueOrThrow({ where: { id: itemId } });
+  mockUser.mockResolvedValue({ ...actor, roles: ["HK_SUPERVISOR"] });
+
+  const reactivated = await POST_ITEM_REACTIVATION(
+    new Request(`http://localhost/api/items/${itemId}/reactivations`, {
+      method: "POST",
+      headers: {
+        Origin: "http://localhost:3000",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        requestId: randomUUID(),
+        expectedUpdatedAt: item.updatedAt.toISOString(),
+        reason: "Jenis barang dapat dipinjamkan kembali.",
+      }),
+    }),
+    { params: Promise.resolve({ itemId }) },
+  );
+  expect(reactivated.status).toBe(201);
+  mockUser.mockResolvedValue(actor);
+
+  const held = await post(input());
+  expect(held.status).toBe(409);
+  expect(await held.json()).toMatchObject({ error: "UNITS_UNAVAILABLE" });
+  expect(await db.itemUnit.findUniqueOrThrow({
+    where: { id: unitIds[1] },
+  })).toMatchObject({ readiness: "ON_HOLD", custody: "HOUSEKEEPING" });
+
+  const issued = await post(
+    { ...input(), unitIds: [unitIds[0]] },
+    [files[0]],
+  );
+  expect(issued.status).toBe(201);
+  expect(await db.borrowingLine.count({
+    where: { unitId: unitIds[0], status: "OUTSTANDING" },
+  })).toBe(1);
+  expect(await db.borrowingLine.count({
+    where: { unitId: unitIds[1] },
+  })).toBe(0);
 });

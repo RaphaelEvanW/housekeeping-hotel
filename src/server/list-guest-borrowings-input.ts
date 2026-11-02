@@ -10,3 +10,8 @@ export const listGuestBorrowingsInputSchema = listGuestVisitsInputSchema
     status: z.enum(["ALL", "OUTSTANDING", "RETURNED", "SETTLED"]).default("ALL"),
   })
   .strict();
+
+export const borrowingDetailInputSchema = listGuestBorrowingsInputSchema
+  .omit({ visitId: true })
+  .extend({ borrowingId: z.string().uuid() })
+  .strict();

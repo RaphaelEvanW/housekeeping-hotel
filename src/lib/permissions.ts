@@ -13,6 +13,8 @@ export const permissionRoles = {
 
   // Account and access administration
   "administration:view": ["SYSTEM_ADMIN"],
+  "administration:users:create": ["SYSTEM_ADMIN"],
+  "administration:users:update": ["SYSTEM_ADMIN"],
 
   // Business actions
   "guests:create": ["HK_STAFF", "HK_SUPERVISOR"],
@@ -27,12 +29,14 @@ export const permissionRoles = {
   "returns:create": ["HK_STAFF", "HK_SUPERVISOR"],
   "inventory:item:create": ["HK_STAFF", "HK_SUPERVISOR"],
   "inventory:item:update": ["HK_STAFF", "HK_SUPERVISOR"],
+  "inventory:item:reactivate": ["HK_SUPERVISOR"],
   "inventory:item:deactivation:request": ["HK_STAFF", "HK_SUPERVISOR"],
   "inventory:item:deactivation:decide": ["HK_SUPERVISOR"],
   "inventory:item:deactivation:cancel": ["HK_STAFF", "HK_SUPERVISOR"],
   "inventory:unit:update": ["HK_STAFF", "HK_SUPERVISOR"],
   "inventory:unit:missing:report": ["HK_STAFF", "HK_SUPERVISOR"],
   "inventory:unit:missing:confirm-loss": ["HK_SUPERVISOR"],
+  "inventory:unit:missing:recover": ["HK_STAFF", "HK_SUPERVISOR"],
   "inventory:unit:lost:recover": ["HK_STAFF", "HK_SUPERVISOR"],
   "inventory:unit:retire": ["HK_SUPERVISOR"],
   "inventory:unit:reactivate": ["HK_SUPERVISOR"],
