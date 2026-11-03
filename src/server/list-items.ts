@@ -8,7 +8,7 @@ import {
   type ListItemsInput,
 } from "@/server/list-items-input";
 
-export async function listItems(input: ListItemsInput) {
+export async function listItems(input: ListItemsInput, { includeGallery = true } = {}) {
   const { page, pageSize, q } = listItemsInputSchema.parse({
     page: String(input.page),
     pageSize: String(input.pageSize),
@@ -42,7 +42,9 @@ export async function listItems(input: ListItemsInput) {
           isActive: true,
           description: true,
           photoKey: true,
-          photos: { select: catalogPhotoSelect, orderBy: { position: "asc" } },
+          photos: includeGallery
+            ? { select: catalogPhotoSelect, orderBy: { position: "asc" } }
+            : false,
           createdAt: true,
           updatedAt: true,
         },
@@ -55,7 +57,11 @@ export async function listItems(input: ListItemsInput) {
   );
 
   return {
-    items: items.map(({ photoKey, photos, ...item }) => ({ ...item, photoUrl: photoKey ? `/api/items/${item.id}/photo` : null, photos: itemPhotoUrls(item.id, photos) })),
+    items: items.map(({ photoKey, photos, ...item }) => ({
+      ...item,
+      photoUrl: photoKey ? `/api/items/${item.id}/photo` : null,
+      photos: itemPhotoUrls(item.id, photos ?? []),
+    })),
     pagination: {
       page,
       pageSize,

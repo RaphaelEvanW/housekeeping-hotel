@@ -1,5 +1,7 @@
 # Housekeeping working context
 
+Batch 1 sedang berjalan di `fix/feature` setelah `424fb41`. Perubahan lokal Better Auth menutup edit profil mandiri dan menerapkan minimum 12 karakter untuk ganti sandi mandiri. Tes integrasi auth mereproduksi keduanya sebelum perubahan dan lulus sesudahnya. Snapshot nama, sandi awal sementara, uji race reset, dan konfirmasi rotasi QA-001 masih terbuka.
+
 Checkpoint 3 November 2026: branch `feature/frontend`, HEAD `7ba2a7c` (parent `ea8e95b`), staging kosong saat inspeksi. Paket Riwayat Global sudah diterapkan lokal: tiga file source berubah dan `tests/unit/global-history-page.test.ts` belum dilacak Git. Owner melaporkan semua tes passed tanpa output atau rincian perintah; agent tidak menjalankan ulang checks.
 
 ## Fase aktif dan batas bukti
@@ -60,3 +62,7 @@ Checkpoint 3 November 2026: branch `feature/frontend`, HEAD `7ba2a7c` (parent `e
 - Sebelum integration: npm.cmd run db:up lalu npm.cmd run db:migrate:test. DB test tmpfs kehilangan schema setelah container berhenti. Jangan migrasi dev/prod sebagai pengganti test. Jalankan hanya owner kecuali agent diberi instruksi eksplisit.
 - Browser diperlukan untuk validasi UI/flow nyata setelah implementasi, tetapi agent tidak otomatis diizinkan menjalankan checks. Bedakan API mock, DB integration, browser ber-session nyata dan laporan owner; jangan mengklaim hasil yang tidak dijalankan.
 - Dokumen navigasi lanjutan: DEVLOG.md, ITEM-CATALOG-STORAGE.md, DATABASE-QUERY-SERIALIZATION.md, GUEST-VISIT-REGISTRATION.md dan UNIT-NAMES.md. Status historis di PROJECT.md/DEVLOG tidak menggantikan inspeksi source terbaru.
+
+## Checkpoint optimasi inventaris 3 November 2026
+
+- Detail inventaris memakai satu snapshot SQL di `src/server/item-units.ts`. Katalog Inventaris meminta `includeGallery: false` ke `listItems`. Jalur borrowable dan kontrak API galeri tetap tersedia. Benchmark dan cakupan tes dicatat di DEVLOG.

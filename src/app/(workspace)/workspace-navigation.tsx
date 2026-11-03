@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 
@@ -12,6 +12,19 @@ type WorkspaceNavigationProps = {
   collapsed?: boolean;
   onNavigate?: () => void;
 };
+
+function NavigationStatus({ label }: { label: string }) {
+  const { pending } = useLinkStatus();
+  return (
+    <span role="status" className="pointer-events-none absolute right-2">
+      {pending ? <span className="sr-only">{label}</span> : null}
+      <span
+        aria-hidden="true"
+        className={`block size-1.5 rounded-full bg-ws-accent transition-opacity ${pending ? "opacity-100 delay-150" : "opacity-0"}`}
+      />
+    </span>
+  );
+}
 
 export function WorkspaceNavigation({ items, collapsed = false, onNavigate }: WorkspaceNavigationProps) {
   const pathname = usePathname();
@@ -55,6 +68,9 @@ export function WorkspaceNavigation({ items, collapsed = false, onNavigate }: Wo
                   ) : <WorkspaceIcon href={item.href} />}
                   <span className={collapsed ? "sr-only" : "whitespace-nowrap"}>{label}</span>
                 </span>
+                {item.href === "/inventory" || item.href === "/guests" ? (
+                  <NavigationStatus label={item.href === "/inventory" ? "Memuat inventaris…" : "Memuat daftar tamu…"} />
+                ) : null}
               </Link>
             </li>
           );

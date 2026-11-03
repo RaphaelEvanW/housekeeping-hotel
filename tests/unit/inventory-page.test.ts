@@ -14,6 +14,7 @@ vi.mock("../../src/server/stock-locations", () => ({ getStockLocations: vi.fn() 
 vi.mock("next/navigation", () => ({
   redirect: (path: string): never => { throw new Error(`REDIRECT:${path}`); },
   useRouter: () => ({ replace: vi.fn() }),
+  useSearchParams: () => null,
 }));
 
 const mockList = vi.mocked(listItems);
@@ -76,7 +77,10 @@ it.each([
 
 it("normalizes search and uses bounded pagination without querying unselected units", async () => {
   await InventoryPage({ searchParams: Promise.resolve({ q: "  HAIR   dryer  " }) });
-  expect(mockList).toHaveBeenCalledWith({ q: "hair dryer", page: 1, pageSize: 20 });
+  expect(mockList).toHaveBeenCalledWith(
+    { q: "hair dryer", page: 1, pageSize: 20 },
+    { includeGallery: false },
+  );
   expect(mockUnits).not.toHaveBeenCalled();
 });
 

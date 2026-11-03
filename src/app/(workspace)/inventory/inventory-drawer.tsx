@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, type ReactNode } from "react";
-import { useRouter } from "next/navigation";
 
 import { WorkspaceControlIcon } from "@/components/workspace-control-icon";
 import { slidePanel } from "@/lib/panel-motion";
@@ -17,7 +16,6 @@ export function InventoryDrawer({
   heading: ReactNode;
   footer?: ReactNode;
 }) {
-  const router = useRouter();
   const panel = useRef<HTMLDialogElement>(null);
   const closing = useRef(false);
   const mounted = useRef(false);
@@ -30,9 +28,9 @@ export function InventoryDrawer({
       if (!mounted.current) return;
       dialog.close();
       document.body.style.overflow = restoreOverflow.current;
-      router.replace(closeHref, { scroll: false });
+      window.history.replaceState(null, "", closeHref);
     });
-  }, [router, closeHref]);
+  }, [closeHref]);
 
   useEffect(() => {
     const dialog = panel.current!;

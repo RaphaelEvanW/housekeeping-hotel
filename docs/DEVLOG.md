@@ -1435,3 +1435,42 @@ Retrospective entry based on the implementation and verification recorded when S
 - Tombol Terapkan memakai utility emas bersama. Reset filter yang aktif memakai X pada Administrasi, laporan stok, dan detail pinjaman. Daftar tamu lebih ringkas di ponsel dan menandai booking lama yang kosong. Tanggal Riwayat ditata berdampingan. Daftar Perawatan membedakan kondisi tanpa data dari filter tanpa hasil.
 - Playwright memeriksa login dengan dan tanpa JavaScript, navigasi ponsel, drawer dan dialog Tambah unit, Escape, warna tombol Perawatan, pemilihan unit, filter Riwayat, serta popup dan halaman transaksi pinjaman. Sesi Staff, Supervisor, Management dan IT digunakan pada viewport 320, 390 dan 1366 px. Tercatat 51 render halaman tanpa overflow horizontal. Dua navigasi IT yang saling memotong pada 320 px diperiksa ulang bersama tampilan filter akun, dengan enam render tanpa error atau overflow. Artefak lokal ada di `output/playwright/ui-verified/`, `ui-admin-final/` dan `ui-interactions/`.
 - Lint source dan unit, typecheck, serta 473 tes unit lulus. Detail serah terima Perawatan masih memerlukan fixture lokal. Audit ini tidak membuat mutasi bisnis, menjalankan build produksi, atau mengulang suite integrasi.
+
+## 2026-11-03 — Batch 1: batas autentikasi mandiri
+
+- Pada fix/feature, tes integrasi auth dengan akun dummy di PostgreSQL tes mereproduksi bahwa edit nama mandiri dan sandi 11 karakter sama-sama diterima. Better Auth sekarang menolak update-user dan memberlakukan minimum 12 karakter tanpa menutup change-password. Setelah perubahan, tiga tes integrasi auth lulus.
+- Snapshot nama historis, sandi awal sementara, uji race reset IT, dan konfirmasi rotasi kredensial QA-001 masih terbuka.
+
+## 2026-11-03 — Batch 2: baseline PostgreSQL dan Inventaris
+
+- PostgreSQL tes menyelesaikan 10 ping tanpa timeout. Baseline service katalog dan detail ditambahkan ke QA-010 dengan batas fixture dua jenis barang. Pengukuran browser dan validasi indeks masih terbuka.
+- Unit Dashboard/Riwayat dan integrasi API Dashboard/Riwayat serta katalog lulus. Retry browser terkontrol dan regresi HTTP 404 detail pinjaman belum dijalankan.
+
+## 2026-11-03 — QA-010: deduplikasi pembacaan sesi saat render
+
+- Guard server memakai React cache untuk memakai ulang hasil pemeriksaan sesi dan role di dalam satu render. Build, lint terfokus, dan 473 tes unit lulus.
+- Chrome headless pada build produksi lokal memverifikasi Inventaris, drawer dengan foto, pagination dan pencarian dengan 67 jenis barang. Angka dicatat di QA-010. Belum ada pengukuran produksi sebelum perubahan atau fixture skala besar.
+
+## 2026-11-03 — QA-010: drawer Inventaris membuka dari katalog
+
+- Klik Detail membuka drawer dengan nama dan cover dari katalog. Daftar unit memakai endpoint baca yang sama dengan verifikasi izin inventaris. URL detail langsung tetap memakai render server. Navigasi riwayat, retry, dan fokus Escape diverifikasi lewat Chrome headless pada build produksi.
+- Median buka drawer turun dari 581 ms menjadi 267 ms pada tiga putaran dengan 67 jenis barang. Build produksi, lint terfokus, dan 473 tes unit lulus. QA-010 masih terbuka untuk pagination, pencarian, dan uji skala data.
+
+## 2026-11-03 — Optimasi baca Detail Barang dan katalog
+
+- Detail inventaris membaca barang, foto, jumlah unit, dan halaman unit dalam satu pernyataan PostgreSQL. Filter unit siap dipinjam tetap memakai jalur Prisma yang sama. Halaman katalog Inventaris melewati query metadata galeri karena hanya memakai URL foto utama.
+- Benchmark baca lokal, 15 pasangan per jalur, menghasilkan median detail 61,1 → 8,2 ms dan katalog 33,8 → 27,3 ms. Respons detail dibandingkan pada 20 barang, termasuk cursor untuk barang dengan unit. Barang terbesar di sampel memiliki 13 unit.
+- Production build dan 361 tes terfokus lulus. Perubahan tidak memerlukan migrasi.
+- Chrome MCP mengukur klik menu Inventaris 325–786 ms pada build baru, dengan 285–754 ms pada request RSC. Pengulangan browser belum menunjukkan percepatan ujung ke ujung yang konsisten. Typecheck lulus. Lint global memindai artefak lokal .ua dan output/playwright dan keluar dengan error.
+
+## 2026-11-03 — Perpindahan sidebar ke Inventaris
+
+- Layout Inventaris menampilkan skeleton pada request dokumen dengan Sec-Fetch-Mode navigate. Navigasi klien menunggu konten baru dan memakai indikator tertunda di link Inventaris. Pemeriksaan akses dan jalur baca data tetap sama.
+- Chrome DevTools pada build produksi lokal mencatat klik sidebar sampai katalog terlihat 87–190 ms dalam empat percobaan, dibanding baseline 326–341 ms. Respons dokumen terautentikasi berisi skeleton sebelum katalog. Tanpa sesi, halaman mengarahkan ke login dan API unit mengembalikan 401.
+- Build, lint file yang disentuh, dan 38 tes terfokus lulus. Angka browser berasal dari desktop lokal.
+
+## 2026-11-03 — Navigasi daftar Tamu
+
+- Sidebar Tamu mengikuti pola Inventaris. Skeleton tersedia saat membuka dokumen, sementara navigasi klien memakai indikator tertunda di link. Hak akses, query, dan kebijakan cache data tamu tetap sama.
+- Chrome DevTools lokal mengukur klik awal Tamu 161 ms hingga heading daftar terlihat. Pengukuran terdahulu memakai heading halaman dan mencatat 317 ms. Respons server juga berbeda antar run, sehingga selisih tidak seluruhnya dapat dikaitkan dengan perubahan ini. Refresh build baru 261 ms pada satu sampel.
+- Build, lint terfokus, dan 38 tes lulus. Respons tanpa sesi mengalihkan halaman ke login dan API mengembalikan 401. Respons dokumen terautentikasi menampilkan skeleton sebelum daftar. Benchmark baca terpisah mencatat 151–372 ms setelah pemanggilan pertama. Optimasi jalur baca refresh masih terbuka.

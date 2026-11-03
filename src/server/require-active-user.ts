@@ -1,10 +1,11 @@
 import "server-only";
 
 import { redirect } from "next/navigation";
+import { cache } from "react";
 
 import { getActiveUser } from "@/server/get-active-user";
 
-export async function requireActiveUser() {
+export const requireActiveUser = cache(async function requireActiveUser() {
   const user = await getActiveUser();
 
   if (!user) {
@@ -12,4 +13,4 @@ export async function requireActiveUser() {
   }
 
   return user;
-}
+});
