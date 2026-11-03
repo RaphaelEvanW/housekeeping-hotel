@@ -22,6 +22,7 @@ type VisitIdentity = {
   id: string;
   primaryGuestName: string;
   roomNumber: string;
+  bookingNumber: string | null;
   updatedAt: string;
 };
 
@@ -32,6 +33,7 @@ const successSchema = z.object({
     id: guestVisitIdSchema,
     primaryGuestName: z.string().min(1),
     roomNumber: z.string().min(1),
+    bookingNumber: z.string().nullable(),
     updatedAt: z.iso.datetime(),
   }),
   unchanged: z.boolean(),
@@ -134,20 +136,22 @@ export function EditGuestDialog({ visit }: { visit: VisitIdentity }) {
       expectedUpdatedAt: baseline.updatedAt,
       primaryGuestName: String(values.get("primaryGuestName") ?? ""),
       roomNumber: String(values.get("roomNumber") ?? ""),
+      bookingNumber: String(values.get("bookingNumber") ?? ""),
       reason: String(values.get("reason") ?? ""),
       acknowledgeDuplicate: false,
     });
     if (!parsed.success) {
-      setError("Periksa kembali nama, nomor kamar, dan alasan perubahan.");
+      setError("Periksa kembali nama, nomor kamar, nomor booking, dan alasan perubahan.");
       return;
     }
 
     const payload = parsed.data;
     if (
       payload.primaryGuestName === baseline.primaryGuestName &&
-      payload.roomNumber === baseline.roomNumber
+      payload.roomNumber === baseline.roomNumber &&
+      payload.bookingNumber === baseline.bookingNumber
     ) {
-      setError("Belum ada perubahan pada nama tamu atau nomor kamar.");
+      setError("Belum ada perubahan pada data kunjungan.");
       return;
     }
 
@@ -175,6 +179,7 @@ export function EditGuestDialog({ visit }: { visit: VisitIdentity }) {
           result.data.visit.id !== visit.id ||
           result.data.visit.primaryGuestName !== payload.primaryGuestName ||
           result.data.visit.roomNumber !== payload.roomNumber ||
+          result.data.visit.bookingNumber !== payload.bookingNumber ||
           !Number.isFinite(savedAt) ||
           savedAt < baselineAt ||
           (!result.data.unchanged && savedAt <= baselineAt)
@@ -387,6 +392,22 @@ export function EditGuestDialog({ visit }: { visit: VisitIdentity }) {
                         className={inputClass}
                       />
                       <FieldError id="edit-guest-room-error" message={validation.errors["edit-guest-room"]} />
+                    </div>
+                    <div>
+                      <label htmlFor="edit-guest-booking" className="text-sm font-medium">
+                        Nomor booking <span aria-hidden="true">*</span>
+                      </label>
+                      <input
+                        id="edit-guest-booking"
+                        name="bookingNumber"
+                        required
+                        maxLength={100}
+                        defaultValue={attempted?.bookingNumber ?? baseline.bookingNumber ?? ""}
+                        aria-invalid={Boolean(validation.errors["edit-guest-booking"])}
+                        aria-describedby={validation.errors["edit-guest-booking"] ? "edit-guest-booking-error" : undefined}
+                        className={inputClass}
+                      />
+                      <FieldError id="edit-guest-booking-error" message={validation.errors["edit-guest-booking"]} />
                     </div>
                     <div>
                       <label htmlFor="edit-guest-reason" className="text-sm font-medium">

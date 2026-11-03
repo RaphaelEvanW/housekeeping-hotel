@@ -172,12 +172,12 @@ it("links inventory readers to all requests and selected-item history", async ()
   const html = renderToStaticMarkup(await InventoryPage({ searchParams: Promise.resolve({ item: itemId }) }));
   expect(html).toContain('href="/inventory/deactivation-requests"');
   expect(html).toContain(`itemId=${itemId}&amp;status=ALL`);
-  expect(html).toContain("Riwayat pengajuan");
+  expect(html).toContain("Pengajuan penonaktifan");
   expect(html).not.toContain('aria-label="Kembali ke halaman sebelumnya"');
   expect(html).not.toContain("Ajukan penonaktifan");
 });
 
-it("keeps the empty unit table below the registered count and labelled stock action", async () => {
+it("keeps the empty unit table below the registered count and add-stock action", async () => {
   const name = "Barang panjang ".repeat(12);
   mockUnits.mockResolvedValueOnce({ item: { id: itemId, name, isActive: true, description: null, photoUrl: null, photos: [] }, totalRegistered: 0, units: [], nextCursor: null });
   const html = renderToStaticMarkup(await InventoryPage({ searchParams: Promise.resolve({ item: itemId }) }));
@@ -188,8 +188,11 @@ it("keeps the empty unit table below the registered count and labelled stock act
   expect(panel.indexOf('aria-label="Tambah unit')).toBeLessThan(panel.indexOf("<table"));
   expect(panel.indexOf('aria-label="Edit jenis barang"')).toBeLessThan(panel.indexOf("Unit fisik terdaftar"));
   expect(panel.indexOf('aria-label="Edit jenis barang"')).toBeLessThan(panel.indexOf("<table"));
-  expect(panel.indexOf("</table>")).toBeLessThan(panel.indexOf("Riwayat pengajuan"));
-  expect(panel.indexOf("Riwayat pengajuan")).toBeLessThan(panel.indexOf("Ajukan penonaktifan"));
+  expect(panel.indexOf("Unit fisik terdaftar")).toBeLessThan(panel.indexOf("data-drawer-body"));
+  const footer = panel.slice(panel.indexOf("data-drawer-footer"));
+  expect(footer).toContain("Pengajuan penonaktifan");
+  expect(footer).toContain("Riwayat aktivasi kembali");
+  expect(footer).toContain("Ajukan penonaktifan");
   expect(panel).toContain('colSpan="3"');
   expect(panel).toContain("Belum ada unit fisik untuk jenis barang ini.");
   expect(panel).toContain("Tampilkan nama lengkap barang");

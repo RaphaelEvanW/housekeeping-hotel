@@ -1,0 +1,46 @@
+{
+  "nodes": [
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/AGENTS.md",
+      "type": "document",
+      "name": "AGENTS.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/AGENTS.md",
+      "summary": "Compiles the repository’s React and Next.js performance guidance into prioritized rules spanning async work, bundles, server rendering, client fetching, rendering, and JavaScript.",
+      "tags": [
+        "documentation",
+        "react",
+        "nextjs",
+        "performance"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/README.md",
+      "summary": "Describes the rule repository structure and the workflows for installing dependencies, building the compiled guide, validating rules, and adding a new rule.",
+      "tags": [
+        "documentation",
+        "react",
+        "repository-guide"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/SKILL.md",
+      "summary": "Explains when and how to apply the React and Next.js performance rules, including priority categories and quick-reference guidance.",
+      "tags": [
+        "documentation",
+        "react",
+        "nextjs",
+        "performance"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": []
+}

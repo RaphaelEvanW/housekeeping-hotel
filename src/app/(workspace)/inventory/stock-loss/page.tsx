@@ -1,3 +1,4 @@
+import { WorkspaceControlIcon } from "@/components/workspace-control-icon";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -97,14 +98,14 @@ export default async function StockLossPage({
         action={path}
         className="flex flex-wrap items-end gap-3"
       >
-        <label className="min-w-0 text-xs">
+        <label className="min-w-0 flex-1 basis-56 text-xs">
           Cari barang atau kode unit
           <input
             type="search"
             name="q"
             maxLength={200}
             defaultValue={q}
-            className="mt-1 block min-h-11 max-w-full rounded-md border border-ws-control bg-ws-inset px-3 text-sm focus-visible:outline-2 focus-visible:outline-ws-primary"
+            className="mt-1 block min-h-11 w-full rounded-md border border-ws-control bg-ws-inset px-3 text-sm focus-visible:outline-2 focus-visible:outline-ws-primary"
           />
         </label>
         <label className="text-xs">
@@ -121,13 +122,11 @@ export default async function StockLossPage({
             ))}
           </select>
         </label>
-        <button type="submit" className="ws-button-secondary">
+        <button type="submit" className="ws-button-gold">
           Terapkan
         </button>
         {q || status !== "ALL" ? (
-          <Link href={path} className="ws-button-secondary">
-            Hapus filter
-          </Link>
+          <Link href={path} aria-label="Hapus filter" title="Hapus filter" className="ws-button-secondary size-11 shrink-0 p-0!"><WorkspaceControlIcon name="close" /></Link>
         ) : null}
       </form>
 

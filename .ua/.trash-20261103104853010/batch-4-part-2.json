@@ -1,0 +1,1052 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/(workspace)/inventory/edit-item-dialog.tsx",
+      "type": "file",
+      "name": "edit-item-dialog.tsx",
+      "filePath": "src/app/(workspace)/inventory/edit-item-dialog.tsx",
+      "summary": "Renders the inventory edit item dialog screen or component for the Housekeeping workspace, exporting EditItemDialog. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/inventory-action.tsx",
+      "type": "file",
+      "name": "inventory-action.tsx",
+      "filePath": "src/app/(workspace)/inventory/inventory-action.tsx",
+      "summary": "Renders the inventory inventory action screen or component for the Housekeeping workspace, exporting InventoryAction. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/inventory-drawer.tsx",
+      "type": "file",
+      "name": "inventory-drawer.tsx",
+      "filePath": "src/app/(workspace)/inventory/inventory-drawer.tsx",
+      "summary": "Renders the inventory inventory drawer screen or component for the Housekeeping workspace, exporting InventoryDrawer. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/inventory-view.tsx",
+      "type": "file",
+      "name": "inventory-view.tsx",
+      "filePath": "src/app/(workspace)/inventory/inventory-view.tsx",
+      "summary": "Renders the inventory inventory view screen or component for the Housekeeping workspace, exporting InventoryView. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/(workspace)/inventory/page.tsx",
+      "summary": "Renders the inventory page screen or component for the Housekeeping workspace, exporting InventoryPage. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/request-item-deactivation-dialog.tsx",
+      "type": "file",
+      "name": "request-item-deactivation-dialog.tsx",
+      "filePath": "src/app/(workspace)/inventory/request-item-deactivation-dialog.tsx",
+      "summary": "Renders the inventory request item deactivation dialog screen or component for the Housekeeping workspace, exporting RequestItemDeactivationDialog. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/unit-details-dialog.tsx",
+      "type": "file",
+      "name": "unit-details-dialog.tsx",
+      "filePath": "src/app/(workspace)/inventory/unit-details-dialog.tsx",
+      "summary": "Renders the inventory unit details dialog screen or component for the Housekeeping workspace, exporting UnitDetailsDialog. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/unit-history-photo.tsx",
+      "type": "file",
+      "name": "unit-history-photo.tsx",
+      "filePath": "src/app/(workspace)/inventory/unit-history-photo.tsx",
+      "summary": "Renders the inventory unit history photo screen or component for the Housekeeping workspace, exporting UnitHistoryPhoto. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/unit-history.tsx",
+      "type": "file",
+      "name": "unit-history.tsx",
+      "filePath": "src/app/(workspace)/inventory/unit-history.tsx",
+      "summary": "Renders the inventory unit history screen or component for the Housekeeping workspace, exporting UnitHistory. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/unit-link-label.tsx",
+      "type": "file",
+      "name": "unit-link-label.tsx",
+      "filePath": "src/app/(workspace)/inventory/unit-link-label.tsx",
+      "summary": "Renders the inventory unit link label screen or component for the Housekeeping workspace, exporting UnitLinkLabel. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/unit-maintenance-dialog.tsx",
+      "type": "file",
+      "name": "unit-maintenance-dialog.tsx",
+      "filePath": "src/app/(workspace)/inventory/unit-maintenance-dialog.tsx",
+      "summary": "Renders the inventory unit maintenance dialog screen or component for the Housekeeping workspace, exporting UnitMaintenanceDialog. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/unit-photo-field.tsx",
+      "type": "file",
+      "name": "unit-photo-field.tsx",
+      "filePath": "src/app/(workspace)/inventory/unit-photo-field.tsx",
+      "summary": "Renders the inventory unit photo field screen or component for the Housekeeping workspace, exporting UnitPhotoField. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/unit-registration-photos.tsx",
+      "type": "file",
+      "name": "unit-registration-photos.tsx",
+      "filePath": "src/app/(workspace)/inventory/unit-registration-photos.tsx",
+      "summary": "Renders the inventory unit registration photos screen or component for the Housekeeping workspace, exporting UnitRegistrationPhotos. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/edit-item-dialog.tsx:EditItemDialog",
+      "type": "function",
+      "name": "EditItemDialog",
+      "filePath": "src/app/(workspace)/inventory/edit-item-dialog.tsx",
+      "lineRange": [
+        14,
+        304
+      ],
+      "summary": "Handles edit item dialog as part of the edit item dialog workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/inventory-action.tsx:prepare",
+      "type": "function",
+      "name": "prepare",
+      "filePath": "src/app/(workspace)/inventory/inventory-action.tsx",
+      "lineRange": [
+        50,
+        130
+      ],
+      "summary": "Handles prepare as part of the inventory action workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/inventory-action.tsx:InventoryAction",
+      "type": "function",
+      "name": "InventoryAction",
+      "filePath": "src/app/(workspace)/inventory/inventory-action.tsx",
+      "lineRange": [
+        132,
+        289
+      ],
+      "summary": "Handles inventory action as part of the inventory action workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/inventory-drawer.tsx:InventoryDrawer",
+      "type": "function",
+      "name": "InventoryDrawer",
+      "filePath": "src/app/(workspace)/inventory/inventory-drawer.tsx",
+      "lineRange": [
+        9,
+        130
+      ],
+      "summary": "Handles inventory drawer as part of the inventory drawer workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/inventory-view.tsx:InventoryView",
+      "type": "function",
+      "name": "InventoryView",
+      "filePath": "src/app/(workspace)/inventory/inventory-view.tsx",
+      "lineRange": [
+        6,
+        45
+      ],
+      "summary": "Handles inventory view as part of the inventory view workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/page.tsx:InventoryPage",
+      "type": "function",
+      "name": "InventoryPage",
+      "filePath": "src/app/(workspace)/inventory/page.tsx",
+      "lineRange": [
+        53,
+        705
+      ],
+      "summary": "Handles inventory page as part of the page workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/request-item-deactivation-dialog.tsx:RequestItemDeactivationDialog",
+      "type": "function",
+      "name": "RequestItemDeactivationDialog",
+      "filePath": "src/app/(workspace)/inventory/request-item-deactivation-dialog.tsx",
+      "lineRange": [
+        19,
+        367
+      ],
+      "summary": "Handles request item deactivation dialog as part of the request item deactivation dialog workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/unit-details-dialog.tsx:UnitDetailsDialog",
+      "type": "function",
+      "name": "UnitDetailsDialog",
+      "filePath": "src/app/(workspace)/inventory/unit-details-dialog.tsx",
+      "lineRange": [
+        40,
+        558
+      ],
+      "summary": "Handles unit details dialog as part of the unit details dialog workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/unit-history-photo.tsx:UnitHistoryPhoto",
+      "type": "function",
+      "name": "UnitHistoryPhoto",
+      "filePath": "src/app/(workspace)/inventory/unit-history-photo.tsx",
+      "lineRange": [
+        6,
+        25
+      ],
+      "summary": "Handles unit history photo as part of the unit history photo workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/unit-history.tsx:responseMessage",
+      "type": "function",
+      "name": "responseMessage",
+      "filePath": "src/app/(workspace)/inventory/unit-history.tsx",
+      "lineRange": [
+        46,
+        59
+      ],
+      "summary": "Handles response message as part of the unit history workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/unit-history.tsx:UnitHistory",
+      "type": "function",
+      "name": "UnitHistory",
+      "filePath": "src/app/(workspace)/inventory/unit-history.tsx",
+      "lineRange": [
+        61,
+        450
+      ],
+      "summary": "Handles unit history as part of the unit history workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/unit-link-label.tsx:UnitLinkLabel",
+      "type": "function",
+      "name": "UnitLinkLabel",
+      "filePath": "src/app/(workspace)/inventory/unit-link-label.tsx",
+      "lineRange": [
+        5,
+        12
+      ],
+      "summary": "Handles unit link label as part of the unit link label workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/unit-maintenance-dialog.tsx:UnitMaintenanceDialog",
+      "type": "function",
+      "name": "UnitMaintenanceDialog",
+      "filePath": "src/app/(workspace)/inventory/unit-maintenance-dialog.tsx",
+      "lineRange": [
+        88,
+        503
+      ],
+      "summary": "Handles unit maintenance dialog as part of the unit maintenance dialog workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/unit-photo-field.tsx:UnitPhotoField",
+      "type": "function",
+      "name": "UnitPhotoField",
+      "filePath": "src/app/(workspace)/inventory/unit-photo-field.tsx",
+      "lineRange": [
+        7,
+        121
+      ],
+      "summary": "Handles unit photo field as part of the unit photo field workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/unit-registration-photos.tsx:UnitRegistrationPhotos",
+      "type": "function",
+      "name": "UnitRegistrationPhotos",
+      "filePath": "src/app/(workspace)/inventory/unit-registration-photos.tsx",
+      "lineRange": [
+        14,
+        92
+      ],
+      "summary": "Handles unit registration photos as part of the unit registration photos workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/(workspace)/inventory/edit-item-dialog.tsx",
+      "target": "function:src/app/(workspace)/inventory/edit-item-dialog.tsx:EditItemDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/edit-item-dialog.tsx",
+      "target": "function:src/app/(workspace)/inventory/edit-item-dialog.tsx:EditItemDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/edit-item-dialog.tsx",
+      "target": "file:src/components/field-error.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/edit-item-dialog.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/edit-item-dialog.tsx",
+      "target": "file:src/lib/use-inventory-form.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/inventory-action.tsx",
+      "target": "function:src/app/(workspace)/inventory/inventory-action.tsx:prepare",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/inventory-action.tsx",
+      "target": "function:src/app/(workspace)/inventory/inventory-action.tsx:InventoryAction",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/inventory-action.tsx",
+      "target": "function:src/app/(workspace)/inventory/inventory-action.tsx:InventoryAction",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/inventory-action.tsx",
+      "target": "file:src/lib/loss-workflow.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/inventory-action.tsx",
+      "target": "file:src/lib/stock-upload.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/inventory-action.tsx",
+      "target": "file:src/lib/unit-state-labels.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/inventory-drawer.tsx",
+      "target": "function:src/app/(workspace)/inventory/inventory-drawer.tsx:InventoryDrawer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/inventory-drawer.tsx",
+      "target": "function:src/app/(workspace)/inventory/inventory-drawer.tsx:InventoryDrawer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/inventory-drawer.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/inventory-drawer.tsx",
+      "target": "file:src/lib/panel-motion.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/inventory-view.tsx",
+      "target": "function:src/app/(workspace)/inventory/inventory-view.tsx:InventoryView",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/inventory-view.tsx",
+      "target": "function:src/app/(workspace)/inventory/inventory-view.tsx:InventoryView",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/page.tsx",
+      "target": "function:src/app/(workspace)/inventory/page.tsx:InventoryPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/page.tsx",
+      "target": "function:src/app/(workspace)/inventory/page.tsx:InventoryPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/page.tsx",
+      "target": "file:src/app/(workspace)/inventory/add-stock-dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/page.tsx",
+      "target": "file:src/app/(workspace)/inventory/create-item-dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/page.tsx",
+      "target": "file:src/app/(workspace)/inventory/edit-item-dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/page.tsx",
+      "target": "file:src/app/(workspace)/inventory/inventory-action.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/page.tsx",
+      "target": "file:src/app/(workspace)/inventory/inventory-drawer.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/page.tsx",
+      "target": "file:src/app/(workspace)/inventory/inventory-view.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/page.tsx",
+      "target": "file:src/app/(workspace)/inventory/request-item-deactivation-dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/page.tsx",
+      "target": "file:src/app/(workspace)/inventory/unit-details-dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/page.tsx",
+      "target": "file:src/app/(workspace)/inventory/unit-history-photo.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/page.tsx",
+      "target": "file:src/app/(workspace)/inventory/unit-link-label.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/page.tsx",
+      "target": "file:src/app/(workspace)/inventory/verify-units-dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/page.tsx",
+      "target": "file:src/components/item-name-disclosure.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/page.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/page.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/page.tsx",
+      "target": "file:src/lib/permissions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/page.tsx",
+      "target": "file:src/lib/unit-state-labels.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/page.tsx",
+      "target": "file:src/server/item-units.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/page.tsx",
+      "target": "file:src/server/list-items-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/page.tsx",
+      "target": "file:src/server/list-items.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/page.tsx",
+      "target": "file:src/server/require-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/page.tsx",
+      "target": "file:src/server/stock-locations.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/request-item-deactivation-dialog.tsx",
+      "target": "function:src/app/(workspace)/inventory/request-item-deactivation-dialog.tsx:RequestItemDeactivationDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/request-item-deactivation-dialog.tsx",
+      "target": "function:src/app/(workspace)/inventory/request-item-deactivation-dialog.tsx:RequestItemDeactivationDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/request-item-deactivation-dialog.tsx",
+      "target": "file:src/components/field-error.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/request-item-deactivation-dialog.tsx",
+      "target": "file:src/components/item-name-disclosure.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/request-item-deactivation-dialog.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/request-item-deactivation-dialog.tsx",
+      "target": "file:src/lib/item-deactivation-view.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/request-item-deactivation-dialog.tsx",
+      "target": "file:src/lib/use-inventory-form.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-details-dialog.tsx",
+      "target": "function:src/app/(workspace)/inventory/unit-details-dialog.tsx:UnitDetailsDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-details-dialog.tsx",
+      "target": "function:src/app/(workspace)/inventory/unit-details-dialog.tsx:UnitDetailsDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-details-dialog.tsx",
+      "target": "file:src/app/(workspace)/guests/report-unit-damage-dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-details-dialog.tsx",
+      "target": "file:src/app/(workspace)/inventory/unit-history.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-details-dialog.tsx",
+      "target": "file:src/app/(workspace)/inventory/unit-maintenance-dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-details-dialog.tsx",
+      "target": "file:src/components/field-error.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-details-dialog.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-details-dialog.tsx",
+      "target": "file:src/lib/unit-display-name.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-details-dialog.tsx",
+      "target": "file:src/lib/unit-maintenance-view.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-details-dialog.tsx",
+      "target": "file:src/lib/use-inventory-form.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-history-photo.tsx",
+      "target": "function:src/app/(workspace)/inventory/unit-history-photo.tsx:UnitHistoryPhoto",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-history-photo.tsx",
+      "target": "function:src/app/(workspace)/inventory/unit-history-photo.tsx:UnitHistoryPhoto",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-history.tsx",
+      "target": "function:src/app/(workspace)/inventory/unit-history.tsx:responseMessage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-history.tsx",
+      "target": "function:src/app/(workspace)/inventory/unit-history.tsx:UnitHistory",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-history.tsx",
+      "target": "function:src/app/(workspace)/inventory/unit-history.tsx:UnitHistory",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-history.tsx",
+      "target": "file:src/app/(workspace)/inventory/unit-history-photo.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-history.tsx",
+      "target": "file:src/app/(workspace)/inventory/unit-registration-photos.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-history.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-history.tsx",
+      "target": "file:src/lib/item-unit-history-view.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-link-label.tsx",
+      "target": "function:src/app/(workspace)/inventory/unit-link-label.tsx:UnitLinkLabel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-link-label.tsx",
+      "target": "function:src/app/(workspace)/inventory/unit-link-label.tsx:UnitLinkLabel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-maintenance-dialog.tsx",
+      "target": "function:src/app/(workspace)/inventory/unit-maintenance-dialog.tsx:UnitMaintenanceDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-maintenance-dialog.tsx",
+      "target": "function:src/app/(workspace)/inventory/unit-maintenance-dialog.tsx:UnitMaintenanceDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-maintenance-dialog.tsx",
+      "target": "file:src/app/(workspace)/inventory/unit-history-photo.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-maintenance-dialog.tsx",
+      "target": "file:src/app/(workspace)/inventory/unit-photo-field.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-maintenance-dialog.tsx",
+      "target": "file:src/components/field-error.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-maintenance-dialog.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-maintenance-dialog.tsx",
+      "target": "file:src/lib/stock-upload.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-maintenance-dialog.tsx",
+      "target": "file:src/lib/unit-maintenance-view.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-maintenance-dialog.tsx",
+      "target": "file:src/lib/unit-state-labels.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-maintenance-dialog.tsx",
+      "target": "file:src/lib/use-inventory-form.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-maintenance-dialog.tsx",
+      "target": "file:src/server/unit-maintenance-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-photo-field.tsx",
+      "target": "function:src/app/(workspace)/inventory/unit-photo-field.tsx:UnitPhotoField",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-photo-field.tsx",
+      "target": "function:src/app/(workspace)/inventory/unit-photo-field.tsx:UnitPhotoField",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-photo-field.tsx",
+      "target": "file:src/components/field-error.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-photo-field.tsx",
+      "target": "file:src/lib/use-photo-selection.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-registration-photos.tsx",
+      "target": "function:src/app/(workspace)/inventory/unit-registration-photos.tsx:UnitRegistrationPhotos",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-registration-photos.tsx",
+      "target": "function:src/app/(workspace)/inventory/unit-registration-photos.tsx:UnitRegistrationPhotos",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-registration-photos.tsx",
+      "target": "file:src/app/(workspace)/inventory/unit-history-photo.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/unit-registration-photos.tsx",
+      "target": "file:src/lib/item-unit-history-view.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

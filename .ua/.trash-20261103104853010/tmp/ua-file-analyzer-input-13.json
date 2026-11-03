@@ -1,0 +1,183 @@
+{
+  "projectRoot": "D:\\Raphael\\Projects\\Housekeeping\\housekeeping",
+  "batchFiles": [
+    {
+      "path": "src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/page.tsx",
+      "language": "typescript",
+      "sizeLines": 273,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/guests/page.tsx",
+      "language": "typescript",
+      "sizeLines": 299,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/api/borrowings/[borrowingId]/route.ts",
+      "language": "typescript",
+      "sizeLines": 63,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/api/guest-visits/[visitId]/borrowings/route.ts",
+      "language": "typescript",
+      "sizeLines": 47,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/api/guest-visits/[visitId]/route.ts",
+      "language": "typescript",
+      "sizeLines": 83,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/account-administration-input.ts",
+      "language": "typescript",
+      "sizeLines": 63,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/checkout-guest-visit.ts",
+      "language": "typescript",
+      "sizeLines": 95,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/guest-visit-input.ts",
+      "language": "typescript",
+      "sizeLines": 54,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/guest-visits.ts",
+      "language": "typescript",
+      "sizeLines": 177,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/list-guest-borrowings-input.ts",
+      "language": "typescript",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/list-guest-borrowings.ts",
+      "language": "typescript",
+      "sizeLines": 190,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/list-guest-visits-input.ts",
+      "language": "typescript",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/list-guest-visits.ts",
+      "language": "typescript",
+      "sizeLines": 43,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/update-guest-visit.ts",
+      "language": "typescript",
+      "sizeLines": 145,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/guest-visit-input.test.ts",
+      "language": "typescript",
+      "sizeLines": 92,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/list-guest-visits-input.test.ts",
+      "language": "typescript",
+      "sizeLines": 37,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/page.tsx": [
+      "src/app/(workspace)/inventory/unit-history-photo.tsx",
+      "src/components/workspace-page-heading.tsx",
+      "src/lib/loss-workflow.ts",
+      "src/lib/permissions.ts",
+      "src/lib/unit-display-name.ts",
+      "src/lib/unit-state-labels.ts",
+      "src/server/guest-visit-input.ts",
+      "src/server/list-guest-borrowings-input.ts",
+      "src/server/list-guest-borrowings.ts",
+      "src/server/require-active-user.ts"
+    ],
+    "src/app/(workspace)/guests/page.tsx": [
+      "src/app/(workspace)/guests/register-guest-dialog.tsx",
+      "src/app/(workspace)/guests/status-filter.tsx",
+      "src/components/pagination-chevron.tsx",
+      "src/components/workspace-control-icon.tsx",
+      "src/components/workspace-page-heading.tsx",
+      "src/lib/permissions.ts",
+      "src/server/list-guest-visits-input.ts",
+      "src/server/list-guest-visits.ts",
+      "src/server/require-active-user.ts"
+    ],
+    "src/app/api/borrowings/[borrowingId]/route.ts": [
+      "src/server/authorize-api.ts",
+      "src/server/list-guest-borrowings.ts"
+    ],
+    "src/app/api/guest-visits/[visitId]/borrowings/route.ts": [
+      "src/server/authorize-api.ts",
+      "src/server/list-guest-borrowings.ts"
+    ],
+    "src/app/api/guest-visits/[visitId]/route.ts": [
+      "src/server/authorize-api.ts",
+      "src/server/db.ts",
+      "src/server/guest-visit-input.ts",
+      "src/server/guest-visits.ts",
+      "src/server/read-json-body.ts",
+      "src/server/update-guest-visit.ts",
+      "src/server/validate-mutation-request.ts"
+    ],
+    "src/server/account-administration-input.ts": [
+      "src/server/list-guest-visits-input.ts"
+    ],
+    "src/server/checkout-guest-visit.ts": [
+      "src/server/db.ts",
+      "src/server/guest-visit-input.ts",
+      "src/server/guest-visits.ts"
+    ],
+    "src/server/guest-visit-input.ts": [],
+    "src/server/guest-visits.ts": [
+      "src/server/db.ts",
+      "src/server/guest-visit-input.ts"
+    ],
+    "src/server/list-guest-borrowings-input.ts": [
+      "src/server/guest-visit-input.ts",
+      "src/server/list-guest-visits-input.ts"
+    ],
+    "src/server/list-guest-borrowings.ts": [
+      "src/server/borrowing-loss.ts",
+      "src/server/db.ts",
+      "src/server/guest-visits.ts",
+      "src/server/list-guest-borrowings-input.ts"
+    ],
+    "src/server/list-guest-visits-input.ts": [],
+    "src/server/list-guest-visits.ts": [
+      "src/server/db.ts",
+      "src/server/guest-visits.ts",
+      "src/server/list-guest-visits-input.ts"
+    ],
+    "src/server/update-guest-visit.ts": [
+      "src/server/db.ts",
+      "src/server/guest-visit-input.ts",
+      "src/server/guest-visits.ts"
+    ],
+    "tests/unit/guest-visit-input.test.ts": [
+      "src/server/guest-visit-input.ts"
+    ],
+    "tests/unit/list-guest-visits-input.test.ts": [
+      "src/server/list-guest-visits-input.ts"
+    ]
+  }
+}

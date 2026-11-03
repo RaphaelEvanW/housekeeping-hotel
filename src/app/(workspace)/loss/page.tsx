@@ -56,7 +56,7 @@ export default async function LossPage({
   if (page > Math.max(1, totalPages)) redirect(href(1));
   return (
     <main className="mx-auto max-w-[1440px] space-y-6 p-4 md:p-6 lg:p-8">
-      <WorkspacePageHeading fallbackHref="/dashboard">
+      <WorkspacePageHeading>
         <h1 className="font-heading text-2xl leading-9 font-semibold text-ws-strong sm:text-[28px]">
           Kehilangan
         </h1>
@@ -103,7 +103,7 @@ export default async function LossPage({
                 label,
               }))}
             />
-            <button type="submit" className="ws-button-secondary">
+            <button type="submit" className="ws-button-gold">
               Terapkan
             </button>
           </form>

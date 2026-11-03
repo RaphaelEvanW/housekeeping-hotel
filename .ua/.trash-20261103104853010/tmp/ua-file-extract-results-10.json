@@ -1,0 +1,1163 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 19,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 19,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 19,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/app/(workspace)/loss/[reportId]/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 435,
+      "nonEmptyLines": 434,
+      "functions": [
+        {
+          "name": "LossDetailPage",
+          "startLine": 38,
+          "endLine": 435,
+          "params": [
+            "{\r\n  params,\r\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 30,
+          "isDefault": false
+        },
+        {
+          "name": "LossDetailPage",
+          "line": 38,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "LossDetailPage",
+          "callee": "requireActiveUser",
+          "lineNumber": 43
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "hasPermission",
+          "lineNumber": 44
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "redirect",
+          "lineNumber": 44
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "borrowingLossReportIdSchema.safeParse",
+          "lineNumber": 46
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "notFound",
+          "lineNumber": 46
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "getBorrowingRecovery",
+          "lineNumber": 47
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "notFound",
+          "lineNumber": 48
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "Promise.all",
+          "lineNumber": 50
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "db.borrowingLine.findUnique",
+          "lineNumber": 51
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "hasPermission",
+          "lineNumber": 74
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "getStockLocations",
+          "lineNumber": 75
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "Promise.resolve",
+          "lineNumber": 76
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "notFound",
+          "lineNumber": 78
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "String(unit.unitNumber).padStart",
+          "lineNumber": 80
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "String",
+          "lineNumber": 80
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "unitDisplayName",
+          "lineNumber": 81
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "report.settlements.some",
+          "lineNumber": 90
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "report.settlements.some",
+          "lineNumber": 93
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "time.format",
+          "lineNumber": 131
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "time.format",
+          "lineNumber": 138
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "hasPermission",
+          "lineNumber": 155
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "time.format",
+          "lineNumber": 228
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "hasPermission",
+          "lineNumber": 236
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "hasPermission",
+          "lineNumber": 250
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "hasPermission",
+          "lineNumber": 253
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "unit.updatedAt.toISOString",
+          "lineNumber": 258
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "report.settlements.map",
+          "lineNumber": 287
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "time.format",
+          "lineNumber": 293
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "time.format",
+          "lineNumber": 316
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "String(s.replacementUnit.unitNumber).padStart",
+          "lineNumber": 321
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "String",
+          "lineNumber": 321
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "time.format",
+          "lineNumber": 343
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "s.photos.map",
+          "lineNumber": 354
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "hasPermission",
+          "lineNumber": 367
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "time.format",
+          "lineNumber": 392
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "time.format",
+          "lineNumber": 397
+        },
+        {
+          "caller": "LossDetailPage",
+          "callee": "recovery.photos.map",
+          "lineNumber": 418
+        }
+      ],
+      "metrics": {
+        "importCount": 13,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(workspace)/loss/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 199,
+      "nonEmptyLines": 198,
+      "functions": [
+        {
+          "name": "LossPage",
+          "startLine": 20,
+          "endLine": 199,
+          "params": [
+            "{\r\n  searchParams,\r\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "LossPage",
+          "line": 20,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "LossPage",
+          "callee": "requireActiveUser",
+          "lineNumber": 25
+        },
+        {
+          "caller": "LossPage",
+          "callee": "hasPermission",
+          "lineNumber": 26
+        },
+        {
+          "caller": "LossPage",
+          "callee": "redirect",
+          "lineNumber": 26
+        },
+        {
+          "caller": "LossPage",
+          "callee": "listBorrowingLossReportsInputSchema.safeParse",
+          "lineNumber": 28
+        },
+        {
+          "caller": "LossPage",
+          "callee": "listBorrowingLossReports",
+          "lineNumber": 47
+        },
+        {
+          "caller": "LossPage",
+          "callee": "String",
+          "lineNumber": 50
+        },
+        {
+          "caller": "href",
+          "callee": "String",
+          "lineNumber": 54
+        },
+        {
+          "caller": "LossPage",
+          "callee": "Math.max",
+          "lineNumber": 56
+        },
+        {
+          "caller": "LossPage",
+          "callee": "redirect",
+          "lineNumber": 56
+        },
+        {
+          "caller": "LossPage",
+          "callee": "href",
+          "lineNumber": 56
+        },
+        {
+          "caller": "LossPage",
+          "callee": "Object.entries(labels).map",
+          "lineNumber": 101
+        },
+        {
+          "caller": "LossPage",
+          "callee": "Object.entries",
+          "lineNumber": 101
+        },
+        {
+          "caller": "LossPage",
+          "callee": "result.lossReports.map",
+          "lineNumber": 113
+        },
+        {
+          "caller": "LossPage",
+          "callee": "unitDisplayName",
+          "lineNumber": 121
+        },
+        {
+          "caller": "LossPage",
+          "callee": "time.format",
+          "lineNumber": 131
+        },
+        {
+          "caller": "LossPage",
+          "callee": "unitDisplayName",
+          "lineNumber": 144
+        },
+        {
+          "caller": "LossPage",
+          "callee": "Math.min",
+          "lineNumber": 164
+        },
+        {
+          "caller": "LossPage",
+          "callee": "href",
+          "lineNumber": 171
+        },
+        {
+          "caller": "LossPage",
+          "callee": "Math.max",
+          "lineNumber": 180
+        },
+        {
+          "caller": "LossPage",
+          "callee": "href",
+          "lineNumber": 183
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/borrowing-loss-reports/[reportId]/compensations/[settlementId]/decision/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 16,
+      "nonEmptyLines": 15,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 4,
+          "endLine": 16,
+          "params": [
+            "request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POST",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "createBorrowingLossPost(\r\n    \"loss:settle:decide\",\r\n    async (body, actorId) => {\r\n      const { reportId, settlementId } = await context.params;\r\n      return decideCompensation(reportId, settlementId, body, actorId);\r\n    },\r\n    200,\r\n  )",
+          "lineNumber": 8
+        },
+        {
+          "caller": "POST",
+          "callee": "createBorrowingLossPost",
+          "lineNumber": 8
+        },
+        {
+          "caller": "POST",
+          "callee": "decideCompensation",
+          "lineNumber": 12
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/borrowing-loss-reports/[reportId]/compensations/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 16,
+      "nonEmptyLines": 15,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 4,
+          "endLine": 16,
+          "params": [
+            "request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POST",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "createBorrowingLossPost(\r\n    \"loss:settle:propose\",\r\n    async (body, actorId) => {\r\n      const { reportId } = await context.params;\r\n      return proposeCompensation(reportId, body, actorId);\r\n    },\r\n    201,\r\n  )",
+          "lineNumber": 8
+        },
+        {
+          "caller": "POST",
+          "callee": "createBorrowingLossPost",
+          "lineNumber": 8
+        },
+        {
+          "caller": "POST",
+          "callee": "proposeCompensation",
+          "lineNumber": 12
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/borrowing-loss-reports/[reportId]/decision/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 16,
+      "nonEmptyLines": 15,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 4,
+          "endLine": 16,
+          "params": [
+            "request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POST",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "createBorrowingLossPost(\r\n    \"loss:decide\",\r\n    async (body, actorId) => {\r\n      const { reportId } = await context.params;\r\n      return decideBorrowingLoss(reportId, body, actorId);\r\n    },\r\n    200,\r\n  )",
+          "lineNumber": 8
+        },
+        {
+          "caller": "POST",
+          "callee": "createBorrowingLossPost",
+          "lineNumber": 8
+        },
+        {
+          "caller": "POST",
+          "callee": "decideBorrowingLoss",
+          "lineNumber": 12
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/borrowing-loss-reports/[reportId]/recovery/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 75,
+      "nonEmptyLines": 69,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 15,
+          "endLine": 44,
+          "params": [
+            "request",
+            "context"
+          ]
+        },
+        {
+          "name": "GET",
+          "startLine": 46,
+          "endLine": 75,
+          "params": [
+            "_request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POST",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "GET",
+          "line": 46,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "createUnitConditionPost({\r\n    permission: \"loss:recover\",\r\n    parseInput: (input) => recoverBorrowedUnitInputSchema.parse(input),\r\n    save: async (input, actorId, photos) => {\r\n      const { reportId } = await context.params;\r\n      return recoverBorrowedUnit(reportId, input, actorId, photos);\r\n    },\r\n    invalidInputMessage:\r\n      \"Periksa waktu penerimaan, lokasi Housekeeping, kondisi, catatan, dan foto.\",\r\n    mapError: (error) => {\r\n      if (error instanceof ZodError) {\r\n        return {\r\n          error: \"INVALID_INPUT\",\r\n          message: \"ID laporan kehilangan tidak valid.\",\r\n          status: 400,\r\n        };\r\n      }\r\n      if (!(error instanceof BorrowingLossError)) return null;\r\n\r\n      const status =\r\n        error.code === \"PHOTOS_REQUIRED\" || error.code === \"INVALID_TIME\"\r\n          ? 400\r\n          : error.code === \"REPORT_NOT_FOUND\" || error.code === \"LINE_NOT_FOUND\"\r\n            ? 404\r\n            : 409;\r\n      return { error: error.code, message: error.message, status };\r\n    },\r\n  })",
+          "lineNumber": 16
+        },
+        {
+          "caller": "POST",
+          "callee": "createUnitConditionPost",
+          "lineNumber": 16
+        },
+        {
+          "caller": "POST",
+          "callee": "recoverBorrowedUnitInputSchema.parse",
+          "lineNumber": 18
+        },
+        {
+          "caller": "POST",
+          "callee": "recoverBorrowedUnit",
+          "lineNumber": 21
+        },
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 47
+        },
+        {
+          "caller": "GET",
+          "callee": "getBorrowingRecovery",
+          "lineNumber": 52
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 54
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 62
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 65
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/borrowing-loss-reports/[reportId]/replacements/[settlementId]/decision/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 16,
+      "nonEmptyLines": 15,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 4,
+          "endLine": 16,
+          "params": [
+            "request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POST",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "createBorrowingLossPost(\r\n    \"loss:settle:decide\",\r\n    async (body, actorId) => {\r\n      const { reportId, settlementId } = await context.params;\r\n      return decideReplacement(reportId, settlementId, body, actorId);\r\n    },\r\n    200,\r\n  )",
+          "lineNumber": 8
+        },
+        {
+          "caller": "POST",
+          "callee": "createBorrowingLossPost",
+          "lineNumber": 8
+        },
+        {
+          "caller": "POST",
+          "callee": "decideReplacement",
+          "lineNumber": 12
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/borrowing-loss-reports/[reportId]/replacements/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 24,
+      "nonEmptyLines": 23,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 7,
+          "endLine": 24,
+          "params": [
+            "request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POST",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "createUnitConditionPost({\r\n    permission: \"loss:settle:propose\",\r\n    parseInput: (input) => proposeReplacementInputSchema.parse(input),\r\n    save: async (input, actorId, photos) => {\r\n      const { reportId } = await context.params;\r\n      return proposeReplacement(reportId, input, actorId, photos);\r\n    },\r\n    invalidInputMessage: \"Periksa jenis barang pengganti, kondisi, waktu penerimaan, konfirmasi, catatan, dan foto.\",\r\n    mapError: (error) => {\r\n      if (error instanceof ZodError) return { error: \"INVALID_INPUT\", message: \"ID laporan kehilangan tidak valid.\", status: 400 };\r\n      if (!(error instanceof BorrowingLossError)) return null;\r\n      const status = error.code === \"PHOTOS_REQUIRED\" || error.code === \"INVALID_TIME\" ? 400\r\n        : error.code === \"REPORT_NOT_FOUND\" || error.code === \"LINE_NOT_FOUND\" ? 404 : 409;\r\n      return { error: error.code, message: error.message, status };\r\n    },\r\n  })",
+          "lineNumber": 8
+        },
+        {
+          "caller": "POST",
+          "callee": "createUnitConditionPost",
+          "lineNumber": 8
+        },
+        {
+          "caller": "POST",
+          "callee": "proposeReplacementInputSchema.parse",
+          "lineNumber": 10
+        },
+        {
+          "caller": "POST",
+          "callee": "proposeReplacement",
+          "lineNumber": 13
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/borrowing-loss-reports/[reportId]/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 39,
+      "nonEmptyLines": 36,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 7,
+          "endLine": 39,
+          "params": [
+            "_request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GET",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 11
+        },
+        {
+          "caller": "GET",
+          "callee": "getBorrowingLossReport",
+          "lineNumber": 16
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 18
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 26
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 29
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/borrowing-loss-reports/[reportId]/write-offs/[settlementId]/decision/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 16,
+      "nonEmptyLines": 15,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 4,
+          "endLine": 16,
+          "params": [
+            "request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POST",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "createBorrowingLossPost(\r\n    \"write-off:approve\",\r\n    async (body, actorId) => {\r\n      const { reportId, settlementId } = await context.params;\r\n      return decideWriteOff(reportId, settlementId, body, actorId);\r\n    },\r\n    200,\r\n  )",
+          "lineNumber": 8
+        },
+        {
+          "caller": "POST",
+          "callee": "createBorrowingLossPost",
+          "lineNumber": 8
+        },
+        {
+          "caller": "POST",
+          "callee": "decideWriteOff",
+          "lineNumber": 12
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/borrowing-loss-reports/[reportId]/write-offs/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 16,
+      "nonEmptyLines": 15,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 4,
+          "endLine": 16,
+          "params": [
+            "request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POST",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "createBorrowingLossPost(\r\n    \"write-off:propose\",\r\n    async (body, actorId) => {\r\n      const { reportId } = await context.params;\r\n      return proposeWriteOff(reportId, body, actorId);\r\n    },\r\n    201,\r\n  )",
+          "lineNumber": 8
+        },
+        {
+          "caller": "POST",
+          "callee": "createBorrowingLossPost",
+          "lineNumber": 8
+        },
+        {
+          "caller": "POST",
+          "callee": "proposeWriteOff",
+          "lineNumber": 12
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/borrowing-loss-reports/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 43,
+      "nonEmptyLines": 36,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 14,
+          "endLine": 43,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POST",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "GET",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 15
+        },
+        {
+          "caller": "GET",
+          "callee": "listBorrowingLossReports",
+          "lineNumber": 22
+        },
+        {
+          "caller": "GET",
+          "callee": "query.get",
+          "lineNumber": 23
+        },
+        {
+          "caller": "GET",
+          "callee": "query.get",
+          "lineNumber": 24
+        },
+        {
+          "caller": "GET",
+          "callee": "query.get",
+          "lineNumber": 25
+        },
+        {
+          "caller": "GET",
+          "callee": "query.get",
+          "lineNumber": 26
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 29
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 32
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/item-unit-condition-updates/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 8,
+      "exports": [
+        {
+          "name": "POST",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/item-unit-damage-reports/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 8,
+      "exports": [
+        {
+          "name": "POST",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/unit-maintenance/handover/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 3,
+      "nonEmptyLines": 2,
+      "exports": [
+        {
+          "name": "POST",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/unit-maintenance/receive/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 3,
+      "nonEmptyLines": 2,
+      "exports": [
+        {
+          "name": "POST",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/permissions.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 62,
+      "nonEmptyLines": 56,
+      "functions": [
+        {
+          "name": "hasPermission",
+          "startLine": 55,
+          "endLine": 62,
+          "params": [
+            "roles",
+            "permission"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "permissionRoles",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "hasPermission",
+          "line": 55,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "hasPermission",
+          "callee": "roles.some",
+          "lineNumber": 61
+        },
+        {
+          "caller": "hasPermission",
+          "callee": "allowedRoles.includes",
+          "lineNumber": 61
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/unit-damage-report.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 50,
+      "nonEmptyLines": 45,
+      "functions": [
+        {
+          "name": "confirmedDamageReport",
+          "startLine": 28,
+          "endLine": 50,
+          "params": [
+            "body",
+            "payload",
+            "photoCount"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "confirmedDamageReport",
+          "line": 28,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "confirmedDamageReport",
+          "callee": "responseSchema.safeParse",
+          "lineNumber": 33
+        },
+        {
+          "caller": "confirmedDamageReport",
+          "callee": "report.photos.map",
+          "lineNumber": 43
+        },
+        {
+          "caller": "confirmedDamageReport",
+          "callee": "report.photos.every",
+          "lineNumber": 44
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/borrowing-loss-input.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 51,
+      "nonEmptyLines": 44,
+      "exports": [
+        {
+          "name": "borrowingLossReportIdSchema",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "reportBorrowingLossInputSchema",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "decideBorrowingLossInputSchema",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "recoverBorrowedUnitInputSchema",
+          "line": 34,
+          "isDefault": false
+        },
+        {
+          "name": "listBorrowingLossReportsInputSchema",
+          "line": 45,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 5,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

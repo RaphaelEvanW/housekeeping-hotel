@@ -57,7 +57,7 @@ export default async function ItemReactivationsPage({
         fallbackHref={`/inventory?${new URLSearchParams({ item: itemId })}`}
       >
         <h1 className="text-2xl font-semibold text-ws-strong">
-          Reaktivasi jenis barang
+          Aktivasi kembali jenis barang
         </h1>
         <p className="mt-1 break-words text-sm">
           {item.name} · {item.isActive ? "Aktif" : "Nonaktif"}
@@ -84,7 +84,7 @@ export default async function ItemReactivationsPage({
           id="reactivation-history"
           className="border-b border-ws-divider p-4 font-semibold text-ws-strong"
         >
-          Riwayat reaktivasi
+          Riwayat aktivasi kembali
         </h2>
         {reactivations.length ? (
           <ol className="divide-y divide-ws-divider">
@@ -100,7 +100,7 @@ export default async function ItemReactivationsPage({
             ))}
           </ol>
         ) : (
-          <p className="p-4 text-sm">Belum ada reaktivasi tercatat.</p>
+          <p className="p-4 text-sm">Belum ada aktivasi kembali tercatat</p>
         )}
       </section>
 

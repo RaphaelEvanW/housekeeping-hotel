@@ -21,7 +21,7 @@ export type MaintenanceUnit = {
 export type CompletedWork = {
   condition: MaintenanceCondition; performedBy: string; workCompletedAt: string; workPerformed: string;
 };
-const labels = { HANDOVER: "Catat perawatan", COMPLETE: "Selesai maintenance",
+const labels = { HANDOVER: "Serahkan unit untuk perawatan", COMPLETE: "Selesai maintenance",
   RECEIVE: "Catat penerimaan", VERIFY: "Verifikasi" };
 const conditionSchema = z.enum(["GOOD", "MINOR_DAMAGE", "DAMAGED", "MISSING_PART"]);
 const text = (data: FormData, name: string) => String(data.get(name) ?? "").trim();
@@ -45,7 +45,8 @@ export function MaintenanceActionDialog({ kind, unit, handoverId, completedWork,
   completedWork?: CompletedWork; locations?: { id: string; name: string }[];
 }) {
   const router = useRouter(), newHandoverId = useRef("");
-  return <WorkspaceOperationDialog trigger={labels[kind]} title={labels[kind]}
+  return <WorkspaceOperationDialog trigger={labels[kind]}
+    triggerClassName={kind === "HANDOVER" ? "ws-button-gold" : undefined} title={labels[kind]}
     description={unitDisplayName(unit) + " · " + unit.unitCode + " · " + unit.itemName}
     parseFailure={maintenanceFailure}
     onSaved={() => {

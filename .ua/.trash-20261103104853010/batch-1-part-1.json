@@ -1,0 +1,996 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/api/administration/users/[userId]/password-reset/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/administration/users/[userId]/password-reset/route.ts",
+      "summary": "Implements the POST API route for app / api / administration / users / [userId] / password-reset. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/administration/users/[userId]/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/administration/users/[userId]/route.ts",
+      "summary": "Implements the GET and PATCH API route for app / api / administration / users / [userId]. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/administration/users/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/administration/users/route.ts",
+      "summary": "Implements the GET and POST API route for app / api / administration / users. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/borrowing-loss-reports/[reportId]/settlements/[settlementId]/photos/[photoId]/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/borrowing-loss-reports/[reportId]/settlements/[settlementId]/photos/[photoId]/route.ts",
+      "summary": "Implements the GET API route for app / api / borrowing-loss-reports / [reportId] / settlements / [settlementId] / photos / [photoId]. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/borrowings/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/borrowings/route.ts",
+      "summary": "Implements the POST API route for app / api / borrowings. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/guest-visits/[visitId]/checkout/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/guest-visits/[visitId]/checkout/route.ts",
+      "summary": "Implements the POST API route for app / api / guest-visits / [visitId] / checkout. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/guest-visits/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/guest-visits/route.ts",
+      "summary": "Implements the GET and POST API route for app / api / guest-visits. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/history/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/history/route.ts",
+      "summary": "Implements the GET API route for app / api / history. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/item-deactivation-requests/[requestId]/cancel/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/item-deactivation-requests/[requestId]/cancel/route.ts",
+      "summary": "Implements the POST API route for app / api / item-deactivation-requests / [requestId] / cancel. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/item-deactivation-requests/[requestId]/decision/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/item-deactivation-requests/[requestId]/decision/route.ts",
+      "summary": "Implements the POST API route for app / api / item-deactivation-requests / [requestId] / decision. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/item-deactivation-requests/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/item-deactivation-requests/route.ts",
+      "summary": "Implements the GET API route for app / api / item-deactivation-requests. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/item-unit-loss-confirmations/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/item-unit-loss-confirmations/route.ts",
+      "summary": "Implements the POST API route for app / api / item-unit-loss-confirmations. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/administration/users/[userId]/password-reset/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/administration/users/[userId]/password-reset/route.ts",
+      "lineRange": [
+        10,
+        35
+      ],
+      "summary": "Processes the requested creation or workflow action through route.ts for App Api Administration Users User Id Password Reset.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/administration/users/[userId]/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/administration/users/[userId]/route.ts",
+      "lineRange": [
+        13,
+        33
+      ],
+      "summary": "Reads the requested resource or list through route.ts for App Api Administration Users User Id.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/administration/users/[userId]/route.ts:PATCH",
+      "type": "function",
+      "name": "PATCH",
+      "filePath": "src/app/api/administration/users/[userId]/route.ts",
+      "lineRange": [
+        35,
+        55
+      ],
+      "summary": "Validates and applies the requested partial update through route.ts for App Api Administration Users User Id.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/administration/users/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/administration/users/route.ts",
+      "lineRange": [
+        11,
+        23
+      ],
+      "summary": "Reads the requested resource or list through route.ts for App Api Administration Users.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/administration/users/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/administration/users/route.ts",
+      "lineRange": [
+        25,
+        43
+      ],
+      "summary": "Processes the requested creation or workflow action through route.ts for App Api Administration Users.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/borrowing-loss-reports/[reportId]/settlements/[settlementId]/photos/[photoId]/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/borrowing-loss-reports/[reportId]/settlements/[settlementId]/photos/[photoId]/route.ts",
+      "lineRange": [
+        13,
+        42
+      ],
+      "summary": "Reads the requested resource or list through route.ts for App Api Borrowing Loss Reports Report Id Settlements Settlement Id Photos Photo Id.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/borrowings/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/borrowings/route.ts",
+      "lineRange": [
+        16,
+        103
+      ],
+      "summary": "Processes the requested creation or workflow action through route.ts for App Api Borrowings.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/guest-visits/[visitId]/checkout/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/guest-visits/[visitId]/checkout/route.ts",
+      "lineRange": [
+        10,
+        54
+      ],
+      "summary": "Processes the requested creation or workflow action through route.ts for App Api Guest Visits Visit Id Checkout.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/guest-visits/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/guest-visits/route.ts",
+      "lineRange": [
+        13,
+        35
+      ],
+      "summary": "Reads the requested resource or list through route.ts for App Api Guest Visits.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/guest-visits/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/guest-visits/route.ts",
+      "lineRange": [
+        37,
+        93
+      ],
+      "summary": "Processes the requested creation or workflow action through route.ts for App Api Guest Visits.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/history/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/history/route.ts",
+      "lineRange": [
+        8,
+        39
+      ],
+      "summary": "Reads the requested resource or list through route.ts for App Api History.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/item-deactivation-requests/[requestId]/cancel/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/item-deactivation-requests/[requestId]/cancel/route.ts",
+      "lineRange": [
+        18,
+        118
+      ],
+      "summary": "Processes the requested creation or workflow action through route.ts for App Api Item Deactivation Requests Request Id Cancel.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/item-deactivation-requests/[requestId]/decision/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/item-deactivation-requests/[requestId]/decision/route.ts",
+      "lineRange": [
+        17,
+        118
+      ],
+      "summary": "Processes the requested creation or workflow action through route.ts for App Api Item Deactivation Requests Request Id Decision.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/item-deactivation-requests/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/item-deactivation-requests/route.ts",
+      "lineRange": [
+        10,
+        46
+      ],
+      "summary": "Reads the requested resource or list through route.ts for App Api Item Deactivation Requests.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/item-unit-loss-confirmations/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/item-unit-loss-confirmations/route.ts",
+      "lineRange": [
+        11,
+        41
+      ],
+      "summary": "Processes the requested creation or workflow action through route.ts for App Api Item Unit Loss Confirmations.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/api/administration/users/[userId]/password-reset/route.ts",
+      "target": "function:src/app/api/administration/users/[userId]/password-reset/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/administration/users/[userId]/password-reset/route.ts",
+      "target": "function:src/app/api/administration/users/[userId]/password-reset/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/administration/users/[userId]/password-reset/route.ts",
+      "target": "file:src/server/account-administration-http.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/administration/users/[userId]/password-reset/route.ts",
+      "target": "file:src/server/account-administration.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/administration/users/[userId]/password-reset/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/administration/users/[userId]/password-reset/route.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/administration/users/[userId]/password-reset/route.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/administration/users/[userId]/route.ts",
+      "target": "function:src/app/api/administration/users/[userId]/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/administration/users/[userId]/route.ts",
+      "target": "function:src/app/api/administration/users/[userId]/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/administration/users/[userId]/route.ts",
+      "target": "function:src/app/api/administration/users/[userId]/route.ts:PATCH",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/administration/users/[userId]/route.ts",
+      "target": "function:src/app/api/administration/users/[userId]/route.ts:PATCH",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/administration/users/[userId]/route.ts",
+      "target": "file:src/server/account-administration-http.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/administration/users/[userId]/route.ts",
+      "target": "file:src/server/account-administration.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/administration/users/[userId]/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/administration/users/[userId]/route.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/administration/users/[userId]/route.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/administration/users/route.ts",
+      "target": "function:src/app/api/administration/users/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/administration/users/route.ts",
+      "target": "function:src/app/api/administration/users/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/administration/users/route.ts",
+      "target": "function:src/app/api/administration/users/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/administration/users/route.ts",
+      "target": "function:src/app/api/administration/users/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/administration/users/route.ts",
+      "target": "file:src/server/account-administration-http.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/administration/users/route.ts",
+      "target": "file:src/server/account-administration.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/administration/users/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/administration/users/route.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/administration/users/route.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/settlements/[settlementId]/photos/[photoId]/route.ts",
+      "target": "function:src/app/api/borrowing-loss-reports/[reportId]/settlements/[settlementId]/photos/[photoId]/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/settlements/[settlementId]/photos/[photoId]/route.ts",
+      "target": "function:src/app/api/borrowing-loss-reports/[reportId]/settlements/[settlementId]/photos/[photoId]/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/settlements/[settlementId]/photos/[photoId]/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/settlements/[settlementId]/photos/[photoId]/route.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/settlements/[settlementId]/photos/[photoId]/route.ts",
+      "target": "file:src/server/unit-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowings/route.ts",
+      "target": "function:src/app/api/borrowings/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/borrowings/route.ts",
+      "target": "function:src/app/api/borrowings/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/borrowings/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowings/route.ts",
+      "target": "file:src/server/issue-borrowing-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowings/route.ts",
+      "target": "file:src/server/issue-borrowing.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowings/route.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowings/route.ts",
+      "target": "file:src/server/read-unit-photo-form.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowings/route.ts",
+      "target": "file:src/server/unit-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowings/route.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/guest-visits/[visitId]/checkout/route.ts",
+      "target": "function:src/app/api/guest-visits/[visitId]/checkout/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/guest-visits/[visitId]/checkout/route.ts",
+      "target": "function:src/app/api/guest-visits/[visitId]/checkout/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/guest-visits/[visitId]/checkout/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/guest-visits/[visitId]/checkout/route.ts",
+      "target": "file:src/server/checkout-guest-visit.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/guest-visits/[visitId]/checkout/route.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/guest-visits/[visitId]/checkout/route.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/guest-visits/route.ts",
+      "target": "function:src/app/api/guest-visits/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/guest-visits/route.ts",
+      "target": "function:src/app/api/guest-visits/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/guest-visits/route.ts",
+      "target": "function:src/app/api/guest-visits/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/guest-visits/route.ts",
+      "target": "function:src/app/api/guest-visits/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/guest-visits/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/guest-visits/route.ts",
+      "target": "file:src/server/guest-visits.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/guest-visits/route.ts",
+      "target": "file:src/server/list-guest-visits.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/guest-visits/route.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/guest-visits/route.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/history/route.ts",
+      "target": "function:src/app/api/history/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/history/route.ts",
+      "target": "function:src/app/api/history/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/history/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/history/route.ts",
+      "target": "file:src/server/global-history.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-deactivation-requests/[requestId]/cancel/route.ts",
+      "target": "function:src/app/api/item-deactivation-requests/[requestId]/cancel/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/item-deactivation-requests/[requestId]/cancel/route.ts",
+      "target": "function:src/app/api/item-deactivation-requests/[requestId]/cancel/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/item-deactivation-requests/[requestId]/cancel/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-deactivation-requests/[requestId]/cancel/route.ts",
+      "target": "file:src/server/item-deactivation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-deactivation-requests/[requestId]/cancel/route.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-deactivation-requests/[requestId]/cancel/route.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-deactivation-requests/[requestId]/decision/route.ts",
+      "target": "function:src/app/api/item-deactivation-requests/[requestId]/decision/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/item-deactivation-requests/[requestId]/decision/route.ts",
+      "target": "function:src/app/api/item-deactivation-requests/[requestId]/decision/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/item-deactivation-requests/[requestId]/decision/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-deactivation-requests/[requestId]/decision/route.ts",
+      "target": "file:src/server/item-deactivation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-deactivation-requests/[requestId]/decision/route.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-deactivation-requests/[requestId]/decision/route.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-deactivation-requests/route.ts",
+      "target": "function:src/app/api/item-deactivation-requests/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/item-deactivation-requests/route.ts",
+      "target": "function:src/app/api/item-deactivation-requests/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/item-deactivation-requests/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-deactivation-requests/route.ts",
+      "target": "file:src/server/list-item-deactivation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-loss-confirmations/route.ts",
+      "target": "function:src/app/api/item-unit-loss-confirmations/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/item-unit-loss-confirmations/route.ts",
+      "target": "function:src/app/api/item-unit-loss-confirmations/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/item-unit-loss-confirmations/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-loss-confirmations/route.ts",
+      "target": "file:src/server/confirm-stock-loss.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-loss-confirmations/route.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-loss-confirmations/route.ts",
+      "target": "file:src/server/report-stock-missing.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-loss-confirmations/route.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

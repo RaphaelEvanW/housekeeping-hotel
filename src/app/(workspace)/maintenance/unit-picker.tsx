@@ -49,16 +49,16 @@ export function MaintenanceUnitPicker() {
   }, [query]);
   return <section className="space-y-4 rounded-lg border border-ws-divider bg-ws-surface p-4 md:p-5">
     <div>
-      <label htmlFor="maintenance-unit-search" className="block text-sm font-medium text-ws-strong">Pilih unit</label>
+      <label htmlFor="maintenance-unit-search" className="block text-sm font-medium text-ws-strong">Cari unit untuk perawatan</label>
       <input id="maintenance-unit-search" type="search" maxLength={100} value={query.q}
         onChange={event => setQuery({ q: event.target.value, page: 1, revision: 0 })}
         placeholder="Nama barang, nomor seri, atau kode unit"
         className="mt-2 min-h-11 w-full rounded-md border border-ws-control bg-ws-inset px-3 text-sm text-ws-strong focus-visible:outline-2 focus-visible:outline-ws-primary" />
     </div>
-    {selected ? <div className="space-y-3 rounded-md bg-ws-inset p-4">
+    {selected ? <div className="space-y-3 rounded-md border border-ws-primary/25 bg-ws-primary/5 p-4">
+      <p className="text-xs font-semibold text-ws-primary">Unit dipilih</p>
       <p className="break-words text-sm font-semibold text-ws-strong">{unitDisplayName(selected)}</p>
       <p className="break-words text-xs">{selected.item.name} · {selected.unitCode}</p>
-      <p className="text-sm">Status pencatatan: Maintenance</p>
       <MaintenanceActionDialog kind="HANDOVER" unit={{ ...selected, itemName: selected.item.name }} />
     </div> : null}
     {!current ? <p role="status" className="text-sm">Memuat unit…</p> : "error" in current ? <div className="space-y-3">
@@ -69,7 +69,11 @@ export function MaintenanceUnitPicker() {
       <ul aria-label="Unit untuk perawatan" className="divide-y divide-ws-divider">
         {current.data.units.map(unit => <li key={unit.id}>
           <button type="button" aria-pressed={selected?.id === unit.id} onClick={() => setSelected(unit)}
-            className="flex min-h-14 w-full flex-wrap items-center justify-between gap-2 rounded-md px-3 py-3 text-left hover:bg-ws-inset focus-visible:outline-2 focus-visible:outline-ws-primary">
+            className={`flex min-h-14 w-full flex-wrap items-center justify-between gap-2 rounded-md px-3 py-3 text-left focus-visible:outline-2 focus-visible:outline-ws-primary ${
+              selected?.id === unit.id
+                ? "bg-ws-primary/5 ring-1 ring-inset ring-ws-primary/30"
+                : "hover:bg-ws-inset"
+            }`}>
             <span className="min-w-0"><span className="block break-words text-sm font-medium text-ws-strong">{unitDisplayName(unit)}</span>
               <span className="mt-1 block break-words text-xs">{unit.item.name} · {unit.unitCode}</span></span>
             <span className="text-xs">{conditionLabels[unit.condition]}</span>

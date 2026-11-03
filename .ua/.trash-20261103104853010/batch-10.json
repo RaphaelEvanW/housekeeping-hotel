@@ -1,0 +1,1124 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/(workspace)/loss/[reportId]/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/(workspace)/loss/[reportId]/page.tsx",
+      "summary": "Loads and presents a borrowing-loss report, its current recovery and settlement state, unit history, and actions allowed for the active user.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "nextjs"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/(workspace)/loss/[reportId]/page.tsx:LossDetailPage",
+      "type": "function",
+      "name": "LossDetailPage",
+      "filePath": "src/app/(workspace)/loss/[reportId]/page.tsx",
+      "lineRange": [
+        38,
+        435
+      ],
+      "summary": "Loads and renders the borrowing-loss reporting and resolution page, applying the route's active-user and permission checks.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "react"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/(workspace)/loss/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/(workspace)/loss/page.tsx",
+      "summary": "Lists borrowing-loss reports with status and search controls for Housekeeping users who can view loss records.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "nextjs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/loss/page.tsx:LossPage",
+      "type": "function",
+      "name": "LossPage",
+      "filePath": "src/app/(workspace)/loss/page.tsx",
+      "lineRange": [
+        20,
+        199
+      ],
+      "summary": "Loads and renders the borrowing-loss reporting and resolution page, applying the route's active-user and permission checks.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "react"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/borrowing-loss-reports/[reportId]/compensations/[settlementId]/decision/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/borrowing-loss-reports/[reportId]/compensations/[settlementId]/decision/route.ts",
+      "summary": "Next.js API route for borrowing-loss reporting and resolution; delegates request validation and authorized state changes or reads to the server layer.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/borrowing-loss-reports/[reportId]/compensations/[settlementId]/decision/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/borrowing-loss-reports/[reportId]/compensations/[settlementId]/decision/route.ts",
+      "lineRange": [
+        4,
+        16
+      ],
+      "summary": "POST route handler for borrowing-loss reporting and resolution; passes the request through server-side validation and authorization, then returns the operation result.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/borrowing-loss-reports/[reportId]/compensations/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/borrowing-loss-reports/[reportId]/compensations/route.ts",
+      "summary": "Next.js API route for borrowing-loss reporting and resolution; delegates request validation and authorized state changes or reads to the server layer.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/borrowing-loss-reports/[reportId]/compensations/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/borrowing-loss-reports/[reportId]/compensations/route.ts",
+      "lineRange": [
+        4,
+        16
+      ],
+      "summary": "POST route handler for borrowing-loss reporting and resolution; passes the request through server-side validation and authorization, then returns the operation result.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/borrowing-loss-reports/[reportId]/decision/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/borrowing-loss-reports/[reportId]/decision/route.ts",
+      "summary": "Next.js API route for borrowing-loss reporting and resolution; delegates request validation and authorized state changes or reads to the server layer.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/borrowing-loss-reports/[reportId]/decision/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/borrowing-loss-reports/[reportId]/decision/route.ts",
+      "lineRange": [
+        4,
+        16
+      ],
+      "summary": "POST route handler for borrowing-loss reporting and resolution; passes the request through server-side validation and authorization, then returns the operation result.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/borrowing-loss-reports/[reportId]/recovery/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/borrowing-loss-reports/[reportId]/recovery/route.ts",
+      "summary": "Next.js API route for borrowing-loss reporting and resolution; delegates request validation and authorized state changes or reads to the server layer.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/borrowing-loss-reports/[reportId]/recovery/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/borrowing-loss-reports/[reportId]/recovery/route.ts",
+      "lineRange": [
+        15,
+        44
+      ],
+      "summary": "POST route handler for borrowing-loss reporting and resolution; passes the request through server-side validation and authorization, then returns the operation result.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/borrowing-loss-reports/[reportId]/recovery/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/borrowing-loss-reports/[reportId]/recovery/route.ts",
+      "lineRange": [
+        46,
+        75
+      ],
+      "summary": "GET route handler for borrowing-loss reporting and resolution; passes the request through server-side validation and authorization, then returns the operation result.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/borrowing-loss-reports/[reportId]/replacements/[settlementId]/decision/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/borrowing-loss-reports/[reportId]/replacements/[settlementId]/decision/route.ts",
+      "summary": "Next.js API route for borrowing-loss reporting and resolution; delegates request validation and authorized state changes or reads to the server layer.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/borrowing-loss-reports/[reportId]/replacements/[settlementId]/decision/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/borrowing-loss-reports/[reportId]/replacements/[settlementId]/decision/route.ts",
+      "lineRange": [
+        4,
+        16
+      ],
+      "summary": "POST route handler for borrowing-loss reporting and resolution; passes the request through server-side validation and authorization, then returns the operation result.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/borrowing-loss-reports/[reportId]/replacements/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/borrowing-loss-reports/[reportId]/replacements/route.ts",
+      "summary": "Next.js API route for borrowing-loss reporting and resolution; delegates request validation and authorized state changes or reads to the server layer.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/borrowing-loss-reports/[reportId]/replacements/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/borrowing-loss-reports/[reportId]/replacements/route.ts",
+      "lineRange": [
+        7,
+        24
+      ],
+      "summary": "POST route handler for borrowing-loss reporting and resolution; passes the request through server-side validation and authorization, then returns the operation result.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/borrowing-loss-reports/[reportId]/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/borrowing-loss-reports/[reportId]/route.ts",
+      "summary": "Next.js API route for borrowing-loss reporting and resolution; delegates request validation and authorized state changes or reads to the server layer.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/borrowing-loss-reports/[reportId]/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/borrowing-loss-reports/[reportId]/route.ts",
+      "lineRange": [
+        7,
+        39
+      ],
+      "summary": "GET route handler for borrowing-loss reporting and resolution; passes the request through server-side validation and authorization, then returns the operation result.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/borrowing-loss-reports/[reportId]/write-offs/[settlementId]/decision/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/borrowing-loss-reports/[reportId]/write-offs/[settlementId]/decision/route.ts",
+      "summary": "Next.js API route for borrowing-loss reporting and resolution; delegates request validation and authorized state changes or reads to the server layer.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/borrowing-loss-reports/[reportId]/write-offs/[settlementId]/decision/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/borrowing-loss-reports/[reportId]/write-offs/[settlementId]/decision/route.ts",
+      "lineRange": [
+        4,
+        16
+      ],
+      "summary": "POST route handler for borrowing-loss reporting and resolution; passes the request through server-side validation and authorization, then returns the operation result.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/borrowing-loss-reports/[reportId]/write-offs/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/borrowing-loss-reports/[reportId]/write-offs/route.ts",
+      "summary": "Next.js API route for borrowing-loss reporting and resolution; delegates request validation and authorized state changes or reads to the server layer.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/borrowing-loss-reports/[reportId]/write-offs/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/borrowing-loss-reports/[reportId]/write-offs/route.ts",
+      "lineRange": [
+        4,
+        16
+      ],
+      "summary": "POST route handler for borrowing-loss reporting and resolution; passes the request through server-side validation and authorization, then returns the operation result.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/borrowing-loss-reports/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/borrowing-loss-reports/route.ts",
+      "summary": "Next.js API route for borrowing-loss reporting and resolution; delegates request validation and authorized state changes or reads to the server layer.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/borrowing-loss-reports/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/borrowing-loss-reports/route.ts",
+      "lineRange": [
+        14,
+        43
+      ],
+      "summary": "GET route handler for borrowing-loss reporting and resolution; passes the request through server-side validation and authorization, then returns the operation result.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/item-unit-condition-updates/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/item-unit-condition-updates/route.ts",
+      "summary": "Next.js API route for unit condition and damage reporting; delegates request validation and authorized state changes or reads to the server layer.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/item-unit-damage-reports/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/item-unit-damage-reports/route.ts",
+      "summary": "Next.js API route for unit condition and damage reporting; delegates request validation and authorized state changes or reads to the server layer.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/unit-maintenance/handover/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/unit-maintenance/handover/route.ts",
+      "summary": "Next.js API route for unit maintenance and verification; delegates request validation and authorized state changes or reads to the server layer.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/unit-maintenance/receive/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/unit-maintenance/receive/route.ts",
+      "summary": "Next.js API route for unit maintenance and verification; delegates request validation and authorized state changes or reads to the server layer.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/permissions.ts",
+      "type": "file",
+      "name": "permissions.ts",
+      "filePath": "src/lib/permissions.ts",
+      "summary": "Maps application permissions to roles and exposes the shared permission predicate used by server pages and actions.",
+      "tags": [
+        "utility",
+        "shared-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/permissions.ts:hasPermission",
+      "type": "function",
+      "name": "hasPermission",
+      "filePath": "src/lib/permissions.ts",
+      "lineRange": [
+        55,
+        62
+      ],
+      "summary": "Implements has permission for authentication and access control.",
+      "tags": [
+        "utility",
+        "application-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/unit-damage-report.ts",
+      "type": "file",
+      "name": "unit-damage-report.ts",
+      "filePath": "src/lib/unit-damage-report.ts",
+      "summary": "Normalizes a confirmed unit-damage report into the display shape consumed by Housekeeping workflows.",
+      "tags": [
+        "utility",
+        "shared-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/unit-damage-report.ts:confirmedDamageReport",
+      "type": "function",
+      "name": "confirmedDamageReport",
+      "filePath": "src/lib/unit-damage-report.ts",
+      "lineRange": [
+        28,
+        50
+      ],
+      "summary": "Implements confirmed damage report for unit condition and damage reporting.",
+      "tags": [
+        "utility",
+        "application-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/borrowing-loss-input.ts",
+      "type": "file",
+      "name": "borrowing-loss-input.ts",
+      "filePath": "src/server/borrowing-loss-input.ts",
+      "summary": "Server-side borrowing-loss reporting and resolution logic for borrowing loss input, with database and domain-rule handling kept off the client.",
+      "tags": [
+        "service",
+        "server-side",
+        "domain-logic"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/(workspace)/loss/[reportId]/page.tsx",
+      "target": "function:src/app/(workspace)/loss/[reportId]/page.tsx:LossDetailPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/[reportId]/page.tsx",
+      "target": "function:src/app/(workspace)/loss/[reportId]/page.tsx:LossDetailPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/page.tsx",
+      "target": "function:src/app/(workspace)/loss/page.tsx:LossPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/page.tsx",
+      "target": "function:src/app/(workspace)/loss/page.tsx:LossPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/compensations/[settlementId]/decision/route.ts",
+      "target": "function:src/app/api/borrowing-loss-reports/[reportId]/compensations/[settlementId]/decision/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/compensations/[settlementId]/decision/route.ts",
+      "target": "function:src/app/api/borrowing-loss-reports/[reportId]/compensations/[settlementId]/decision/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/compensations/route.ts",
+      "target": "function:src/app/api/borrowing-loss-reports/[reportId]/compensations/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/compensations/route.ts",
+      "target": "function:src/app/api/borrowing-loss-reports/[reportId]/compensations/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/decision/route.ts",
+      "target": "function:src/app/api/borrowing-loss-reports/[reportId]/decision/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/decision/route.ts",
+      "target": "function:src/app/api/borrowing-loss-reports/[reportId]/decision/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/recovery/route.ts",
+      "target": "function:src/app/api/borrowing-loss-reports/[reportId]/recovery/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/recovery/route.ts",
+      "target": "function:src/app/api/borrowing-loss-reports/[reportId]/recovery/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/recovery/route.ts",
+      "target": "function:src/app/api/borrowing-loss-reports/[reportId]/recovery/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/recovery/route.ts",
+      "target": "function:src/app/api/borrowing-loss-reports/[reportId]/recovery/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/replacements/[settlementId]/decision/route.ts",
+      "target": "function:src/app/api/borrowing-loss-reports/[reportId]/replacements/[settlementId]/decision/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/replacements/[settlementId]/decision/route.ts",
+      "target": "function:src/app/api/borrowing-loss-reports/[reportId]/replacements/[settlementId]/decision/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/replacements/route.ts",
+      "target": "function:src/app/api/borrowing-loss-reports/[reportId]/replacements/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/replacements/route.ts",
+      "target": "function:src/app/api/borrowing-loss-reports/[reportId]/replacements/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/route.ts",
+      "target": "function:src/app/api/borrowing-loss-reports/[reportId]/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/route.ts",
+      "target": "function:src/app/api/borrowing-loss-reports/[reportId]/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/write-offs/[settlementId]/decision/route.ts",
+      "target": "function:src/app/api/borrowing-loss-reports/[reportId]/write-offs/[settlementId]/decision/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/write-offs/[settlementId]/decision/route.ts",
+      "target": "function:src/app/api/borrowing-loss-reports/[reportId]/write-offs/[settlementId]/decision/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/write-offs/route.ts",
+      "target": "function:src/app/api/borrowing-loss-reports/[reportId]/write-offs/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/write-offs/route.ts",
+      "target": "function:src/app/api/borrowing-loss-reports/[reportId]/write-offs/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/route.ts",
+      "target": "function:src/app/api/borrowing-loss-reports/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/route.ts",
+      "target": "function:src/app/api/borrowing-loss-reports/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/permissions.ts",
+      "target": "function:src/lib/permissions.ts:hasPermission",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/permissions.ts",
+      "target": "function:src/lib/permissions.ts:hasPermission",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/unit-damage-report.ts",
+      "target": "function:src/lib/unit-damage-report.ts:confirmedDamageReport",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/unit-damage-report.ts",
+      "target": "function:src/lib/unit-damage-report.ts:confirmedDamageReport",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/[reportId]/page.tsx",
+      "target": "file:src/app/(workspace)/guests/report-borrowing-loss-dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/[reportId]/page.tsx",
+      "target": "file:src/app/(workspace)/inventory/unit-history-photo.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/[reportId]/page.tsx",
+      "target": "file:src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/[reportId]/page.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/[reportId]/page.tsx",
+      "target": "file:src/lib/loss-workflow.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/[reportId]/page.tsx",
+      "target": "file:src/lib/permissions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/[reportId]/page.tsx",
+      "target": "file:src/lib/unit-display-name.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/[reportId]/page.tsx",
+      "target": "file:src/lib/unit-state-labels.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/[reportId]/page.tsx",
+      "target": "file:src/server/borrowing-loss-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/[reportId]/page.tsx",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/[reportId]/page.tsx",
+      "target": "file:src/server/recover-borrowed-unit.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/[reportId]/page.tsx",
+      "target": "file:src/server/require-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/[reportId]/page.tsx",
+      "target": "file:src/server/stock-locations.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/page.tsx",
+      "target": "file:src/app/(workspace)/guests/status-filter.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/page.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/page.tsx",
+      "target": "file:src/lib/loss-workflow.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/page.tsx",
+      "target": "file:src/lib/permissions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/page.tsx",
+      "target": "file:src/lib/unit-display-name.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/page.tsx",
+      "target": "file:src/server/borrowing-loss-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/page.tsx",
+      "target": "file:src/server/list-borrowing-loss-reports.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/page.tsx",
+      "target": "file:src/server/require-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/compensations/[settlementId]/decision/route.ts",
+      "target": "file:src/server/borrowing-loss-post.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/compensations/[settlementId]/decision/route.ts",
+      "target": "file:src/server/borrowing-loss-settlement.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/compensations/route.ts",
+      "target": "file:src/server/borrowing-loss-post.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/compensations/route.ts",
+      "target": "file:src/server/borrowing-loss-settlement.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/decision/route.ts",
+      "target": "file:src/server/borrowing-loss-post.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/decision/route.ts",
+      "target": "file:src/server/borrowing-loss.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/recovery/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/recovery/route.ts",
+      "target": "file:src/server/borrowing-loss-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/recovery/route.ts",
+      "target": "file:src/server/borrowing-loss.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/recovery/route.ts",
+      "target": "file:src/server/recover-borrowed-unit.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/recovery/route.ts",
+      "target": "file:src/server/unit-condition-post.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/replacements/[settlementId]/decision/route.ts",
+      "target": "file:src/server/borrowing-loss-post.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/replacements/[settlementId]/decision/route.ts",
+      "target": "file:src/server/borrowing-loss-settlement.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/replacements/route.ts",
+      "target": "file:src/server/borrowing-loss-replacement.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/replacements/route.ts",
+      "target": "file:src/server/borrowing-loss-settlement-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/replacements/route.ts",
+      "target": "file:src/server/borrowing-loss.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/replacements/route.ts",
+      "target": "file:src/server/unit-condition-post.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/route.ts",
+      "target": "file:src/server/borrowing-loss.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/write-offs/[settlementId]/decision/route.ts",
+      "target": "file:src/server/borrowing-loss-post.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/write-offs/[settlementId]/decision/route.ts",
+      "target": "file:src/server/borrowing-loss-settlement.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/write-offs/route.ts",
+      "target": "file:src/server/borrowing-loss-post.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/write-offs/route.ts",
+      "target": "file:src/server/borrowing-loss-settlement.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/route.ts",
+      "target": "file:src/server/borrowing-loss-post.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/route.ts",
+      "target": "file:src/server/borrowing-loss.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/route.ts",
+      "target": "file:src/server/list-borrowing-loss-reports.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-condition-updates/route.ts",
+      "target": "file:src/server/report-unit-damage.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-condition-updates/route.ts",
+      "target": "file:src/server/unit-condition-post.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-condition-updates/route.ts",
+      "target": "file:src/server/unit-condition-update-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-damage-reports/route.ts",
+      "target": "file:src/server/report-unit-damage-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-damage-reports/route.ts",
+      "target": "file:src/server/report-unit-damage.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-damage-reports/route.ts",
+      "target": "file:src/server/unit-condition-post.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/unit-maintenance/handover/route.ts",
+      "target": "file:src/server/unit-maintenance-post.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/unit-maintenance/receive/route.ts",
+      "target": "file:src/server/unit-maintenance-post.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/unit-damage-report.ts",
+      "target": "file:src/server/report-unit-damage-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/borrowing-loss-input.ts",
+      "target": "file:src/server/list-items-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

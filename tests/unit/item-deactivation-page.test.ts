@@ -121,7 +121,7 @@ it("shows a named item picker even when the selected item has no requests", asyn
   expect(html).toContain('id="item-filter-value"');
   expect(html).toContain(">Setrika</span>");
   expect(html).toContain("Jenis barang");
-  expect(html).toContain("bg-ws-primary");
+  expect(html).toMatch(/<button type="submit" class="ws-button-gold">\s*Terapkan\s*<\/button>/u);
 });
 
 it("redirects an out-of-range page while retaining the filters", async () => {

@@ -65,7 +65,15 @@ export function AddStockButton({
       aria-label={`Tambah unit ${item.name}`}
       title="Tambah unit"
       aria-haspopup="dialog"
-      className={`${actionClass} shrink-0 ${labelled ? "w-full gap-2" : "w-11 px-0"} ${compact ? "size-9! min-h-9! p-0! [&>svg]:size-4!" : ""}`}
+      className={`${actionClass} shrink-0 ${
+        labelled
+          ? compact
+            ? "w-max gap-1.5 whitespace-nowrap px-2.5! text-xs! sm:min-h-9! [&>svg]:size-4 [&>svg]:shrink-0"
+            : "w-full gap-2"
+          : compact
+            ? "size-9! min-h-9! p-0! [&>svg]:size-4!"
+            : "w-11 px-0"
+      }`}
     >
       <WorkspaceControlIcon name="plus" />
       {labelled ? <span>Tambah unit</span> : null}

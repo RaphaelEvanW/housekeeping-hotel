@@ -1,0 +1,4073 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 27,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 27,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 27,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/app/(workspace)/inventory/verification-unit-picker.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 145,
+      "nonEmptyLines": 138,
+      "functions": [
+        {
+          "name": "VerificationUnitPicker",
+          "startLine": 20,
+          "endLine": 145,
+          "params": [
+            "{\r\n  itemId,\r\n  selectedIds,\r\n  disabled,\r\n  onToggle,\r\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "VerificationUnitPicker",
+          "line": 20,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "useState",
+          "lineNumber": 31
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "useState",
+          "lineNumber": 32
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "useState",
+          "lineNumber": 33
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "useState",
+          "lineNumber": 34
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "useEffect",
+          "lineNumber": 37
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "query.set",
+          "lineNumber": 40
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "String",
+          "lineNumber": 40
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "fetch(`/api/items/${itemId}/units?${query}`, {\r\n      cache: \"no-store\",\r\n      credentials: \"same-origin\",\r\n      signal: controller.signal,\r\n    })\r\n      .then(async (response) => {\r\n        if (!response.ok) {\r\n          const message = response.status === 401\r\n            ? \"Sesi berakhir. Masuk kembali untuk memuat daftar unit.\"\r\n            : response.status === 403\r\n              ? \"Akun ini tidak dapat melihat unit.\"\r\n              : \"Daftar unit belum dapat dimuat.\";\r\n          throw new Error(message);\r\n        }\r\n        const body: unknown = await response.json();\r\n        const data = parseVerificationUnits(body, itemId, after);\r\n        if (!data) throw new Error(\"Respons daftar unit tidak sesuai.\");\r\n        return data;\r\n      })\r\n      .then((data) => setPage({ after, data }))\r\n      .catch",
+          "lineNumber": 41
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "fetch(`/api/items/${itemId}/units?${query}`, {\r\n      cache: \"no-store\",\r\n      credentials: \"same-origin\",\r\n      signal: controller.signal,\r\n    })\r\n      .then(async (response) => {\r\n        if (!response.ok) {\r\n          const message = response.status === 401\r\n            ? \"Sesi berakhir. Masuk kembali untuk memuat daftar unit.\"\r\n            : response.status === 403\r\n              ? \"Akun ini tidak dapat melihat unit.\"\r\n              : \"Daftar unit belum dapat dimuat.\";\r\n          throw new Error(message);\r\n        }\r\n        const body: unknown = await response.json();\r\n        const data = parseVerificationUnits(body, itemId, after);\r\n        if (!data) throw new Error(\"Respons daftar unit tidak sesuai.\");\r\n        return data;\r\n      })\r\n      .then",
+          "lineNumber": 41
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "fetch(`/api/items/${itemId}/units?${query}`, {\r\n      cache: \"no-store\",\r\n      credentials: \"same-origin\",\r\n      signal: controller.signal,\r\n    })\r\n      .then",
+          "lineNumber": 41
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "fetch",
+          "lineNumber": 41
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "response.json",
+          "lineNumber": 55
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "parseVerificationUnits",
+          "lineNumber": 56
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "setPage",
+          "lineNumber": 60
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "setPage",
+          "lineNumber": 63
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "controller.abort",
+          "lineNumber": 69
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "current.data?.units.filter",
+          "lineNumber": 73
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "current.error.startsWith",
+          "lineNumber": 81
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "setRevision",
+          "lineNumber": 84
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "candidates.map",
+          "lineNumber": 91
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "selectedIds.includes",
+          "lineNumber": 92
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "onToggle",
+          "lineNumber": 101
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "unitDisplayName",
+          "lineNumber": 105
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "setPageIndex",
+          "lineNumber": 124
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "Math.max",
+          "lineNumber": 124
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "setCursors",
+          "lineNumber": 134
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "currentCursors.slice",
+          "lineNumber": 134
+        },
+        {
+          "caller": "VerificationUnitPicker",
+          "callee": "setPageIndex",
+          "lineNumber": 135
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(workspace)/inventory/verify-units-dialog.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 390,
+      "nonEmptyLines": 370,
+      "functions": [
+        {
+          "name": "failureSchema",
+          "startLine": 33,
+          "endLine": 34,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "VerifyUnitsDialog",
+          "startLine": 39,
+          "endLine": 390,
+          "params": [
+            "{ item }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "VerifyUnitsDialog",
+          "line": 39,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "useRouter",
+          "lineNumber": 40
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "useInventoryForm",
+          "lineNumber": 41
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "useRef",
+          "lineNumber": 42
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "useRef",
+          "lineNumber": 43
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "useRef",
+          "lineNumber": 44
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "useState",
+          "lineNumber": 45
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "useState",
+          "lineNumber": 46
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "useState",
+          "lineNumber": 47
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "useState",
+          "lineNumber": 48
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "useState",
+          "lineNumber": 49
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "useState",
+          "lineNumber": 50
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "useState",
+          "lineNumber": 51
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "useState",
+          "lineNumber": 52
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "useState",
+          "lineNumber": 53
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "useEffect",
+          "lineNumber": 56
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "element.showModal",
+          "lineNumber": 62
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "element.close",
+          "lineNumber": 65
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "previousFocus.focus",
+          "lineNumber": 67
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "useEffect",
+          "lineNumber": 71
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "dialog.current?.querySelector<HTMLButtonElement>(\"[data-success-close]\")?.focus",
+          "lineNumber": 73
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "dialog.current?.querySelector",
+          "lineNumber": 73
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "useEffect",
+          "lineNumber": 76
+        },
+        {
+          "caller": "warnBeforeUnload",
+          "callee": "event.preventDefault",
+          "lineNumber": 78
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "window.addEventListener",
+          "lineNumber": 79
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "window.removeEventListener",
+          "lineNumber": 80
+        },
+        {
+          "caller": "show",
+          "callee": "setSelected",
+          "lineNumber": 86
+        },
+        {
+          "caller": "show",
+          "callee": "setOpenUnit",
+          "lineNumber": 87
+        },
+        {
+          "caller": "show",
+          "callee": "setError",
+          "lineNumber": 88
+        },
+        {
+          "caller": "show",
+          "callee": "setExpired",
+          "lineNumber": 89
+        },
+        {
+          "caller": "show",
+          "callee": "setSavedCount",
+          "lineNumber": 90
+        },
+        {
+          "caller": "show",
+          "callee": "validation.reset",
+          "lineNumber": 91
+        },
+        {
+          "caller": "show",
+          "callee": "setPhase",
+          "lineNumber": 92
+        },
+        {
+          "caller": "show",
+          "callee": "setOpen",
+          "lineNumber": 94
+        },
+        {
+          "caller": "close",
+          "callee": "setOpen",
+          "lineNumber": 99
+        },
+        {
+          "caller": "toggleUnit",
+          "callee": "selected.some",
+          "lineNumber": 104
+        },
+        {
+          "caller": "toggleUnit",
+          "callee": "setError",
+          "lineNumber": 106
+        },
+        {
+          "caller": "toggleUnit",
+          "callee": "setSelected",
+          "lineNumber": 109
+        },
+        {
+          "caller": "toggleUnit",
+          "callee": "current.filter",
+          "lineNumber": 109
+        },
+        {
+          "caller": "toggleUnit",
+          "callee": "setOpenUnit",
+          "lineNumber": 110
+        },
+        {
+          "caller": "toggleUnit",
+          "callee": "validation.reset",
+          "lineNumber": 111
+        },
+        {
+          "caller": "toggleUnit",
+          "callee": "setError",
+          "lineNumber": 112
+        },
+        {
+          "caller": "send",
+          "callee": "setPending",
+          "lineNumber": 118
+        },
+        {
+          "caller": "send",
+          "callee": "setError",
+          "lineNumber": 119
+        },
+        {
+          "caller": "send",
+          "callee": "setExpired",
+          "lineNumber": 120
+        },
+        {
+          "caller": "send",
+          "callee": "prepareUnitPhotoUpload",
+          "lineNumber": 123
+        },
+        {
+          "caller": "send",
+          "callee": "setPhase",
+          "lineNumber": 126
+        },
+        {
+          "caller": "send",
+          "callee": "setError",
+          "lineNumber": 127
+        },
+        {
+          "caller": "send",
+          "callee": "fetch",
+          "lineNumber": 131
+        },
+        {
+          "caller": "send",
+          "callee": "response.json().catch",
+          "lineNumber": 137
+        },
+        {
+          "caller": "send",
+          "callee": "response.json",
+          "lineNumber": 137
+        },
+        {
+          "caller": "send",
+          "callee": "confirmedUnitVerification",
+          "lineNumber": 140
+        },
+        {
+          "caller": "send",
+          "callee": "selected.map",
+          "lineNumber": 144
+        },
+        {
+          "caller": "send",
+          "callee": "setSavedCount",
+          "lineNumber": 147
+        },
+        {
+          "caller": "send",
+          "callee": "setPhase",
+          "lineNumber": 149
+        },
+        {
+          "caller": "send",
+          "callee": "router.refresh",
+          "lineNumber": 150
+        },
+        {
+          "caller": "send",
+          "callee": "failureSchema",
+          "lineNumber": 154
+        },
+        {
+          "caller": "send",
+          "callee": "setPhase",
+          "lineNumber": 162
+        },
+        {
+          "caller": "send",
+          "callee": "setError",
+          "lineNumber": 163
+        },
+        {
+          "caller": "send",
+          "callee": "setPhase",
+          "lineNumber": 167
+        },
+        {
+          "caller": "send",
+          "callee": "setError",
+          "lineNumber": 168
+        },
+        {
+          "caller": "send",
+          "callee": "setPhase",
+          "lineNumber": 172
+        },
+        {
+          "caller": "send",
+          "callee": "setError",
+          "lineNumber": 173
+        },
+        {
+          "caller": "send",
+          "callee": "setPhase",
+          "lineNumber": 180
+        },
+        {
+          "caller": "send",
+          "callee": "setError",
+          "lineNumber": 181
+        },
+        {
+          "caller": "send",
+          "callee": "setExpired",
+          "lineNumber": 185
+        },
+        {
+          "caller": "send",
+          "callee": "setError",
+          "lineNumber": 186
+        },
+        {
+          "caller": "send",
+          "callee": "setPhase",
+          "lineNumber": 188
+        },
+        {
+          "caller": "send",
+          "callee": "setPhase",
+          "lineNumber": 191
+        },
+        {
+          "caller": "send",
+          "callee": "setError",
+          "lineNumber": 192
+        },
+        {
+          "caller": "send",
+          "callee": "setPhase",
+          "lineNumber": 199
+        },
+        {
+          "caller": "send",
+          "callee": "setError",
+          "lineNumber": 200
+        },
+        {
+          "caller": "send",
+          "callee": "setPending",
+          "lineNumber": 203
+        },
+        {
+          "caller": "submit",
+          "callee": "event.preventDefault",
+          "lineNumber": 208
+        },
+        {
+          "caller": "submit",
+          "callee": "send",
+          "lineNumber": 211
+        },
+        {
+          "caller": "submit",
+          "callee": "setError",
+          "lineNumber": 215
+        },
+        {
+          "caller": "submit",
+          "callee": "validation.validate",
+          "lineNumber": 220
+        },
+        {
+          "caller": "submit",
+          "callee": "form.querySelector",
+          "lineNumber": 221
+        },
+        {
+          "caller": "submit",
+          "callee": "setOpenUnit",
+          "lineNumber": 222
+        },
+        {
+          "caller": "submit",
+          "callee": "invalid?.closest",
+          "lineNumber": 222
+        },
+        {
+          "caller": "submit",
+          "callee": "verifyUnitsInputSchema.safeParse",
+          "lineNumber": 227
+        },
+        {
+          "caller": "submit",
+          "callee": "crypto.randomUUID",
+          "lineNumber": 228
+        },
+        {
+          "caller": "submit",
+          "callee": "selected.map",
+          "lineNumber": 229
+        },
+        {
+          "caller": "submit",
+          "callee": "values.get",
+          "lineNumber": 232
+        },
+        {
+          "caller": "submit",
+          "callee": "values.get",
+          "lineNumber": 233
+        },
+        {
+          "caller": "submit",
+          "callee": "setError",
+          "lineNumber": 237
+        },
+        {
+          "caller": "submit",
+          "callee": "selected.map",
+          "lineNumber": 240
+        },
+        {
+          "caller": "submit",
+          "callee": "values.getAll(`photo-${index}`).filter",
+          "lineNumber": 240
+        },
+        {
+          "caller": "submit",
+          "callee": "values.getAll",
+          "lineNumber": 240
+        },
+        {
+          "caller": "submit",
+          "callee": "photos.some",
+          "lineNumber": 241
+        },
+        {
+          "caller": "submit",
+          "callee": "setError",
+          "lineNumber": 242
+        },
+        {
+          "caller": "submit",
+          "callee": "send",
+          "lineNumber": 247
+        },
+        {
+          "caller": "reloadUnits",
+          "callee": "setSelected",
+          "lineNumber": 253
+        },
+        {
+          "caller": "reloadUnits",
+          "callee": "setOpenUnit",
+          "lineNumber": 254
+        },
+        {
+          "caller": "reloadUnits",
+          "callee": "setError",
+          "lineNumber": 255
+        },
+        {
+          "caller": "reloadUnits",
+          "callee": "setExpired",
+          "lineNumber": 256
+        },
+        {
+          "caller": "reloadUnits",
+          "callee": "validation.reset",
+          "lineNumber": 257
+        },
+        {
+          "caller": "reloadUnits",
+          "callee": "setPickerRevision",
+          "lineNumber": 258
+        },
+        {
+          "caller": "reloadUnits",
+          "callee": "setPhase",
+          "lineNumber": 259
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "createPortal",
+          "lineNumber": 262
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "event.stopPropagation",
+          "lineNumber": 267
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "close",
+          "lineNumber": 268
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "event.preventDefault",
+          "lineNumber": 272
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "event.stopPropagation",
+          "lineNumber": 273
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "close",
+          "lineNumber": 274
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "event.preventDefault",
+          "lineNumber": 278
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "event.stopPropagation",
+          "lineNumber": 279
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "close",
+          "lineNumber": 280
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "selected.map",
+          "lineNumber": 309
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "selected.map",
+          "lineNumber": 320
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "event.preventDefault",
+          "lineNumber": 325
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "setOpenUnit",
+          "lineNumber": 326
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "unitDisplayName",
+          "lineNumber": 331
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "Boolean",
+          "lineNumber": 339
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "Boolean",
+          "lineNumber": 348
+        },
+        {
+          "caller": "VerifyUnitsDialog",
+          "callee": "toggleUnit",
+          "lineNumber": 352
+        }
+      ],
+      "metrics": {
+        "importCount": 10,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(workspace)/loss/operation-dialog.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 21,
+      "nonEmptyLines": 21,
+      "functions": [
+        {
+          "name": "LossOperationDialog",
+          "startLine": 10,
+          "endLine": 21,
+          "params": [
+            "{ build, ...props }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "LossFieldIssue",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "LossInput",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "LossNotes",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "lossInputClass",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "FormView",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "LossOperationDialog",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "LossOperationDialog",
+          "callee": "build",
+          "lineNumber": 16
+        },
+        {
+          "caller": "LossOperationDialog",
+          "callee": "confirmedLossSave",
+          "lineNumber": 19
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 6,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 467,
+      "nonEmptyLines": 465,
+      "functions": [
+        {
+          "name": "text",
+          "startLine": 27,
+          "endLine": 28,
+          "params": [
+            "data",
+            "name"
+          ]
+        },
+        {
+          "name": "receiptTime",
+          "startLine": 29,
+          "endLine": 45,
+          "params": [
+            "data",
+            "id"
+          ]
+        },
+        {
+          "name": "photos",
+          "startLine": 46,
+          "endLine": 49,
+          "params": [
+            "data"
+          ]
+        },
+        {
+          "name": "condition",
+          "startLine": 50,
+          "endLine": 60,
+          "params": [
+            "data"
+          ]
+        },
+        {
+          "name": "ConditionField",
+          "startLine": 61,
+          "endLine": 104,
+          "params": [
+            "{\r\n  id,\r\n  errors,\r\n  initial = \"GOOD\",\r\n  fixed = false,\r\n}"
+          ]
+        },
+        {
+          "name": "ReceiptFields",
+          "startLine": 105,
+          "endLine": 118,
+          "params": [
+            "{ id, errors }"
+          ]
+        },
+        {
+          "name": "ReplacementFields",
+          "startLine": 119,
+          "endLine": 172,
+          "params": [
+            "view"
+          ]
+        },
+        {
+          "name": "ProposeSettlementDialog",
+          "startLine": 173,
+          "endLine": 288,
+          "params": [
+            "{\r\n  reportId,\r\n  method,\r\n}"
+          ]
+        },
+        {
+          "name": "DecideSettlementDialog",
+          "startLine": 289,
+          "endLine": 365,
+          "params": [
+            "{\r\n  reportId,\r\n  settlementId,\r\n  method,\r\n  canApprove,\r\n}"
+          ]
+        },
+        {
+          "name": "RecoverLossDialog",
+          "startLine": 366,
+          "endLine": 467,
+          "params": [
+            "{\r\n  reportId,\r\n  unitId,\r\n  lineId,\r\n  expectedUpdatedAt,\r\n  initialCondition,\r\n  resolutionMethod,\r\n  locations,\r\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ProposeSettlementDialog",
+          "line": 173,
+          "isDefault": false
+        },
+        {
+          "name": "DecideSettlementDialog",
+          "line": 289,
+          "isDefault": false
+        },
+        {
+          "name": "RecoverLossDialog",
+          "line": 366,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "text",
+          "callee": "String(data.get(name) ?? \"\").trim",
+          "lineNumber": 28
+        },
+        {
+          "caller": "text",
+          "callee": "String",
+          "lineNumber": 28
+        },
+        {
+          "caller": "text",
+          "callee": "data.get",
+          "lineNumber": 28
+        },
+        {
+          "caller": "receiptTime",
+          "callee": "wibToIso",
+          "lineNumber": 32
+        },
+        {
+          "caller": "receiptTime",
+          "callee": "text",
+          "lineNumber": 32
+        },
+        {
+          "caller": "receiptTime",
+          "callee": "new Date(value).getTime",
+          "lineNumber": 39
+        },
+        {
+          "caller": "receiptTime",
+          "callee": "Date.now",
+          "lineNumber": 39
+        },
+        {
+          "caller": "photos",
+          "callee": "data\r\n    .getAll(\"photo-0\")\r\n    .filter",
+          "lineNumber": 47
+        },
+        {
+          "caller": "photos",
+          "callee": "data\r\n    .getAll",
+          "lineNumber": 47
+        },
+        {
+          "caller": "condition",
+          "callee": "text",
+          "lineNumber": 51
+        },
+        {
+          "caller": "ConditionField",
+          "callee": "Boolean",
+          "lineNumber": 80
+        },
+        {
+          "caller": "ConditionField",
+          "callee": "Object.entries(conditionLabels)\r\n          .filter(([value]) => !fixed || value === initial)\r\n          .map",
+          "lineNumber": 84
+        },
+        {
+          "caller": "ConditionField",
+          "callee": "Object.entries(conditionLabels)\r\n          .filter",
+          "lineNumber": 84
+        },
+        {
+          "caller": "ConditionField",
+          "callee": "Object.entries",
+          "lineNumber": 84
+        },
+        {
+          "caller": "ReceiptFields",
+          "callee": "wibInput",
+          "lineNumber": 114
+        },
+        {
+          "caller": "ReplacementFields",
+          "callee": "useState",
+          "lineNumber": 120
+        },
+        {
+          "caller": "ProposeSettlementDialog",
+          "callee": "methodLabels[method].toLocaleLowerCase",
+          "lineNumber": 182
+        },
+        {
+          "caller": "ProposeSettlementDialog",
+          "callee": "methodLabels[method].toLocaleLowerCase",
+          "lineNumber": 183
+        },
+        {
+          "caller": "ProposeSettlementDialog",
+          "callee": "crypto.randomUUID",
+          "lineNumber": 190
+        },
+        {
+          "caller": "ProposeSettlementDialog",
+          "callee": "text",
+          "lineNumber": 191
+        },
+        {
+          "caller": "ProposeSettlementDialog",
+          "callee": "normalizeMoney",
+          "lineNumber": 193
+        },
+        {
+          "caller": "ProposeSettlementDialog",
+          "callee": "text",
+          "lineNumber": 193
+        },
+        {
+          "caller": "ProposeSettlementDialog",
+          "callee": "prepareLossAttempt",
+          "lineNumber": 199
+        },
+        {
+          "caller": "ProposeSettlementDialog",
+          "callee": "text(data, \"currencyCode\").toUpperCase",
+          "lineNumber": 206
+        },
+        {
+          "caller": "ProposeSettlementDialog",
+          "callee": "text",
+          "lineNumber": 206
+        },
+        {
+          "caller": "ProposeSettlementDialog",
+          "callee": "text",
+          "lineNumber": 212
+        },
+        {
+          "caller": "ProposeSettlementDialog",
+          "callee": "prepareLossAttempt",
+          "lineNumber": 218
+        },
+        {
+          "caller": "ProposeSettlementDialog",
+          "callee": "text(data, \"name\").replace",
+          "lineNumber": 226
+        },
+        {
+          "caller": "ProposeSettlementDialog",
+          "callee": "text",
+          "lineNumber": 226
+        },
+        {
+          "caller": "ProposeSettlementDialog",
+          "callee": "text",
+          "lineNumber": 227
+        },
+        {
+          "caller": "ProposeSettlementDialog",
+          "callee": "condition",
+          "lineNumber": 228
+        },
+        {
+          "caller": "ProposeSettlementDialog",
+          "callee": "receiptTime",
+          "lineNumber": 229
+        },
+        {
+          "caller": "ProposeSettlementDialog",
+          "callee": "photos",
+          "lineNumber": 234
+        },
+        {
+          "caller": "ProposeSettlementDialog",
+          "callee": "prepareLossAttempt",
+          "lineNumber": 237
+        },
+        {
+          "caller": "DecideSettlementDialog",
+          "callee": "methodLabels[method].toLocaleLowerCase",
+          "lineNumber": 303
+        },
+        {
+          "caller": "DecideSettlementDialog",
+          "callee": "text",
+          "lineNumber": 310
+        },
+        {
+          "caller": "DecideSettlementDialog",
+          "callee": "prepareLossAttempt",
+          "lineNumber": 313
+        },
+        {
+          "caller": "DecideSettlementDialog",
+          "callee": "crypto.randomUUID",
+          "lineNumber": 319
+        },
+        {
+          "caller": "DecideSettlementDialog",
+          "callee": "text",
+          "lineNumber": 321
+        },
+        {
+          "caller": "DecideSettlementDialog",
+          "callee": "Boolean",
+          "lineNumber": 340
+        },
+        {
+          "caller": "RecoverLossDialog",
+          "callee": "prepareLossAttempt",
+          "lineNumber": 393
+        },
+        {
+          "caller": "RecoverLossDialog",
+          "callee": "crypto.randomUUID",
+          "lineNumber": 401
+        },
+        {
+          "caller": "RecoverLossDialog",
+          "callee": "receiptTime",
+          "lineNumber": 403
+        },
+        {
+          "caller": "RecoverLossDialog",
+          "callee": "text",
+          "lineNumber": 404
+        },
+        {
+          "caller": "RecoverLossDialog",
+          "callee": "condition",
+          "lineNumber": 405
+        },
+        {
+          "caller": "RecoverLossDialog",
+          "callee": "text",
+          "lineNumber": 406
+        },
+        {
+          "caller": "RecoverLossDialog",
+          "callee": "photos",
+          "lineNumber": 409
+        },
+        {
+          "caller": "RecoverLossDialog",
+          "callee": "Boolean",
+          "lineNumber": 428
+        },
+        {
+          "caller": "RecoverLossDialog",
+          "callee": "locations.map",
+          "lineNumber": 433
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 3,
+        "functionCount": 10,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(workspace)/maintenance/[handoverId]/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 104,
+      "nonEmptyLines": 104,
+      "functions": [
+        {
+          "name": "MaintenanceDetailPage",
+          "startLine": 22,
+          "endLine": 104,
+          "params": [
+            "{ params }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "MaintenanceDetailPage",
+          "line": 22,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "requireActiveUser",
+          "lineNumber": 23
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "hasPermission",
+          "lineNumber": 24
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "redirect",
+          "lineNumber": 24
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "maintenanceIdSchema.safeParse",
+          "lineNumber": 26
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "notFound",
+          "lineNumber": 26
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "Promise.all",
+          "lineNumber": 27
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "getMaintenanceRow",
+          "lineNumber": 28
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "getUnitMaintenance",
+          "lineNumber": 28
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "readMaintenanceCompletion",
+          "lineNumber": 28
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "hasPermission",
+          "lineNumber": 29
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "getStockLocations",
+          "lineNumber": 29
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "Promise.resolve",
+          "lineNumber": 29
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "notFound",
+          "lineNumber": 31
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "db.itemUnit.findUnique",
+          "lineNumber": 32
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "notFound",
+          "lineNumber": 33
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "String(unit.unitNumber).padStart",
+          "lineNumber": 34
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "String",
+          "lineNumber": 34
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "unit.updatedAt.toISOString",
+          "lineNumber": 36
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "completeMaintenanceInputSchema.pick({\r\n    condition: true, performedBy: true, workPerformed: true, workCompletedAt: true,\r\n  }).safeParse",
+          "lineNumber": 37
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "completeMaintenanceInputSchema.pick",
+          "lineNumber": 37
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "Boolean",
+          "lineNumber": 43
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "unitDisplayName",
+          "lineNumber": 48
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "hasPermission",
+          "lineNumber": 59
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "hasPermission",
+          "lineNumber": 61
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "hasPermission",
+          "lineNumber": 63
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "time.format",
+          "lineNumber": 73
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "time.format",
+          "lineNumber": 74
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "pair.before.photos.map",
+          "lineNumber": 77
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "time.format",
+          "lineNumber": 81
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "time.format",
+          "lineNumber": 82
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "time.format",
+          "lineNumber": 88
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "time.format",
+          "lineNumber": 89
+        },
+        {
+          "caller": "MaintenanceDetailPage",
+          "callee": "pair.after.photos.map",
+          "lineNumber": 91
+        }
+      ],
+      "metrics": {
+        "importCount": 15,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(workspace)/maintenance/unit-picker.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 89,
+      "nonEmptyLines": 88,
+      "functions": [
+        {
+          "name": "MaintenanceUnitPicker",
+          "startLine": 20,
+          "endLine": 89,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "MaintenanceUnitPicker",
+          "line": 20,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "MaintenanceUnitPicker",
+          "callee": "useState",
+          "lineNumber": 21
+        },
+        {
+          "caller": "MaintenanceUnitPicker",
+          "callee": "useState",
+          "lineNumber": 22
+        },
+        {
+          "caller": "MaintenanceUnitPicker",
+          "callee": "useState",
+          "lineNumber": 23
+        },
+        {
+          "caller": "MaintenanceUnitPicker",
+          "callee": "useEffect",
+          "lineNumber": 25
+        },
+        {
+          "caller": "MaintenanceUnitPicker",
+          "callee": "window.setTimeout",
+          "lineNumber": 27
+        },
+        {
+          "caller": "MaintenanceUnitPicker",
+          "callee": "String",
+          "lineNumber": 29
+        },
+        {
+          "caller": "MaintenanceUnitPicker",
+          "callee": "fetch",
+          "lineNumber": 30
+        },
+        {
+          "caller": "MaintenanceUnitPicker",
+          "callee": "setResult",
+          "lineNumber": 35
+        },
+        {
+          "caller": "MaintenanceUnitPicker",
+          "callee": "pageSchema.safeParse",
+          "lineNumber": 39
+        },
+        {
+          "caller": "MaintenanceUnitPicker",
+          "callee": "response.json",
+          "lineNumber": 39
+        },
+        {
+          "caller": "MaintenanceUnitPicker",
+          "callee": "Math.ceil",
+          "lineNumber": 41
+        },
+        {
+          "caller": "MaintenanceUnitPicker",
+          "callee": "setResult",
+          "lineNumber": 45
+        },
+        {
+          "caller": "MaintenanceUnitPicker",
+          "callee": "setResult",
+          "lineNumber": 46
+        },
+        {
+          "caller": "MaintenanceUnitPicker",
+          "callee": "window.clearTimeout",
+          "lineNumber": 48
+        },
+        {
+          "caller": "MaintenanceUnitPicker",
+          "callee": "controller.abort",
+          "lineNumber": 48
+        },
+        {
+          "caller": "MaintenanceUnitPicker",
+          "callee": "setQuery",
+          "lineNumber": 54
+        },
+        {
+          "caller": "MaintenanceUnitPicker",
+          "callee": "unitDisplayName",
+          "lineNumber": 59
+        },
+        {
+          "caller": "MaintenanceUnitPicker",
+          "callee": "setQuery",
+          "lineNumber": 67
+        },
+        {
+          "caller": "MaintenanceUnitPicker",
+          "callee": "current.data.units.map",
+          "lineNumber": 70
+        },
+        {
+          "caller": "MaintenanceUnitPicker",
+          "callee": "setSelected",
+          "lineNumber": 71
+        },
+        {
+          "caller": "MaintenanceUnitPicker",
+          "callee": "unitDisplayName",
+          "lineNumber": 73
+        },
+        {
+          "caller": "MaintenanceUnitPicker",
+          "callee": "setQuery",
+          "lineNumber": 82
+        },
+        {
+          "caller": "MaintenanceUnitPicker",
+          "callee": "Math.max",
+          "lineNumber": 83
+        },
+        {
+          "caller": "MaintenanceUnitPicker",
+          "callee": "setQuery",
+          "lineNumber": 85
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(workspace)/maintenance/workflow-dialog.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 148,
+      "nonEmptyLines": 147,
+      "functions": [
+        {
+          "name": "text",
+          "startLine": 27,
+          "endLine": 27,
+          "params": [
+            "data",
+            "name"
+          ]
+        },
+        {
+          "name": "time",
+          "startLine": 28,
+          "endLine": 34,
+          "params": [
+            "data",
+            "name",
+            "id"
+          ]
+        },
+        {
+          "name": "Notes",
+          "startLine": 35,
+          "endLine": 42,
+          "params": [
+            "{ name, label, id, errors }"
+          ]
+        },
+        {
+          "name": "MaintenanceActionDialog",
+          "startLine": 43,
+          "endLine": 148,
+          "params": [
+            "{ kind, unit, handoverId, completedWork, locations = [] }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "MaintenanceActionDialog",
+          "line": 43,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "text",
+          "callee": "String(data.get(name) ?? \"\").trim",
+          "lineNumber": 27
+        },
+        {
+          "caller": "text",
+          "callee": "String",
+          "lineNumber": 27
+        },
+        {
+          "caller": "text",
+          "callee": "data.get",
+          "lineNumber": 27
+        },
+        {
+          "caller": "time",
+          "callee": "maintenanceIsoTime",
+          "lineNumber": 30
+        },
+        {
+          "caller": "time",
+          "callee": "text",
+          "lineNumber": 30
+        },
+        {
+          "caller": "time",
+          "callee": "Date.parse",
+          "lineNumber": 32
+        },
+        {
+          "caller": "time",
+          "callee": "Date.now",
+          "lineNumber": 32
+        },
+        {
+          "caller": "Notes",
+          "callee": "Boolean",
+          "lineNumber": 38
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "useRouter",
+          "lineNumber": 47
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "useRef",
+          "lineNumber": 47
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "unitDisplayName",
+          "lineNumber": 49
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "router.push",
+          "lineNumber": 52
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "router.refresh",
+          "lineNumber": 53
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "crypto.randomUUID",
+          "lineNumber": 56
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "data.getAll(\"photo-0\").filter",
+          "lineNumber": 57
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "data.getAll",
+          "lineNumber": 57
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "text",
+          "lineNumber": 60
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "text",
+          "lineNumber": 63
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "conditionSchema.parse",
+          "lineNumber": 65
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "text",
+          "lineNumber": 65
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "time",
+          "lineNumber": 70
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "text",
+          "lineNumber": 70
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "text",
+          "lineNumber": 70
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "text",
+          "lineNumber": 74
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "text",
+          "lineNumber": 74
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "time",
+          "lineNumber": 75
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "time",
+          "lineNumber": 79
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "text",
+          "lineNumber": 79
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "text",
+          "lineNumber": 80
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "prepareMaintenanceAttempt",
+          "lineNumber": 84
+        },
+        {
+          "caller": "input",
+          "callee": "field",
+          "lineNumber": 92
+        },
+        {
+          "caller": "input",
+          "callee": "maintenanceLocalInput",
+          "lineNumber": 94
+        },
+        {
+          "caller": "input",
+          "callee": "field",
+          "lineNumber": 95
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "field",
+          "lineNumber": 99
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "field",
+          "lineNumber": 100
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "Boolean",
+          "lineNumber": 101
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "field",
+          "lineNumber": 101
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "field",
+          "lineNumber": 101
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "field",
+          "lineNumber": 104
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "field",
+          "lineNumber": 104
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "field",
+          "lineNumber": 108
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "field",
+          "lineNumber": 109
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "Boolean",
+          "lineNumber": 111
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "field",
+          "lineNumber": 111
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "field",
+          "lineNumber": 112
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "Object.entries(conditionLabels).filter(([value]) => kind !== \"HANDOVER\" ||\r\n              (unit.condition === \"GOOD\" ? value !== \"GOOD\" : value === unit.condition))\r\n              .map",
+          "lineNumber": 114
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "Object.entries(conditionLabels).filter",
+          "lineNumber": 114
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "Object.entries",
+          "lineNumber": 114
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "field",
+          "lineNumber": 117
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "field",
+          "lineNumber": 117
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "input",
+          "lineNumber": 120
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "input",
+          "lineNumber": 121
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "input",
+          "lineNumber": 124
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "input",
+          "lineNumber": 125
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "input",
+          "lineNumber": 134
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "input",
+          "lineNumber": 135
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "field",
+          "lineNumber": 136
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "field",
+          "lineNumber": 137
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "Boolean",
+          "lineNumber": 138
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "field",
+          "lineNumber": 138
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "field",
+          "lineNumber": 138
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "locations.map",
+          "lineNumber": 140
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "field",
+          "lineNumber": 141
+        },
+        {
+          "caller": "MaintenanceActionDialog",
+          "callee": "field",
+          "lineNumber": 141
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 1,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/unit-maintenance/[handoverId]/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 38,
+      "nonEmptyLines": 33,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 8,
+          "endLine": 38,
+          "params": [
+            "_request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GET",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 12
+        },
+        {
+          "caller": "GET",
+          "callee": "getUnitMaintenance",
+          "lineNumber": 17
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 19
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 28
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 31
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/unit-maintenance/complete/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 18,
+      "exports": [
+        {
+          "name": "POST",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/field-error.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 3,
+      "nonEmptyLines": 3,
+      "functions": [
+        {
+          "name": "FieldError",
+          "startLine": 1,
+          "endLine": 3,
+          "params": [
+            "{ id, message }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "FieldError",
+          "line": 1,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/item-name-disclosure.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 35,
+      "nonEmptyLines": 32,
+      "functions": [
+        {
+          "name": "ItemNameDisclosure",
+          "startLine": 3,
+          "endLine": 35,
+          "params": [
+            "{\r\n  id,\r\n  name,\r\n  heading = \"h2\",\r\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ItemNameDisclosure",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/pagination-chevron.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "functions": [
+        {
+          "name": "PaginationChevron",
+          "startLine": 3,
+          "endLine": 5,
+          "params": [
+            "{ direction }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "PaginationChevron",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/workspace-control-icon.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 14,
+      "functions": [
+        {
+          "name": "WorkspaceControlIcon",
+          "startLine": 13,
+          "endLine": 15,
+          "params": [
+            "{ name }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "WorkspaceControlIcon",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/workspace-operation-dialog.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 162,
+      "nonEmptyLines": 160,
+      "functions": [
+        {
+          "name": "WorkspaceInput",
+          "startLine": 16,
+          "endLine": 25,
+          "params": [
+            "{ label, error, id, ...props }"
+          ]
+        },
+        {
+          "name": "WorkspaceNotes",
+          "startLine": 26,
+          "endLine": 37,
+          "params": [
+            "{ id, error, required = true, label = \"Catatan\" }"
+          ]
+        },
+        {
+          "name": "WorkspaceOperationDialog",
+          "startLine": 38,
+          "endLine": 162,
+          "params": [
+            "{ title, trigger, description, build, parseFailure, children, onSaved }"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "WorkspaceFieldIssue",
+          "startLine": 12,
+          "endLine": 14,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "workspaceInputClass",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "WorkspaceFieldIssue",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "WorkspaceInput",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "WorkspaceNotes",
+          "line": 26,
+          "isDefault": false
+        },
+        {
+          "name": "WorkspaceOperationDialog",
+          "line": 38,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 13
+        },
+        {
+          "caller": "WorkspaceInput",
+          "callee": "Boolean",
+          "lineNumber": 21
+        },
+        {
+          "caller": "WorkspaceNotes",
+          "callee": "Boolean",
+          "lineNumber": 32
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "useRouter",
+          "lineNumber": 44
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "useId",
+          "lineNumber": 44
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "useInventoryForm",
+          "lineNumber": 44
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "useRef",
+          "lineNumber": 45
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "useRef",
+          "lineNumber": 45
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "useRef",
+          "lineNumber": 46
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "useRef",
+          "lineNumber": 46
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "useState",
+          "lineNumber": 47
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "useState",
+          "lineNumber": 47
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "useState",
+          "lineNumber": 48
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "useState",
+          "lineNumber": 48
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "useState",
+          "lineNumber": 49
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "useState",
+          "lineNumber": 49
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "useState",
+          "lineNumber": 50
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "useEffect",
+          "lineNumber": 52
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "element.showModal",
+          "lineNumber": 56
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "element.close",
+          "lineNumber": 58
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "previous.focus",
+          "lineNumber": 59
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "useEffect",
+          "lineNumber": 62
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "successButton.current?.focus",
+          "lineNumber": 62
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "useEffect",
+          "lineNumber": 63
+        },
+        {
+          "caller": "warn",
+          "callee": "event.preventDefault",
+          "lineNumber": 65
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "window.addEventListener",
+          "lineNumber": 66
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "window.removeEventListener",
+          "lineNumber": 67
+        },
+        {
+          "caller": "close",
+          "callee": "setOpen",
+          "lineNumber": 71
+        },
+        {
+          "caller": "close",
+          "callee": "onSaved",
+          "lineNumber": 71
+        },
+        {
+          "caller": "close",
+          "callee": "router.refresh",
+          "lineNumber": 71
+        },
+        {
+          "caller": "submit",
+          "callee": "event.preventDefault",
+          "lineNumber": 74
+        },
+        {
+          "caller": "submit",
+          "callee": "validation.validate",
+          "lineNumber": 77
+        },
+        {
+          "caller": "submit",
+          "callee": "setPending",
+          "lineNumber": 80
+        },
+        {
+          "caller": "submit",
+          "callee": "setError",
+          "lineNumber": 80
+        },
+        {
+          "caller": "submit",
+          "callee": "setExpired",
+          "lineNumber": 80
+        },
+        {
+          "caller": "submit",
+          "callee": "setExtraErrors",
+          "lineNumber": 80
+        },
+        {
+          "caller": "submit",
+          "callee": "build",
+          "lineNumber": 83
+        },
+        {
+          "caller": "submit",
+          "callee": "fetch",
+          "lineNumber": 86
+        },
+        {
+          "caller": "submit",
+          "callee": "response.json().catch",
+          "lineNumber": 90
+        },
+        {
+          "caller": "submit",
+          "callee": "response.json",
+          "lineNumber": 90
+        },
+        {
+          "caller": "submit",
+          "callee": "request.confirm",
+          "lineNumber": 94
+        },
+        {
+          "caller": "submit",
+          "callee": "setUncertain",
+          "lineNumber": 95
+        },
+        {
+          "caller": "submit",
+          "callee": "setSaved",
+          "lineNumber": 95
+        },
+        {
+          "caller": "submit",
+          "callee": "parseFailure",
+          "lineNumber": 97
+        },
+        {
+          "caller": "submit",
+          "callee": "setExpired",
+          "lineNumber": 99
+        },
+        {
+          "caller": "submit",
+          "callee": "setUncertain",
+          "lineNumber": 101
+        },
+        {
+          "caller": "submit",
+          "callee": "setError",
+          "lineNumber": 102
+        },
+        {
+          "caller": "submit",
+          "callee": "setError",
+          "lineNumber": 106
+        },
+        {
+          "caller": "submit",
+          "callee": "setUncertain",
+          "lineNumber": 111
+        },
+        {
+          "caller": "submit",
+          "callee": "setError",
+          "lineNumber": 112
+        },
+        {
+          "caller": "submit",
+          "callee": "setExtraErrors",
+          "lineNumber": 114
+        },
+        {
+          "caller": "submit",
+          "callee": "requestAnimationFrame",
+          "lineNumber": 115
+        },
+        {
+          "caller": "submit",
+          "callee": "document.getElementById(failure.field)?.focus",
+          "lineNumber": 115
+        },
+        {
+          "caller": "submit",
+          "callee": "document.getElementById",
+          "lineNumber": 115
+        },
+        {
+          "caller": "submit",
+          "callee": "setError",
+          "lineNumber": 117
+        },
+        {
+          "caller": "submit",
+          "callee": "setPending",
+          "lineNumber": 119
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "validation.reset",
+          "lineNumber": 123
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "setExtraErrors",
+          "lineNumber": 123
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "setError",
+          "lineNumber": 124
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "setExpired",
+          "lineNumber": 124
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "setSaved",
+          "lineNumber": 124
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "setUncertain",
+          "lineNumber": 124
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "setOpen",
+          "lineNumber": 124
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "event.preventDefault",
+          "lineNumber": 127
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "close",
+          "lineNumber": 127
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "validation.onInput",
+          "lineNumber": 144
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "setExtraErrors",
+          "lineNumber": 146
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "children",
+          "lineNumber": 150
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "Object.fromEntries",
+          "lineNumber": 150
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "Object.entries(extraErrors).filter",
+          "lineNumber": 150
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "Object.entries",
+          "lineNumber": 150
+        },
+        {
+          "caller": "WorkspaceOperationDialog",
+          "callee": "Boolean",
+          "lineNumber": 150
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 5,
+        "functionCount": 3,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/lib/borrowable-units.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 25,
+      "nonEmptyLines": 22,
+      "functions": [
+        {
+          "name": "parseBorrowableUnits",
+          "startLine": 17,
+          "endLine": 25,
+          "params": [
+            "body",
+            "itemId",
+            "after"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "parseBorrowableUnits",
+          "line": 17,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "parseBorrowableUnits",
+          "callee": "pageSchema.safeParse",
+          "lineNumber": 18
+        },
+        {
+          "caller": "parseBorrowableUnits",
+          "callee": "data.units.map",
+          "lineNumber": 21
+        },
+        {
+          "caller": "parseBorrowableUnits",
+          "callee": "data.units.some",
+          "lineNumber": 22
+        },
+        {
+          "caller": "parseBorrowableUnits",
+          "callee": "data.units.at",
+          "lineNumber": 23
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/borrowing-loss-report.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 79,
+      "nonEmptyLines": 69,
+      "functions": [
+        {
+          "name": "confirmedLossReport",
+          "startLine": 25,
+          "endLine": 39,
+          "params": [
+            "body",
+            "payload"
+          ]
+        },
+        {
+          "name": "confirmedLossDecision",
+          "startLine": 55,
+          "endLine": 79,
+          "params": [
+            "body",
+            "expected"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "confirmedLossReport",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "confirmedLossDecision",
+          "line": 55,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "confirmedLossReport",
+          "callee": "savedReportSchema.safeParse",
+          "lineNumber": 26
+        },
+        {
+          "caller": "confirmedLossDecision",
+          "callee": "decidedReportSchema.safeParse",
+          "lineNumber": 64
+        },
+        {
+          "caller": "confirmedLossDecision",
+          "callee": "expected.payload.notes.trim",
+          "lineNumber": 75
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/borrowing-upload.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 29,
+      "nonEmptyLines": 25,
+      "functions": [
+        {
+          "name": "prepareBorrowingUpload",
+          "startLine": 7,
+          "endLine": 11,
+          "params": [
+            "payload",
+            "photos"
+          ]
+        },
+        {
+          "name": "confirmedBorrowing",
+          "startLine": 21,
+          "endLine": 29,
+          "params": [
+            "body",
+            "payload"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "prepareBorrowingUpload",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "confirmedBorrowing",
+          "line": 21,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "prepareBorrowingUpload",
+          "callee": "issueBorrowingInputSchema.parse",
+          "lineNumber": 8
+        },
+        {
+          "caller": "prepareBorrowingUpload",
+          "callee": "prepareUnitPhotoUpload",
+          "lineNumber": 10
+        },
+        {
+          "caller": "confirmedBorrowing",
+          "callee": "successSchema.safeParse",
+          "lineNumber": 22
+        },
+        {
+          "caller": "confirmedBorrowing",
+          "callee": "borrowing.lines.map",
+          "lineNumber": 25
+        },
+        {
+          "caller": "confirmedBorrowing",
+          "callee": "payload.unitIds.every",
+          "lineNumber": 28
+        },
+        {
+          "caller": "confirmedBorrowing",
+          "callee": "received.has",
+          "lineNumber": 28
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/guest-checkout.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 12,
+      "nonEmptyLines": 10,
+      "functions": [
+        {
+          "name": "confirmedGuestCheckout",
+          "startLine": 9,
+          "endLine": 12,
+          "params": [
+            "body",
+            "visitId"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "confirmedGuestCheckout",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "confirmedGuestCheckout",
+          "callee": "checkoutSchema.safeParse",
+          "lineNumber": 10
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/inventory-form-validation.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 30,
+      "nonEmptyLines": 28,
+      "functions": [
+        {
+          "name": "inventoryFieldError",
+          "startLine": 3,
+          "endLine": 10,
+          "params": [
+            "field"
+          ]
+        },
+        {
+          "name": "validateInventoryForm",
+          "startLine": 12,
+          "endLine": 30,
+          "params": [
+            "form"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "inventoryFieldError",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "validateInventoryForm",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "inventoryFieldError",
+          "callee": "field.labels?.[0]?.textContent?.replace(/\\*|\\(opsional\\)/gu, \"\").replace(/\\s+/gu, \" \").trim",
+          "lineNumber": 4
+        },
+        {
+          "caller": "inventoryFieldError",
+          "callee": "field.labels?.[0]?.textContent?.replace(/\\*|\\(opsional\\)/gu, \"\").replace",
+          "lineNumber": 4
+        },
+        {
+          "caller": "inventoryFieldError",
+          "callee": "field.labels?.[0]?.textContent?.replace",
+          "lineNumber": 4
+        },
+        {
+          "caller": "inventoryFieldError",
+          "callee": "field.value.trim",
+          "lineNumber": 5
+        },
+        {
+          "caller": "inventoryFieldError",
+          "callee": "label.toLocaleLowerCase",
+          "lineNumber": 8
+        },
+        {
+          "caller": "validateInventoryForm",
+          "callee": "Array.from",
+          "lineNumber": 15
+        },
+        {
+          "caller": "validateInventoryForm",
+          "callee": "inventoryFieldError",
+          "lineNumber": 17
+        },
+        {
+          "caller": "validateInventoryForm",
+          "callee": "target.closest",
+          "lineNumber": 25
+        },
+        {
+          "caller": "validateInventoryForm",
+          "callee": "requestAnimationFrame",
+          "lineNumber": 27
+        },
+        {
+          "caller": "validateInventoryForm",
+          "callee": "target.focus",
+          "lineNumber": 27
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/item-deactivation-actions.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 46,
+      "nonEmptyLines": 41,
+      "functions": [
+        {
+          "name": "deactivationMutation",
+          "startLine": 23,
+          "endLine": 27,
+          "params": [
+            "action"
+          ]
+        },
+        {
+          "name": "confirmedDeactivationAction",
+          "startLine": 37,
+          "endLine": 46,
+          "params": [
+            "body",
+            "expected"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "deactivationActions",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "deactivationMutation",
+          "line": 23,
+          "isDefault": false
+        },
+        {
+          "name": "confirmedDeactivationAction",
+          "line": 37,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "confirmedDeactivationAction",
+          "callee": "decisionSchema.safeParse",
+          "lineNumber": 40
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/item-deactivation-view.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 30,
+      "nonEmptyLines": 25,
+      "functions": [
+        {
+          "name": "confirmedDeactivationRequest",
+          "startLine": 13,
+          "endLine": 30,
+          "params": [
+            "body",
+            "itemId",
+            "actorId",
+            "reason"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "confirmedDeactivationRequest",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "confirmedDeactivationRequest",
+          "callee": "submissionSchema.safeParse",
+          "lineNumber": 19
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/item-filter-options.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 23,
+      "nonEmptyLines": 20,
+      "functions": [
+        {
+          "name": "parseItemFilterOptions",
+          "startLine": 14,
+          "endLine": 23,
+          "params": [
+            "body",
+            "page"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ITEM_FILTER_PAGE_SIZE",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "parseItemFilterOptions",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "parseItemFilterOptions",
+          "callee": "schema.safeParse",
+          "lineNumber": 15
+        },
+        {
+          "caller": "parseItemFilterOptions",
+          "callee": "Math.ceil",
+          "lineNumber": 19
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/item-unit-history-view.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 333,
+      "nonEmptyLines": 293,
+      "functions": [
+        {
+          "name": "parseUnitRegistrationPhotos",
+          "startLine": 51,
+          "endLine": 68,
+          "params": [
+            "body",
+            "unitId"
+          ]
+        },
+        {
+          "name": "parseUnitHistory",
+          "startLine": 70,
+          "endLine": 102,
+          "params": [
+            "body",
+            "unitId",
+            "unitCode",
+            "page"
+          ]
+        },
+        {
+          "name": "historyEventTitle",
+          "startLine": 104,
+          "endLine": 129,
+          "params": [
+            "action"
+          ]
+        },
+        {
+          "name": "detailValue",
+          "startLine": 131,
+          "endLine": 139,
+          "params": [
+            "values",
+            "key"
+          ]
+        },
+        {
+          "name": "formattedHistoryValue",
+          "startLine": 180,
+          "endLine": 190,
+          "params": [
+            "values",
+            "key"
+          ]
+        },
+        {
+          "name": "historyEventDetails",
+          "startLine": 192,
+          "endLine": 295,
+          "params": [
+            "event"
+          ]
+        },
+        {
+          "name": "historyChanges",
+          "startLine": 297,
+          "endLine": 333,
+          "params": [
+            "event"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "HISTORY_PAGE_SIZE",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "HISTORY_MAX_PAGE",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "parseUnitRegistrationPhotos",
+          "line": 51,
+          "isDefault": false
+        },
+        {
+          "name": "parseUnitHistory",
+          "line": 70,
+          "isDefault": false
+        },
+        {
+          "name": "historyEventTitle",
+          "line": 104,
+          "isDefault": false
+        },
+        {
+          "name": "historyEventDetails",
+          "line": 192,
+          "isDefault": false
+        },
+        {
+          "name": "historyChanges",
+          "line": 297,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "parseUnitRegistrationPhotos",
+          "callee": "registrationPhotoResponseSchema.safeParse",
+          "lineNumber": 52
+        },
+        {
+          "caller": "parseUnitRegistrationPhotos",
+          "callee": "photos.map",
+          "lineNumber": 56
+        },
+        {
+          "caller": "parseUnitRegistrationPhotos",
+          "callee": "photos.some",
+          "lineNumber": 60
+        },
+        {
+          "caller": "parseUnitRegistrationPhotos",
+          "callee": "encodeURIComponent",
+          "lineNumber": 61
+        },
+        {
+          "caller": "parseUnitRegistrationPhotos",
+          "callee": "encodeURIComponent",
+          "lineNumber": 61
+        },
+        {
+          "caller": "parseUnitHistory",
+          "callee": "historySchema.safeParse",
+          "lineNumber": 76
+        },
+        {
+          "caller": "parseUnitHistory",
+          "callee": "Math.ceil",
+          "lineNumber": 88
+        },
+        {
+          "caller": "parseUnitHistory",
+          "callee": "data.events.some",
+          "lineNumber": 91
+        },
+        {
+          "caller": "parseUnitHistory",
+          "callee": "photos.map",
+          "lineNumber": 93
+        },
+        {
+          "caller": "parseUnitHistory",
+          "callee": "photos.some",
+          "lineNumber": 93
+        },
+        {
+          "caller": "parseUnitHistory",
+          "callee": "encodeURIComponent",
+          "lineNumber": 94
+        },
+        {
+          "caller": "parseUnitHistory",
+          "callee": "encodeURIComponent",
+          "lineNumber": 94
+        },
+        {
+          "caller": "detailValue",
+          "callee": "Array.isArray",
+          "lineNumber": 132
+        },
+        {
+          "caller": "formattedHistoryValue",
+          "callee": "detailValue",
+          "lineNumber": 181
+        },
+        {
+          "caller": "formattedHistoryValue",
+          "callee": "Object.prototype.hasOwnProperty.call",
+          "lineNumber": 187
+        },
+        {
+          "caller": "historyEventDetails",
+          "callee": "operationalActions.has",
+          "lineNumber": 194
+        },
+        {
+          "caller": "historyEventDetails",
+          "callee": "fields.push",
+          "lineNumber": 212
+        },
+        {
+          "caller": "historyEventDetails",
+          "callee": "fields.push",
+          "lineNumber": 221
+        },
+        {
+          "caller": "historyEventDetails",
+          "callee": "fields.unshift",
+          "lineNumber": 224
+        },
+        {
+          "caller": "historyEventDetails",
+          "callee": "fields.unshift",
+          "lineNumber": 227
+        },
+        {
+          "caller": "historyEventDetails",
+          "callee": "fields.unshift",
+          "lineNumber": 230
+        },
+        {
+          "caller": "historyEventDetails",
+          "callee": "formattedHistoryValue",
+          "lineNumber": 237
+        },
+        {
+          "caller": "historyEventDetails",
+          "callee": "value.trim",
+          "lineNumber": 238
+        },
+        {
+          "caller": "historyEventDetails",
+          "callee": "facts.push",
+          "lineNumber": 239
+        },
+        {
+          "caller": "historyEventDetails",
+          "callee": "z\r\n      .iso.datetime({ offset: true })\r\n      .safeParse",
+          "lineNumber": 244
+        },
+        {
+          "caller": "historyEventDetails",
+          "callee": "z\r\n      .iso.datetime",
+          "lineNumber": 244
+        },
+        {
+          "caller": "historyEventDetails",
+          "callee": "detailValue",
+          "lineNumber": 246
+        },
+        {
+          "caller": "historyEventDetails",
+          "callee": "facts.push",
+          "lineNumber": 248
+        },
+        {
+          "caller": "historyEventDetails",
+          "callee": "historyTime.format",
+          "lineNumber": 251
+        },
+        {
+          "caller": "historyEventDetails",
+          "callee": "z.iso.datetime({ offset: true }).safeParse",
+          "lineNumber": 272
+        },
+        {
+          "caller": "historyEventDetails",
+          "callee": "z.iso.datetime",
+          "lineNumber": 272
+        },
+        {
+          "caller": "historyEventDetails",
+          "callee": "detailValue",
+          "lineNumber": 273
+        },
+        {
+          "caller": "historyEventDetails",
+          "callee": "facts.push",
+          "lineNumber": 277
+        },
+        {
+          "caller": "historyEventDetails",
+          "callee": "historyTime.format",
+          "lineNumber": 280
+        },
+        {
+          "caller": "historyEventDetails",
+          "callee": "z.uuid().safeParse",
+          "lineNumber": 287
+        },
+        {
+          "caller": "historyEventDetails",
+          "callee": "z.uuid",
+          "lineNumber": 287
+        },
+        {
+          "caller": "historyEventDetails",
+          "callee": "detailValue",
+          "lineNumber": 287
+        },
+        {
+          "caller": "historyChanges",
+          "callee": "operationalActions.has",
+          "lineNumber": 298
+        },
+        {
+          "caller": "historyChanges",
+          "callee": "fields.flatMap",
+          "lineNumber": 319
+        },
+        {
+          "caller": "historyChanges",
+          "callee": "formattedHistoryValue",
+          "lineNumber": 320
+        },
+        {
+          "caller": "historyChanges",
+          "callee": "formattedHistoryValue",
+          "lineNumber": 321
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 7,
+        "functionCount": 7,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/loss-workflow.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 136,
+      "nonEmptyLines": 135,
+      "functions": [
+        {
+          "name": "normalizeMoney",
+          "startLine": 36,
+          "endLine": 39,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "wibInput",
+          "startLine": 40,
+          "endLine": 42,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "wibToIso",
+          "startLine": 43,
+          "endLine": 45,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "prepareLossAttempt",
+          "startLine": 46,
+          "endLine": 58,
+          "params": [
+            "command",
+            "photos"
+          ]
+        },
+        {
+          "name": "confirmedLossSave",
+          "startLine": 83,
+          "endLine": 122,
+          "params": [
+            "body",
+            "command"
+          ]
+        },
+        {
+          "name": "lossFailure",
+          "startLine": 133,
+          "endLine": 136,
+          "params": [
+            "body",
+            "httpStatus"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "methodLabels",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "lossStatusLabels",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "resolutionLabels",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "normalizeMoney",
+          "line": 36,
+          "isDefault": false
+        },
+        {
+          "name": "wibInput",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "wibToIso",
+          "line": 43,
+          "isDefault": false
+        },
+        {
+          "name": "prepareLossAttempt",
+          "line": 46,
+          "isDefault": false
+        },
+        {
+          "name": "confirmedLossSave",
+          "line": 83,
+          "isDefault": false
+        },
+        {
+          "name": "lossFailure",
+          "line": 133,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "normalizeMoney",
+          "callee": "/^(?=.*[1-9])(?:0|[1-9]\\d{0,14})(?:\\.\\d{1,4})?$/u.test",
+          "lineNumber": 37
+        },
+        {
+          "caller": "normalizeMoney",
+          "callee": "value.includes",
+          "lineNumber": 38
+        },
+        {
+          "caller": "normalizeMoney",
+          "callee": "value.replace(/0+$/u, \"\").replace",
+          "lineNumber": 38
+        },
+        {
+          "caller": "normalizeMoney",
+          "callee": "value.replace",
+          "lineNumber": 38
+        },
+        {
+          "caller": "wibInput",
+          "callee": "new Date(value.getTime() + 7 * 60 * 60 * 1000).toISOString().slice",
+          "lineNumber": 41
+        },
+        {
+          "caller": "wibInput",
+          "callee": "new Date(value.getTime() + 7 * 60 * 60 * 1000).toISOString",
+          "lineNumber": 41
+        },
+        {
+          "caller": "wibInput",
+          "callee": "value.getTime",
+          "lineNumber": 41
+        },
+        {
+          "caller": "wibToIso",
+          "callee": "new Date(value + (value.length === 16 ? \":00\" : \"\") + \"+07:00\").toISOString",
+          "lineNumber": 44
+        },
+        {
+          "caller": "prepareLossAttempt",
+          "callee": "encodeURIComponent",
+          "lineNumber": 47
+        },
+        {
+          "caller": "prepareLossAttempt",
+          "callee": "encodeURIComponent",
+          "lineNumber": 50
+        },
+        {
+          "caller": "prepareLossAttempt",
+          "callee": "prepareUnitPhotoUpload",
+          "lineNumber": 54
+        },
+        {
+          "caller": "prepareLossAttempt",
+          "callee": "JSON.stringify",
+          "lineNumber": 57
+        },
+        {
+          "caller": "confirmedLossSave",
+          "callee": "recoveryReceipt.safeParse",
+          "lineNumber": 86
+        },
+        {
+          "caller": "confirmedLossSave",
+          "callee": "new Date(after.occurredAt).toISOString",
+          "lineNumber": 93
+        },
+        {
+          "caller": "confirmedLossSave",
+          "callee": "settlementReceipt.safeParse",
+          "lineNumber": 95
+        },
+        {
+          "caller": "confirmedLossSave",
+          "callee": "Boolean",
+          "lineNumber": 102
+        },
+        {
+          "caller": "confirmedLossSave",
+          "callee": "Boolean",
+          "lineNumber": 104
+        },
+        {
+          "caller": "confirmedLossSave",
+          "callee": "command.payload.notes.trim",
+          "lineNumber": 105
+        },
+        {
+          "caller": "confirmedLossSave",
+          "callee": "normalizeMoney",
+          "lineNumber": 110
+        },
+        {
+          "caller": "confirmedLossSave",
+          "callee": "normalizeMoney",
+          "lineNumber": 111
+        },
+        {
+          "caller": "confirmedLossSave",
+          "callee": "normalizeMoney",
+          "lineNumber": 111
+        },
+        {
+          "caller": "confirmedLossSave",
+          "callee": "Boolean",
+          "lineNumber": 118
+        },
+        {
+          "caller": "confirmedLossSave",
+          "callee": "new Date(s.receivedAt!).toISOString",
+          "lineNumber": 118
+        },
+        {
+          "caller": "confirmedLossSave",
+          "callee": "Boolean",
+          "lineNumber": 119
+        },
+        {
+          "caller": "lossFailure",
+          "callee": "failureSchema.safeParse",
+          "lineNumber": 134
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 9,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/maintenance-workflow.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 75,
+      "nonEmptyLines": 74,
+      "functions": [
+        {
+          "name": "maintenanceStatus",
+          "startLine": 13,
+          "endLine": 16,
+          "params": [
+            "completed",
+            "received",
+            "result"
+          ]
+        },
+        {
+          "name": "confirmedMaintenanceCompletion",
+          "startLine": 27,
+          "endLine": 36,
+          "params": [
+            "body",
+            "payload",
+            "unitId"
+          ]
+        },
+        {
+          "name": "prepareMaintenanceAttempt",
+          "startLine": 45,
+          "endLine": 55,
+          "params": [
+            "command",
+            "photos"
+          ]
+        },
+        {
+          "name": "maintenanceFailure",
+          "startLine": 65,
+          "endLine": 68,
+          "params": [
+            "body",
+            "status"
+          ]
+        },
+        {
+          "name": "maintenanceLocalInput",
+          "startLine": 70,
+          "endLine": 72,
+          "params": [
+            "date"
+          ]
+        },
+        {
+          "name": "maintenanceIsoTime",
+          "startLine": 73,
+          "endLine": 75,
+          "params": [
+            "value"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "maintenanceLabels",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "maintenanceStatus",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "confirmedMaintenanceCompletion",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "prepareMaintenanceAttempt",
+          "line": 45,
+          "isDefault": false
+        },
+        {
+          "name": "maintenanceFailure",
+          "line": 65,
+          "isDefault": false
+        },
+        {
+          "name": "maintenanceLocalInput",
+          "line": 70,
+          "isDefault": false
+        },
+        {
+          "name": "maintenanceIsoTime",
+          "line": 73,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "confirmedMaintenanceCompletion",
+          "callee": "completionReceipt.safeParse",
+          "lineNumber": 28
+        },
+        {
+          "caller": "confirmedMaintenanceCompletion",
+          "callee": "new Date(values.workCompletedAt).toISOString",
+          "lineNumber": 35
+        },
+        {
+          "caller": "prepareMaintenanceAttempt",
+          "callee": "prepareUnitPhotoUpload",
+          "lineNumber": 46
+        },
+        {
+          "caller": "prepareMaintenanceAttempt",
+          "callee": "confirmedUnitHandover",
+          "lineNumber": 48
+        },
+        {
+          "caller": "prepareMaintenanceAttempt",
+          "callee": "confirmedMaintenanceCompletion",
+          "lineNumber": 50
+        },
+        {
+          "caller": "prepareMaintenanceAttempt",
+          "callee": "confirmedUnitReceipt",
+          "lineNumber": 52
+        },
+        {
+          "caller": "prepareMaintenanceAttempt",
+          "callee": "Boolean",
+          "lineNumber": 54
+        },
+        {
+          "caller": "prepareMaintenanceAttempt",
+          "callee": "confirmedUnitVerification",
+          "lineNumber": 54
+        },
+        {
+          "caller": "maintenanceFailure",
+          "callee": "failureSchema.safeParse",
+          "lineNumber": 66
+        },
+        {
+          "caller": "maintenanceLocalInput",
+          "callee": "new Date(date.getTime() + 7 * 60 * 60 * 1000).toISOString().slice",
+          "lineNumber": 71
+        },
+        {
+          "caller": "maintenanceLocalInput",
+          "callee": "new Date(date.getTime() + 7 * 60 * 60 * 1000).toISOString",
+          "lineNumber": 71
+        },
+        {
+          "caller": "maintenanceLocalInput",
+          "callee": "date.getTime",
+          "lineNumber": 71
+        },
+        {
+          "caller": "maintenanceIsoTime",
+          "callee": "new Date(value + (value.length === 16 ? \":00\" : \"\") + \"+07:00\").toISOString",
+          "lineNumber": 74
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 7,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/return-upload.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 69,
+      "nonEmptyLines": 62,
+      "functions": [
+        {
+          "name": "prepareReturnUpload",
+          "startLine": 7,
+          "endLine": 14,
+          "params": [
+            "payload",
+            "photos"
+          ]
+        },
+        {
+          "name": "confirmedReturn",
+          "startLine": 29,
+          "endLine": 40,
+          "params": [
+            "body",
+            "payload"
+          ]
+        },
+        {
+          "name": "parseOutstandingBorrowings",
+          "startLine": 64,
+          "endLine": 69,
+          "params": [
+            "body",
+            "visitId",
+            "page"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "prepareReturnUpload",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "confirmedReturn",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "parseOutstandingBorrowings",
+          "line": 64,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "prepareReturnUpload",
+          "callee": "receiveReturnInputSchema.parse",
+          "lineNumber": 8
+        },
+        {
+          "caller": "prepareReturnUpload",
+          "callee": "data.lines.some",
+          "lineNumber": 10
+        },
+        {
+          "caller": "prepareReturnUpload",
+          "callee": "prepareUnitPhotoUpload",
+          "lineNumber": 13
+        },
+        {
+          "caller": "confirmedReturn",
+          "callee": "receiptSchema.safeParse",
+          "lineNumber": 30
+        },
+        {
+          "caller": "confirmedReturn",
+          "callee": "receipt.lines.map",
+          "lineNumber": 33
+        },
+        {
+          "caller": "confirmedReturn",
+          "callee": "payload.lines.map",
+          "lineNumber": 36
+        },
+        {
+          "caller": "confirmedReturn",
+          "callee": "payload.lines.every",
+          "lineNumber": 36
+        },
+        {
+          "caller": "confirmedReturn",
+          "callee": "lines.get",
+          "lineNumber": 37
+        },
+        {
+          "caller": "parseOutstandingBorrowings",
+          "callee": "choicePageSchema.safeParse",
+          "lineNumber": 65
+        },
+        {
+          "caller": "parseOutstandingBorrowings",
+          "callee": "parsed.data.lines.map",
+          "lineNumber": 67
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/stock-upload.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 50,
+      "nonEmptyLines": 47,
+      "functions": [
+        {
+          "name": "stockPhotoError",
+          "startLine": 5,
+          "endLine": 14,
+          "params": [
+            "files"
+          ]
+        },
+        {
+          "name": "prepareStockUpload",
+          "startLine": 16,
+          "endLine": 22,
+          "params": [
+            "attempt"
+          ]
+        },
+        {
+          "name": "prepareUnitPhotoUpload",
+          "startLine": 24,
+          "endLine": 50,
+          "params": [
+            "data",
+            "photos",
+            "{ allowEmptyPhotos = false }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "MAX_UPLOAD_BYTES",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "stockPhotoError",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "prepareStockUpload",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "prepareUnitPhotoUpload",
+          "line": 24,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "stockPhotoError",
+          "callee": "files.some",
+          "lineNumber": 7
+        },
+        {
+          "caller": "stockPhotoError",
+          "callee": "[\"image/jpeg\", \"image/png\", \"image/webp\"].includes",
+          "lineNumber": 7
+        },
+        {
+          "caller": "stockPhotoError",
+          "callee": "files.some",
+          "lineNumber": 10
+        },
+        {
+          "caller": "prepareStockUpload",
+          "callee": "photos.some",
+          "lineNumber": 18
+        },
+        {
+          "caller": "prepareStockUpload",
+          "callee": "stockPhotoError",
+          "lineNumber": 18
+        },
+        {
+          "caller": "prepareStockUpload",
+          "callee": "prepareUnitPhotoUpload",
+          "lineNumber": 21
+        },
+        {
+          "caller": "prepareUnitPhotoUpload",
+          "callee": "photos.some",
+          "lineNumber": 29
+        },
+        {
+          "caller": "prepareUnitPhotoUpload",
+          "callee": "stockPhotoError",
+          "lineNumber": 29
+        },
+        {
+          "caller": "prepareUnitPhotoUpload",
+          "callee": "JSON.stringify",
+          "lineNumber": 32
+        },
+        {
+          "caller": "prepareUnitPhotoUpload",
+          "callee": "new TextEncoder().encode",
+          "lineNumber": 33
+        },
+        {
+          "caller": "prepareUnitPhotoUpload",
+          "callee": "photos.flat().reduce",
+          "lineNumber": 36
+        },
+        {
+          "caller": "prepareUnitPhotoUpload",
+          "callee": "photos.flat",
+          "lineNumber": 36
+        },
+        {
+          "caller": "prepareUnitPhotoUpload",
+          "callee": "form.set",
+          "lineNumber": 40
+        },
+        {
+          "caller": "prepareUnitPhotoUpload",
+          "callee": "photos.forEach",
+          "lineNumber": 41
+        },
+        {
+          "caller": "prepareUnitPhotoUpload",
+          "callee": "files.forEach",
+          "lineNumber": 41
+        },
+        {
+          "caller": "prepareUnitPhotoUpload",
+          "callee": "form.append",
+          "lineNumber": 41
+        },
+        {
+          "caller": "prepareUnitPhotoUpload",
+          "callee": "response.headers.get",
+          "lineNumber": 43
+        },
+        {
+          "caller": "prepareUnitPhotoUpload",
+          "callee": "response.blob",
+          "lineNumber": 45
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    }
+  ]
+}

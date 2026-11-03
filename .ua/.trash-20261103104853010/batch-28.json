@@ -1,0 +1,61 @@
+{
+  "nodes": [
+    {
+      "id": "document:output/add-stock-dialog.proposed.txt",
+      "type": "document",
+      "name": "add-stock-dialog.proposed.txt",
+      "filePath": "output/add-stock-dialog.proposed.txt",
+      "summary": "Archived TypeScript/React Add Stock dialog proposal stored as a text artifact; it outlines an item selection and stock-entry interface and is not the active application source.",
+      "tags": [
+        "archived-proposal",
+        "typescript-snippet",
+        "add-stock",
+        "inventory-ui"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:output/add-unit-form-guide.md",
+      "type": "document",
+      "name": "add-unit-form-guide.md",
+      "filePath": "output/add-unit-form-guide.md",
+      "summary": "Archived replacement guide for the Add Unit form, explicitly warning that its historical UI proposal must not overwrite the current source implementation.",
+      "tags": [
+        "archived-guide",
+        "unit-registration",
+        "frontend",
+        "historical-reference"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/backend-edit-item-guide.md",
+      "type": "document",
+      "name": "backend-edit-item-guide.md",
+      "filePath": "output/backend-edit-item-guide.md",
+      "summary": "Implementation reference for the completed item-type name and description update across validation, service, route, and integration-test layers.",
+      "tags": [
+        "implementation-guide",
+        "item-types",
+        "backend",
+        "audit-history"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:output/verify-drawer-layout-browser.snippet.txt",
+      "type": "document",
+      "name": "verify-drawer-layout-browser.snippet.txt",
+      "filePath": "output/verify-drawer-layout-browser.snippet.txt",
+      "summary": "Reusable Playwright browser-check snippet that measures a drawer layout and collects page errors during viewport verification.",
+      "tags": [
+        "playwright",
+        "browser-verification",
+        "drawer-layout",
+        "test-snippet"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": []
+}

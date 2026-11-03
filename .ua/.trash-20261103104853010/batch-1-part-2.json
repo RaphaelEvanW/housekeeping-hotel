@@ -1,0 +1,1076 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/api/item-unit-missing-recoveries/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/item-unit-missing-recoveries/route.ts",
+      "summary": "Implements the POST API route for app / api / item-unit-missing-recoveries. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/item-unit-missing-reports/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/item-unit-missing-reports/route.ts",
+      "summary": "Implements the GET and POST API route for app / api / item-unit-missing-reports. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/item-unit-reactivations/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/item-unit-reactivations/route.ts",
+      "summary": "Implements the POST API route for app / api / item-unit-reactivations. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/item-unit-recoveries/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/item-unit-recoveries/route.ts",
+      "summary": "Implements the POST API route for app / api / item-unit-recoveries. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/item-unit-retirements/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/item-unit-retirements/route.ts",
+      "summary": "Implements the POST API route for app / api / item-unit-retirements. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/item-units/[unitId]/history/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/item-units/[unitId]/history/route.ts",
+      "summary": "Implements the GET API route for app / api / item-units / [unitId] / history. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/item-units/[unitId]/photos/[photoId]/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/item-units/[unitId]/photos/[photoId]/route.ts",
+      "summary": "Implements the GET API route for app / api / item-units / [unitId] / photos / [photoId]. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/item-units/[unitId]/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/item-units/[unitId]/route.ts",
+      "summary": "Implements the GET and PATCH API route for app / api / item-units / [unitId]. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/items/[itemId]/deactivation-requests/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/items/[itemId]/deactivation-requests/route.ts",
+      "summary": "Implements the POST API route for app / api / items / [itemId] / deactivation-requests. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/items/[itemId]/reactivations/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/items/[itemId]/reactivations/route.ts",
+      "summary": "Implements the POST and GET API route for app / api / items / [itemId] / reactivations. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/returns/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/returns/route.ts",
+      "summary": "Implements the POST API route for app / api / returns. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/stock-batches/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/stock-batches/route.ts",
+      "summary": "Implements the POST API route for app / api / stock-batches. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/item-unit-missing-recoveries/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/item-unit-missing-recoveries/route.ts",
+      "lineRange": [
+        13,
+        66
+      ],
+      "summary": "Processes the requested creation or workflow action through route.ts for App Api Item Unit Missing Recoveries.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/item-unit-missing-reports/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/item-unit-missing-reports/route.ts",
+      "lineRange": [
+        11,
+        48
+      ],
+      "summary": "Reads the requested resource or list through route.ts for App Api Item Unit Missing Reports.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/item-unit-missing-reports/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/item-unit-missing-reports/route.ts",
+      "lineRange": [
+        50,
+        80
+      ],
+      "summary": "Processes the requested creation or workflow action through route.ts for App Api Item Unit Missing Reports.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/item-unit-reactivations/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/item-unit-reactivations/route.ts",
+      "lineRange": [
+        16,
+        102
+      ],
+      "summary": "Processes the requested creation or workflow action through route.ts for App Api Item Unit Reactivations.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/item-unit-recoveries/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/item-unit-recoveries/route.ts",
+      "lineRange": [
+        13,
+        43
+      ],
+      "summary": "Processes the requested creation or workflow action through route.ts for App Api Item Unit Recoveries.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/item-unit-retirements/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/item-unit-retirements/route.ts",
+      "lineRange": [
+        10,
+        40
+      ],
+      "summary": "Processes the requested creation or workflow action through route.ts for App Api Item Unit Retirements.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/item-units/[unitId]/history/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/item-units/[unitId]/history/route.ts",
+      "lineRange": [
+        10,
+        62
+      ],
+      "summary": "Reads the requested resource or list through route.ts for App Api Item Units Unit Id History.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/item-units/[unitId]/photos/[photoId]/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/item-units/[unitId]/photos/[photoId]/route.ts",
+      "lineRange": [
+        16,
+        68
+      ],
+      "summary": "Reads the requested resource or list through route.ts for App Api Item Units Unit Id Photos Photo Id.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/item-units/[unitId]/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/item-units/[unitId]/route.ts",
+      "lineRange": [
+        21,
+        60
+      ],
+      "summary": "Reads the requested resource or list through route.ts for App Api Item Units Unit Id.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/item-units/[unitId]/route.ts:PATCH",
+      "type": "function",
+      "name": "PATCH",
+      "filePath": "src/app/api/item-units/[unitId]/route.ts",
+      "lineRange": [
+        62,
+        171
+      ],
+      "summary": "Validates and applies the requested partial update through route.ts for App Api Item Units Unit Id.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/items/[itemId]/deactivation-requests/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/items/[itemId]/deactivation-requests/route.ts",
+      "lineRange": [
+        17,
+        124
+      ],
+      "summary": "Processes the requested creation or workflow action through route.ts for App Api Items Item Id Deactivation Requests.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/items/[itemId]/reactivations/route.ts:errorResponse",
+      "type": "function",
+      "name": "errorResponse",
+      "filePath": "src/app/api/items/[itemId]/reactivations/route.ts",
+      "lineRange": [
+        19,
+        51
+      ],
+      "summary": "Handles error response as part of the reactivations workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/items/[itemId]/reactivations/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/items/[itemId]/reactivations/route.ts",
+      "lineRange": [
+        53,
+        75
+      ],
+      "summary": "Processes the requested creation or workflow action through route.ts for App Api Items Item Id Reactivations.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/items/[itemId]/reactivations/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/items/[itemId]/reactivations/route.ts",
+      "lineRange": [
+        77,
+        112
+      ],
+      "summary": "Reads the requested resource or list through route.ts for App Api Items Item Id Reactivations.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/returns/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/returns/route.ts",
+      "lineRange": [
+        13,
+        93
+      ],
+      "summary": "Processes the requested creation or workflow action through route.ts for App Api Returns.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/stock-batches/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/stock-batches/route.ts",
+      "lineRange": [
+        15,
+        113
+      ],
+      "summary": "Processes the requested creation or workflow action through route.ts for App Api Stock Batches.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/api/item-unit-missing-recoveries/route.ts",
+      "target": "function:src/app/api/item-unit-missing-recoveries/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/item-unit-missing-recoveries/route.ts",
+      "target": "function:src/app/api/item-unit-missing-recoveries/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/item-unit-missing-recoveries/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-missing-recoveries/route.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-missing-recoveries/route.ts",
+      "target": "file:src/server/recover-stock-unit.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-missing-recoveries/route.ts",
+      "target": "file:src/server/report-stock-missing.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-missing-recoveries/route.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-missing-reports/route.ts",
+      "target": "function:src/app/api/item-unit-missing-reports/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/item-unit-missing-reports/route.ts",
+      "target": "function:src/app/api/item-unit-missing-reports/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/item-unit-missing-reports/route.ts",
+      "target": "function:src/app/api/item-unit-missing-reports/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/item-unit-missing-reports/route.ts",
+      "target": "function:src/app/api/item-unit-missing-reports/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/item-unit-missing-reports/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-missing-reports/route.ts",
+      "target": "file:src/server/list-stock-missing-reports.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-missing-reports/route.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-missing-reports/route.ts",
+      "target": "file:src/server/report-stock-missing.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-missing-reports/route.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-reactivations/route.ts",
+      "target": "function:src/app/api/item-unit-reactivations/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/item-unit-reactivations/route.ts",
+      "target": "function:src/app/api/item-unit-reactivations/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/item-unit-reactivations/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-reactivations/route.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-reactivations/route.ts",
+      "target": "file:src/server/read-unit-photo-form.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-reactivations/route.ts",
+      "target": "file:src/server/unit-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-reactivations/route.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-reactivations/route.ts",
+      "target": "file:src/server/verify-units-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-reactivations/route.ts",
+      "target": "file:src/server/verify-units.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-recoveries/route.ts",
+      "target": "function:src/app/api/item-unit-recoveries/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/item-unit-recoveries/route.ts",
+      "target": "function:src/app/api/item-unit-recoveries/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/item-unit-recoveries/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-recoveries/route.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-recoveries/route.ts",
+      "target": "file:src/server/recover-stock-unit.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-recoveries/route.ts",
+      "target": "file:src/server/report-stock-missing.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-recoveries/route.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-retirements/route.ts",
+      "target": "function:src/app/api/item-unit-retirements/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/item-unit-retirements/route.ts",
+      "target": "function:src/app/api/item-unit-retirements/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/item-unit-retirements/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-retirements/route.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-retirements/route.ts",
+      "target": "file:src/server/retire-unit.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-unit-retirements/route.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-units/[unitId]/history/route.ts",
+      "target": "function:src/app/api/item-units/[unitId]/history/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/item-units/[unitId]/history/route.ts",
+      "target": "function:src/app/api/item-units/[unitId]/history/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/item-units/[unitId]/history/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-units/[unitId]/history/route.ts",
+      "target": "file:src/server/item-unit-history.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-units/[unitId]/photos/[photoId]/route.ts",
+      "target": "function:src/app/api/item-units/[unitId]/photos/[photoId]/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/item-units/[unitId]/photos/[photoId]/route.ts",
+      "target": "function:src/app/api/item-units/[unitId]/photos/[photoId]/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/item-units/[unitId]/photos/[photoId]/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-units/[unitId]/photos/[photoId]/route.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-units/[unitId]/photos/[photoId]/route.ts",
+      "target": "file:src/server/unit-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-units/[unitId]/route.ts",
+      "target": "function:src/app/api/item-units/[unitId]/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/item-units/[unitId]/route.ts",
+      "target": "function:src/app/api/item-units/[unitId]/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/item-units/[unitId]/route.ts",
+      "target": "function:src/app/api/item-units/[unitId]/route.ts:PATCH",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/item-units/[unitId]/route.ts",
+      "target": "function:src/app/api/item-units/[unitId]/route.ts:PATCH",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/item-units/[unitId]/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-units/[unitId]/route.ts",
+      "target": "file:src/server/item-unit-detail.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-units/[unitId]/route.ts",
+      "target": "file:src/server/item-units.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-units/[unitId]/route.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/item-units/[unitId]/route.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/deactivation-requests/route.ts",
+      "target": "function:src/app/api/items/[itemId]/deactivation-requests/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/deactivation-requests/route.ts",
+      "target": "function:src/app/api/items/[itemId]/deactivation-requests/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/deactivation-requests/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/deactivation-requests/route.ts",
+      "target": "file:src/server/item-deactivation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/deactivation-requests/route.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/deactivation-requests/route.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/reactivations/route.ts",
+      "target": "function:src/app/api/items/[itemId]/reactivations/route.ts:errorResponse",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/reactivations/route.ts",
+      "target": "function:src/app/api/items/[itemId]/reactivations/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/reactivations/route.ts",
+      "target": "function:src/app/api/items/[itemId]/reactivations/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/reactivations/route.ts",
+      "target": "function:src/app/api/items/[itemId]/reactivations/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/reactivations/route.ts",
+      "target": "function:src/app/api/items/[itemId]/reactivations/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/api/items/[itemId]/reactivations/route.ts:POST",
+      "target": "function:src/app/api/items/[itemId]/reactivations/route.ts:errorResponse",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/api/items/[itemId]/reactivations/route.ts:GET",
+      "target": "function:src/app/api/items/[itemId]/reactivations/route.ts:errorResponse",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/reactivations/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/reactivations/route.ts",
+      "target": "file:src/server/item-reactivation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/reactivations/route.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/reactivations/route.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/returns/route.ts",
+      "target": "function:src/app/api/returns/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/returns/route.ts",
+      "target": "function:src/app/api/returns/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/returns/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/returns/route.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/returns/route.ts",
+      "target": "file:src/server/read-unit-photo-form.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/returns/route.ts",
+      "target": "file:src/server/receive-return-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/returns/route.ts",
+      "target": "file:src/server/receive-return.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/returns/route.ts",
+      "target": "file:src/server/unit-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/returns/route.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/stock-batches/route.ts",
+      "target": "function:src/app/api/stock-batches/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/stock-batches/route.ts",
+      "target": "function:src/app/api/stock-batches/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/stock-batches/route.ts",
+      "target": "file:src/server/add-stock.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/stock-batches/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/stock-batches/route.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/stock-batches/route.ts",
+      "target": "file:src/server/read-stock-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/stock-batches/route.ts",
+      "target": "file:src/server/unit-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/stock-batches/route.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

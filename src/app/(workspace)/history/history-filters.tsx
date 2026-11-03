@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { WorkspaceControlIcon } from "@/components/workspace-control-icon";
 import { WorkspaceFilterDropdown, closeFilterDropdown, filterOptionClass } from "@/components/workspace-filter-dropdown";
 import { historyActivityOptions, type HistoryActivity, type HistoryFilters } from "@/lib/global-history-view";
 
@@ -38,13 +39,18 @@ export function GlobalHistoryFilters({ initial }: { initial: HistoryFilters }) {
             onClick={event => { setActivity(option.value); closeFilterDropdown(event); }}>{option.label}</button></li>)}
         </ul>
       </WorkspaceFilterDropdown>
-      {(["from", "to"] as const).map(name => <div key={name} className="min-w-0 flex-1 basis-40">
+      {(["from", "to"] as const).map(name => <div key={name} className="min-w-0 flex-1 basis-[calc(50%-0.375rem)] sm:basis-40">
         <label htmlFor={`history-${name}`} className="block text-xs font-medium">{name === "from" ? "Tanggal awal" : "Tanggal akhir"}</label>
         <input id={`history-${name}`} name={name} type="date" defaultValue={initial[name]} aria-invalid={dateError ? true : undefined}
           aria-describedby={dateError ? "history-date-error" : undefined} onChange={() => setDateError(null)} className={inputClass} />
       </div>)}
-      <button type="submit" className="min-h-11 rounded-md border border-ws-primary bg-ws-primary px-4 text-sm font-medium tracking-[0.01em] text-white hover:bg-ws-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-primary">Terapkan</button>
-      {applied ? <Link href="/history" className="ws-button-secondary">Hapus filter</Link> : null}
+      <button type="submit" className="ws-button-gold">Terapkan</button>
+      {applied ? (
+        <Link href="/history" aria-label="Hapus filter" title="Hapus filter"
+          className="ws-button-secondary size-11 shrink-0 p-0">
+          <WorkspaceControlIcon name="close" />
+        </Link>
+      ) : null}
     </div>
     {dateError ? <p id="history-date-error" role="alert" className="text-sm text-ws-danger">{dateError}</p> : null}
   </form>;

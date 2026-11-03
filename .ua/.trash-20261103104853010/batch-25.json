@@ -1,0 +1,117 @@
+{
+  "nodes": [
+    {
+      "id": "config:.playwright-cli/page-2026-10-22T04-34-35-244Z.yml",
+      "type": "config",
+      "name": "page-2026-10-22T04-34-35-244Z.yml",
+      "filePath": ".playwright-cli/page-2026-10-22T04-34-35-244Z.yml",
+      "summary": "Accessibility snapshot of the Housekeeping login screen, including the product introduction and staff sign-in form.",
+      "tags": [
+        "browser-snapshot",
+        "playwright",
+        "login-screen",
+        "qa-artifact"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.playwright-cli/page-2026-10-22T04-40-35-026Z.yml",
+      "type": "config",
+      "name": "page-2026-10-22T04-40-35-026Z.yml",
+      "filePath": ".playwright-cli/page-2026-10-22T04-40-35-026Z.yml",
+      "summary": "Follow-up browser snapshot of the same staff login experience, preserving its page structure and Indonesian sign-in copy.",
+      "tags": [
+        "browser-snapshot",
+        "playwright",
+        "login-screen",
+        "qa-artifact"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.playwright-cli/page-2026-10-22T06-23-49-220Z.yml",
+      "type": "config",
+      "name": "page-2026-10-22T06-23-49-220Z.yml",
+      "filePath": ".playwright-cli/page-2026-10-22T06-23-49-220Z.yml",
+      "summary": "Browser snapshot of the authenticated Housekeeping workspace shell with hotel identity, navigation, and main content landmarks.",
+      "tags": [
+        "browser-snapshot",
+        "playwright",
+        "workspace-shell",
+        "qa-artifact"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:.playwright-cli/page-2026-10-23T01-18-44-818Z.yml",
+      "type": "config",
+      "name": "page-2026-10-23T01-18-44-818Z.yml",
+      "filePath": ".playwright-cli/page-2026-10-23T01-18-44-818Z.yml",
+      "summary": "Browser snapshot of the staff login page used during a later visual and interaction check.",
+      "tags": [
+        "browser-snapshot",
+        "playwright",
+        "login-screen",
+        "qa-artifact"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.playwright-cli/page-2026-10-23T01-19-35-089Z.yml",
+      "type": "config",
+      "name": "page-2026-10-23T01-19-35-089Z.yml",
+      "filePath": ".playwright-cli/page-2026-10-23T01-19-35-089Z.yml",
+      "summary": "Compact accessibility-tree snapshot of the login page showing its introduction, account sign-in controls, and supporting content.",
+      "tags": [
+        "browser-snapshot",
+        "playwright",
+        "login-screen",
+        "qa-artifact"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.playwright-cli/page-2026-10-23T09-44-42-334Z.yml",
+      "type": "config",
+      "name": "page-2026-10-23T09-44-42-334Z.yml",
+      "filePath": ".playwright-cli/page-2026-10-23T09-44-42-334Z.yml",
+      "summary": "Isolated UI fixture snapshot of the inventory catalog, including item-type cards and deactivation-request navigation.",
+      "tags": [
+        "browser-snapshot",
+        "playwright",
+        "inventory-catalog",
+        "ui-fixture"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:.playwright-cli/page-2026-10-23T09-53-46-624Z.yml",
+      "type": "config",
+      "name": "page-2026-10-23T09-53-46-624Z.yml",
+      "filePath": ".playwright-cli/page-2026-10-23T09-53-46-624Z.yml",
+      "summary": "Repeated isolated catalog fixture snapshot for comparing the Housekeeping inventory layout and item availability presentation.",
+      "tags": [
+        "browser-snapshot",
+        "playwright",
+        "inventory-catalog",
+        "ui-fixture"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:.playwright-cli/page-2026-10-23T09-58-54-498Z.yml",
+      "type": "config",
+      "name": "page-2026-10-23T09-58-54-498Z.yml",
+      "filePath": ".playwright-cli/page-2026-10-23T09-58-54-498Z.yml",
+      "summary": "Later isolated catalog snapshot capturing the same item-type and availability interface for browser verification.",
+      "tags": [
+        "browser-snapshot",
+        "playwright",
+        "inventory-catalog",
+        "ui-fixture"
+      ],
+      "complexity": "complex"
+    }
+  ],
+  "edges": []
+}

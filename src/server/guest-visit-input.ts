@@ -15,6 +15,11 @@ const text = (max: number) =>
     .max(max)
     .transform((value) => value.replace(/\s+/gu, " "));
 
+const bookingNumber = text(100).refine(
+  (value) => !/^(?:nomor booking )?tidak tersedia$/iu.test(value),
+  "Masukkan nomor booking yang tercatat.",
+);
+
 export const guestVisitIdSchema = z.string().uuid();
 export const checkoutGuestVisitInputSchema = z
   .object({ acknowledgeOutstanding: z.boolean().default(false) })
@@ -24,6 +29,7 @@ export const updateGuestVisitInputSchema = z
     expectedUpdatedAt: z.iso.datetime(),
     primaryGuestName: text(200).optional(),
     roomNumber: text(30).optional(),
+    bookingNumber: bookingNumber.optional(),
     reason: z.string().trim().min(1).max(2000),
     // Existing FE sends false; acknowledgement can no longer bypass a conflict.
     acknowledgeDuplicate: z.literal(false).default(false),
@@ -31,10 +37,12 @@ export const updateGuestVisitInputSchema = z
   .strict()
   .refine(
     (input) =>
-      input.primaryGuestName !== undefined || input.roomNumber !== undefined,
+      input.primaryGuestName !== undefined ||
+      input.roomNumber !== undefined ||
+      input.bookingNumber !== undefined,
     {
       path: ["primaryGuestName"],
-      message: "Isi nama primary guest atau nomor kamar yang ingin diubah.",
+      message: "Isi data kunjungan yang ingin diubah.",
     },
   );
 
@@ -43,7 +51,7 @@ export const registerGuestVisitInputSchema = z
     requestId: guestVisitIdSchema,
     primaryGuestName: text(200),
     roomNumber: text(30),
-    bookingNumber: text(100),
+    bookingNumber,
     checkInDate: date,
     plannedCheckoutDate: date,
   })

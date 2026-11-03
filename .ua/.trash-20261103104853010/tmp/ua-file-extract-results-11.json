@@ -1,0 +1,3920 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 19,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 19,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 19,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/server/borrowing-loss-post.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 76,
+      "nonEmptyLines": 70,
+      "functions": [
+        {
+          "name": "createBorrowingLossPost",
+          "startLine": 12,
+          "endLine": 76,
+          "params": [
+            "permission",
+            "save",
+            "successStatus"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "createBorrowingLossPost",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "createBorrowingLossPost",
+          "callee": "authorizeApi",
+          "lineNumber": 18
+        },
+        {
+          "caller": "createBorrowingLossPost",
+          "callee": "validateMutationRequest",
+          "lineNumber": 21
+        },
+        {
+          "caller": "createBorrowingLossPost",
+          "callee": "readJsonBody",
+          "lineNumber": 26
+        },
+        {
+          "caller": "createBorrowingLossPost",
+          "callee": "Response.json",
+          "lineNumber": 30
+        },
+        {
+          "caller": "createBorrowingLossPost",
+          "callee": "save",
+          "lineNumber": 42
+        },
+        {
+          "caller": "createBorrowingLossPost",
+          "callee": "Response.json",
+          "lineNumber": 43
+        },
+        {
+          "caller": "createBorrowingLossPost",
+          "callee": "Response.json",
+          "lineNumber": 49
+        },
+        {
+          "caller": "createBorrowingLossPost",
+          "callee": "error.issues.map",
+          "lineNumber": 53
+        },
+        {
+          "caller": "createBorrowingLossPost",
+          "callee": "issue.path.join",
+          "lineNumber": 54
+        },
+        {
+          "caller": "createBorrowingLossPost",
+          "callee": "Response.json",
+          "lineNumber": 68
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/borrowing-loss-replacement.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 160,
+      "nonEmptyLines": 154,
+      "functions": [
+        {
+          "name": "findReplay",
+          "startLine": 29,
+          "endLine": 49,
+          "params": [
+            "client",
+            "requestId",
+            "reportId",
+            "actorId",
+            "requestHash"
+          ]
+        },
+        {
+          "name": "proposeReplacement",
+          "startLine": 51,
+          "endLine": 160,
+          "params": [
+            "rawReportId",
+            "rawInput",
+            "actorId",
+            "photos"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "proposeReplacement",
+          "line": 51,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "findReplay",
+          "callee": "client.borrowingLossSettlement.findUnique",
+          "lineNumber": 36
+        },
+        {
+          "caller": "findReplay",
+          "callee": "borrowingLossSettlementView",
+          "lineNumber": 48
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "borrowingLossReportIdSchema.parse",
+          "lineNumber": 57
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "proposeReplacementInputSchema.parse",
+          "lineNumber": 58
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "photoHashes.push",
+          "lineNumber": 67
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "createHash(\"sha256\").update(Buffer.from(await photo.arrayBuffer())).digest",
+          "lineNumber": 67
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "createHash(\"sha256\").update",
+          "lineNumber": 67
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "createHash",
+          "lineNumber": 67
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "Buffer.from",
+          "lineNumber": 67
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "photo.arrayBuffer",
+          "lineNumber": 67
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "createHash(\"sha256\")\r\n    .update(JSON.stringify({ reportId, ...details, photoHashes })).digest",
+          "lineNumber": 78
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "createHash(\"sha256\")\r\n    .update",
+          "lineNumber": 78
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "createHash",
+          "lineNumber": 78
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "JSON.stringify",
+          "lineNumber": 79
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "findReplay",
+          "lineNumber": 80
+        },
+        {
+          "caller": "cleanup",
+          "callee": "Promise.allSettled",
+          "lineNumber": 86
+        },
+        {
+          "caller": "cleanup",
+          "callee": "storedKeys.map",
+          "lineNumber": 86
+        },
+        {
+          "caller": "cleanup",
+          "callee": "removeUnitPhoto",
+          "lineNumber": 86
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "storedKeys.push",
+          "lineNumber": 90
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "storeUnitPhoto",
+          "lineNumber": 90
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "prepareUnitPhoto",
+          "lineNumber": 90
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "db.$transaction",
+          "lineNumber": 92
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "lockRequest",
+          "lineNumber": 95
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "findReplay",
+          "lineNumber": 96
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "lockReport",
+          "lineNumber": 98
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "assertUnresolvedLoss",
+          "lineNumber": 99
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "assertNoPendingSettlement",
+          "lineNumber": 100
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "assertReplacementItem",
+          "lineNumber": 101
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "tx.borrowingLossSettlement.create",
+          "lineNumber": 106
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "storedKeys.map",
+          "lineNumber": 119
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "borrowingLossSettlementView",
+          "lineNumber": 123
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "tx.auditEvent.create",
+          "lineNumber": 124
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "cleanup",
+          "lineNumber": 152
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "[\"P2002\", \"P2003\", \"P2034\"].includes",
+          "lineNumber": 156
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "cleanup",
+          "lineNumber": 157
+        },
+        {
+          "caller": "proposeReplacement",
+          "callee": "mapTransactionError",
+          "lineNumber": 158
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/borrowing-loss-settlement-input.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 62,
+      "nonEmptyLines": 56,
+      "exports": [
+        {
+          "name": "lossSettlementIdSchema",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "proposeCompensationInputSchema",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "decideSettlementInputSchema",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "proposeWriteOffInputSchema",
+          "line": 38,
+          "isDefault": false
+        },
+        {
+          "name": "decideWriteOffInputSchema",
+          "line": 45,
+          "isDefault": false
+        },
+        {
+          "name": "proposeReplacementInputSchema",
+          "line": 49,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 6,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/borrowing-loss-settlement.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 457,
+      "nonEmptyLines": 435,
+      "functions": [
+        {
+          "name": "hash",
+          "startLine": 23,
+          "endLine": 24,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "lockReport",
+          "startLine": 30,
+          "endLine": 58,
+          "params": [
+            "tx",
+            "reportId"
+          ]
+        },
+        {
+          "name": "assertUnresolvedLoss",
+          "startLine": 60,
+          "endLine": 75,
+          "params": [
+            "state"
+          ]
+        },
+        {
+          "name": "assertNoPendingSettlement",
+          "startLine": 77,
+          "endLine": 88,
+          "params": [
+            "tx",
+            "reportId"
+          ]
+        },
+        {
+          "name": "assertReplacementItem",
+          "startLine": 90,
+          "endLine": 97,
+          "params": [
+            "tx",
+            "itemId"
+          ]
+        },
+        {
+          "name": "createReplacementUnit",
+          "startLine": 99,
+          "endLine": 172,
+          "params": [
+            "tx",
+            "settlement",
+            "state",
+            "actorId"
+          ]
+        },
+        {
+          "name": "proposeCompensation",
+          "startLine": 174,
+          "endLine": 192,
+          "params": [
+            "rawReportId",
+            "rawInput",
+            "actorId"
+          ]
+        },
+        {
+          "name": "proposeWriteOff",
+          "startLine": 194,
+          "endLine": 205,
+          "params": [
+            "rawReportId",
+            "rawInput",
+            "actorId"
+          ]
+        },
+        {
+          "name": "proposeSimpleSettlement",
+          "startLine": 207,
+          "endLine": 283,
+          "params": [
+            "reportId",
+            "requestId",
+            "details",
+            "actorId",
+            "requestHash"
+          ]
+        },
+        {
+          "name": "decideCompensation",
+          "startLine": 285,
+          "endLine": 292,
+          "params": [
+            "rawReportId",
+            "rawSettlementId",
+            "rawInput",
+            "actorId"
+          ]
+        },
+        {
+          "name": "decideReplacement",
+          "startLine": 294,
+          "endLine": 301,
+          "params": [
+            "rawReportId",
+            "rawSettlementId",
+            "rawInput",
+            "actorId"
+          ]
+        },
+        {
+          "name": "decideWriteOff",
+          "startLine": 303,
+          "endLine": 310,
+          "params": [
+            "rawReportId",
+            "rawSettlementId",
+            "rawInput",
+            "actorId"
+          ]
+        },
+        {
+          "name": "decideSettlement",
+          "startLine": 312,
+          "endLine": 457,
+          "params": [
+            "rawReportId",
+            "rawSettlementId",
+            "rawInput",
+            "actorId",
+            "method"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "lockReport",
+          "line": 30,
+          "isDefault": false
+        },
+        {
+          "name": "assertUnresolvedLoss",
+          "line": 60,
+          "isDefault": false
+        },
+        {
+          "name": "assertNoPendingSettlement",
+          "line": 77,
+          "isDefault": false
+        },
+        {
+          "name": "assertReplacementItem",
+          "line": 90,
+          "isDefault": false
+        },
+        {
+          "name": "proposeCompensation",
+          "line": 174,
+          "isDefault": false
+        },
+        {
+          "name": "proposeWriteOff",
+          "line": 194,
+          "isDefault": false
+        },
+        {
+          "name": "decideCompensation",
+          "line": 285,
+          "isDefault": false
+        },
+        {
+          "name": "decideReplacement",
+          "line": 294,
+          "isDefault": false
+        },
+        {
+          "name": "decideWriteOff",
+          "line": 303,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "hash",
+          "callee": "createHash(\"sha256\").update(JSON.stringify(value)).digest",
+          "lineNumber": 24
+        },
+        {
+          "caller": "hash",
+          "callee": "createHash(\"sha256\").update",
+          "lineNumber": 24
+        },
+        {
+          "caller": "hash",
+          "callee": "createHash",
+          "lineNumber": 24
+        },
+        {
+          "caller": "hash",
+          "callee": "JSON.stringify",
+          "lineNumber": 24
+        },
+        {
+          "caller": "lockReport",
+          "callee": "tx.borrowingLossReport.findUnique",
+          "lineNumber": 31
+        },
+        {
+          "caller": "lockReport",
+          "callee": "lockBorrowingLine",
+          "lineNumber": 42
+        },
+        {
+          "caller": "lockReport",
+          "callee": "tx.$queryRaw",
+          "lineNumber": 43
+        },
+        {
+          "caller": "lockReport",
+          "callee": "tx.borrowingLossReport.findUniqueOrThrow",
+          "lineNumber": 47
+        },
+        {
+          "caller": "assertNoPendingSettlement",
+          "callee": "tx.borrowingLossSettlement.findFirst",
+          "lineNumber": 78
+        },
+        {
+          "caller": "assertReplacementItem",
+          "callee": "await tx.$queryRaw<{ id: string; isActive: boolean }[]>",
+          "lineNumber": 91
+        },
+        {
+          "caller": "createReplacementUnit",
+          "callee": "assertReplacementItem",
+          "lineNumber": 108
+        },
+        {
+          "caller": "createReplacementUnit",
+          "callee": "await tx.$queryRaw<{ id: string }[]>",
+          "lineNumber": 109
+        },
+        {
+          "caller": "createReplacementUnit",
+          "callee": "tx.borrowingLossSettlementPhoto.findMany",
+          "lineNumber": 116
+        },
+        {
+          "caller": "createReplacementUnit",
+          "callee": "tx.itemUnit.create",
+          "lineNumber": 122
+        },
+        {
+          "caller": "createReplacementUnit",
+          "callee": "tx.auditEvent.create",
+          "lineNumber": 138
+        },
+        {
+          "caller": "createReplacementUnit",
+          "callee": "settlement.receivedAt.toISOString",
+          "lineNumber": 162
+        },
+        {
+          "caller": "createReplacementUnit",
+          "callee": "tx.itemUnitPhoto.createMany",
+          "lineNumber": 168
+        },
+        {
+          "caller": "createReplacementUnit",
+          "callee": "photos.map",
+          "lineNumber": 169
+        },
+        {
+          "caller": "proposeCompensation",
+          "callee": "borrowingLossReportIdSchema.parse",
+          "lineNumber": 179
+        },
+        {
+          "caller": "proposeCompensation",
+          "callee": "proposeCompensationInputSchema.parse",
+          "lineNumber": 180
+        },
+        {
+          "caller": "proposeCompensation",
+          "callee": "hash",
+          "lineNumber": 182
+        },
+        {
+          "caller": "proposeCompensation",
+          "callee": "amount.toString",
+          "lineNumber": 184
+        },
+        {
+          "caller": "proposeCompensation",
+          "callee": "proposeSimpleSettlement",
+          "lineNumber": 189
+        },
+        {
+          "caller": "proposeWriteOff",
+          "callee": "borrowingLossReportIdSchema.parse",
+          "lineNumber": 199
+        },
+        {
+          "caller": "proposeWriteOff",
+          "callee": "proposeWriteOffInputSchema.parse",
+          "lineNumber": 200
+        },
+        {
+          "caller": "proposeWriteOff",
+          "callee": "hash",
+          "lineNumber": 201
+        },
+        {
+          "caller": "proposeWriteOff",
+          "callee": "proposeSimpleSettlement",
+          "lineNumber": 202
+        },
+        {
+          "caller": "proposeSimpleSettlement",
+          "callee": "db.$transaction",
+          "lineNumber": 217
+        },
+        {
+          "caller": "proposeSimpleSettlement",
+          "callee": "lockRequest",
+          "lineNumber": 218
+        },
+        {
+          "caller": "proposeSimpleSettlement",
+          "callee": "tx.borrowingLossSettlement.findUnique",
+          "lineNumber": 219
+        },
+        {
+          "caller": "proposeSimpleSettlement",
+          "callee": "settlementView",
+          "lineNumber": 240
+        },
+        {
+          "caller": "proposeSimpleSettlement",
+          "callee": "lockReport",
+          "lineNumber": 243
+        },
+        {
+          "caller": "proposeSimpleSettlement",
+          "callee": "assertUnresolvedLoss",
+          "lineNumber": 244
+        },
+        {
+          "caller": "proposeSimpleSettlement",
+          "callee": "assertNoPendingSettlement",
+          "lineNumber": 245
+        },
+        {
+          "caller": "proposeSimpleSettlement",
+          "callee": "tx.borrowingLossSettlement.create",
+          "lineNumber": 247
+        },
+        {
+          "caller": "proposeSimpleSettlement",
+          "callee": "tx.auditEvent.create",
+          "lineNumber": 257
+        },
+        {
+          "caller": "proposeSimpleSettlement",
+          "callee": "details.amount?.toString",
+          "lineNumber": 273
+        },
+        {
+          "caller": "proposeSimpleSettlement",
+          "callee": "settlementView",
+          "lineNumber": 278
+        },
+        {
+          "caller": "proposeSimpleSettlement",
+          "callee": "mapTransactionError",
+          "lineNumber": 281
+        },
+        {
+          "caller": "decideCompensation",
+          "callee": "decideSettlement",
+          "lineNumber": 291
+        },
+        {
+          "caller": "decideReplacement",
+          "callee": "decideSettlement",
+          "lineNumber": 300
+        },
+        {
+          "caller": "decideWriteOff",
+          "callee": "decideSettlement",
+          "lineNumber": 309
+        },
+        {
+          "caller": "decideSettlement",
+          "callee": "borrowingLossReportIdSchema.parse",
+          "lineNumber": 319
+        },
+        {
+          "caller": "decideSettlement",
+          "callee": "lossSettlementIdSchema.parse",
+          "lineNumber": 320
+        },
+        {
+          "caller": "decideSettlement",
+          "callee": "(method === \"WRITE_OFF\" ? decideWriteOffInputSchema : decideSettlementInputSchema).parse",
+          "lineNumber": 321
+        },
+        {
+          "caller": "decideSettlement",
+          "callee": "hash",
+          "lineNumber": 324
+        },
+        {
+          "caller": "decideSettlement",
+          "callee": "db.$transaction",
+          "lineNumber": 332
+        },
+        {
+          "caller": "decideSettlement",
+          "callee": "lockRequest",
+          "lineNumber": 333
+        },
+        {
+          "caller": "decideSettlement",
+          "callee": "tx.auditEvent.findUnique",
+          "lineNumber": 334
+        },
+        {
+          "caller": "decideSettlement",
+          "callee": "Array.isArray",
+          "lineNumber": 351
+        },
+        {
+          "caller": "decideSettlement",
+          "callee": "tx.borrowingLossSettlement.findUniqueOrThrow",
+          "lineNumber": 361
+        },
+        {
+          "caller": "decideSettlement",
+          "callee": "settlementView",
+          "lineNumber": 365
+        },
+        {
+          "caller": "decideSettlement",
+          "callee": "tx.borrowingLossSettlement.findUnique",
+          "lineNumber": 368
+        },
+        {
+          "caller": "decideSettlement",
+          "callee": "lockReport",
+          "lineNumber": 378
+        },
+        {
+          "caller": "decideSettlement",
+          "callee": "tx.$queryRaw",
+          "lineNumber": 379
+        },
+        {
+          "caller": "decideSettlement",
+          "callee": "tx.borrowingLossSettlement.findUniqueOrThrow",
+          "lineNumber": 383
+        },
+        {
+          "caller": "decideSettlement",
+          "callee": "assertUnresolvedLoss",
+          "lineNumber": 393
+        },
+        {
+          "caller": "decideSettlement",
+          "callee": "createReplacementUnit",
+          "lineNumber": 397
+        },
+        {
+          "caller": "decideSettlement",
+          "callee": "tx.borrowingLossSettlement.update",
+          "lineNumber": 399
+        },
+        {
+          "caller": "decideSettlement",
+          "callee": "tx.borrowingLine.updateMany",
+          "lineNumber": 411
+        },
+        {
+          "caller": "decideSettlement",
+          "callee": "tx.auditEvent.create",
+          "lineNumber": 426
+        },
+        {
+          "caller": "decideSettlement",
+          "callee": "current.amount?.toString",
+          "lineNumber": 443
+        },
+        {
+          "caller": "decideSettlement",
+          "callee": "settlementView",
+          "lineNumber": 452
+        },
+        {
+          "caller": "decideSettlement",
+          "callee": "mapTransactionError",
+          "lineNumber": 455
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 9,
+        "functionCount": 13,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/borrowing-loss.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 596,
+      "nonEmptyLines": 557,
+      "functions": [
+        {
+          "name": "borrowingLossSettlementView",
+          "startLine": 82,
+          "endLine": 91,
+          "params": [
+            "settlement"
+          ]
+        },
+        {
+          "name": "borrowingLossReportView",
+          "startLine": 93,
+          "endLine": 96,
+          "params": [
+            "report"
+          ]
+        },
+        {
+          "name": "hash",
+          "startLine": 131,
+          "endLine": 132,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "lockRequest",
+          "startLine": 134,
+          "endLine": 140,
+          "params": [
+            "tx",
+            "requestId"
+          ]
+        },
+        {
+          "name": "lockBorrowingLine",
+          "startLine": 142,
+          "endLine": 228,
+          "params": [
+            "tx",
+            "borrowingLineId",
+            "expectedVisitId"
+          ]
+        },
+        {
+          "name": "assertReportable",
+          "startLine": 230,
+          "endLine": 246,
+          "params": [
+            "state"
+          ]
+        },
+        {
+          "name": "mapTransactionError",
+          "startLine": 248,
+          "endLine": 264,
+          "params": [
+            "error"
+          ]
+        },
+        {
+          "name": "reportBorrowingLoss",
+          "startLine": 266,
+          "endLine": 371,
+          "params": [
+            "rawInput",
+            "actorId"
+          ]
+        },
+        {
+          "name": "decideBorrowingLoss",
+          "startLine": 373,
+          "endLine": 524,
+          "params": [
+            "reportId",
+            "rawInput",
+            "actorId"
+          ]
+        },
+        {
+          "name": "getBorrowingLossReport",
+          "startLine": 526,
+          "endLine": 533,
+          "params": [
+            "rawReportId"
+          ]
+        },
+        {
+          "name": "cancelPendingBorrowingLossReports",
+          "startLine": 535,
+          "endLine": 596,
+          "params": [
+            "tx",
+            "borrowingLineIds",
+            "actorId",
+            "closedAt",
+            "returnBatchId"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "BorrowingLossError",
+          "startLine": 32,
+          "endLine": 40,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "BorrowingLossError",
+          "line": 32,
+          "isDefault": false
+        },
+        {
+          "name": "borrowingLossSettlementSelect",
+          "line": 42,
+          "isDefault": false
+        },
+        {
+          "name": "borrowingLossSettlementView",
+          "line": 82,
+          "isDefault": false
+        },
+        {
+          "name": "borrowingLossReportView",
+          "line": 93,
+          "isDefault": false
+        },
+        {
+          "name": "borrowingLossReportSelect",
+          "line": 98,
+          "isDefault": false
+        },
+        {
+          "name": "lockRequest",
+          "line": 134,
+          "isDefault": false
+        },
+        {
+          "name": "lockBorrowingLine",
+          "line": 142,
+          "isDefault": false
+        },
+        {
+          "name": "mapTransactionError",
+          "line": 248,
+          "isDefault": false
+        },
+        {
+          "name": "reportBorrowingLoss",
+          "line": 266,
+          "isDefault": false
+        },
+        {
+          "name": "decideBorrowingLoss",
+          "line": 373,
+          "isDefault": false
+        },
+        {
+          "name": "getBorrowingLossReport",
+          "line": 526,
+          "isDefault": false
+        },
+        {
+          "name": "cancelPendingBorrowingLossReports",
+          "line": 535,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 37
+        },
+        {
+          "caller": "borrowingLossSettlementView",
+          "callee": "settlement.amount?.toString",
+          "lineNumber": 85
+        },
+        {
+          "caller": "borrowingLossSettlementView",
+          "callee": "settlement.photos.map",
+          "lineNumber": 86
+        },
+        {
+          "caller": "borrowingLossReportView",
+          "callee": "settlements.map",
+          "lineNumber": 95
+        },
+        {
+          "caller": "hash",
+          "callee": "createHash(\"sha256\").update(JSON.stringify(value)).digest",
+          "lineNumber": 132
+        },
+        {
+          "caller": "hash",
+          "callee": "createHash(\"sha256\").update",
+          "lineNumber": 132
+        },
+        {
+          "caller": "hash",
+          "callee": "createHash",
+          "lineNumber": 132
+        },
+        {
+          "caller": "hash",
+          "callee": "JSON.stringify",
+          "lineNumber": 132
+        },
+        {
+          "caller": "lockRequest",
+          "callee": "tx.$queryRaw",
+          "lineNumber": 136
+        },
+        {
+          "caller": "lockBorrowingLine",
+          "callee": "tx.borrowingLine.findUnique",
+          "lineNumber": 147
+        },
+        {
+          "caller": "lockBorrowingLine",
+          "callee": "await tx.$queryRaw<{ id: string }[]>",
+          "lineNumber": 172
+        },
+        {
+          "caller": "lockBorrowingLine",
+          "callee": "await tx.$queryRaw<\r\n    Pick<\r\n      ItemUnit,\r\n      | \"id\"\r\n      | \"custody\"\r\n      | \"condition\"\r\n      | \"readiness\"\r\n      | \"lossState\"\r\n      | \"locationId\"\r\n      | \"updatedAt\"\r\n    >[]\r\n  >",
+          "lineNumber": 184
+        },
+        {
+          "caller": "lockBorrowingLine",
+          "callee": "await tx.$queryRaw<\r\n    {\r\n      id: string;\r\n      status: string;\r\n      resolutionMethod: string | null;\r\n    }[]\r\n  >",
+          "lineNumber": 202
+        },
+        {
+          "caller": "reportBorrowingLoss",
+          "callee": "reportBorrowingLossInputSchema.parse",
+          "lineNumber": 270
+        },
+        {
+          "caller": "reportBorrowingLoss",
+          "callee": "hash",
+          "lineNumber": 271
+        },
+        {
+          "caller": "reportBorrowingLoss",
+          "callee": "db.$transaction",
+          "lineNumber": 278
+        },
+        {
+          "caller": "reportBorrowingLoss",
+          "callee": "lockRequest",
+          "lineNumber": 280
+        },
+        {
+          "caller": "reportBorrowingLoss",
+          "callee": "tx.borrowingLossReport.findUnique",
+          "lineNumber": 282
+        },
+        {
+          "caller": "reportBorrowingLoss",
+          "callee": "borrowingLossReportView",
+          "lineNumber": 305
+        },
+        {
+          "caller": "reportBorrowingLoss",
+          "callee": "lockBorrowingLine",
+          "lineNumber": 308
+        },
+        {
+          "caller": "reportBorrowingLoss",
+          "callee": "assertReportable",
+          "lineNumber": 313
+        },
+        {
+          "caller": "reportBorrowingLoss",
+          "callee": "tx.borrowingLossReport.findFirst",
+          "lineNumber": 315
+        },
+        {
+          "caller": "reportBorrowingLoss",
+          "callee": "tx.borrowingLossReport.create",
+          "lineNumber": 329
+        },
+        {
+          "caller": "reportBorrowingLoss",
+          "callee": "tx.auditEvent.create",
+          "lineNumber": 340
+        },
+        {
+          "caller": "reportBorrowingLoss",
+          "callee": "borrowingLossReportView",
+          "lineNumber": 361
+        },
+        {
+          "caller": "reportBorrowingLoss",
+          "callee": "mapTransactionError",
+          "lineNumber": 369
+        },
+        {
+          "caller": "decideBorrowingLoss",
+          "callee": "borrowingLossReportIdSchema.parse",
+          "lineNumber": 378
+        },
+        {
+          "caller": "decideBorrowingLoss",
+          "callee": "decideBorrowingLossInputSchema.parse",
+          "lineNumber": 379
+        },
+        {
+          "caller": "decideBorrowingLoss",
+          "callee": "hash",
+          "lineNumber": 382
+        },
+        {
+          "caller": "decideBorrowingLoss",
+          "callee": "db.$transaction",
+          "lineNumber": 385
+        },
+        {
+          "caller": "decideBorrowingLoss",
+          "callee": "lockRequest",
+          "lineNumber": 387
+        },
+        {
+          "caller": "decideBorrowingLoss",
+          "callee": "tx.auditEvent.findUnique",
+          "lineNumber": 389
+        },
+        {
+          "caller": "decideBorrowingLoss",
+          "callee": "Array.isArray",
+          "lineNumber": 407
+        },
+        {
+          "caller": "decideBorrowingLoss",
+          "callee": "tx.borrowingLossReport.findUnique",
+          "lineNumber": 416
+        },
+        {
+          "caller": "decideBorrowingLoss",
+          "callee": "borrowingLossReportView",
+          "lineNumber": 426
+        },
+        {
+          "caller": "decideBorrowingLoss",
+          "callee": "tx.borrowingLossReport.findUnique",
+          "lineNumber": 429
+        },
+        {
+          "caller": "decideBorrowingLoss",
+          "callee": "lockBorrowingLine",
+          "lineNumber": 440
+        },
+        {
+          "caller": "decideBorrowingLoss",
+          "callee": "tx.$queryRaw",
+          "lineNumber": 441
+        },
+        {
+          "caller": "decideBorrowingLoss",
+          "callee": "tx.borrowingLossReport.findUnique",
+          "lineNumber": 446
+        },
+        {
+          "caller": "decideBorrowingLoss",
+          "callee": "assertReportable",
+          "lineNumber": 462
+        },
+        {
+          "caller": "decideBorrowingLoss",
+          "callee": "tx.borrowingLossReport.update",
+          "lineNumber": 465
+        },
+        {
+          "caller": "decideBorrowingLoss",
+          "callee": "tx.itemUnit.update",
+          "lineNumber": 477
+        },
+        {
+          "caller": "decideBorrowingLoss",
+          "callee": "tx.auditEvent.create",
+          "lineNumber": 487
+        },
+        {
+          "caller": "decideBorrowingLoss",
+          "callee": "borrowingLossReportView",
+          "lineNumber": 514
+        },
+        {
+          "caller": "decideBorrowingLoss",
+          "callee": "mapTransactionError",
+          "lineNumber": 522
+        },
+        {
+          "caller": "getBorrowingLossReport",
+          "callee": "borrowingLossReportIdSchema.parse",
+          "lineNumber": 527
+        },
+        {
+          "caller": "getBorrowingLossReport",
+          "callee": "db.borrowingLossReport.findUnique",
+          "lineNumber": 528
+        },
+        {
+          "caller": "getBorrowingLossReport",
+          "callee": "borrowingLossReportView",
+          "lineNumber": 532
+        },
+        {
+          "caller": "cancelPendingBorrowingLossReports",
+          "callee": "tx.borrowingLossReport.findMany",
+          "lineNumber": 542
+        },
+        {
+          "caller": "cancelPendingBorrowingLossReports",
+          "callee": "tx.borrowingLossReport.updateMany",
+          "lineNumber": 561
+        },
+        {
+          "caller": "cancelPendingBorrowingLossReports",
+          "callee": "pending.map",
+          "lineNumber": 563
+        },
+        {
+          "caller": "cancelPendingBorrowingLossReports",
+          "callee": "tx.auditEvent.createMany",
+          "lineNumber": 577
+        },
+        {
+          "caller": "cancelPendingBorrowingLossReports",
+          "callee": "pending.map",
+          "lineNumber": 578
+        },
+        {
+          "caller": "cancelPendingBorrowingLossReports",
+          "callee": "closedAt.toISOString",
+          "lineNumber": 592
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 12,
+        "functionCount": 11,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/server/list-borrowing-loss-reports.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 79,
+      "nonEmptyLines": 75,
+      "functions": [
+        {
+          "name": "listBorrowingLossReports",
+          "startLine": 8,
+          "endLine": 79,
+          "params": [
+            "rawInput"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "listBorrowingLossReports",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "listBorrowingLossReports",
+          "callee": "listBorrowingLossReportsInputSchema.parse",
+          "lineNumber": 10
+        },
+        {
+          "caller": "listBorrowingLossReports",
+          "callee": "q.replace",
+          "lineNumber": 11
+        },
+        {
+          "caller": "listBorrowingLossReports",
+          "callee": "db.$transaction",
+          "lineNumber": 30
+        },
+        {
+          "caller": "listBorrowingLossReports",
+          "callee": "db.borrowingLossReport.findMany",
+          "lineNumber": 32
+        },
+        {
+          "caller": "listBorrowingLossReports",
+          "callee": "db.borrowingLossReport.count",
+          "lineNumber": 55
+        },
+        {
+          "caller": "listBorrowingLossReports",
+          "callee": "reports.map",
+          "lineNumber": 61
+        },
+        {
+          "caller": "listBorrowingLossReports",
+          "callee": "borrowingLossReportView",
+          "lineNumber": 62
+        },
+        {
+          "caller": "listBorrowingLossReports",
+          "callee": "String(report.borrowingLine.unit.unitNumber).padStart",
+          "lineNumber": 67
+        },
+        {
+          "caller": "listBorrowingLossReports",
+          "callee": "String",
+          "lineNumber": 67
+        },
+        {
+          "caller": "listBorrowingLossReports",
+          "callee": "Math.ceil",
+          "lineNumber": 75
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/recover-borrowed-unit.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 480,
+      "nonEmptyLines": 446,
+      "functions": [
+        {
+          "name": "isReadiness",
+          "startLine": 34,
+          "endLine": 41,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "jsonObject",
+          "startLine": 64,
+          "endLine": 68,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "recoveryView",
+          "startLine": 70,
+          "endLine": 91,
+          "params": [
+            "event"
+          ]
+        },
+        {
+          "name": "findReplay",
+          "startLine": 93,
+          "endLine": 124,
+          "params": [
+            "client",
+            "requestId",
+            "reportId",
+            "actorId",
+            "requestHash"
+          ]
+        },
+        {
+          "name": "removeStagedPhotos",
+          "startLine": 126,
+          "endLine": 128,
+          "params": [
+            "keys"
+          ]
+        },
+        {
+          "name": "recoverBorrowedUnit",
+          "startLine": 130,
+          "endLine": 453,
+          "params": [
+            "rawReportId",
+            "rawInput",
+            "actorId",
+            "photos"
+          ]
+        },
+        {
+          "name": "getBorrowingRecovery",
+          "startLine": 455,
+          "endLine": 480,
+          "params": [
+            "rawReportId"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "recoverBorrowedUnit",
+          "line": 130,
+          "isDefault": false
+        },
+        {
+          "name": "getBorrowingRecovery",
+          "line": 455,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "isReadiness",
+          "callee": "readinessValues.includes",
+          "lineNumber": 39
+        },
+        {
+          "caller": "jsonObject",
+          "callee": "Array.isArray",
+          "lineNumber": 65
+        },
+        {
+          "caller": "recoveryView",
+          "callee": "jsonObject",
+          "lineNumber": 71
+        },
+        {
+          "caller": "recoveryView",
+          "callee": "jsonObject",
+          "lineNumber": 72
+        },
+        {
+          "caller": "recoveryView",
+          "callee": "event.photos\r\n      .filter((photo) => photo.unitId === event.entityId)\r\n      .map",
+          "lineNumber": 84
+        },
+        {
+          "caller": "recoveryView",
+          "callee": "event.photos\r\n      .filter",
+          "lineNumber": 84
+        },
+        {
+          "caller": "findReplay",
+          "callee": "client.auditEvent.findUnique",
+          "lineNumber": 100
+        },
+        {
+          "caller": "findReplay",
+          "callee": "jsonObject",
+          "lineNumber": 109
+        },
+        {
+          "caller": "findReplay",
+          "callee": "recoveryView",
+          "lineNumber": 123
+        },
+        {
+          "caller": "removeStagedPhotos",
+          "callee": "Promise.allSettled",
+          "lineNumber": 127
+        },
+        {
+          "caller": "removeStagedPhotos",
+          "callee": "keys.map",
+          "lineNumber": 127
+        },
+        {
+          "caller": "removeStagedPhotos",
+          "callee": "removeUnitPhoto",
+          "lineNumber": 127
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "borrowingLossReportIdSchema.parse",
+          "lineNumber": 136
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "recoverBorrowedUnitInputSchema.parse",
+          "lineNumber": 137
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "photoHashes.push",
+          "lineNumber": 156
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "createHash(\"sha256\")\r\n        .update(Buffer.from(await photo.arrayBuffer()))\r\n        .digest",
+          "lineNumber": 157
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "createHash(\"sha256\")\r\n        .update",
+          "lineNumber": 157
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "createHash",
+          "lineNumber": 157
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "Buffer.from",
+          "lineNumber": 158
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "photo.arrayBuffer",
+          "lineNumber": 158
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "createHash(\"sha256\")\r\n    .update(\r\n      JSON.stringify({\r\n        reportId,\r\n        ...input,\r\n        photoHashes,\r\n      }),\r\n    )\r\n    .digest",
+          "lineNumber": 163
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "createHash(\"sha256\")\r\n    .update",
+          "lineNumber": 163
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "createHash",
+          "lineNumber": 163
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "JSON.stringify",
+          "lineNumber": 165
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "findReplay",
+          "lineNumber": 173
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "storedKeys.push",
+          "lineNumber": 188
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "storeUnitPhoto",
+          "lineNumber": 188
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "prepareUnitPhoto",
+          "lineNumber": 188
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "db.$transaction",
+          "lineNumber": 191
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "lockRequest",
+          "lineNumber": 195
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "findReplay",
+          "lineNumber": 196
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "tx.borrowingLossReport.findUnique",
+          "lineNumber": 205
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "lockBorrowingLine",
+          "lineNumber": 216
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "tx.$queryRaw",
+          "lineNumber": 217
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "tx.borrowingLossReport.findUnique",
+          "lineNumber": 222
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "tx.borrowingLossSettlement.findFirst",
+          "lineNumber": 242
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "state.unit.updatedAt.toISOString",
+          "lineNumber": 262
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "tx.auditEvent.findFirst",
+          "lineNumber": 292
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "jsonObject",
+          "lineNumber": 301
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "isReadiness",
+          "lineNumber": 302
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "await tx.$queryRaw<\r\n            { id: string; code: string; name: string }[]\r\n          >",
+          "lineNumber": 309
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "tx.borrowingLine.updateMany",
+          "lineNumber": 333
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "tx.itemUnit.update",
+          "lineNumber": 349
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "Math.max",
+          "lineNumber": 359
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "recordedAt.getTime",
+          "lineNumber": 359
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "state.unit.updatedAt.getTime",
+          "lineNumber": 359
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "tx.auditEvent.create",
+          "lineNumber": 364
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "occurredAt.toISOString",
+          "lineNumber": 398
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "tx.itemUnitPhoto.createMany",
+          "lineNumber": 404
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "storedKeys.map",
+          "lineNumber": 405
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "tx.auditEvent.findUniqueOrThrow",
+          "lineNumber": 413
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "recoveryView",
+          "lineNumber": 417
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "removeStagedPhotos",
+          "lineNumber": 429
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "[\"P2002\", \"P2003\", \"P2034\"].includes",
+          "lineNumber": 434
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "removeStagedPhotos",
+          "lineNumber": 436
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "findReplay",
+          "lineNumber": 441
+        },
+        {
+          "caller": "recoverBorrowedUnit",
+          "callee": "mapTransactionError",
+          "lineNumber": 451
+        },
+        {
+          "caller": "getBorrowingRecovery",
+          "callee": "borrowingLossReportIdSchema.parse",
+          "lineNumber": 456
+        },
+        {
+          "caller": "getBorrowingRecovery",
+          "callee": "db.$transaction",
+          "lineNumber": 457
+        },
+        {
+          "caller": "getBorrowingRecovery",
+          "callee": "tx.borrowingLossReport.findUnique",
+          "lineNumber": 459
+        },
+        {
+          "caller": "getBorrowingRecovery",
+          "callee": "tx.auditEvent.findFirst",
+          "lineNumber": 465
+        },
+        {
+          "caller": "getBorrowingRecovery",
+          "callee": "borrowingLossReportView",
+          "lineNumber": 476
+        },
+        {
+          "caller": "getBorrowingRecovery",
+          "callee": "recoveryView",
+          "lineNumber": 476
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 2,
+        "functionCount": 7,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/recover-stock-unit-input.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 8,
+      "exports": [
+        {
+          "name": "recoverStockUnitInputSchema",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "recoverMissingStockUnitInputSchema",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/report-unit-damage-input.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 9,
+      "exports": [
+        {
+          "name": "reportUnitDamageInputSchema",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/report-unit-damage.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 412,
+      "nonEmptyLines": 364,
+      "functions": [
+        {
+          "name": "reportView",
+          "startLine": 56,
+          "endLine": 68,
+          "params": [
+            "event"
+          ]
+        },
+        {
+          "name": "findReplay",
+          "startLine": 70,
+          "endLine": 110,
+          "params": [
+            "client",
+            "requestId",
+            "unitId",
+            "actorId",
+            "requestHash",
+            "action"
+          ]
+        },
+        {
+          "name": "reportUnitDamage",
+          "startLine": 112,
+          "endLine": 119,
+          "params": [
+            "rawInput",
+            "actorId",
+            "photos"
+          ]
+        },
+        {
+          "name": "updateUnitCondition",
+          "startLine": 121,
+          "endLine": 128,
+          "params": [
+            "rawInput",
+            "actorId",
+            "photos"
+          ]
+        },
+        {
+          "name": "recordUnitCondition",
+          "startLine": 130,
+          "endLine": 412,
+          "params": [
+            "input",
+            "actorId",
+            "photos"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "UnitDamageReportError",
+          "startLine": 30,
+          "endLine": 38,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "UnitDamageReportError",
+          "line": 30,
+          "isDefault": false
+        },
+        {
+          "name": "reportUnitDamage",
+          "line": 112,
+          "isDefault": false
+        },
+        {
+          "name": "updateUnitCondition",
+          "line": 121,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 35
+        },
+        {
+          "caller": "reportView",
+          "callee": "event.photos.map",
+          "lineNumber": 63
+        },
+        {
+          "caller": "findReplay",
+          "callee": "client.auditEvent.findUnique",
+          "lineNumber": 78
+        },
+        {
+          "caller": "findReplay",
+          "callee": "Array.isArray",
+          "lineNumber": 100
+        },
+        {
+          "caller": "findReplay",
+          "callee": "reportView",
+          "lineNumber": 109
+        },
+        {
+          "caller": "reportUnitDamage",
+          "callee": "reportUnitDamageInputSchema.parse",
+          "lineNumber": 117
+        },
+        {
+          "caller": "reportUnitDamage",
+          "callee": "recordUnitCondition",
+          "lineNumber": 118
+        },
+        {
+          "caller": "updateUnitCondition",
+          "callee": "unitConditionUpdateInputSchema.parse",
+          "lineNumber": 126
+        },
+        {
+          "caller": "updateUnitCondition",
+          "callee": "recordUnitCondition",
+          "lineNumber": 127
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "photoHashes.push",
+          "lineNumber": 154
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "createHash(\"sha256\")\r\n        .update(Buffer.from(await file.arrayBuffer()))\r\n        .digest",
+          "lineNumber": 155
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "createHash(\"sha256\")\r\n        .update",
+          "lineNumber": 155
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "createHash",
+          "lineNumber": 155
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "Buffer.from",
+          "lineNumber": 156
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "file.arrayBuffer",
+          "lineNumber": 156
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "createHash(\"sha256\")\r\n    .update(\r\n      JSON.stringify({\r\n        unitId: input.unitId,\r\n        condition: input.condition,\r\n        notes: input.notes,\r\n        photoHashes,\r\n        ...(isGeneralUpdate ? { expectedUpdatedAt } : {}),\r\n      }),\r\n    )\r\n    .digest",
+          "lineNumber": 161
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "createHash(\"sha256\")\r\n    .update",
+          "lineNumber": 161
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "createHash",
+          "lineNumber": 161
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "JSON.stringify",
+          "lineNumber": 163
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "findReplay",
+          "lineNumber": 173
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "storedKeys.push",
+          "lineNumber": 196
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "storeUnitPhoto",
+          "lineNumber": 196
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "prepareUnitPhoto",
+          "lineNumber": 196
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "db.$transaction",
+          "lineNumber": 199
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "tx.$queryRaw",
+          "lineNumber": 205
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "findReplay",
+          "lineNumber": 210
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "await tx.$queryRaw<{ id: string }[]>",
+          "lineNumber": 220
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "tx.itemUnit.findUniqueOrThrow",
+          "lineNumber": 234
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "before.updatedAt.toISOString",
+          "lineNumber": 240
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "tx.borrowingLine.findFirst",
+          "lineNumber": 265
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "await tx.$queryRaw<\r\n              { condition: string }[]\r\n            >",
+          "lineNumber": 288
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "tx.itemUnit.update",
+          "lineNumber": 314
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "tx.auditEvent.create",
+          "lineNumber": 323
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "tx.itemUnitPhoto.createMany",
+          "lineNumber": 344
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "storedKeys.map",
+          "lineNumber": 345
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "tx.auditEvent.findUniqueOrThrow",
+          "lineNumber": 353
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "reportView",
+          "lineNumber": 358
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "Promise.allSettled",
+          "lineNumber": 371
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "storedKeys.map",
+          "lineNumber": 372
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "removeUnitPhoto",
+          "lineNumber": 372
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "[\"P2002\", \"P2003\", \"P2034\"].includes",
+          "lineNumber": 380
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "Promise.allSettled",
+          "lineNumber": 384
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "storedKeys.map",
+          "lineNumber": 385
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "removeUnitPhoto",
+          "lineNumber": 385
+        },
+        {
+          "caller": "recordUnitCondition",
+          "callee": "findReplay",
+          "lineNumber": 391
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 3,
+        "functionCount": 5,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/server/unit-condition-post.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 125,
+      "nonEmptyLines": 111,
+      "functions": [
+        {
+          "name": "createUnitConditionPost",
+          "startLine": 17,
+          "endLine": 125,
+          "params": [
+            "options"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "createUnitConditionPost",
+          "line": 17,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "createUnitConditionPost",
+          "callee": "authorizeApi",
+          "lineNumber": 31
+        },
+        {
+          "caller": "createUnitConditionPost",
+          "callee": "validateMutationRequest",
+          "lineNumber": 34
+        },
+        {
+          "caller": "createUnitConditionPost",
+          "callee": "readUnitPhotoForm",
+          "lineNumber": 41
+        },
+        {
+          "caller": "createUnitConditionPost",
+          "callee": "Response.json",
+          "lineNumber": 60
+        },
+        {
+          "caller": "createUnitConditionPost",
+          "callee": "error.issues.map",
+          "lineNumber": 69
+        },
+        {
+          "caller": "createUnitConditionPost",
+          "callee": "issue.path.join",
+          "lineNumber": 70
+        },
+        {
+          "caller": "createUnitConditionPost",
+          "callee": "options.save",
+          "lineNumber": 81
+        },
+        {
+          "caller": "createUnitConditionPost",
+          "callee": "Response.json",
+          "lineNumber": 87
+        },
+        {
+          "caller": "createUnitConditionPost",
+          "callee": "Response.json",
+          "lineNumber": 93
+        },
+        {
+          "caller": "createUnitConditionPost",
+          "callee": "options.mapError",
+          "lineNumber": 99
+        },
+        {
+          "caller": "createUnitConditionPost",
+          "callee": "Response.json",
+          "lineNumber": 101
+        },
+        {
+          "caller": "createUnitConditionPost",
+          "callee": "Response.json",
+          "lineNumber": 108
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/unit-condition-update-input.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 8,
+      "exports": [
+        {
+          "name": "unitConditionUpdateInputSchema",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/unit-maintenance-post.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 46,
+      "nonEmptyLines": 41,
+      "functions": [
+        {
+          "name": "createUnitMaintenancePost",
+          "startLine": 15,
+          "endLine": 46,
+          "params": [
+            "operation"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "createUnitMaintenancePost",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "createUnitMaintenancePost",
+          "callee": "createUnitConditionPost",
+          "lineNumber": 21
+        },
+        {
+          "caller": "createUnitMaintenancePost",
+          "callee": "handoverUnitInputSchema.parse",
+          "lineNumber": 28
+        },
+        {
+          "caller": "createUnitMaintenancePost",
+          "callee": "receiveMaintainedUnitInputSchema.parse",
+          "lineNumber": 29
+        },
+        {
+          "caller": "createUnitMaintenancePost",
+          "callee": "[\"PHOTOS_REQUIRED\", \"INVALID_TIME\", \"INVALID_WORK_RESULT\"].includes",
+          "lineNumber": 35
+        },
+        {
+          "caller": "createUnitMaintenancePost",
+          "callee": "[\"UNIT_NOT_FOUND\", \"HANDOVER_NOT_FOUND\"].includes",
+          "lineNumber": 39
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/integration/issue-borrowing-api.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 4885,
+      "nonEmptyLines": 4454,
+      "functions": [
+        {
+          "name": "input",
+          "startLine": 63,
+          "endLine": 69,
+          "params": []
+        },
+        {
+          "name": "post",
+          "startLine": 71,
+          "endLine": 86,
+          "params": [
+            "body",
+            "photos",
+            "origin"
+          ]
+        },
+        {
+          "name": "returnInput",
+          "startLine": 88,
+          "endLine": 95,
+          "params": [
+            "borrowingLineIds"
+          ]
+        },
+        {
+          "name": "postReturn",
+          "startLine": 97,
+          "endLine": 115,
+          "params": [
+            "body",
+            "photos",
+            "origin"
+          ]
+        },
+        {
+          "name": "issueForReturn",
+          "startLine": 117,
+          "endLine": 122,
+          "params": []
+        },
+        {
+          "name": "prepareDamageReportUnit",
+          "startLine": 124,
+          "endLine": 133,
+          "params": []
+        },
+        {
+          "name": "postCheckout",
+          "startLine": 135,
+          "endLine": 147,
+          "params": [
+            "body"
+          ]
+        },
+        {
+          "name": "lossReportInput",
+          "startLine": 149,
+          "endLine": 156,
+          "params": [
+            "borrowingLineId"
+          ]
+        },
+        {
+          "name": "postLossReport",
+          "startLine": 158,
+          "endLine": 166,
+          "params": [
+            "body",
+            "origin"
+          ]
+        },
+        {
+          "name": "postLossDecision",
+          "startLine": 168,
+          "endLine": 183,
+          "params": [
+            "reportId",
+            "body"
+          ]
+        },
+        {
+          "name": "getLossReport",
+          "startLine": 185,
+          "endLine": 190,
+          "params": [
+            "reportId"
+          ]
+        },
+        {
+          "name": "compensationInput",
+          "startLine": 192,
+          "endLine": 199,
+          "params": []
+        },
+        {
+          "name": "postCompensation",
+          "startLine": 201,
+          "endLine": 210,
+          "params": [
+            "reportId",
+            "body"
+          ]
+        },
+        {
+          "name": "postCompensationDecision",
+          "startLine": 212,
+          "endLine": 221,
+          "params": [
+            "reportId",
+            "settlementId",
+            "body"
+          ]
+        },
+        {
+          "name": "replacementInput",
+          "startLine": 223,
+          "endLine": 233,
+          "params": []
+        },
+        {
+          "name": "postReplacement",
+          "startLine": 235,
+          "endLine": 245,
+          "params": [
+            "reportId",
+            "body",
+            "photos"
+          ]
+        },
+        {
+          "name": "postReplacementDecision",
+          "startLine": 247,
+          "endLine": 256,
+          "params": [
+            "reportId",
+            "settlementId",
+            "body"
+          ]
+        },
+        {
+          "name": "getSettlementPhoto",
+          "startLine": 258,
+          "endLine": 263,
+          "params": [
+            "reportId",
+            "settlementId",
+            "photoId"
+          ]
+        },
+        {
+          "name": "writeOffInput",
+          "startLine": 265,
+          "endLine": 267,
+          "params": []
+        },
+        {
+          "name": "postWriteOff",
+          "startLine": 269,
+          "endLine": 278,
+          "params": [
+            "reportId",
+            "body"
+          ]
+        },
+        {
+          "name": "postWriteOffDecision",
+          "startLine": 280,
+          "endLine": 289,
+          "params": [
+            "reportId",
+            "settlementId",
+            "body"
+          ]
+        },
+        {
+          "name": "postLossRecovery",
+          "startLine": 291,
+          "endLine": 307,
+          "params": [
+            "reportId",
+            "body",
+            "photos"
+          ]
+        },
+        {
+          "name": "getLossRecovery",
+          "startLine": 309,
+          "endLine": 316,
+          "params": [
+            "reportId"
+          ]
+        },
+        {
+          "name": "prepareApprovedLossRecovery",
+          "startLine": 318,
+          "endLine": 359,
+          "params": [
+            "options"
+          ]
+        },
+        {
+          "name": "getLossReports",
+          "startLine": 361,
+          "endLine": 365,
+          "params": [
+            "query"
+          ]
+        },
+        {
+          "name": "prepareLossList",
+          "startLine": 367,
+          "endLine": 395,
+          "params": []
+        },
+        {
+          "name": "postDamage",
+          "startLine": 397,
+          "endLine": 413,
+          "params": [
+            "body",
+            "photos",
+            "origin"
+          ]
+        },
+        {
+          "name": "damageInput",
+          "startLine": 415,
+          "endLine": 422,
+          "params": []
+        },
+        {
+          "name": "conditionInput",
+          "startLine": 424,
+          "endLine": 431,
+          "params": [
+            "condition"
+          ]
+        },
+        {
+          "name": "postConditionUpdate",
+          "startLine": 433,
+          "endLine": 447,
+          "params": [
+            "body",
+            "photos",
+            "origin"
+          ]
+        },
+        {
+          "name": "postVerification",
+          "startLine": 449,
+          "endLine": 468,
+          "params": [
+            "body",
+            "photos",
+            "origin"
+          ]
+        },
+        {
+          "name": "maintenanceHandoverInput",
+          "startLine": 470,
+          "endLine": 483,
+          "params": []
+        },
+        {
+          "name": "maintenanceReceiveInput",
+          "startLine": 485,
+          "endLine": 501,
+          "params": [
+            "handoverId"
+          ]
+        },
+        {
+          "name": "postMaintenance",
+          "startLine": 503,
+          "endLine": 524,
+          "params": [
+            "operation",
+            "body",
+            "photos"
+          ]
+        },
+        {
+          "name": "getMaintenance",
+          "startLine": 526,
+          "endLine": 531,
+          "params": [
+            "handoverId"
+          ]
+        },
+        {
+          "name": "prepareVerificationInput",
+          "startLine": 533,
+          "endLine": 556,
+          "params": [
+            "result"
+          ]
+        },
+        {
+          "name": "getUnitHistory",
+          "startLine": 558,
+          "endLine": 566,
+          "params": [
+            "targetUnitId"
+          ]
+        },
+        {
+          "name": "patchVisit",
+          "startLine": 568,
+          "endLine": 580,
+          "params": [
+            "body"
+          ]
+        },
+        {
+          "name": "getBorrowings",
+          "startLine": 582,
+          "endLine": 594,
+          "params": [
+            "query",
+            "targetVisitId"
+          ]
+        },
+        {
+          "name": "getBorrowingDetail",
+          "startLine": 596,
+          "endLine": 601,
+          "params": [
+            "borrowingId",
+            "query"
+          ]
+        },
+        {
+          "name": "expectNoIssue",
+          "startLine": 603,
+          "endLine": 627,
+          "params": []
+        },
+        {
+          "name": "maintenanceCompletionInputFor",
+          "startLine": 4474,
+          "endLine": 4479,
+          "params": [
+            "handoverId"
+          ]
+        },
+        {
+          "name": "postMaintenanceCompletion",
+          "startLine": 4480,
+          "endLine": 4485,
+          "params": [
+            "body"
+          ]
+        },
+        {
+          "name": "startMaintenanceWorkflow",
+          "startLine": 4486,
+          "endLine": 4490,
+          "params": []
+        },
+        {
+          "name": "maintenanceRowFor",
+          "startLine": 4491,
+          "endLine": 4495,
+          "params": [
+            "handoverId"
+          ]
+        },
+        {
+          "name": "verifyMaintenanceCycle",
+          "startLine": 4496,
+          "endLine": 4502,
+          "params": [
+            "handoverId",
+            "result"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "input",
+          "callee": "randomUUID",
+          "lineNumber": 65
+        },
+        {
+          "caller": "post",
+          "callee": "form.set",
+          "lineNumber": 73
+        },
+        {
+          "caller": "post",
+          "callee": "JSON.stringify",
+          "lineNumber": 73
+        },
+        {
+          "caller": "post",
+          "callee": "photos.forEach",
+          "lineNumber": 75
+        },
+        {
+          "caller": "post",
+          "callee": "group.forEach",
+          "lineNumber": 76
+        },
+        {
+          "caller": "post",
+          "callee": "form.append",
+          "lineNumber": 76
+        },
+        {
+          "caller": "post",
+          "callee": "POST",
+          "lineNumber": 79
+        },
+        {
+          "caller": "returnInput",
+          "callee": "randomUUID",
+          "lineNumber": 90
+        },
+        {
+          "caller": "returnInput",
+          "callee": "borrowingLineIds.map",
+          "lineNumber": 93
+        },
+        {
+          "caller": "postReturn",
+          "callee": "form.set",
+          "lineNumber": 103
+        },
+        {
+          "caller": "postReturn",
+          "callee": "JSON.stringify",
+          "lineNumber": 103
+        },
+        {
+          "caller": "postReturn",
+          "callee": "photos.forEach",
+          "lineNumber": 104
+        },
+        {
+          "caller": "postReturn",
+          "callee": "group.forEach",
+          "lineNumber": 105
+        },
+        {
+          "caller": "postReturn",
+          "callee": "form.append",
+          "lineNumber": 105
+        },
+        {
+          "caller": "postReturn",
+          "callee": "POST_RETURN",
+          "lineNumber": 108
+        },
+        {
+          "caller": "issueForReturn",
+          "callee": "post",
+          "lineNumber": 118
+        },
+        {
+          "caller": "issueForReturn",
+          "callee": "input",
+          "lineNumber": 118
+        },
+        {
+          "caller": "issueForReturn",
+          "callee": "expect(response.status).toBe",
+          "lineNumber": 119
+        },
+        {
+          "caller": "issueForReturn",
+          "callee": "expect",
+          "lineNumber": 119
+        },
+        {
+          "caller": "issueForReturn",
+          "callee": "response.json",
+          "lineNumber": 120
+        },
+        {
+          "caller": "prepareDamageReportUnit",
+          "callee": "issueForReturn",
+          "lineNumber": 125
+        },
+        {
+          "caller": "prepareDamageReportUnit",
+          "callee": "lines.find",
+          "lineNumber": 126
+        },
+        {
+          "caller": "prepareDamageReportUnit",
+          "callee": "returnInput",
+          "lineNumber": 129
+        },
+        {
+          "caller": "prepareDamageReportUnit",
+          "callee": "postReturn",
+          "lineNumber": 130
+        },
+        {
+          "caller": "prepareDamageReportUnit",
+          "callee": "expect(returned.status).toBe",
+          "lineNumber": 131
+        },
+        {
+          "caller": "prepareDamageReportUnit",
+          "callee": "expect",
+          "lineNumber": 131
+        },
+        {
+          "caller": "postCheckout",
+          "callee": "POST_CHECKOUT",
+          "lineNumber": 136
+        },
+        {
+          "caller": "postCheckout",
+          "callee": "JSON.stringify",
+          "lineNumber": 143
+        },
+        {
+          "caller": "postCheckout",
+          "callee": "Promise.resolve",
+          "lineNumber": 145
+        },
+        {
+          "caller": "lossReportInput",
+          "callee": "randomUUID",
+          "lineNumber": 151
+        },
+        {
+          "caller": "postLossReport",
+          "callee": "POST_LOSS_REPORT",
+          "lineNumber": 159
+        },
+        {
+          "caller": "postLossReport",
+          "callee": "JSON.stringify",
+          "lineNumber": 163
+        },
+        {
+          "caller": "postLossDecision",
+          "callee": "POST_LOSS_DECISION",
+          "lineNumber": 169
+        },
+        {
+          "caller": "postLossDecision",
+          "callee": "JSON.stringify",
+          "lineNumber": 178
+        },
+        {
+          "caller": "postLossDecision",
+          "callee": "Promise.resolve",
+          "lineNumber": 181
+        },
+        {
+          "caller": "getLossReport",
+          "callee": "GET_LOSS_REPORT",
+          "lineNumber": 186
+        },
+        {
+          "caller": "getLossReport",
+          "callee": "Promise.resolve",
+          "lineNumber": 188
+        },
+        {
+          "caller": "compensationInput",
+          "callee": "randomUUID",
+          "lineNumber": 194
+        },
+        {
+          "caller": "postCompensation",
+          "callee": "POST_COMPENSATION",
+          "lineNumber": 202
+        },
+        {
+          "caller": "postCompensation",
+          "callee": "JSON.stringify",
+          "lineNumber": 206
+        },
+        {
+          "caller": "postCompensation",
+          "callee": "Promise.resolve",
+          "lineNumber": 208
+        },
+        {
+          "caller": "postCompensationDecision",
+          "callee": "POST_COMPENSATION_DECISION",
+          "lineNumber": 213
+        },
+        {
+          "caller": "postCompensationDecision",
+          "callee": "JSON.stringify",
+          "lineNumber": 217
+        },
+        {
+          "caller": "postCompensationDecision",
+          "callee": "Promise.resolve",
+          "lineNumber": 219
+        },
+        {
+          "caller": "replacementInput",
+          "callee": "randomUUID",
+          "lineNumber": 225
+        },
+        {
+          "caller": "replacementInput",
+          "callee": "new Date().toISOString",
+          "lineNumber": 229
+        },
+        {
+          "caller": "postReplacement",
+          "callee": "form.set",
+          "lineNumber": 237
+        },
+        {
+          "caller": "postReplacement",
+          "callee": "JSON.stringify",
+          "lineNumber": 237
+        },
+        {
+          "caller": "postReplacement",
+          "callee": "form.append",
+          "lineNumber": 238
+        },
+        {
+          "caller": "postReplacement",
+          "callee": "POST_REPLACEMENT",
+          "lineNumber": 239
+        },
+        {
+          "caller": "postReplacement",
+          "callee": "Promise.resolve",
+          "lineNumber": 243
+        },
+        {
+          "caller": "postReplacementDecision",
+          "callee": "POST_REPLACEMENT_DECISION",
+          "lineNumber": 248
+        },
+        {
+          "caller": "postReplacementDecision",
+          "callee": "JSON.stringify",
+          "lineNumber": 252
+        },
+        {
+          "caller": "postReplacementDecision",
+          "callee": "Promise.resolve",
+          "lineNumber": 254
+        },
+        {
+          "caller": "getSettlementPhoto",
+          "callee": "GET_SETTLEMENT_PHOTO",
+          "lineNumber": 259
+        },
+        {
+          "caller": "getSettlementPhoto",
+          "callee": "Promise.resolve",
+          "lineNumber": 261
+        },
+        {
+          "caller": "writeOffInput",
+          "callee": "randomUUID",
+          "lineNumber": 266
+        },
+        {
+          "caller": "postWriteOff",
+          "callee": "POST_WRITE_OFF",
+          "lineNumber": 270
+        },
+        {
+          "caller": "postWriteOff",
+          "callee": "JSON.stringify",
+          "lineNumber": 274
+        },
+        {
+          "caller": "postWriteOff",
+          "callee": "Promise.resolve",
+          "lineNumber": 276
+        },
+        {
+          "caller": "postWriteOffDecision",
+          "callee": "POST_WRITE_OFF_DECISION",
+          "lineNumber": 281
+        },
+        {
+          "caller": "postWriteOffDecision",
+          "callee": "JSON.stringify",
+          "lineNumber": 285
+        },
+        {
+          "caller": "postWriteOffDecision",
+          "callee": "Promise.resolve",
+          "lineNumber": 287
+        },
+        {
+          "caller": "postLossRecovery",
+          "callee": "form.set",
+          "lineNumber": 297
+        },
+        {
+          "caller": "postLossRecovery",
+          "callee": "JSON.stringify",
+          "lineNumber": 297
+        },
+        {
+          "caller": "postLossRecovery",
+          "callee": "form.append",
+          "lineNumber": 298
+        },
+        {
+          "caller": "postLossRecovery",
+          "callee": "POST_LOSS_RECOVERY",
+          "lineNumber": 300
+        },
+        {
+          "caller": "postLossRecovery",
+          "callee": "Promise.resolve",
+          "lineNumber": 305
+        },
+        {
+          "caller": "getLossRecovery",
+          "callee": "GET_LOSS_RECOVERY",
+          "lineNumber": 310
+        },
+        {
+          "caller": "getLossRecovery",
+          "callee": "Promise.resolve",
+          "lineNumber": 314
+        },
+        {
+          "caller": "prepareApprovedLossRecovery",
+          "callee": "issueForReturn",
+          "lineNumber": 321
+        },
+        {
+          "caller": "prepareApprovedLossRecovery",
+          "callee": "lines.find",
+          "lineNumber": 322
+        },
+        {
+          "caller": "prepareApprovedLossRecovery",
+          "callee": "db.itemUnit.update",
+          "lineNumber": 324
+        },
+        {
+          "caller": "prepareApprovedLossRecovery",
+          "callee": "lossReportInput",
+          "lineNumber": 332
+        },
+        {
+          "caller": "prepareApprovedLossRecovery",
+          "callee": "postLossReport",
+          "lineNumber": 333
+        },
+        {
+          "caller": "prepareApprovedLossRecovery",
+          "callee": "expect(created.status).toBe",
+          "lineNumber": 334
+        },
+        {
+          "caller": "prepareApprovedLossRecovery",
+          "callee": "expect",
+          "lineNumber": 334
+        },
+        {
+          "caller": "prepareApprovedLossRecovery",
+          "callee": "mockUser.mockResolvedValue",
+          "lineNumber": 335
+        },
+        {
+          "caller": "prepareApprovedLossRecovery",
+          "callee": "expect(\r\n    (\r\n      await postLossDecision(request.requestId, {\r\n        requestId: randomUUID(),\r\n        decision: \"APPROVE\",\r\n      })\r\n    ).status,\r\n  ).toBe",
+          "lineNumber": 336
+        },
+        {
+          "caller": "prepareApprovedLossRecovery",
+          "callee": "expect",
+          "lineNumber": 336
+        },
+        {
+          "caller": "prepareApprovedLossRecovery",
+          "callee": "postLossDecision",
+          "lineNumber": 338
+        },
+        {
+          "caller": "prepareApprovedLossRecovery",
+          "callee": "randomUUID",
+          "lineNumber": 339
+        },
+        {
+          "caller": "prepareApprovedLossRecovery",
+          "callee": "mockUser.mockResolvedValue",
+          "lineNumber": 344
+        },
+        {
+          "caller": "prepareApprovedLossRecovery",
+          "callee": "db.itemUnit.findUniqueOrThrow",
+          "lineNumber": 346
+        },
+        {
+          "caller": "prepareApprovedLossRecovery",
+          "callee": "randomUUID",
+          "lineNumber": 351
+        },
+        {
+          "caller": "prepareApprovedLossRecovery",
+          "callee": "unit.updatedAt.toISOString",
+          "lineNumber": 352
+        },
+        {
+          "caller": "prepareApprovedLossRecovery",
+          "callee": "new Date().toISOString",
+          "lineNumber": 353
+        },
+        {
+          "caller": "getLossReports",
+          "callee": "new URLSearchParams(query).toString",
+          "lineNumber": 363
+        },
+        {
+          "caller": "getLossReports",
+          "callee": "GET_LOSS_REPORTS",
+          "lineNumber": 364
+        },
+        {
+          "caller": "prepareLossList",
+          "callee": "issueForReturn",
+          "lineNumber": 368
+        },
+        {
+          "caller": "prepareLossList",
+          "callee": "randomUUID",
+          "lineNumber": 369
+        },
+        {
+          "caller": "prepareLossList",
+          "callee": "Promise.all",
+          "lineNumber": 371
+        },
+        {
+          "caller": "prepareLossList",
+          "callee": "lines.map",
+          "lineNumber": 372
+        },
+        {
+          "caller": "prepareLossList",
+          "callee": "db.itemUnit.update",
+          "lineNumber": 373
+        },
+        {
+          "caller": "prepareLossList",
+          "callee": "lines.map",
+          "lineNumber": 380
+        },
+        {
+          "caller": "prepareLossList",
+          "callee": "lossReportInput",
+          "lineNumber": 380
+        },
+        {
+          "caller": "prepareLossList",
+          "callee": "expect((await postLossReport(request)).status).toBe",
+          "lineNumber": 382
+        },
+        {
+          "caller": "prepareLossList",
+          "callee": "expect",
+          "lineNumber": 382
+        },
+        {
+          "caller": "prepareLossList",
+          "callee": "postLossReport",
+          "lineNumber": 382
+        },
+        {
+          "caller": "prepareLossList",
+          "callee": "Promise.all",
+          "lineNumber": 385
+        },
+        {
+          "caller": "prepareLossList",
+          "callee": "requests.map",
+          "lineNumber": 386
+        },
+        {
+          "caller": "prepareLossList",
+          "callee": "db.borrowingLossReport.update",
+          "lineNumber": 387
+        },
+        {
+          "caller": "postDamage",
+          "callee": "form.set",
+          "lineNumber": 403
+        },
+        {
+          "caller": "postDamage",
+          "callee": "JSON.stringify",
+          "lineNumber": 403
+        },
+        {
+          "caller": "postDamage",
+          "callee": "form.append",
+          "lineNumber": 404
+        },
+        {
+          "caller": "postDamage",
+          "callee": "POST_DAMAGE_REPORT",
+          "lineNumber": 406
+        },
+        {
+          "caller": "damageInput",
+          "callee": "randomUUID",
+          "lineNumber": 417
+        },
+        {
+          "caller": "conditionInput",
+          "callee": "db.itemUnit.findUniqueOrThrow",
+          "lineNumber": 425
+        },
+        {
+          "caller": "conditionInput",
+          "callee": "damageInput",
+          "lineNumber": 427
+        },
+        {
+          "caller": "conditionInput",
+          "callee": "unit.updatedAt.toISOString",
+          "lineNumber": 429
+        },
+        {
+          "caller": "postConditionUpdate",
+          "callee": "form.set",
+          "lineNumber": 439
+        },
+        {
+          "caller": "postConditionUpdate",
+          "callee": "JSON.stringify",
+          "lineNumber": 439
+        },
+        {
+          "caller": "postConditionUpdate",
+          "callee": "form.append",
+          "lineNumber": 440
+        },
+        {
+          "caller": "postConditionUpdate",
+          "callee": "POST_CONDITION_UPDATE",
+          "lineNumber": 442
+        },
+        {
+          "caller": "postVerification",
+          "callee": "form.set",
+          "lineNumber": 455
+        },
+        {
+          "caller": "postVerification",
+          "callee": "JSON.stringify",
+          "lineNumber": 455
+        },
+        {
+          "caller": "postVerification",
+          "callee": "photos.forEach",
+          "lineNumber": 457
+        },
+        {
+          "caller": "postVerification",
+          "callee": "group.forEach",
+          "lineNumber": 458
+        },
+        {
+          "caller": "postVerification",
+          "callee": "form.append",
+          "lineNumber": 458
+        },
+        {
+          "caller": "postVerification",
+          "callee": "POST_VERIFICATION",
+          "lineNumber": 461
+        },
+        {
+          "caller": "maintenanceHandoverInput",
+          "callee": "db.itemUnit.findUniqueOrThrow",
+          "lineNumber": 471
+        },
+        {
+          "caller": "maintenanceHandoverInput",
+          "callee": "randomUUID",
+          "lineNumber": 475
+        },
+        {
+          "caller": "maintenanceHandoverInput",
+          "callee": "unit.updatedAt.toISOString",
+          "lineNumber": 477
+        },
+        {
+          "caller": "maintenanceHandoverInput",
+          "callee": "new Date(Date.now() - 60_000).toISOString",
+          "lineNumber": 478
+        },
+        {
+          "caller": "maintenanceHandoverInput",
+          "callee": "Date.now",
+          "lineNumber": 478
+        },
+        {
+          "caller": "maintenanceReceiveInput",
+          "callee": "db.itemUnit.findUniqueOrThrow",
+          "lineNumber": 486
+        },
+        {
+          "caller": "maintenanceReceiveInput",
+          "callee": "randomUUID",
+          "lineNumber": 490
+        },
+        {
+          "caller": "maintenanceReceiveInput",
+          "callee": "unit.updatedAt.toISOString",
+          "lineNumber": 492
+        },
+        {
+          "caller": "maintenanceReceiveInput",
+          "callee": "new Date().toISOString",
+          "lineNumber": 493
+        },
+        {
+          "caller": "maintenanceReceiveInput",
+          "callee": "new Date(Date.now() - 30_000).toISOString",
+          "lineNumber": 498
+        },
+        {
+          "caller": "maintenanceReceiveInput",
+          "callee": "Date.now",
+          "lineNumber": 498
+        },
+        {
+          "caller": "postMaintenance",
+          "callee": "form.set",
+          "lineNumber": 509
+        },
+        {
+          "caller": "postMaintenance",
+          "callee": "JSON.stringify",
+          "lineNumber": 509
+        },
+        {
+          "caller": "postMaintenance",
+          "callee": "form.append",
+          "lineNumber": 510
+        },
+        {
+          "caller": "postMaintenance",
+          "callee": "handler",
+          "lineNumber": 517
+        },
+        {
+          "caller": "getMaintenance",
+          "callee": "GET_MAINTENANCE",
+          "lineNumber": 527
+        },
+        {
+          "caller": "getMaintenance",
+          "callee": "Promise.resolve",
+          "lineNumber": 529
+        },
+        {
+          "caller": "prepareVerificationInput",
+          "callee": "db.itemUnit.updateMany",
+          "lineNumber": 536
+        },
+        {
+          "caller": "prepareVerificationInput",
+          "callee": "db.itemUnit.findMany",
+          "lineNumber": 541
+        },
+        {
+          "caller": "prepareVerificationInput",
+          "callee": "randomUUID",
+          "lineNumber": 548
+        },
+        {
+          "caller": "prepareVerificationInput",
+          "callee": "units.map",
+          "lineNumber": 549
+        },
+        {
+          "caller": "prepareVerificationInput",
+          "callee": "unit.updatedAt.toISOString",
+          "lineNumber": 551
+        },
+        {
+          "caller": "getUnitHistory",
+          "callee": "GET_UNIT_HISTORY",
+          "lineNumber": 560
+        },
+        {
+          "caller": "getUnitHistory",
+          "callee": "Promise.resolve",
+          "lineNumber": 564
+        },
+        {
+          "caller": "patchVisit",
+          "callee": "PATCH_VISIT",
+          "lineNumber": 569
+        },
+        {
+          "caller": "patchVisit",
+          "callee": "JSON.stringify",
+          "lineNumber": 576
+        },
+        {
+          "caller": "patchVisit",
+          "callee": "Promise.resolve",
+          "lineNumber": 578
+        },
+        {
+          "caller": "getBorrowings",
+          "callee": "new URLSearchParams(query).toString",
+          "lineNumber": 589
+        },
+        {
+          "caller": "getBorrowings",
+          "callee": "GET_BORROWINGS",
+          "lineNumber": 591
+        },
+        {
+          "caller": "getBorrowings",
+          "callee": "Promise.resolve",
+          "lineNumber": 592
+        },
+        {
+          "caller": "getBorrowingDetail",
+          "callee": "GET_BORROWING_DETAIL",
+          "lineNumber": 597
+        },
+        {
+          "caller": "getBorrowingDetail",
+          "callee": "Promise.resolve",
+          "lineNumber": 599
+        },
+        {
+          "caller": "expectNoIssue",
+          "callee": "expect(\r\n    await db.borrowing.count({\r\n      where: { issuedById: actor.id },\r\n    }),\r\n  ).toBe",
+          "lineNumber": 604
+        },
+        {
+          "caller": "expectNoIssue",
+          "callee": "expect",
+          "lineNumber": 604
+        },
+        {
+          "caller": "expectNoIssue",
+          "callee": "db.borrowing.count",
+          "lineNumber": 605
+        },
+        {
+          "caller": "expectNoIssue",
+          "callee": "expect(\r\n    await db.borrowingLine.count({\r\n      where: { unitId: { in: unitIds } },\r\n    }),\r\n  ).toBe",
+          "lineNumber": 610
+        },
+        {
+          "caller": "expectNoIssue",
+          "callee": "expect",
+          "lineNumber": 610
+        },
+        {
+          "caller": "expectNoIssue",
+          "callee": "db.borrowingLine.count",
+          "lineNumber": 611
+        },
+        {
+          "caller": "expectNoIssue",
+          "callee": "expect(\r\n    await db.auditEvent.count({\r\n      where: { actorId: actor.id },\r\n    }),\r\n  ).toBe",
+          "lineNumber": 616
+        },
+        {
+          "caller": "expectNoIssue",
+          "callee": "expect",
+          "lineNumber": 616
+        },
+        {
+          "caller": "expectNoIssue",
+          "callee": "db.auditEvent.count",
+          "lineNumber": 617
+        },
+        {
+          "caller": "expectNoIssue",
+          "callee": "expect(\r\n    await db.itemUnitPhoto.count({\r\n      where: { unitId: { in: unitIds } },\r\n    }),\r\n  ).toBe",
+          "lineNumber": 622
+        },
+        {
+          "caller": "expectNoIssue",
+          "callee": "expect",
+          "lineNumber": 622
+        },
+        {
+          "caller": "expectNoIssue",
+          "callee": "db.itemUnitPhoto.count",
+          "lineNumber": 623
+        },
+        {
+          "caller": "get",
+          "callee": "Reflect.get",
+          "lineNumber": 2429
+        },
+        {
+          "caller": "get",
+          "callee": "Reflect.get",
+          "lineNumber": 2433
+        },
+        {
+          "caller": "get",
+          "callee": "target.auditEvent.create",
+          "lineNumber": 3382
+        },
+        {
+          "caller": "get",
+          "callee": "Reflect.get",
+          "lineNumber": 3385
+        },
+        {
+          "caller": "get",
+          "callee": "Reflect.get",
+          "lineNumber": 3389
+        },
+        {
+          "caller": "get",
+          "callee": "target.auditEvent.create",
+          "lineNumber": 3786
+        },
+        {
+          "caller": "get",
+          "callee": "Reflect.get",
+          "lineNumber": 3788
+        },
+        {
+          "caller": "get",
+          "callee": "Reflect.get",
+          "lineNumber": 3791
+        },
+        {
+          "caller": "get",
+          "callee": "target.auditEvent.create",
+          "lineNumber": 4146
+        },
+        {
+          "caller": "get",
+          "callee": "Reflect.get",
+          "lineNumber": 4148
+        },
+        {
+          "caller": "get",
+          "callee": "Reflect.get",
+          "lineNumber": 4151
+        },
+        {
+          "caller": "get",
+          "callee": "Reflect.get",
+          "lineNumber": 4214
+        },
+        {
+          "caller": "get",
+          "callee": "Reflect.get",
+          "lineNumber": 4217
+        },
+        {
+          "caller": "get",
+          "callee": "Reflect.get",
+          "lineNumber": 4422
+        },
+        {
+          "caller": "get",
+          "callee": "Reflect.get",
+          "lineNumber": 4425
+        },
+        {
+          "caller": "maintenanceCompletionInputFor",
+          "callee": "db.itemUnit.findUniqueOrThrow",
+          "lineNumber": 4475
+        },
+        {
+          "caller": "maintenanceCompletionInputFor",
+          "callee": "randomUUID",
+          "lineNumber": 4476
+        },
+        {
+          "caller": "maintenanceCompletionInputFor",
+          "callee": "unit.updatedAt.toISOString",
+          "lineNumber": 4476
+        },
+        {
+          "caller": "maintenanceCompletionInputFor",
+          "callee": "new Date(Date.now() - 30_000).toISOString",
+          "lineNumber": 4478
+        },
+        {
+          "caller": "maintenanceCompletionInputFor",
+          "callee": "Date.now",
+          "lineNumber": 4478
+        },
+        {
+          "caller": "postMaintenanceCompletion",
+          "callee": "form.set",
+          "lineNumber": 4481
+        },
+        {
+          "caller": "postMaintenanceCompletion",
+          "callee": "JSON.stringify",
+          "lineNumber": 4481
+        },
+        {
+          "caller": "postMaintenanceCompletion",
+          "callee": "POST_MAINTENANCE_COMPLETE",
+          "lineNumber": 4482
+        },
+        {
+          "caller": "startMaintenanceWorkflow",
+          "callee": "maintenanceHandoverInput",
+          "lineNumber": 4487
+        },
+        {
+          "caller": "startMaintenanceWorkflow",
+          "callee": "expect((await postMaintenance(\"HANDOVER\", handover)).status).toBe",
+          "lineNumber": 4488
+        },
+        {
+          "caller": "startMaintenanceWorkflow",
+          "callee": "expect",
+          "lineNumber": 4488
+        },
+        {
+          "caller": "startMaintenanceWorkflow",
+          "callee": "postMaintenance",
+          "lineNumber": 4488
+        },
+        {
+          "caller": "startMaintenanceWorkflow",
+          "callee": "maintenanceCompletionInputFor",
+          "lineNumber": 4489
+        },
+        {
+          "caller": "maintenanceRowFor",
+          "callee": "db.item.findUniqueOrThrow",
+          "lineNumber": 4492
+        },
+        {
+          "caller": "maintenanceRowFor",
+          "callee": "listMaintenance",
+          "lineNumber": 4493
+        },
+        {
+          "caller": "maintenanceRowFor",
+          "callee": "page.maintenance.find",
+          "lineNumber": 4494
+        },
+        {
+          "caller": "verifyMaintenanceCycle",
+          "callee": "db.itemUnit.findUniqueOrThrow",
+          "lineNumber": 4497
+        },
+        {
+          "caller": "verifyMaintenanceCycle",
+          "callee": "postVerification",
+          "lineNumber": 4498
+        },
+        {
+          "caller": "verifyMaintenanceCycle",
+          "callee": "randomUUID",
+          "lineNumber": 4498
+        },
+        {
+          "caller": "verifyMaintenanceCycle",
+          "callee": "unit.updatedAt.toISOString",
+          "lineNumber": 4499
+        },
+        {
+          "caller": "get",
+          "callee": "Reflect.get",
+          "lineNumber": 4593
+        },
+        {
+          "caller": "get",
+          "callee": "Reflect.get",
+          "lineNumber": 4596
+        }
+      ],
+      "metrics": {
+        "importCount": 33,
+        "exportCount": 0,
+        "functionCount": 46,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/permissions.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 178,
+      "nonEmptyLines": 144,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/recover-stock-unit-input.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 76,
+      "nonEmptyLines": 68,
+      "functions": [
+        {
+          "name": "input",
+          "startLine": 9,
+          "endLine": 19,
+          "params": []
+        },
+        {
+          "name": "missingInput",
+          "startLine": 40,
+          "endLine": 43,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "input",
+          "callee": "randomUUID",
+          "lineNumber": 11
+        },
+        {
+          "caller": "input",
+          "callee": "randomUUID",
+          "lineNumber": 12
+        },
+        {
+          "caller": "input",
+          "callee": "randomUUID",
+          "lineNumber": 15
+        },
+        {
+          "caller": "missingInput",
+          "callee": "input",
+          "lineNumber": 41
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/report-unit-damage-input.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 39,
+      "nonEmptyLines": 35,
+      "functions": [
+        {
+          "name": "input",
+          "startLine": 6,
+          "endLine": 13,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "input",
+          "callee": "randomUUID",
+          "lineNumber": 8
+        },
+        {
+          "caller": "input",
+          "callee": "randomUUID",
+          "lineNumber": 9
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/unit-condition-update-input.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 38,
+      "nonEmptyLines": 34,
+      "functions": [
+        {
+          "name": "input",
+          "startLine": 6,
+          "endLine": 14,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "input",
+          "callee": "randomUUID",
+          "lineNumber": 8
+        },
+        {
+          "caller": "input",
+          "callee": "randomUUID",
+          "lineNumber": 9
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/unit-damage-report.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 76,
+      "nonEmptyLines": 68,
+      "functions": [
+        {
+          "name": "response",
+          "startLine": 23,
+          "endLine": 35,
+          "params": []
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    }
+  ]
+}

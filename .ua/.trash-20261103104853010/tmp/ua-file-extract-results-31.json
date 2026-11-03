@@ -1,0 +1,1539 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 21,
+  "filesSkipped": [
+    ".agents/skills/antislop/VERSION",
+    ".agents/skills/security-best-practices/LICENSE.txt",
+    "innerWidth",
+    "l.includes('cursor"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 21,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 3,
+      "failed": 0,
+      "skipped": 18
+    }
+  },
+  "results": [
+    {
+      "path": ".agents/skills/antislop/SKILL.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 724,
+      "nonEmptyLines": 526,
+      "sections": [
+        {
+          "heading": "antislop",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "First-Run Install Wizard",
+          "level": 2,
+          "line": 16
+        },
+        {
+          "heading": "Already installed, and the user asks how to update",
+          "level": 3,
+          "line": 66
+        },
+        {
+          "heading": "Two Usage Modes",
+          "level": 2,
+          "line": 89
+        },
+        {
+          "heading": "What This Is (and What It Isn't)",
+          "level": 2,
+          "line": 118
+        },
+        {
+          "heading": "Core Principle",
+          "level": 2,
+          "line": 138
+        },
+        {
+          "heading": "The Craftsmanship Standard",
+          "level": 2,
+          "line": 153
+        },
+        {
+          "heading": "C-1 — Intentionality",
+          "level": 3,
+          "line": 157
+        },
+        {
+          "heading": "C-2 — Functional Completeness",
+          "level": 3,
+          "line": 161
+        },
+        {
+          "heading": "C-3 — Content-Driven Composition",
+          "level": 3,
+          "line": 165
+        },
+        {
+          "heading": "C-4 — Resilience",
+          "level": 3,
+          "line": 169
+        },
+        {
+          "heading": "C-5 — Evidence Over Claims",
+          "level": 3,
+          "line": 173
+        },
+        {
+          "heading": "Part 1: AI Slop Patterns (Warning Signs)",
+          "level": 2,
+          "line": 179
+        },
+        {
+          "heading": "Visual & Color",
+          "level": 3,
+          "line": 183
+        },
+        {
+          "heading": "Layout & Components",
+          "level": 3,
+          "line": 201
+        },
+        {
+          "heading": "Copywriting & Content",
+          "level": 3,
+          "line": 220
+        },
+        {
+          "heading": "Decorative Elements",
+          "level": 3,
+          "line": 232
+        },
+        {
+          "heading": "Functionality & Content",
+          "level": 3,
+          "line": 246
+        },
+        {
+          "heading": "Identity & Originality",
+          "level": 3,
+          "line": 257
+        },
+        {
+          "heading": "Accessibility",
+          "level": 3,
+          "line": 264
+        },
+        {
+          "heading": "Part 2: Mandatory Rules (R-01 to R-38, grouped)",
+          "level": 2,
+          "line": 273
+        },
+        {
+          "heading": "Group 1: Hard Gate (absolute, no exceptions)",
+          "level": 3,
+          "line": 277
+        },
+        {
+          "heading": "R-02 — Copywriting",
+          "level": 4,
+          "line": 281
+        },
+        {
+          "heading": "R-03 — Mobile Responsiveness",
+          "level": 4,
+          "line": 289
+        },
+        {
+          "heading": "R-17 — Data & Numbers",
+          "level": 4,
+          "line": 300
+        },
+        {
+          "heading": "R-18 — Testimonials",
+          "level": 4,
+          "line": 306
+        },
+        {
+          "heading": "R-23 — Clarification & Visual Assets",
+          "level": 4,
+          "line": 312
+        },
+        {
+          "heading": "R-24 — Navigation",
+          "level": 4,
+          "line": 328
+        },
+        {
+          "heading": "R-25 — Color Contrast",
+          "level": 4,
+          "line": 335
+        },
+        {
+          "heading": "R-26 — Interactive Elements",
+          "level": 4,
+          "line": 344
+        },
+        {
+          "heading": "R-27 — UI States",
+          "level": 4,
+          "line": 359
+        },
+        {
+          "heading": "R-28 — FAQ",
+          "level": 4,
+          "line": 368
+        },
+        {
+          "heading": "R-32 — Keyboard Accessibility",
+          "level": 4,
+          "line": 375
+        },
+        {
+          "heading": "R-33 — No File/CSS Patching via Scripts",
+          "level": 4,
+          "line": 385
+        },
+        {
+          "heading": "R-34 — Every Theme You Ship Must Work",
+          "level": 4,
+          "line": 391
+        },
+        {
+          "heading": "R-35 — Verify Before You Deliver",
+          "level": 4,
+          "line": 397
+        },
+        {
+          "heading": "R-36 — No Fabricated Claims",
+          "level": 4,
+          "line": 407
+        },
+        {
+          "heading": "R-37 — Design Direction Required",
+          "level": 4,
+          "line": 413
+        },
+        {
+          "heading": "R-38 — Real Content or Honest Placeholder",
+          "level": 4,
+          "line": 425
+        },
+        {
+          "heading": "Group 2: Purpose-Gate (technique allowed, purpose required)",
+          "level": 3,
+          "line": 432
+        },
+        {
+          "heading": "R-01 — Color & Gradients",
+          "level": 4,
+          "line": 436
+        },
+        {
+          "heading": "R-04 — Icons",
+          "level": 4,
+          "line": 442
+        },
+        {
+          "heading": "R-06 — Typography",
+          "level": 4,
+          "line": 449
+        },
+        {
+          "heading": "R-07 — Background",
+          "level": 4,
+          "line": 455
+        },
+        {
+          "heading": "R-08 — Button Arrows",
+          "level": 4,
+          "line": 460
+        },
+        {
+          "heading": "R-09 — Badges",
+          "level": 4,
+          "line": 466
+        },
+        {
+          "heading": "R-10 — Glassmorphism",
+          "level": 4,
+          "line": 472
+        },
+        {
+          "heading": "R-12 — Shadow",
+          "level": 4,
+          "line": 477
+        },
+        {
+          "heading": "R-13 — Glow",
+          "level": 4,
+          "line": 482
+        },
+        {
+          "heading": "R-14 — Feature Cards",
+          "level": 4,
+          "line": 487
+        },
+        {
+          "heading": "R-19 — Animations",
+          "level": 4,
+          "line": 493
+        },
+        {
+          "heading": "R-22 — Illustrations",
+          "level": 4,
+          "line": 500
+        },
+        {
+          "heading": "Group 3: Quality Locks (consistency)",
+          "level": 3,
+          "line": 506
+        },
+        {
+          "heading": "R-05 — Layout & Page Structure",
+          "level": 4,
+          "line": 510
+        },
+        {
+          "heading": "R-11 — Border Radius",
+          "level": 4,
+          "line": 524
+        },
+        {
+          "heading": "R-15 — CTA (Call to Action)",
+          "level": 4,
+          "line": 530
+        },
+        {
+          "heading": "R-16 — Copywriting & Buzzwords",
+          "level": 4,
+          "line": 536
+        },
+        {
+          "heading": "R-20 — Visual Identity",
+          "level": 4,
+          "line": 542
+        },
+        {
+          "heading": "R-21 — Dark Mode",
+          "level": 4,
+          "line": 549
+        },
+        {
+          "heading": "R-29 — Color Palette",
+          "level": 4,
+          "line": 557
+        },
+        {
+          "heading": "R-30 — Do Not Clone Popular Products",
+          "level": 4,
+          "line": 564
+        },
+        {
+          "heading": "R-31 — Every Decision Must Have a Reason (Write It Down)",
+          "level": 4,
+          "line": 574
+        },
+        {
+          "heading": "Part 3: Liveliness Toolkit",
+          "level": 2,
+          "line": 588
+        },
+        {
+          "heading": "Three Dials (required)",
+          "level": 3,
+          "line": 592
+        },
+        {
+          "heading": "Levers (how the dials become visual decisions)",
+          "level": 3,
+          "line": 608
+        },
+        {
+          "heading": "Design Read (how the dials are set)",
+          "level": 3,
+          "line": 618
+        },
+        {
+          "heading": "Functional Patterns",
+          "level": 2,
+          "line": 630
+        },
+        {
+          "heading": "Delivery Gate (Mandatory)",
+          "level": 2,
+          "line": 645
+        },
+        {
+          "heading": "Block 1: Hard Gate (absolute)",
+          "level": 3,
+          "line": 654
+        },
+        {
+          "heading": "Block 2: Purpose-Gate (technique allowed, reason required)",
+          "level": 3,
+          "line": 676
+        },
+        {
+          "heading": "Block 3: Liveliness (required to be alive, not just clean)",
+          "level": 3,
+          "line": 693
+        },
+        {
+          "heading": "Block 4: Craftsmanship & Quality Locks",
+          "level": 3,
+          "line": 705
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 72
+      }
+    },
+    {
+      "path": ".agents/skills/housekeeping-context/SKILL.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 30,
+      "nonEmptyLines": 21,
+      "sections": [
+        {
+          "heading": "Housekeeping context",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "Resume with bounded reading",
+          "level": 2,
+          "line": 10
+        },
+        {
+          "heading": "Maintain the handoff",
+          "level": 2,
+          "line": 18
+        },
+        {
+          "heading": "Routing examples",
+          "level": 2,
+          "line": 26
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 4
+      }
+    },
+    {
+      "path": ".agents/skills/playwright/agents/openai.yaml",
+      "language": "yaml",
+      "fileCategory": "config",
+      "totalLines": 6,
+      "nonEmptyLines": 6,
+      "sections": [
+        {
+          "heading": "interface",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": ".agents/skills/playwright/references/cli.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 116,
+      "nonEmptyLines": 92,
+      "sections": [
+        {
+          "heading": "Playwright CLI Reference",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Core",
+          "level": 2,
+          "line": 19
+        },
+        {
+          "heading": "Navigation",
+          "level": 2,
+          "line": 44
+        },
+        {
+          "heading": "Keyboard",
+          "level": 2,
+          "line": 52
+        },
+        {
+          "heading": "Mouse",
+          "level": 2,
+          "line": 61
+        },
+        {
+          "heading": "Save as",
+          "level": 2,
+          "line": 72
+        },
+        {
+          "heading": "Tabs",
+          "level": 2,
+          "line": 80
+        },
+        {
+          "heading": "DevTools",
+          "level": 2,
+          "line": 91
+        },
+        {
+          "heading": "Sessions",
+          "level": 2,
+          "line": 102
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    },
+    {
+      "path": ".agents/skills/playwright/references/workflows.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 95,
+      "nonEmptyLines": 72,
+      "sections": [
+        {
+          "heading": "Playwright CLI Workflows",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Standard interaction loop",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Form submission",
+          "level": 2,
+          "line": 16
+        },
+        {
+          "heading": "Data extraction",
+          "level": 2,
+          "line": 28
+        },
+        {
+          "heading": "Debugging and inspection",
+          "level": 2,
+          "line": 37
+        },
+        {
+          "heading": "Sessions",
+          "level": 2,
+          "line": 55
+        },
+        {
+          "heading": "Configuration file",
+          "level": 2,
+          "line": 72
+        },
+        {
+          "heading": "Troubleshooting",
+          "level": 2,
+          "line": 91
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 8
+      }
+    },
+    {
+      "path": ".agents/skills/playwright/scripts/playwright_cli.sh",
+      "language": "shell",
+      "fileCategory": "script",
+      "totalLines": 25,
+      "nonEmptyLines": 21,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": ".agents/skills/security-best-practices/SKILL.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 86,
+      "nonEmptyLines": 46,
+      "sections": [
+        {
+          "heading": "Security Best Practices",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "Overview",
+          "level": 2,
+          "line": 8
+        },
+        {
+          "heading": "Workflow",
+          "level": 2,
+          "line": 14
+        },
+        {
+          "heading": "Workflow Decision Tree",
+          "level": 2,
+          "line": 34
+        },
+        {
+          "heading": "Overrides",
+          "level": 1,
+          "line": 40
+        },
+        {
+          "heading": "Report Format",
+          "level": 1,
+          "line": 44
+        },
+        {
+          "heading": "Fixes",
+          "level": 1,
+          "line": 62
+        },
+        {
+          "heading": "General Security Advice",
+          "level": 1,
+          "line": 76
+        },
+        {
+          "heading": "Avoid Using Incrementing IDs for Public IDs of Resources",
+          "level": 3,
+          "line": 80
+        },
+        {
+          "heading": "A note on TLS",
+          "level": 3,
+          "line": 84
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 10
+      }
+    },
+    {
+      "path": ".agents/skills/security-best-practices/agents/openai.yaml",
+      "language": "yaml",
+      "fileCategory": "config",
+      "totalLines": 4,
+      "nonEmptyLines": 4,
+      "sections": [
+        {
+          "heading": "interface",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": ".agents/skills/systematic-debugging/condition-based-waiting-example.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 158,
+      "nonEmptyLines": 144,
+      "functions": [
+        {
+          "name": "waitForEvent",
+          "startLine": 20,
+          "endLine": 44,
+          "params": [
+            "threadManager",
+            "threadId",
+            "eventType",
+            "timeoutMs"
+          ]
+        },
+        {
+          "name": "waitForEventCount",
+          "startLine": 60,
+          "endLine": 89,
+          "params": [
+            "threadManager",
+            "threadId",
+            "eventType",
+            "count",
+            "timeoutMs"
+          ]
+        },
+        {
+          "name": "waitForEventMatch",
+          "startLine": 111,
+          "endLine": 136,
+          "params": [
+            "threadManager",
+            "threadId",
+            "predicate",
+            "description",
+            "timeoutMs"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "waitForEvent",
+          "line": 20,
+          "isDefault": false
+        },
+        {
+          "name": "waitForEventCount",
+          "line": 60,
+          "isDefault": false
+        },
+        {
+          "name": "waitForEventMatch",
+          "line": 111,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "waitForEvent",
+          "callee": "Date.now",
+          "lineNumber": 27
+        },
+        {
+          "caller": "check",
+          "callee": "threadManager.getEvents",
+          "lineNumber": 30
+        },
+        {
+          "caller": "check",
+          "callee": "events.find",
+          "lineNumber": 31
+        },
+        {
+          "caller": "check",
+          "callee": "resolve",
+          "lineNumber": 34
+        },
+        {
+          "caller": "check",
+          "callee": "Date.now",
+          "lineNumber": 35
+        },
+        {
+          "caller": "check",
+          "callee": "reject",
+          "lineNumber": 36
+        },
+        {
+          "caller": "check",
+          "callee": "setTimeout",
+          "lineNumber": 38
+        },
+        {
+          "caller": "waitForEvent",
+          "callee": "check",
+          "lineNumber": 42
+        },
+        {
+          "caller": "waitForEventCount",
+          "callee": "Date.now",
+          "lineNumber": 68
+        },
+        {
+          "caller": "check",
+          "callee": "threadManager.getEvents",
+          "lineNumber": 71
+        },
+        {
+          "caller": "check",
+          "callee": "events.filter",
+          "lineNumber": 72
+        },
+        {
+          "caller": "check",
+          "callee": "resolve",
+          "lineNumber": 75
+        },
+        {
+          "caller": "check",
+          "callee": "Date.now",
+          "lineNumber": 76
+        },
+        {
+          "caller": "check",
+          "callee": "reject",
+          "lineNumber": 77
+        },
+        {
+          "caller": "check",
+          "callee": "setTimeout",
+          "lineNumber": 83
+        },
+        {
+          "caller": "waitForEventCount",
+          "callee": "check",
+          "lineNumber": 87
+        },
+        {
+          "caller": "waitForEventMatch",
+          "callee": "Date.now",
+          "lineNumber": 119
+        },
+        {
+          "caller": "check",
+          "callee": "threadManager.getEvents",
+          "lineNumber": 122
+        },
+        {
+          "caller": "check",
+          "callee": "events.find",
+          "lineNumber": 123
+        },
+        {
+          "caller": "check",
+          "callee": "resolve",
+          "lineNumber": 126
+        },
+        {
+          "caller": "check",
+          "callee": "Date.now",
+          "lineNumber": 127
+        },
+        {
+          "caller": "check",
+          "callee": "reject",
+          "lineNumber": 128
+        },
+        {
+          "caller": "check",
+          "callee": "setTimeout",
+          "lineNumber": 130
+        },
+        {
+          "caller": "waitForEventMatch",
+          "callee": "check",
+          "lineNumber": 134
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": ".agents/skills/test-driven-development/SKILL.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 330,
+      "nonEmptyLines": 256,
+      "sections": [
+        {
+          "heading": "Test-Driven Development (TDD)",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "Overview",
+          "level": 2,
+          "line": 8
+        },
+        {
+          "heading": "When to Use",
+          "level": 2,
+          "line": 16
+        },
+        {
+          "heading": "The Iron Law",
+          "level": 2,
+          "line": 31
+        },
+        {
+          "heading": "Red-Green-Refactor",
+          "level": 2,
+          "line": 47
+        },
+        {
+          "heading": "RED - Write Failing Test",
+          "level": 3,
+          "line": 71
+        },
+        {
+          "heading": "Verify RED - Watch It Fail",
+          "level": 3,
+          "line": 113
+        },
+        {
+          "heading": "GREEN - Minimal Code",
+          "level": 3,
+          "line": 130
+        },
+        {
+          "heading": "Verify GREEN - Watch It Pass",
+          "level": 3,
+          "line": 168
+        },
+        {
+          "heading": "REFACTOR - Clean Up",
+          "level": 3,
+          "line": 195
+        },
+        {
+          "heading": "Repeat",
+          "level": 3,
+          "line": 204
+        },
+        {
+          "heading": "Good Tests",
+          "level": 2,
+          "line": 208
+        },
+        {
+          "heading": "Common Rationalizations",
+          "level": 2,
+          "line": 222
+        },
+        {
+          "heading": "Red Flags - STOP and Start Over",
+          "level": 2,
+          "line": 238
+        },
+        {
+          "heading": "Example: Bug Fix",
+          "level": 2,
+          "line": 256
+        },
+        {
+          "heading": "Verification Checklist",
+          "level": 2,
+          "line": 293
+        },
+        {
+          "heading": "When Stuck",
+          "level": 2,
+          "line": 308
+        },
+        {
+          "heading": "Debugging Integration",
+          "level": 2,
+          "line": 317
+        },
+        {
+          "heading": "Final Rule",
+          "level": 2,
+          "line": 323
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 19
+      }
+    },
+    {
+      "path": ".agents/skills/test-driven-development/writing-good-tests.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 198,
+      "nonEmptyLines": 154,
+      "sections": [
+        {
+          "heading": "Writing Good Tests",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Overview",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "Principle 1: Name the Break",
+          "level": 2,
+          "line": 20
+        },
+        {
+          "heading": "Gate Function",
+          "level": 3,
+          "line": 65
+        },
+        {
+          "heading": "Principle 2: Exercise the Real Thing",
+          "level": 2,
+          "line": 81
+        },
+        {
+          "heading": "Gate Function",
+          "level": 3,
+          "line": 135
+        },
+        {
+          "heading": "Tests Ship With the Implementation",
+          "level": 2,
+          "line": 150
+        },
+        {
+          "heading": "The Mutation Check",
+          "level": 2,
+          "line": 157
+        },
+        {
+          "heading": "Quick Reference",
+          "level": 2,
+          "line": 171
+        },
+        {
+          "heading": "Warning Signs",
+          "level": 2,
+          "line": 186
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 10
+      }
+    },
+    {
+      "path": ".agents/skills/verification-before-completion/SKILL.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 120,
+      "nonEmptyLines": 94,
+      "sections": [
+        {
+          "heading": "Verification Before Completion",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "Overview",
+          "level": 2,
+          "line": 8
+        },
+        {
+          "heading": "The Iron Law",
+          "level": 2,
+          "line": 14
+        },
+        {
+          "heading": "The Gate Function",
+          "level": 2,
+          "line": 22
+        },
+        {
+          "heading": "Common Failures",
+          "level": 2,
+          "line": 38
+        },
+        {
+          "heading": "Red Flags - STOP",
+          "level": 2,
+          "line": 50
+        },
+        {
+          "heading": "Rationalization Prevention",
+          "level": 2,
+          "line": 61
+        },
+        {
+          "heading": "Key Patterns",
+          "level": 2,
+          "line": 74
+        },
+        {
+          "heading": "When To Apply",
+          "level": 2,
+          "line": 106
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    },
+    {
+      "path": ".agents/skills/web-design-guidelines/SKILL.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 39,
+      "nonEmptyLines": 28,
+      "sections": [
+        {
+          "heading": "Web Interface Guidelines",
+          "level": 1,
+          "line": 10
+        },
+        {
+          "heading": "How It Works",
+          "level": 2,
+          "line": 14
+        },
+        {
+          "heading": "Guidelines Source",
+          "level": 2,
+          "line": 21
+        },
+        {
+          "heading": "Usage",
+          "level": 2,
+          "line": 31
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 4
+      }
+    },
+    {
+      "path": ".impeccable/config.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 10,
+      "nonEmptyLines": 10,
+      "sections": [
+        {
+          "heading": "buildPath",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "hook",
+          "level": 1,
+          "line": 3
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": ".impeccable/config.local.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 5,
+      "nonEmptyLines": 5,
+      "sections": [
+        {
+          "heading": "hook",
+          "level": 1,
+          "line": 2
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": ".impeccable/live/config.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 6,
+      "nonEmptyLines": 6,
+      "sections": [
+        {
+          "heading": "files",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "insertBefore",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "commentSyntax",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "cspChecked",
+          "level": 1,
+          "line": 5
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 4
+      }
+    },
+    {
+      "path": ".ua/config.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "sections": [
+        {
+          "heading": "outputLanguage",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "docs/design-history/DESIGN_SYSTEM-before-consolidation-2026-10-22.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 281,
+      "nonEmptyLines": 210,
+      "sections": [
+        {
+          "heading": "Housekeeping Design System",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. Persetujuan dan lingkup",
+          "level": 2,
+          "line": 15
+        },
+        {
+          "heading": "2. Filosofi dan arah visual",
+          "level": 2,
+          "line": 25
+        },
+        {
+          "heading": "3. Token warna",
+          "level": 2,
+          "line": 35
+        },
+        {
+          "heading": "Warna semantik",
+          "level": 3,
+          "line": 59
+        },
+        {
+          "heading": "4. Tipografi",
+          "level": 2,
+          "line": 70
+        },
+        {
+          "heading": "5. Spacing, ukuran, dan permukaan",
+          "level": 2,
+          "line": 88
+        },
+        {
+          "heading": "6. Application shell dan navigasi",
+          "level": 2,
+          "line": 97
+        },
+        {
+          "heading": "7. Komposisi inventory yang disetujui",
+          "level": 2,
+          "line": 107
+        },
+        {
+          "heading": "8. Foto barang: tambahan yang disetujui",
+          "level": 2,
+          "line": 122
+        },
+        {
+          "heading": "9. Tabel, pencarian, dan pagination",
+          "level": 2,
+          "line": 133
+        },
+        {
+          "heading": "10. Komponen",
+          "level": 2,
+          "line": 144
+        },
+        {
+          "heading": "11. State dan interaksi",
+          "level": 2,
+          "line": 163
+        },
+        {
+          "heading": "12. Responsivitas",
+          "level": 2,
+          "line": 175
+        },
+        {
+          "heading": "13. Aksesibilitas",
+          "level": 2,
+          "line": 188
+        },
+        {
+          "heading": "14. Batas fitur dan pola yang dilarang",
+          "level": 2,
+          "line": 199
+        },
+        {
+          "heading": "15. Referensi dan pengecualian eksplisit",
+          "level": 2,
+          "line": 208
+        },
+        {
+          "heading": "16. Kriteria penerimaan implementasi mendatang",
+          "level": 2,
+          "line": 217
+        },
+        {
+          "heading": "17. Arahan untuk sesi berikutnya",
+          "level": 2,
+          "line": 230
+        },
+        {
+          "heading": "2026-10-22 — Figma workspace override (owner-approved)",
+          "level": 2,
+          "line": 238
+        },
+        {
+          "heading": "2026-10-22 — Login palette follow-up",
+          "level": 2,
+          "line": 254
+        },
+        {
+          "heading": "2026-10-22 — Approved sidebar and unit-panel follow-up",
+          "level": 2,
+          "line": 258
+        },
+        {
+          "heading": "2026-10-22 — Owner motion, glass and typography revision",
+          "level": 2,
+          "line": 271
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 23
+      }
+    },
+    {
+      "path": "docs/guides/UNIT-PHOTO-STOCK-IMPLEMENTATION.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 641,
+      "nonEmptyLines": 490,
+      "sections": [
+        {
+          "heading": "BE foto wajib pada Tambah unit — panduan patch",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Peta baris sebelum edit",
+          "level": 2,
+          "line": 14
+        },
+        {
+          "heading": "1. Bounded multipart reader existing",
+          "level": 2,
+          "line": 32
+        },
+        {
+          "heading": "2. Tambahkan reader request stock",
+          "level": 2,
+          "line": 50
+        },
+        {
+          "heading": "3. Perluas service Add Stock per blok",
+          "level": 2,
+          "line": 105
+        },
+        {
+          "heading": "3a. Imports dan kode error",
+          "level": 3,
+          "line": 109
+        },
+        {
+          "heading": "3b. Hash bytes foto dan validasi susunan",
+          "level": 3,
+          "line": 141
+        },
+        {
+          "heading": "3c. Wajib foto SETELAH pengecekan existingBatch",
+          "level": 3,
+          "line": 173
+        },
+        {
+          "heading": "3d. Siapkan file sebelum transaksi database",
+          "level": 3,
+          "line": 190
+        },
+        {
+          "heading": "3e. Pasangkan unit dengan foto berdasarkan UUID",
+          "level": 3,
+          "line": 210
+        },
+        {
+          "heading": "3f. Cleanup hanya jika belum ada transaksi atau rollback diketahui",
+          "level": 3,
+          "line": 259
+        },
+        {
+          "heading": "4. Amankan partial write file",
+          "level": 2,
+          "line": 277
+        },
+        {
+          "heading": "5. Sambungkan route existing",
+          "level": 2,
+          "line": 297
+        },
+        {
+          "heading": "5a. Imports",
+          "level": 3,
+          "line": 301
+        },
+        {
+          "heading": "5b. Media types dan reader",
+          "level": 3,
+          "line": 312
+        },
+        {
+          "heading": "5c. Service dan error foto",
+          "level": 3,
+          "line": 355
+        },
+        {
+          "heading": "6. Sesuaikan tes existing, bukan membuangnya",
+          "level": 2,
+          "line": 388
+        },
+        {
+          "heading": "6a. Imports",
+          "level": 3,
+          "line": 392
+        },
+        {
+          "heading": "6b. Pertahankan helper JSON, tambah helper multipart",
+          "level": 3,
+          "line": 401
+        },
+        {
+          "heading": "6c. Cleanup metadata sebelum audit/unit",
+          "level": 3,
+          "line": 436
+        },
+        {
+          "heading": "6d. Legacy hash case harus meniru batch yang sudah committed",
+          "level": 3,
+          "line": 461
+        },
+        {
+          "heading": "6e. Tambahkan regresi foto",
+          "level": 3,
+          "line": 490
+        },
+        {
+          "heading": "7. Tes parser multipart",
+          "level": 2,
+          "line": 557
+        },
+        {
+          "heading": "8. Urutan checks oleh owner",
+          "level": 2,
+          "line": 623
+        },
+        {
+          "heading": "Catatan penerapan — 26 Oktober 2026",
+          "level": 2,
+          "line": 639
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 25
+      }
+    },
+    {
+      "path": "eslint.config.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 19,
+      "nonEmptyLines": 17,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "next.config.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 19,
+      "nonEmptyLines": 17,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,830 @@
+{
+  "nodes": [
+    {
+      "id": "file:prisma.config.ts",
+      "type": "file",
+      "name": "prisma.config.ts",
+      "filePath": "prisma.config.ts",
+      "summary": "Configures Prisma CLI behavior and points schema and migration commands at the project database setup.",
+      "tags": [
+        "configuration",
+        "prisma",
+        "database",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:prisma/seed-reference.ts",
+      "type": "file",
+      "name": "seed-reference.ts",
+      "filePath": "prisma/seed-reference.ts",
+      "summary": "Defines prisma seed reference seed data and setup behavior for the Prisma-backed application database.",
+      "tags": [
+        "database",
+        "prisma",
+        "seed-data",
+        "setup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:prisma/seed.ts",
+      "type": "file",
+      "name": "seed.ts",
+      "filePath": "prisma/seed.ts",
+      "summary": "Defines prisma seed seed data and setup behavior for the Prisma-backed application database.",
+      "tags": [
+        "database",
+        "prisma",
+        "seed-data",
+        "setup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/audit-photo-storage.ts",
+      "type": "file",
+      "name": "audit-photo-storage.ts",
+      "filePath": "scripts/audit-photo-storage.ts",
+      "summary": "Provides the scripts audit photo storage command-line utility used for project maintenance and operational checks.",
+      "tags": [
+        "script",
+        "maintenance",
+        "operations",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/migrate-test.ts",
+      "type": "file",
+      "name": "migrate-test.ts",
+      "filePath": "scripts/migrate-test.ts",
+      "summary": "Provides the scripts migrate test command-line utility used for project maintenance and operational checks.",
+      "tags": [
+        "script",
+        "maintenance",
+        "operations",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/deactivation-requests/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/(workspace)/inventory/deactivation-requests/page.tsx",
+      "summary": "Renders the deactivation requests page screen or component for the Housekeeping workspace, exporting DeactivationPage. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/auth/[...all]/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/auth/[...all]/route.ts",
+      "summary": "Implements the HTTP API route for app / api / auth / [...all]. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/items/[itemId]/photo/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/items/[itemId]/photo/route.ts",
+      "summary": "Implements the GET API route for app / api / items / [itemId] / photo. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/items/[itemId]/photos/[photoId]/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/items/[itemId]/photos/[photoId]/route.ts",
+      "summary": "Implements the GET API route for app / api / items / [itemId] / photos / [photoId]. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/items/[itemId]/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/items/[itemId]/route.ts",
+      "summary": "Implements the PATCH API route for app / api / items / [itemId]. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/items/[itemId]/units/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/items/[itemId]/units/route.ts",
+      "summary": "Implements the GET API route for app / api / items / [itemId] / units. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/items/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/items/route.ts",
+      "summary": "Implements the GET and POST API route for app / api / items. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/unit-maintenance/eligible-units/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/unit-maintenance/eligible-units/route.ts",
+      "summary": "Implements the GET API route for app / api / unit-maintenance / eligible-units. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/add-stock-input.ts",
+      "type": "file",
+      "name": "add-stock-input.ts",
+      "filePath": "src/server/add-stock-input.ts",
+      "summary": "Provides server-side server add stock input logic, including add Stock Input Schema. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:prisma/seed-reference.ts:seedReferenceData",
+      "type": "function",
+      "name": "seedReferenceData",
+      "filePath": "prisma/seed-reference.ts",
+      "lineRange": [
+        3,
+        21
+      ],
+      "summary": "Handles seed reference data as part of the seed reference workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:prisma/seed.ts:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "prisma/seed.ts",
+      "lineRange": [
+        4,
+        13
+      ],
+      "summary": "Handles main as part of the seed workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/audit-photo-storage.ts:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/audit-photo-storage.ts",
+      "lineRange": [
+        4,
+        93
+      ],
+      "summary": "Handles main as part of the audit photo storage workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/deactivation-requests/page.tsx:DeactivationPage",
+      "type": "function",
+      "name": "DeactivationPage",
+      "filePath": "src/app/(workspace)/inventory/deactivation-requests/page.tsx",
+      "lineRange": [
+        38,
+        199
+      ],
+      "summary": "Handles deactivation page as part of the page workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/items/[itemId]/photo/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/items/[itemId]/photo/route.ts",
+      "lineRange": [
+        6,
+        13
+      ],
+      "summary": "Reads the requested resource or list through route.ts for App Api Items Item Id Photo.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/items/[itemId]/photos/[photoId]/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/items/[itemId]/photos/[photoId]/route.ts",
+      "lineRange": [
+        8,
+        20
+      ],
+      "summary": "Reads the requested resource or list through route.ts for App Api Items Item Id Photos Photo Id.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/items/[itemId]/route.ts:PATCH",
+      "type": "function",
+      "name": "PATCH",
+      "filePath": "src/app/api/items/[itemId]/route.ts",
+      "lineRange": [
+        22,
+        130
+      ],
+      "summary": "Validates and applies the requested partial update through route.ts for App Api Items Item Id.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/items/[itemId]/units/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/items/[itemId]/units/route.ts",
+      "lineRange": [
+        24,
+        80
+      ],
+      "summary": "Reads the requested resource or list through route.ts for App Api Items Item Id Units.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/items/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/items/route.ts",
+      "lineRange": [
+        21,
+        54
+      ],
+      "summary": "Reads the requested resource or list through route.ts for App Api Items.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/items/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/items/route.ts",
+      "lineRange": [
+        56,
+        151
+      ],
+      "summary": "Processes the requested creation or workflow action through route.ts for App Api Items.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/unit-maintenance/eligible-units/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/unit-maintenance/eligible-units/route.ts",
+      "lineRange": [
+        5,
+        18
+      ],
+      "summary": "Reads the requested resource or list through route.ts for App Api Unit Maintenance Eligible Units.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:prisma.config.ts",
+      "target": "file:src/server/env.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/seed-reference.ts",
+      "target": "function:prisma/seed-reference.ts:seedReferenceData",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:prisma/seed-reference.ts",
+      "target": "function:prisma/seed-reference.ts:seedReferenceData",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:prisma/seed.ts",
+      "target": "function:prisma/seed.ts:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:prisma/seed.ts",
+      "target": "file:prisma/seed-reference.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/audit-photo-storage.ts",
+      "target": "function:scripts/audit-photo-storage.ts:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/audit-photo-storage.ts",
+      "target": "file:src/server/photo-storage-audit.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/migrate-test.ts",
+      "target": "file:src/server/env.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/page.tsx",
+      "target": "function:src/app/(workspace)/inventory/deactivation-requests/page.tsx:DeactivationPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/page.tsx",
+      "target": "function:src/app/(workspace)/inventory/deactivation-requests/page.tsx:DeactivationPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/page.tsx",
+      "target": "file:src/app/(workspace)/inventory/deactivation-requests/item-filter.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/page.tsx",
+      "target": "file:src/app/(workspace)/inventory/deactivation-requests/request-actions.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/page.tsx",
+      "target": "file:src/app/(workspace)/inventory/deactivation-requests/status-filter.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/page.tsx",
+      "target": "file:src/components/pagination-chevron.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/page.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/page.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/page.tsx",
+      "target": "file:src/lib/permissions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/page.tsx",
+      "target": "file:src/server/item-deactivation-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/page.tsx",
+      "target": "file:src/server/item-units.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/page.tsx",
+      "target": "file:src/server/list-item-deactivation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/page.tsx",
+      "target": "file:src/server/require-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/auth/[...all]/route.ts",
+      "target": "file:src/server/auth.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/photo/route.ts",
+      "target": "function:src/app/api/items/[itemId]/photo/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/photo/route.ts",
+      "target": "function:src/app/api/items/[itemId]/photo/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/photo/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/photo/route.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/photo/route.ts",
+      "target": "file:src/server/item-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/photos/[photoId]/route.ts",
+      "target": "function:src/app/api/items/[itemId]/photos/[photoId]/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/photos/[photoId]/route.ts",
+      "target": "function:src/app/api/items/[itemId]/photos/[photoId]/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/photos/[photoId]/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/photos/[photoId]/route.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/photos/[photoId]/route.ts",
+      "target": "file:src/server/item-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/route.ts",
+      "target": "function:src/app/api/items/[itemId]/route.ts:PATCH",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/route.ts",
+      "target": "function:src/app/api/items/[itemId]/route.ts:PATCH",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/route.ts",
+      "target": "file:src/server/item-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/route.ts",
+      "target": "file:src/server/items.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/route.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/route.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/units/route.ts",
+      "target": "function:src/app/api/items/[itemId]/units/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/units/route.ts",
+      "target": "function:src/app/api/items/[itemId]/units/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/units/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/units/route.ts",
+      "target": "file:src/server/item-units.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/route.ts",
+      "target": "function:src/app/api/items/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/items/route.ts",
+      "target": "function:src/app/api/items/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/items/route.ts",
+      "target": "function:src/app/api/items/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/items/route.ts",
+      "target": "function:src/app/api/items/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/items/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/route.ts",
+      "target": "file:src/server/item-catalog-view.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/route.ts",
+      "target": "file:src/server/item-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/route.ts",
+      "target": "file:src/server/item-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/route.ts",
+      "target": "file:src/server/items.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/route.ts",
+      "target": "file:src/server/list-items-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/route.ts",
+      "target": "file:src/server/list-items.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/route.ts",
+      "target": "file:src/server/read-item-form.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/route.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/items/route.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/unit-maintenance/eligible-units/route.ts",
+      "target": "function:src/app/api/unit-maintenance/eligible-units/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/unit-maintenance/eligible-units/route.ts",
+      "target": "function:src/app/api/unit-maintenance/eligible-units/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/unit-maintenance/eligible-units/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/unit-maintenance/eligible-units/route.ts",
+      "target": "file:src/server/list-items-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/unit-maintenance/eligible-units/route.ts",
+      "target": "file:src/server/maintenance-candidates.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/add-stock-input.ts",
+      "target": "file:src/server/item-unit-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

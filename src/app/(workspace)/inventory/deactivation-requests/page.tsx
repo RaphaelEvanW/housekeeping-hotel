@@ -112,7 +112,7 @@ export default async function DeactivationPage({ searchParams }: {
               initialItem={itemId ? { id: itemId, name: selectedItem?.item.name ?? "Jenis barang tidak ditemukan" } : null}
             />
             <StatusFilter key={`status-${itemId ?? "ALL"}-${status}-${page}`} initialValue={status} options={Object.entries(statusLabels).map(([value, label]) => ({ value, label }))} />
-            <button type="submit" className="inline-flex min-h-11 items-center justify-center rounded-md border border-ws-primary bg-ws-primary px-4 text-sm leading-5 font-medium tracking-[0.01em] text-white transition-colors duration-150 hover:border-ws-primary-hover hover:bg-ws-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-primary motion-reduce:transition-none">Terapkan</button>
+            <button type="submit" className="ws-button-gold">Terapkan</button>
             {raw.status !== undefined || itemId ? (
               <Link href={path} aria-label="Hapus filter" title="Hapus filter" className="ws-button-secondary size-11 shrink-0 p-0">
                 <WorkspaceControlIcon name="close" />

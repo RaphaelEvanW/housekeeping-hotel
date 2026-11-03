@@ -1,3 +1,4 @@
+import { WorkspaceControlIcon } from "@/components/workspace-control-icon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -185,30 +186,31 @@ export default async function AdministrationPage({
         <h2 id="accounts-title" className="font-semibold text-ws-strong">Daftar akun</h2>
         <form key={`${q}:${status}:${role ?? ""}`} method="get" action={path}
           className="flex flex-wrap items-end gap-3">
-          <label className="min-w-0 text-sm">
+          <label className="min-w-0 flex-1 basis-56 text-sm">
             Nama atau email
-            <input type="search" name="q" maxLength={200} defaultValue={q} className={inputClass} />
+            <input type="search" name="q" maxLength={200} defaultValue={q}
+              placeholder="Contoh: nama staf atau email" className={`${inputClass} w-full`} />
           </label>
-          <label className="text-sm">
+          <label className="min-w-0 flex-1 basis-32 text-sm sm:flex-none">
             Status
-            <select name="status" defaultValue={status} className={inputClass}>
+            <select name="status" defaultValue={status} className={`${inputClass} w-full`}>
               <option value="ALL">Semua status</option>
               <option value="ACTIVE">Aktif</option>
               <option value="INACTIVE">Nonaktif</option>
             </select>
           </label>
-          <label className="text-sm">
+          <label className="min-w-0 flex-1 basis-32 text-sm sm:flex-none">
             Role
-            <select name="role" defaultValue={role ?? ""} className={inputClass}>
+            <select name="role" defaultValue={role ?? ""} className={`${inputClass} w-full`}>
               <option value="">Semua role</option>
               {Object.entries(roleLabels).map(([value, label]) => (
                 <option key={value} value={value}>{label}</option>
               ))}
             </select>
           </label>
-          <button type="submit" className="ws-button-secondary">Terapkan</button>
+          <button type="submit" className="ws-button-gold">Terapkan</button>
           {q || status !== "ALL" || role ? (
-            <Link href={path} className="ws-button-secondary">Hapus filter</Link>
+            <Link href={path} aria-label="Hapus filter" title="Hapus filter" className="ws-button-secondary size-11 shrink-0 p-0!"><WorkspaceControlIcon name="close" /></Link>
           ) : null}
         </form>
 

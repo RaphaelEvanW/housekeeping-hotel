@@ -77,9 +77,12 @@ export async function updateGuestVisit(
       const primaryGuestName =
         input.primaryGuestName ?? current.primaryGuestName;
       const roomNumber = input.roomNumber ?? current.roomNumber;
+      const bookingNumber = input.bookingNumber ?? current.bookingNumber;
+      const bookingChanged = bookingNumber !== current.bookingNumber;
       if (
         primaryGuestName === current.primaryGuestName &&
-        roomNumber === current.roomNumber
+        roomNumber === current.roomNumber &&
+        !bookingChanged
       ) {
         return { visit: current, unchanged: true };
       }
@@ -112,6 +115,7 @@ export async function updateGuestVisit(
           primaryGuestName,
           normalizedPrimaryGuestName: primaryGuestName.toLowerCase(),
           roomNumber,
+          bookingNumber,
           updatedById: actorId,
           updatedAt,
         },
@@ -127,10 +131,12 @@ export async function updateGuestVisit(
           oldValues: {
             primaryGuestName: current.primaryGuestName,
             roomNumber: current.roomNumber,
+            ...(bookingChanged ? { bookingNumber: current.bookingNumber } : {}),
           },
           newValues: {
             primaryGuestName: visit.primaryGuestName,
             roomNumber: visit.roomNumber,
+            ...(bookingChanged ? { bookingNumber: visit.bookingNumber } : {}),
           },
         },
       });

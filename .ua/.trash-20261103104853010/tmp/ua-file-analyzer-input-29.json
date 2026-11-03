@@ -1,0 +1,147 @@
+{
+  "projectRoot": "D:\\Raphael\\Projects\\Housekeeping\\housekeeping",
+  "batchFiles": [
+    {
+      "path": "output/playwright/antislop-behavior.pw.txt",
+      "language": "txt",
+      "sizeLines": 31,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/antislop-keyboard.pw.txt",
+      "language": "txt",
+      "sizeLines": 41,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/antislop-measurements.pw.txt",
+      "language": "txt",
+      "sizeLines": 43,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/catalog-size-check.pw.txt",
+      "language": "txt",
+      "sizeLines": 33,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/create-item-check.pw.txt",
+      "language": "txt",
+      "sizeLines": 86,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/create-item-nested-check.pw.txt",
+      "language": "txt",
+      "sizeLines": 17,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/cursor-diagnosis.pw.txt",
+      "language": "txt",
+      "sizeLines": 7,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/dashboard-type-check.pw.txt",
+      "language": "txt",
+      "sizeLines": 16,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/edge-clear-emulation.pw.txt",
+      "language": "txt",
+      "sizeLines": 6,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/edge-fit-window.pw.txt",
+      "language": "txt",
+      "sizeLines": 4,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/edge-native-window.pw.txt",
+      "language": "txt",
+      "sizeLines": 9,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/edge-viewport-diagnosis.pw.txt",
+      "language": "txt",
+      "sizeLines": 1,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/edit-item-backend-check.pw.txt",
+      "language": "txt",
+      "sizeLines": 27,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/edit-item-description-check.pw.txt",
+      "language": "txt",
+      "sizeLines": 43,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/inspect-existing-items.pw.txt",
+      "language": "txt",
+      "sizeLines": 6,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/inspect-layout.pw.txt",
+      "language": "txt",
+      "sizeLines": 12,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/login-glass.pw.txt",
+      "language": "txt",
+      "sizeLines": 21,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/login-palette.pw.txt",
+      "language": "txt",
+      "sizeLines": 21,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/motion-baseline.pw.txt",
+      "language": "txt",
+      "sizeLines": 15,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/refinement-motion-check.pw.txt",
+      "language": "txt",
+      "sizeLines": 54,
+      "fileCategory": "docs"
+    }
+  ],
+  "batchImportData": {
+    "output/playwright/antislop-behavior.pw.txt": [],
+    "output/playwright/antislop-keyboard.pw.txt": [],
+    "output/playwright/antislop-measurements.pw.txt": [],
+    "output/playwright/catalog-size-check.pw.txt": [],
+    "output/playwright/create-item-check.pw.txt": [],
+    "output/playwright/create-item-nested-check.pw.txt": [],
+    "output/playwright/cursor-diagnosis.pw.txt": [],
+    "output/playwright/dashboard-type-check.pw.txt": [],
+    "output/playwright/edge-clear-emulation.pw.txt": [],
+    "output/playwright/edge-fit-window.pw.txt": [],
+    "output/playwright/edge-native-window.pw.txt": [],
+    "output/playwright/edge-viewport-diagnosis.pw.txt": [],
+    "output/playwright/edit-item-backend-check.pw.txt": [],
+    "output/playwright/edit-item-description-check.pw.txt": [],
+    "output/playwright/inspect-existing-items.pw.txt": [],
+    "output/playwright/inspect-layout.pw.txt": [],
+    "output/playwright/login-glass.pw.txt": [],
+    "output/playwright/login-palette.pw.txt": [],
+    "output/playwright/motion-baseline.pw.txt": [],
+    "output/playwright/refinement-motion-check.pw.txt": []
+  }
+}

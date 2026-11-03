@@ -19,9 +19,11 @@ type Outcome = "editing" | "success" | "unknown" | "blocked";
 export function RequestItemDeactivationDialog({
   item,
   actorId,
+  triggerClassName,
 }: {
   item: { id: string; name: string };
   actorId: string;
+  triggerClassName?: string;
 }) {
   const router = useRouter();
   const validation = useInventoryForm();
@@ -174,7 +176,7 @@ export function RequestItemDeactivationDialog({
         type="button"
         onClick={begin}
         aria-haspopup="dialog"
-        className="inline-flex min-h-11 max-w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-ws-danger bg-ws-danger px-3 text-sm leading-5 font-medium tracking-[0.01em] text-white transition-colors duration-150 hover:bg-ws-danger/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-danger motion-reduce:transition-none"
+        className={triggerClassName ?? "inline-flex min-h-11 max-w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-ws-danger bg-ws-danger px-3 text-sm leading-5 font-medium tracking-[0.01em] text-white transition-colors duration-150 hover:bg-ws-danger/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-danger motion-reduce:transition-none"}
       >
         <WorkspaceControlIcon name="prohibit" />
         Ajukan penonaktifan

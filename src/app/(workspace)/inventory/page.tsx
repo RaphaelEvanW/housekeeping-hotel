@@ -20,7 +20,7 @@ import { EditItemDialog } from "./edit-item-dialog";
 import { ItemNameDisclosure } from "@/components/item-name-disclosure";
 import { UnitDetailsDialog } from "./unit-details-dialog";
 import { InventoryAction } from "./inventory-action";
-import { UnitHistoryPhoto } from "./unit-history-photo";
+import { ReportMissingDialog } from "./report-missing-dialog";
 import { RequestItemDeactivationDialog } from "./request-item-deactivation-dialog";
 import { WorkspacePageHeading } from "@/components/workspace-page-heading";
 import { WorkspaceControlIcon } from "@/components/workspace-control-icon";
@@ -122,7 +122,7 @@ export default async function InventoryPage({
       enabled={hasPermission(user.roles, "inventory:stock:add")}
       locations={stockLocations}
     >
-      <main className="mx-auto flex h-[calc(100svh-64px)] min-h-[400px] max-w-[1440px] flex-col gap-4 overflow-hidden p-4 md:p-6 min-[1440px]:has-[#inventory-unit-panel[open]]:mr-[440px]">
+      <main className="mx-auto flex max-w-[1440px] flex-col gap-4 p-4 md:p-6 lg:h-[calc(100svh-64px)] lg:min-h-[480px] lg:overflow-hidden min-[1440px]:has-[#inventory-unit-panel[open]]:mr-[440px]">
         <header className="flex shrink-0 flex-wrap items-start justify-between gap-3">
           <WorkspacePageHeading className="flex-1 basis-80">
             <p className="mb-1 text-[11px] font-medium tracking-wide text-ws-primary uppercase">
@@ -137,7 +137,7 @@ export default async function InventoryPage({
           </WorkspacePageHeading>
           <div className="flex flex-wrap items-start gap-2">
             {hasPermission(user.roles, "loss:view") ? (
-              <Link href="/inventory/stock-loss" className="ws-button-secondary">
+              <Link href="/inventory/stock-loss" className="ws-button-secondary sm:min-h-9! sm:px-3! sm:text-xs!">
                 Laporan stok hilang
               </Link>
             ) : null}
@@ -396,77 +396,77 @@ export default async function InventoryPage({
 
         {selectedId ? (
           <InventoryDrawer key={selectedId} closeHref={href({})} heading={(
-            <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0 flex-1">
-                <ItemNameDisclosure id="units-heading" name={selected ? selected.item.name : "Barang tidak ditemukan"} />
-              </div>
-              {selected && hasPermission(user.roles, "inventory:item:update") ? (
-                <div className="shrink-0">
-                  <EditItemDialog key={selected.item.id} item={{ id: selected.item.id, name: selected.item.name, description: selected.item.description }} />
+            <div className="space-y-3">
+              {selected?.item.photoUrl ? (
+                <div className="relative isolate overflow-hidden rounded-md bg-ws-inset">
+                  <Image
+                    src={selected.item.photoUrl}
+                    alt={`Foto katalog ${selected.item.name}`}
+                    width={640}
+                    height={480}
+                    unoptimized
+                    className="h-[clamp(72px,18svh,144px)] w-full object-contain"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-black/0 px-3 pb-2 pt-6">
+                    <h2 id="units-heading" className="line-clamp-2 break-words font-heading text-base font-semibold text-white">
+                      {selected.item.name}
+                    </h2>
+                  </div>
                 </div>
-              ) : null}
-            </div>
-          )} footer={selected ? (
-            <section aria-label="Pengelolaan jenis barang">
-              <Link
-                href={`/inventory/deactivation-requests?${new URLSearchParams({ itemId: selected.item.id, status: "ALL" })}`}
-                className="flex min-h-11 items-center justify-between gap-3 rounded-md text-sm text-ws-strong hover:text-ws-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-primary"
-              >
-                <span>Riwayat pengajuan</span>
-                <WorkspaceControlIcon name="caretRight" />
-              </Link>
-              <div className="mt-3 flex justify-end">
-                <Link
-                  href={`/inventory/${encodeURIComponent(selected.item.id)}/reactivations`}
-                  className="ws-button-secondary"
-                >
-                  {selected.item.isActive ? "Riwayat reaktivasi jenis" : "Reaktivasi jenis barang"}
-                </Link>
-              </div>
-              {selected.item.isActive && hasPermission(user.roles, "inventory:item:deactivation:request") ? (
-                <div className="mt-3 flex justify-end">
-                  <RequestItemDeactivationDialog key={selected.item.id} item={{ id: selected.item.id, name: selected.item.name }} actorId={user.id} />
+              ) : (
+                <div className="flex items-center justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <ItemNameDisclosure id="units-heading" name={selected?.item.name ?? "Barang tidak ditemukan"} />
+                  </div>
+                  {selected && hasPermission(user.roles, "inventory:item:update") ? (
+                    <EditItemDialog key={selected.item.id}
+                      item={{ id: selected.item.id, name: selected.item.name, description: selected.item.description }} />
+                  ) : null}
                 </div>
-              ) : null}
-            </section>
-          ) : null}>
-            <div className="min-w-0 max-w-full">
-              {selectedCatalogItem ? <p className="text-xs tabular-nums">Diperbarui {dateFormat.format(selectedCatalogItem.updatedAt)}</p> : null}
-              {selected?.item.photos.length ? (
-                <section aria-label="Foto katalog" className="mt-4">
-                  <ul className="flex flex-wrap gap-3">
-                    {selected.item.photos.map((photo, index) => (
-                      <UnitHistoryPhoto
-                        key={photo.id}
-                        url={photo.url}
-                        size={index === 0 ? "preview" : "thumbnail"}
-                        label={`Foto ${index + 1}${index === 0 ? " (utama)" : ""}`}
-                      />
+              )}
+
+              {selected?.item.photoUrl ? <div className="flex items-center justify-between gap-3">
+                {selected.item.photos.length > 1 ? (
+                  <ul aria-label="Foto katalog lainnya" className="flex min-w-0 gap-2 overflow-x-auto pb-1">
+                    {selected.item.photos.slice(1).map((photo, index) => (
+                      <li key={photo.id} className="shrink-0">
+                        <a href={photo.url} target="_blank" rel="noopener noreferrer"
+                          className="block rounded focus-visible:outline-2 focus-visible:outline-ws-primary"
+                          aria-label={`Buka foto katalog ${index + 2} di tab baru`}>
+                          <Image src={photo.url} alt="" width={48} height={44} unoptimized
+                            className="h-11 w-12 rounded border border-ws-divider bg-ws-inset object-contain" />
+                        </a>
+                      </li>
                     ))}
                   </ul>
-                </section>
-              ) : selected?.item.photoUrl ? (
-                <Image
-                  src={selected.item.photoUrl}
-                  alt={selected.item.name}
-                  width={640}
-                  height={480}
-                  unoptimized
-                  className="mt-4 aspect-[4/3] w-full rounded-md bg-ws-inset object-contain p-2"
-                />
-              ) : null}
+                ) : <span />}
+
+                {selected && hasPermission(user.roles, "inventory:item:update") ? (
+                  <div className="shrink-0">
+                    <EditItemDialog key={selected.item.id}
+                      item={{ id: selected.item.id, name: selected.item.name, description: selected.item.description }} />
+                  </div>
+                ) : null}
+              </div> : null}
+
               {selected?.item.description ? (
-                <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-6">
-                  {selected.item.description}
+                <p className="line-clamp-2 break-words text-xs leading-5">{selected.item.description}</p>
+              ) : null}
+              {selectedCatalogItem ? (
+                <p className="text-xs tabular-nums">
+                  Diperbarui {dateFormat.format(selectedCatalogItem.updatedAt)}
                 </p>
               ) : null}
               {selected ? (
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-ws-divider pt-4">
-                  <div>
-                    <p className="text-xs">Unit fisik terdaftar</p>
-                    <p className="mt-1 text-2xl font-semibold leading-8 text-ws-strong tabular-nums">{selected.totalRegistered}</p>
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-ws-divider pt-3">
+                  <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                    <span className="text-xs">Unit fisik terdaftar</span>
+                    <strong className="text-base font-semibold text-ws-strong tabular-nums">
+                      {selected.totalRegistered}
+                    </strong>
                   </div>
-                  <div className="flex max-w-full flex-wrap items-center justify-end gap-2">
+
+                  <div className="flex flex-wrap items-center gap-2">
                     {hasPermission(user.roles, "inspection:verify") ? (
                       <VerifyUnitsDialog
                         key={selected.item.id}
@@ -474,13 +474,49 @@ export default async function InventoryPage({
                       />
                     ) : null}
                     {selected.item.isActive && hasPermission(user.roles, "inventory:stock:add") ? (
-                      <div className="w-40 max-w-full shrink-0">
-                        <AddStockButton labelled item={{ id: selected.item.id, name: selected.item.name }} />
-                      </div>
+                      <AddStockButton
+                        item={{ id: selected.item.id, name: selected.item.name }}
+                      />
                     ) : null}
                   </div>
                 </div>
               ) : null}
+            </div>
+          )} footer={selected ? (
+            <section
+              aria-label="Pengelolaan jenis barang"
+              className={`grid items-stretch gap-1.5 ${
+                selected.item.isActive &&
+                hasPermission(user.roles, "inventory:item:deactivation:request")
+                  ? "grid-cols-3"
+                  : "grid-cols-2"
+              }`}
+            >
+              <Link
+                href={`/inventory/deactivation-requests?${new URLSearchParams({ itemId: selected.item.id, status: "ALL" })}`}
+                className="ws-button-secondary min-w-0 justify-center px-1.5! py-1! text-center text-xs! leading-4!"
+              >
+                Pengajuan penonaktifan
+              </Link>
+
+              <Link
+                href={`/inventory/${encodeURIComponent(selected.item.id)}/reactivations`}
+                className="ws-button-secondary min-w-0 justify-center px-1.5! py-1! text-center text-xs! leading-4!"
+              >
+                {selected.item.isActive ? "Riwayat aktivasi kembali" : "Aktifkan kembali"}
+              </Link>
+
+              {selected.item.isActive && hasPermission(user.roles, "inventory:item:deactivation:request") ? (
+                <RequestItemDeactivationDialog
+                  key={selected.item.id}
+                  item={{ id: selected.item.id, name: selected.item.name }}
+                  actorId={user.id}
+                  triggerClassName="inline-flex min-h-11 min-w-0 items-center justify-center gap-1 rounded-md border border-ws-danger/35 px-1.5 py-1 text-center text-xs leading-4 font-medium text-ws-danger hover:bg-ws-danger/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-danger [&>svg]:hidden min-[480px]:[&>svg]:block min-[480px]:[&>svg]:size-3.5 min-[480px]:[&>svg]:shrink-0"
+                />
+              ) : null}
+            </section>
+          ) : null}>
+            <div className="min-w-0 max-w-full">
               {!selected ? (
                 <p className="mt-2 text-xs leading-5">
                   Pilihan barang ini sudah tidak tersedia.
@@ -488,8 +524,8 @@ export default async function InventoryPage({
               ) : null}
             </div>
             {selected ? (
-              <div className="mt-5">
-                <div role="region" aria-label="Daftar unit fisik" tabIndex={0} className="max-h-[40svh] overflow-y-auto overscroll-contain rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-primary">
+              <div className="min-w-0">
+                <div role="region" aria-label="Daftar unit fisik" tabIndex={0} className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-primary">
                 <table className="w-full table-fixed text-left text-xs">
                   <caption className="sr-only">
                     Unit fisik barang terpilih
@@ -612,13 +648,11 @@ export default async function InventoryPage({
                               {unit.lifecycle === "ACTIVE" && unit.custody === "HOUSEKEEPING" ? (
                                 <>
                                   {hasPermission(user.roles, "inventory:unit:missing:report") ? (
-                                    <InventoryAction
+                                    <ReportMissingDialog
                                       key={`missing-${unit.updatedAt.toISOString()}`}
-                                      command={{
-                                        kind: "missing",
-                                        unitId: unit.id,
-                                        expectedUpdatedAt: unit.updatedAt.toISOString(),
-                                      }}
+                                      unitId={unit.id}
+                                      unitCode={unit.unitCode}
+                                      updatedAt={unit.updatedAt.toISOString()}
                                     />
                                   ) : null}
                                   {hasPermission(user.roles, "inventory:unit:retire") ? (

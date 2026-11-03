@@ -1,0 +1,189 @@
+{
+  "nodes": [
+    {
+      "id": "document:anti-slop/audit-001-2026-10-22.md",
+      "type": "document",
+      "name": "audit-001-2026-10-22.md",
+      "filePath": "anti-slop/audit-001-2026-10-22.md",
+      "summary": "Initial after-mode audit of the Dashboard and Inventory interface, recording one reproduced responsive bug, lower-priority UX findings, evidence, and decisions still awaiting the owner.",
+      "tags": [
+        "design-audit",
+        "dashboard",
+        "inventory",
+        "responsive-layout"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:anti-slop/follow-up-001-2026-10-22.md",
+      "type": "document",
+      "name": "follow-up-001-2026-10-22.md",
+      "filePath": "anti-slop/follow-up-001-2026-10-22.md",
+      "summary": "Documents the approved sidebar and item-detail panel refinements, browser evidence, and limitations while retaining unresolved Dashboard findings.",
+      "tags": [
+        "design-follow-up",
+        "sidebar",
+        "item-detail",
+        "playwright-evidence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:anti-slop/follow-up-002-2026-10-22.md",
+      "type": "document",
+      "name": "follow-up-002-2026-10-22.md",
+      "filePath": "anti-slop/follow-up-002-2026-10-22.md",
+      "summary": "Records owner-requested sidebar, catalog, glass, motion, and typography refinements with scoped verification and still-open audit findings.",
+      "tags": [
+        "design-follow-up",
+        "catalog",
+        "motion",
+        "visual-design"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:anti-slop/follow-up-003-2026-10-22.md",
+      "type": "document",
+      "name": "follow-up-003-2026-10-22.md",
+      "filePath": "anti-slop/follow-up-003-2026-10-22.md",
+      "summary": "Captures the approved Add Item Type form scope, validation and interaction behavior, responsive checks, and boundaries around existing permissions and API behavior.",
+      "tags": [
+        "design-follow-up",
+        "item-types",
+        "form-validation",
+        "accessibility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:anti-slop/follow-up-004-2026-10-22.md",
+      "type": "document",
+      "name": "follow-up-004-2026-10-22.md",
+      "filePath": "anti-slop/follow-up-004-2026-10-22.md",
+      "summary": "Records the catalog and Add Stock interface follow-up, including the separation between item types and physical units and its delivery evidence.",
+      "tags": [
+        "design-follow-up",
+        "add-stock",
+        "inventory",
+        "physical-units"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:anti-slop/follow-up-005-2026-10-22.md",
+      "type": "document",
+      "name": "follow-up-005-2026-10-22.md",
+      "filePath": "anti-slop/follow-up-005-2026-10-22.md",
+      "summary": "Documents clearer unit-entry and detail-panel behavior with responsive and keyboard checks for the item registration interface.",
+      "tags": [
+        "design-follow-up",
+        "unit-registration",
+        "item-detail",
+        "responsive-layout"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:anti-slop/follow-up-006-2026-10-22.md",
+      "type": "document",
+      "name": "follow-up-006-2026-10-22.md",
+      "filePath": "anti-slop/follow-up-006-2026-10-22.md",
+      "summary": "Records the approved stock accordion and one initial location per Add Stock batch, with delivery checks and unchanged visual direction.",
+      "tags": [
+        "design-follow-up",
+        "add-stock",
+        "locations",
+        "form-accessibility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:anti-slop/follow-up-007-2026-10-23.md",
+      "type": "document",
+      "name": "follow-up-007-2026-10-23.md",
+      "filePath": "anti-slop/follow-up-007-2026-10-23.md",
+      "summary": "Documents the authorized item-type rename dialog, its interaction and responsive verification, and the continued Dashboard audit findings.",
+      "tags": [
+        "design-follow-up",
+        "item-types",
+        "rename-dialog",
+        "accessibility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:anti-slop/follow-up-008-2026-10-23.md",
+      "type": "document",
+      "name": "follow-up-008-2026-10-23.md",
+      "filePath": "anti-slop/follow-up-008-2026-10-23.md",
+      "summary": "Records preparation of the item edit dialog for name and description, explicitly distinguishing the UI work from completed persistence behavior.",
+      "tags": [
+        "design-follow-up",
+        "item-edit",
+        "description-field",
+        "implementation-status"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:anti-slop/follow-up-001-2026-10-22.md",
+      "direction": "forward",
+      "type": "documents",
+      "target": "document:anti-slop/audit-001-2026-10-22.md",
+      "weight": 0.5
+    },
+    {
+      "source": "document:anti-slop/follow-up-002-2026-10-22.md",
+      "direction": "forward",
+      "type": "documents",
+      "target": "document:anti-slop/follow-up-001-2026-10-22.md",
+      "weight": 0.5
+    },
+    {
+      "source": "document:anti-slop/follow-up-003-2026-10-22.md",
+      "direction": "forward",
+      "type": "documents",
+      "target": "document:anti-slop/follow-up-002-2026-10-22.md",
+      "weight": 0.5
+    },
+    {
+      "source": "document:anti-slop/follow-up-004-2026-10-22.md",
+      "direction": "forward",
+      "type": "documents",
+      "target": "document:anti-slop/follow-up-003-2026-10-22.md",
+      "weight": 0.5
+    },
+    {
+      "source": "document:anti-slop/follow-up-005-2026-10-22.md",
+      "direction": "forward",
+      "type": "documents",
+      "target": "document:anti-slop/follow-up-004-2026-10-22.md",
+      "weight": 0.5
+    },
+    {
+      "source": "document:anti-slop/follow-up-006-2026-10-22.md",
+      "direction": "forward",
+      "type": "documents",
+      "target": "document:anti-slop/follow-up-005-2026-10-22.md",
+      "weight": 0.5
+    },
+    {
+      "source": "document:anti-slop/follow-up-007-2026-10-23.md",
+      "direction": "forward",
+      "type": "documents",
+      "target": "document:anti-slop/follow-up-006-2026-10-22.md",
+      "weight": 0.5
+    },
+    {
+      "source": "document:anti-slop/follow-up-008-2026-10-23.md",
+      "direction": "forward",
+      "type": "documents",
+      "target": "document:anti-slop/follow-up-007-2026-10-23.md",
+      "weight": 0.5
+    }
+  ]
+}
+

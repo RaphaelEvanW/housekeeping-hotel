@@ -155,7 +155,7 @@ export function EditItemDialog({
         onClick={begin}
         aria-label="Edit jenis barang"
         aria-haspopup="dialog"
-        className="ws-button-secondary min-w-0"
+        className="ws-button-secondary min-w-0 gap-1.5 px-2.5! text-xs! sm:min-h-9! [&>svg]:size-4"
       >
         <WorkspaceControlIcon name="pencil" />
         <span>Edit</span>

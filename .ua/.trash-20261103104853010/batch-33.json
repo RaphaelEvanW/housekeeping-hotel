@@ -1,0 +1,508 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/(workspace)/guests/error.tsx",
+      "type": "file",
+      "name": "error.tsx",
+      "filePath": "src/app/(workspace)/guests/error.tsx",
+      "summary": "Next.js error boundary for the guest workspace route, with a retry action.",
+      "tags": [
+        "source-file",
+        "format-tsx",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/guests/loading.tsx",
+      "type": "file",
+      "name": "loading.tsx",
+      "filePath": "src/app/(workspace)/guests/loading.tsx",
+      "summary": "Next.js loading state for the guest workspace route.",
+      "tags": [
+        "source-file",
+        "format-tsx",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/loss/[reportId]/not-found.tsx",
+      "type": "file",
+      "name": "not-found.tsx",
+      "filePath": "src/app/(workspace)/loss/[reportId]/not-found.tsx",
+      "summary": "Next.js not-found state for the borrowing loss report detail route.",
+      "tags": [
+        "source-file",
+        "format-tsx",
+        "borrowing-loss",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/loss/error.tsx",
+      "type": "file",
+      "name": "error.tsx",
+      "filePath": "src/app/(workspace)/loss/error.tsx",
+      "summary": "Next.js error boundary for the loss workspace route, with a retry action.",
+      "tags": [
+        "source-file",
+        "format-tsx",
+        "borrowing-loss",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/loss/loading.tsx",
+      "type": "file",
+      "name": "loading.tsx",
+      "filePath": "src/app/(workspace)/loss/loading.tsx",
+      "summary": "Next.js loading state for the loss workspace route.",
+      "tags": [
+        "source-file",
+        "format-tsx",
+        "borrowing-loss",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/maintenance/[handoverId]/not-found.tsx",
+      "type": "file",
+      "name": "not-found.tsx",
+      "filePath": "src/app/(workspace)/maintenance/[handoverId]/not-found.tsx",
+      "summary": "Next.js not-found state for the maintenance handover detail route.",
+      "tags": [
+        "source-file",
+        "format-tsx",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/maintenance/error.tsx",
+      "type": "file",
+      "name": "error.tsx",
+      "filePath": "src/app/(workspace)/maintenance/error.tsx",
+      "summary": "Next.js error boundary for the maintenance workspace route, with a retry action.",
+      "tags": [
+        "source-file",
+        "format-tsx",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/maintenance/loading.tsx",
+      "type": "file",
+      "name": "loading.tsx",
+      "filePath": "src/app/(workspace)/maintenance/loading.tsx",
+      "summary": "Next.js loading state for the maintenance workspace route.",
+      "tags": [
+        "source-file",
+        "format-tsx",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/globals.css",
+      "type": "file",
+      "name": "globals.css",
+      "filePath": "src/app/globals.css",
+      "summary": "Global application styles for shared page layout, color tokens, and base elements.",
+      "tags": [
+        "source-file",
+        "format-css",
+        "housekeeping"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/layout.tsx",
+      "type": "file",
+      "name": "layout.tsx",
+      "filePath": "src/app/layout.tsx",
+      "summary": "Root Next.js layout that applies global styles and wraps application routes in the document shell.",
+      "tags": [
+        "source-file",
+        "format-tsx",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/login/login.module.css",
+      "type": "file",
+      "name": "login.module.css",
+      "filePath": "src/app/login/login.module.css",
+      "summary": "Scoped styles for the Housekeeping login screen.",
+      "tags": [
+        "source-file",
+        "format-css",
+        "housekeeping"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/page.tsx",
+      "summary": "Root route that redirects visitors to the operational dashboard.",
+      "tags": [
+        "source-file",
+        "format-tsx",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/setup.ts",
+      "type": "file",
+      "name": "setup.ts",
+      "filePath": "tests/setup.ts",
+      "summary": "Shared Vitest setup module loaded before unit tests.",
+      "tags": [
+        "source-file",
+        "format-ts",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:vitest.config.mts",
+      "type": "config",
+      "name": "vitest.config.mts",
+      "filePath": "vitest.config.mts",
+      "summary": "Vitest configuration for Node-based TypeScript tests, path aliases, and shared setup.",
+      "tags": [
+        "configuration",
+        "format-mts",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/guests/error.tsx:GuestsError",
+      "type": "function",
+      "name": "GuestsError",
+      "filePath": "src/app/(workspace)/guests/error.tsx",
+      "lineRange": [
+        3,
+        11
+      ],
+      "summary": "GuestsError implements an exported or substantial operation in error.tsx.",
+      "tags": [
+        "function",
+        "exported",
+        "application-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/guests/loading.tsx:GuestsLoading",
+      "type": "function",
+      "name": "GuestsLoading",
+      "filePath": "src/app/(workspace)/guests/loading.tsx",
+      "lineRange": [
+        1,
+        8
+      ],
+      "summary": "GuestsLoading implements an exported or substantial operation in loading.tsx.",
+      "tags": [
+        "function",
+        "exported",
+        "application-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/loss/[reportId]/not-found.tsx:LossNotFound",
+      "type": "function",
+      "name": "LossNotFound",
+      "filePath": "src/app/(workspace)/loss/[reportId]/not-found.tsx",
+      "lineRange": [
+        2,
+        14
+      ],
+      "summary": "LossNotFound implements an exported or substantial operation in not-found.tsx.",
+      "tags": [
+        "function",
+        "exported",
+        "borrowing-loss"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/loss/error.tsx:LossError",
+      "type": "function",
+      "name": "LossError",
+      "filePath": "src/app/(workspace)/loss/error.tsx",
+      "lineRange": [
+        2,
+        22
+      ],
+      "summary": "LossError implements an exported or substantial operation in error.tsx.",
+      "tags": [
+        "function",
+        "exported",
+        "borrowing-loss"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/loss/loading.tsx:LossLoading",
+      "type": "function",
+      "name": "LossLoading",
+      "filePath": "src/app/(workspace)/loss/loading.tsx",
+      "lineRange": [
+        1,
+        15
+      ],
+      "summary": "LossLoading implements an exported or substantial operation in loading.tsx.",
+      "tags": [
+        "function",
+        "exported",
+        "borrowing-loss"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/maintenance/[handoverId]/not-found.tsx:MaintenanceNotFound",
+      "type": "function",
+      "name": "MaintenanceNotFound",
+      "filePath": "src/app/(workspace)/maintenance/[handoverId]/not-found.tsx",
+      "lineRange": [
+        2,
+        7
+      ],
+      "summary": "MaintenanceNotFound implements an exported or substantial operation in not-found.tsx.",
+      "tags": [
+        "function",
+        "exported",
+        "application-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/maintenance/error.tsx:MaintenanceError",
+      "type": "function",
+      "name": "MaintenanceError",
+      "filePath": "src/app/(workspace)/maintenance/error.tsx",
+      "lineRange": [
+        2,
+        8
+      ],
+      "summary": "MaintenanceError implements an exported or substantial operation in error.tsx.",
+      "tags": [
+        "function",
+        "exported",
+        "application-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/maintenance/loading.tsx:MaintenanceLoading",
+      "type": "function",
+      "name": "MaintenanceLoading",
+      "filePath": "src/app/(workspace)/maintenance/loading.tsx",
+      "lineRange": [
+        1,
+        6
+      ],
+      "summary": "MaintenanceLoading implements an exported or substantial operation in loading.tsx.",
+      "tags": [
+        "function",
+        "exported",
+        "application-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/layout.tsx:RootLayout",
+      "type": "function",
+      "name": "RootLayout",
+      "filePath": "src/app/layout.tsx",
+      "lineRange": [
+        20,
+        29
+      ],
+      "summary": "RootLayout implements an exported or substantial operation in layout.tsx.",
+      "tags": [
+        "function",
+        "exported",
+        "application-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/page.tsx:HomePage",
+      "type": "function",
+      "name": "HomePage",
+      "filePath": "src/app/page.tsx",
+      "lineRange": [
+        3,
+        5
+      ],
+      "summary": "HomePage implements an exported or substantial operation in page.tsx.",
+      "tags": [
+        "function",
+        "exported",
+        "application-logic"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/(workspace)/guests/error.tsx",
+      "target": "function:src/app/(workspace)/guests/error.tsx:GuestsError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/error.tsx",
+      "target": "function:src/app/(workspace)/guests/error.tsx:GuestsError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/loading.tsx",
+      "target": "function:src/app/(workspace)/guests/loading.tsx:GuestsLoading",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/loading.tsx",
+      "target": "function:src/app/(workspace)/guests/loading.tsx:GuestsLoading",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/[reportId]/not-found.tsx",
+      "target": "function:src/app/(workspace)/loss/[reportId]/not-found.tsx:LossNotFound",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/[reportId]/not-found.tsx",
+      "target": "function:src/app/(workspace)/loss/[reportId]/not-found.tsx:LossNotFound",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/error.tsx",
+      "target": "function:src/app/(workspace)/loss/error.tsx:LossError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/error.tsx",
+      "target": "function:src/app/(workspace)/loss/error.tsx:LossError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/loading.tsx",
+      "target": "function:src/app/(workspace)/loss/loading.tsx:LossLoading",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/loading.tsx",
+      "target": "function:src/app/(workspace)/loss/loading.tsx:LossLoading",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/[handoverId]/not-found.tsx",
+      "target": "function:src/app/(workspace)/maintenance/[handoverId]/not-found.tsx:MaintenanceNotFound",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/[handoverId]/not-found.tsx",
+      "target": "function:src/app/(workspace)/maintenance/[handoverId]/not-found.tsx:MaintenanceNotFound",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/error.tsx",
+      "target": "function:src/app/(workspace)/maintenance/error.tsx:MaintenanceError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/error.tsx",
+      "target": "function:src/app/(workspace)/maintenance/error.tsx:MaintenanceError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/loading.tsx",
+      "target": "function:src/app/(workspace)/maintenance/loading.tsx:MaintenanceLoading",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/loading.tsx",
+      "target": "function:src/app/(workspace)/maintenance/loading.tsx:MaintenanceLoading",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/layout.tsx",
+      "target": "file:src/app/globals.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/layout.tsx",
+      "target": "function:src/app/layout.tsx:RootLayout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/layout.tsx",
+      "target": "function:src/app/layout.tsx:RootLayout",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/page.tsx",
+      "target": "function:src/app/page.tsx:HomePage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/page.tsx",
+      "target": "function:src/app/page.tsx:HomePage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

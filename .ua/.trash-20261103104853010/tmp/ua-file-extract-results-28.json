@@ -1,0 +1,104 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 2,
+  "filesSkipped": [
+    "output/add-stock-dialog.proposed.txt",
+    "output/verify-drawer-layout-browser.snippet.txt"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 2,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "results": [
+    {
+      "path": "output/add-unit-form-guide.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 24,
+      "nonEmptyLines": 15,
+      "sections": [
+        {
+          "heading": "Form Tambah unit — pengganti siap ditempel",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Terapkan satu langkah",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Perubahan tampilan",
+          "level": 2,
+          "line": 9
+        },
+        {
+          "heading": "Pemeriksaan setelah ditempel",
+          "level": 2,
+          "line": 20
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 4
+      }
+    },
+    {
+      "path": "output/backend-edit-item-guide.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 268,
+      "nonEmptyLines": 226,
+      "sections": [
+        {
+          "heading": "Backend Edit Jenis Barang: nama dan deskripsi",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. D:/Raphael/Projects/Housekeeping/housekeeping/src/server/item-input.ts",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "2. D:/Raphael/Projects/Housekeeping/housekeeping/src/server/items.ts",
+          "level": 2,
+          "line": 24
+        },
+        {
+          "heading": "3. D:/Raphael/Projects/Housekeeping/housekeeping/src/app/api/items/[itemId]/route.ts",
+          "level": 2,
+          "line": 149
+        },
+        {
+          "heading": "4. D:/Raphael/Projects/Housekeeping/housekeeping/tests/integration/items-api.test.ts",
+          "level": 2,
+          "line": 179
+        },
+        {
+          "heading": "5. Pemeriksaan setelah semua langkah selesai",
+          "level": 2,
+          "line": 257
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 6
+      }
+    }
+  ]
+}

@@ -1,0 +1,1234 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/(workspace)/guests/[visitId]/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/(workspace)/guests/[visitId]/page.tsx",
+      "summary": "Renders the visit id page screen or component for the Housekeeping workspace, exporting GuestDetailPage. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/(workspace)/guests/borrowable-unit-picker.tsx",
+      "type": "file",
+      "name": "borrowable-unit-picker.tsx",
+      "filePath": "src/app/(workspace)/guests/borrowable-unit-picker.tsx",
+      "summary": "Renders the guests borrowable unit picker screen or component for the Housekeeping workspace, exporting BorrowableUnitPicker. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/(workspace)/guests/checkout-guest-dialog.tsx",
+      "type": "file",
+      "name": "checkout-guest-dialog.tsx",
+      "filePath": "src/app/(workspace)/guests/checkout-guest-dialog.tsx",
+      "summary": "Renders the guests checkout guest dialog screen or component for the Housekeeping workspace, exporting CheckoutGuestDialog. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/(workspace)/guests/edit-guest-dialog.tsx",
+      "type": "file",
+      "name": "edit-guest-dialog.tsx",
+      "filePath": "src/app/(workspace)/guests/edit-guest-dialog.tsx",
+      "summary": "Renders the guests edit guest dialog screen or component for the Housekeeping workspace, exporting EditGuestDialog. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/(workspace)/guests/issue-borrowing-dialog.tsx",
+      "type": "file",
+      "name": "issue-borrowing-dialog.tsx",
+      "filePath": "src/app/(workspace)/guests/issue-borrowing-dialog.tsx",
+      "summary": "Renders the guests issue borrowing dialog screen or component for the Housekeeping workspace, exporting IssueBorrowingDialog. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/(workspace)/guests/outstanding-borrowing-picker.tsx",
+      "type": "file",
+      "name": "outstanding-borrowing-picker.tsx",
+      "filePath": "src/app/(workspace)/guests/outstanding-borrowing-picker.tsx",
+      "summary": "Renders the guests outstanding borrowing picker screen or component for the Housekeeping workspace, exporting OutstandingBorrowingPicker. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/(workspace)/guests/receive-return-dialog.tsx",
+      "type": "file",
+      "name": "receive-return-dialog.tsx",
+      "filePath": "src/app/(workspace)/guests/receive-return-dialog.tsx",
+      "summary": "Renders the guests receive return dialog screen or component for the Housekeeping workspace, exporting ReceiveReturnDialog. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/(workspace)/guests/register-guest-dialog.tsx",
+      "type": "file",
+      "name": "register-guest-dialog.tsx",
+      "filePath": "src/app/(workspace)/guests/register-guest-dialog.tsx",
+      "summary": "Renders the guests register guest dialog screen or component for the Housekeeping workspace, exporting RegisterGuestDialog. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/(workspace)/guests/report-borrowing-loss-dialog.tsx",
+      "type": "file",
+      "name": "report-borrowing-loss-dialog.tsx",
+      "filePath": "src/app/(workspace)/guests/report-borrowing-loss-dialog.tsx",
+      "summary": "Renders the guests report borrowing loss dialog screen or component for the Housekeeping workspace, exporting ReportBorrowingLossDialog. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/(workspace)/guests/report-unit-damage-dialog.tsx",
+      "type": "file",
+      "name": "report-unit-damage-dialog.tsx",
+      "filePath": "src/app/(workspace)/guests/report-unit-damage-dialog.tsx",
+      "summary": "Renders the guests report unit damage dialog screen or component for the Housekeeping workspace, exporting ReportUnitDamageDialog. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/add-stock-dialog.tsx",
+      "type": "file",
+      "name": "add-stock-dialog.tsx",
+      "filePath": "src/app/(workspace)/inventory/add-stock-dialog.tsx",
+      "summary": "Renders the inventory add stock dialog screen or component for the Housekeeping workspace, exporting AddStockButton, StockRegistrationProvider. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/create-item-dialog.tsx",
+      "type": "file",
+      "name": "create-item-dialog.tsx",
+      "filePath": "src/app/(workspace)/inventory/create-item-dialog.tsx",
+      "summary": "Renders the inventory create item dialog screen or component for the Housekeeping workspace, exporting CreateItemDialog. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/deactivation-requests/item-filter.tsx",
+      "type": "file",
+      "name": "item-filter.tsx",
+      "filePath": "src/app/(workspace)/inventory/deactivation-requests/item-filter.tsx",
+      "summary": "Renders the deactivation requests item filter screen or component for the Housekeeping workspace, exporting ItemFilter. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/deactivation-requests/request-actions.tsx",
+      "type": "file",
+      "name": "request-actions.tsx",
+      "filePath": "src/app/(workspace)/inventory/deactivation-requests/request-actions.tsx",
+      "summary": "Renders the deactivation requests request actions screen or component for the Housekeeping workspace, exporting DeactivationRequestActions. It presents the workflow and its related user interactions.",
+      "tags": [
+        "component",
+        "housekeeping-workflow",
+        "workspace-ui",
+        "user-interaction"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/guests/[visitId]/page.tsx:GuestDetailPage",
+      "type": "function",
+      "name": "GuestDetailPage",
+      "filePath": "src/app/(workspace)/guests/[visitId]/page.tsx",
+      "lineRange": [
+        30,
+        133
+      ],
+      "summary": "Handles guest detail page as part of the page workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/guests/borrowable-unit-picker.tsx:BorrowableUnitPicker",
+      "type": "function",
+      "name": "BorrowableUnitPicker",
+      "filePath": "src/app/(workspace)/guests/borrowable-unit-picker.tsx",
+      "lineRange": [
+        10,
+        67
+      ],
+      "summary": "Handles borrowable unit picker as part of the borrowable unit picker workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/guests/checkout-guest-dialog.tsx:CheckoutGuestDialog",
+      "type": "function",
+      "name": "CheckoutGuestDialog",
+      "filePath": "src/app/(workspace)/guests/checkout-guest-dialog.tsx",
+      "lineRange": [
+        13,
+        129
+      ],
+      "summary": "Handles checkout guest dialog as part of the checkout guest dialog workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/guests/edit-guest-dialog.tsx:EditGuestDialog",
+      "type": "function",
+      "name": "EditGuestDialog",
+      "filePath": "src/app/(workspace)/guests/edit-guest-dialog.tsx",
+      "lineRange": [
+        49,
+        468
+      ],
+      "summary": "Handles edit guest dialog as part of the edit guest dialog workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/(workspace)/guests/issue-borrowing-dialog.tsx:IssueBorrowingDialog",
+      "type": "function",
+      "name": "IssueBorrowingDialog",
+      "filePath": "src/app/(workspace)/guests/issue-borrowing-dialog.tsx",
+      "lineRange": [
+        19,
+        198
+      ],
+      "summary": "Handles issue borrowing dialog as part of the issue borrowing dialog workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/guests/outstanding-borrowing-picker.tsx:OutstandingBorrowingPicker",
+      "type": "function",
+      "name": "OutstandingBorrowingPicker",
+      "filePath": "src/app/(workspace)/guests/outstanding-borrowing-picker.tsx",
+      "lineRange": [
+        10,
+        67
+      ],
+      "summary": "Handles outstanding borrowing picker as part of the outstanding borrowing picker workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/guests/receive-return-dialog.tsx:ReceiveReturnDialog",
+      "type": "function",
+      "name": "ReceiveReturnDialog",
+      "filePath": "src/app/(workspace)/guests/receive-return-dialog.tsx",
+      "lineRange": [
+        20,
+        211
+      ],
+      "summary": "Handles receive return dialog as part of the receive return dialog workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/guests/register-guest-dialog.tsx:RegisterGuestDialog",
+      "type": "function",
+      "name": "RegisterGuestDialog",
+      "filePath": "src/app/(workspace)/guests/register-guest-dialog.tsx",
+      "lineRange": [
+        26,
+        252
+      ],
+      "summary": "Handles register guest dialog as part of the register guest dialog workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/(workspace)/guests/report-borrowing-loss-dialog.tsx:ReportBorrowingLossDialog",
+      "type": "function",
+      "name": "ReportBorrowingLossDialog",
+      "filePath": "src/app/(workspace)/guests/report-borrowing-loss-dialog.tsx",
+      "lineRange": [
+        49,
+        447
+      ],
+      "summary": "Handles report borrowing loss dialog as part of the report borrowing loss dialog workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/(workspace)/guests/report-unit-damage-dialog.tsx:ReportUnitDamageDialog",
+      "type": "function",
+      "name": "ReportUnitDamageDialog",
+      "filePath": "src/app/(workspace)/guests/report-unit-damage-dialog.tsx",
+      "lineRange": [
+        76,
+        746
+      ],
+      "summary": "Handles report unit damage dialog as part of the report unit damage dialog workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/add-stock-dialog.tsx:AddStockButton",
+      "type": "function",
+      "name": "AddStockButton",
+      "filePath": "src/app/(workspace)/inventory/add-stock-dialog.tsx",
+      "lineRange": [
+        49,
+        74
+      ],
+      "summary": "Handles add stock button as part of the add stock dialog workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/add-stock-dialog.tsx:StockRegistrationProvider",
+      "type": "function",
+      "name": "StockRegistrationProvider",
+      "filePath": "src/app/(workspace)/inventory/add-stock-dialog.tsx",
+      "lineRange": [
+        75,
+        671
+      ],
+      "summary": "Handles stock registration provider as part of the add stock dialog workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/create-item-dialog.tsx:CreateItemDialog",
+      "type": "function",
+      "name": "CreateItemDialog",
+      "filePath": "src/app/(workspace)/inventory/create-item-dialog.tsx",
+      "lineRange": [
+        18,
+        361
+      ],
+      "summary": "Handles create item dialog as part of the create item dialog workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/deactivation-requests/item-filter.tsx:ItemFilter",
+      "type": "function",
+      "name": "ItemFilter",
+      "filePath": "src/app/(workspace)/inventory/deactivation-requests/item-filter.tsx",
+      "lineRange": [
+        14,
+        109
+      ],
+      "summary": "Handles item filter as part of the item filter workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/deactivation-requests/request-actions.tsx:DeactivationRequestActions",
+      "type": "function",
+      "name": "DeactivationRequestActions",
+      "filePath": "src/app/(workspace)/inventory/deactivation-requests/request-actions.tsx",
+      "lineRange": [
+        26,
+        188
+      ],
+      "summary": "Handles deactivation request actions as part of the request actions workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/page.tsx",
+      "target": "function:src/app/(workspace)/guests/[visitId]/page.tsx:GuestDetailPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/page.tsx",
+      "target": "function:src/app/(workspace)/guests/[visitId]/page.tsx:GuestDetailPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/page.tsx",
+      "target": "file:src/app/(workspace)/guests/checkout-guest-dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/page.tsx",
+      "target": "file:src/app/(workspace)/guests/edit-guest-dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/page.tsx",
+      "target": "file:src/app/(workspace)/guests/issue-borrowing-dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/page.tsx",
+      "target": "file:src/app/(workspace)/guests/receive-return-dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/page.tsx",
+      "target": "file:src/app/(workspace)/guests/report-borrowing-loss-dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/page.tsx",
+      "target": "file:src/app/(workspace)/guests/report-unit-damage-dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/page.tsx",
+      "target": "file:src/app/(workspace)/guests/status-filter.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/page.tsx",
+      "target": "file:src/app/(workspace)/inventory/unit-history-photo.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/page.tsx",
+      "target": "file:src/components/pagination-chevron.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/page.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/page.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/page.tsx",
+      "target": "file:src/lib/permissions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/page.tsx",
+      "target": "file:src/lib/unit-display-name.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/page.tsx",
+      "target": "file:src/server/guest-visit-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/page.tsx",
+      "target": "file:src/server/list-guest-borrowings-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/page.tsx",
+      "target": "file:src/server/list-guest-borrowings.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/page.tsx",
+      "target": "file:src/server/require-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/page.tsx",
+      "target": "file:src/server/stock-locations.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/borrowable-unit-picker.tsx",
+      "target": "function:src/app/(workspace)/guests/borrowable-unit-picker.tsx:BorrowableUnitPicker",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/borrowable-unit-picker.tsx",
+      "target": "function:src/app/(workspace)/guests/borrowable-unit-picker.tsx:BorrowableUnitPicker",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/borrowable-unit-picker.tsx",
+      "target": "file:src/components/pagination-chevron.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/borrowable-unit-picker.tsx",
+      "target": "file:src/lib/borrowable-units.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/borrowable-unit-picker.tsx",
+      "target": "file:src/lib/unit-display-name.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/checkout-guest-dialog.tsx",
+      "target": "function:src/app/(workspace)/guests/checkout-guest-dialog.tsx:CheckoutGuestDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/checkout-guest-dialog.tsx",
+      "target": "function:src/app/(workspace)/guests/checkout-guest-dialog.tsx:CheckoutGuestDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/checkout-guest-dialog.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/checkout-guest-dialog.tsx",
+      "target": "file:src/lib/guest-checkout.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/edit-guest-dialog.tsx",
+      "target": "function:src/app/(workspace)/guests/edit-guest-dialog.tsx:EditGuestDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/edit-guest-dialog.tsx",
+      "target": "function:src/app/(workspace)/guests/edit-guest-dialog.tsx:EditGuestDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/edit-guest-dialog.tsx",
+      "target": "file:src/components/field-error.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/edit-guest-dialog.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/edit-guest-dialog.tsx",
+      "target": "file:src/lib/use-inventory-form.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/edit-guest-dialog.tsx",
+      "target": "file:src/server/guest-visit-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/issue-borrowing-dialog.tsx",
+      "target": "function:src/app/(workspace)/guests/issue-borrowing-dialog.tsx:IssueBorrowingDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/issue-borrowing-dialog.tsx",
+      "target": "function:src/app/(workspace)/guests/issue-borrowing-dialog.tsx:IssueBorrowingDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/issue-borrowing-dialog.tsx",
+      "target": "file:src/app/(workspace)/guests/borrowable-unit-picker.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/issue-borrowing-dialog.tsx",
+      "target": "file:src/app/(workspace)/inventory/deactivation-requests/item-filter.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/issue-borrowing-dialog.tsx",
+      "target": "file:src/app/(workspace)/inventory/unit-photo-field.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/issue-borrowing-dialog.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/issue-borrowing-dialog.tsx",
+      "target": "file:src/lib/borrowable-units.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/issue-borrowing-dialog.tsx",
+      "target": "file:src/lib/borrowing-upload.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/issue-borrowing-dialog.tsx",
+      "target": "file:src/lib/unit-display-name.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/issue-borrowing-dialog.tsx",
+      "target": "file:src/lib/use-inventory-form.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/outstanding-borrowing-picker.tsx",
+      "target": "function:src/app/(workspace)/guests/outstanding-borrowing-picker.tsx:OutstandingBorrowingPicker",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/outstanding-borrowing-picker.tsx",
+      "target": "function:src/app/(workspace)/guests/outstanding-borrowing-picker.tsx:OutstandingBorrowingPicker",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/outstanding-borrowing-picker.tsx",
+      "target": "file:src/components/pagination-chevron.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/outstanding-borrowing-picker.tsx",
+      "target": "file:src/lib/return-upload.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/outstanding-borrowing-picker.tsx",
+      "target": "file:src/lib/unit-display-name.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/receive-return-dialog.tsx",
+      "target": "function:src/app/(workspace)/guests/receive-return-dialog.tsx:ReceiveReturnDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/receive-return-dialog.tsx",
+      "target": "function:src/app/(workspace)/guests/receive-return-dialog.tsx:ReceiveReturnDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/receive-return-dialog.tsx",
+      "target": "file:src/app/(workspace)/guests/outstanding-borrowing-picker.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/receive-return-dialog.tsx",
+      "target": "file:src/app/(workspace)/inventory/unit-photo-field.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/receive-return-dialog.tsx",
+      "target": "file:src/components/field-error.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/receive-return-dialog.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/receive-return-dialog.tsx",
+      "target": "file:src/lib/return-upload.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/receive-return-dialog.tsx",
+      "target": "file:src/lib/unit-display-name.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/receive-return-dialog.tsx",
+      "target": "file:src/lib/unit-state-labels.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/receive-return-dialog.tsx",
+      "target": "file:src/lib/use-inventory-form.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/register-guest-dialog.tsx",
+      "target": "function:src/app/(workspace)/guests/register-guest-dialog.tsx:RegisterGuestDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/register-guest-dialog.tsx",
+      "target": "function:src/app/(workspace)/guests/register-guest-dialog.tsx:RegisterGuestDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/register-guest-dialog.tsx",
+      "target": "file:src/components/field-error.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/register-guest-dialog.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/register-guest-dialog.tsx",
+      "target": "file:src/server/guest-visit-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/report-borrowing-loss-dialog.tsx",
+      "target": "function:src/app/(workspace)/guests/report-borrowing-loss-dialog.tsx:ReportBorrowingLossDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/report-borrowing-loss-dialog.tsx",
+      "target": "function:src/app/(workspace)/guests/report-borrowing-loss-dialog.tsx:ReportBorrowingLossDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/report-borrowing-loss-dialog.tsx",
+      "target": "file:src/components/field-error.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/report-borrowing-loss-dialog.tsx",
+      "target": "file:src/lib/borrowing-loss-report.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/report-borrowing-loss-dialog.tsx",
+      "target": "file:src/lib/use-inventory-form.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/report-unit-damage-dialog.tsx",
+      "target": "function:src/app/(workspace)/guests/report-unit-damage-dialog.tsx:ReportUnitDamageDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/report-unit-damage-dialog.tsx",
+      "target": "function:src/app/(workspace)/guests/report-unit-damage-dialog.tsx:ReportUnitDamageDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/report-unit-damage-dialog.tsx",
+      "target": "file:src/app/(workspace)/inventory/unit-photo-field.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/report-unit-damage-dialog.tsx",
+      "target": "file:src/components/field-error.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/report-unit-damage-dialog.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/report-unit-damage-dialog.tsx",
+      "target": "file:src/lib/stock-upload.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/report-unit-damage-dialog.tsx",
+      "target": "file:src/lib/unit-damage-report.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/report-unit-damage-dialog.tsx",
+      "target": "file:src/lib/unit-handover.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/report-unit-damage-dialog.tsx",
+      "target": "file:src/lib/unit-state-labels.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/report-unit-damage-dialog.tsx",
+      "target": "file:src/lib/use-inventory-form.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/report-unit-damage-dialog.tsx",
+      "target": "file:src/server/report-unit-damage-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/report-unit-damage-dialog.tsx",
+      "target": "file:src/server/unit-condition-update-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/report-unit-damage-dialog.tsx",
+      "target": "file:src/server/unit-maintenance-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/add-stock-dialog.tsx",
+      "target": "function:src/app/(workspace)/inventory/add-stock-dialog.tsx:AddStockButton",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/add-stock-dialog.tsx",
+      "target": "function:src/app/(workspace)/inventory/add-stock-dialog.tsx:AddStockButton",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/add-stock-dialog.tsx",
+      "target": "function:src/app/(workspace)/inventory/add-stock-dialog.tsx:StockRegistrationProvider",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/add-stock-dialog.tsx",
+      "target": "function:src/app/(workspace)/inventory/add-stock-dialog.tsx:StockRegistrationProvider",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/add-stock-dialog.tsx",
+      "target": "file:src/app/(workspace)/inventory/unit-photo-field.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/add-stock-dialog.tsx",
+      "target": "file:src/components/field-error.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/add-stock-dialog.tsx",
+      "target": "file:src/components/item-name-disclosure.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/add-stock-dialog.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/add-stock-dialog.tsx",
+      "target": "file:src/lib/stock-upload.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/add-stock-dialog.tsx",
+      "target": "file:src/lib/unit-display-name.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/add-stock-dialog.tsx",
+      "target": "file:src/lib/use-inventory-form.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/create-item-dialog.tsx",
+      "target": "function:src/app/(workspace)/inventory/create-item-dialog.tsx:CreateItemDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/create-item-dialog.tsx",
+      "target": "function:src/app/(workspace)/inventory/create-item-dialog.tsx:CreateItemDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/create-item-dialog.tsx",
+      "target": "file:src/components/field-error.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/create-item-dialog.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/create-item-dialog.tsx",
+      "target": "file:src/lib/stock-upload.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/create-item-dialog.tsx",
+      "target": "file:src/lib/use-inventory-form.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/create-item-dialog.tsx",
+      "target": "file:src/lib/use-photo-selection.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/item-filter.tsx",
+      "target": "function:src/app/(workspace)/inventory/deactivation-requests/item-filter.tsx:ItemFilter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/item-filter.tsx",
+      "target": "function:src/app/(workspace)/inventory/deactivation-requests/item-filter.tsx:ItemFilter",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/item-filter.tsx",
+      "target": "file:src/components/pagination-chevron.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/item-filter.tsx",
+      "target": "file:src/components/workspace-filter-dropdown.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/item-filter.tsx",
+      "target": "file:src/lib/item-filter-options.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/request-actions.tsx",
+      "target": "function:src/app/(workspace)/inventory/deactivation-requests/request-actions.tsx:DeactivationRequestActions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/request-actions.tsx",
+      "target": "function:src/app/(workspace)/inventory/deactivation-requests/request-actions.tsx:DeactivationRequestActions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/request-actions.tsx",
+      "target": "file:src/components/item-name-disclosure.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/request-actions.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/request-actions.tsx",
+      "target": "file:src/lib/item-deactivation-actions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

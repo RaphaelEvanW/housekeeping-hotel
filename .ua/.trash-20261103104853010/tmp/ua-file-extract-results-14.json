@@ -1,0 +1,386 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 5,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 5,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 5,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/app/(workspace)/inventory/stock-loss/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 247,
+      "nonEmptyLines": 236,
+      "functions": [
+        {
+          "name": "StockLossPage",
+          "startLine": 26,
+          "endLine": 247,
+          "params": [
+            "{\n  searchParams,\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "StockLossPage",
+          "line": 26,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "StockLossPage",
+          "callee": "requireActiveUser",
+          "lineNumber": 31
+        },
+        {
+          "caller": "StockLossPage",
+          "callee": "hasPermission",
+          "lineNumber": 32
+        },
+        {
+          "caller": "StockLossPage",
+          "callee": "redirect",
+          "lineNumber": 32
+        },
+        {
+          "caller": "StockLossPage",
+          "callee": "listStockMissingReportsInputSchema.safeParse",
+          "lineNumber": 34
+        },
+        {
+          "caller": "StockLossPage",
+          "callee": "hasPermission",
+          "lineNumber": 37
+        },
+        {
+          "caller": "StockLossPage",
+          "callee": "hasPermission",
+          "lineNumber": 41
+        },
+        {
+          "caller": "StockLossPage",
+          "callee": "hasPermission",
+          "lineNumber": 45
+        },
+        {
+          "caller": "StockLossPage",
+          "callee": "Promise.all",
+          "lineNumber": 74
+        },
+        {
+          "caller": "StockLossPage",
+          "callee": "listStockMissingReports",
+          "lineNumber": 75
+        },
+        {
+          "caller": "StockLossPage",
+          "callee": "String",
+          "lineNumber": 78
+        },
+        {
+          "caller": "StockLossPage",
+          "callee": "String",
+          "lineNumber": 79
+        },
+        {
+          "caller": "StockLossPage",
+          "callee": "getStockLocations",
+          "lineNumber": 82
+        },
+        {
+          "caller": "StockLossPage",
+          "callee": "Promise.resolve",
+          "lineNumber": 83
+        },
+        {
+          "caller": "StockLossPage",
+          "callee": "Math.max",
+          "lineNumber": 85
+        },
+        {
+          "caller": "href",
+          "callee": "String",
+          "lineNumber": 87
+        },
+        {
+          "caller": "href",
+          "callee": "String",
+          "lineNumber": 87
+        },
+        {
+          "caller": "StockLossPage",
+          "callee": "redirect",
+          "lineNumber": 89
+        },
+        {
+          "caller": "StockLossPage",
+          "callee": "href",
+          "lineNumber": 89
+        },
+        {
+          "caller": "StockLossPage",
+          "callee": "Object.entries(statuses).map",
+          "lineNumber": 117
+        },
+        {
+          "caller": "StockLossPage",
+          "callee": "Object.entries",
+          "lineNumber": 117
+        },
+        {
+          "caller": "StockLossPage",
+          "callee": "result.reports.map",
+          "lineNumber": 136
+        },
+        {
+          "caller": "StockLossPage",
+          "callee": "unit.updatedAt.toISOString",
+          "lineNumber": 138
+        },
+        {
+          "caller": "StockLossPage",
+          "callee": "unitDisplayName",
+          "lineNumber": 146
+        },
+        {
+          "caller": "StockLossPage",
+          "callee": "time.format",
+          "lineNumber": 156
+        },
+        {
+          "caller": "StockLossPage",
+          "callee": "time.format",
+          "lineNumber": 166
+        },
+        {
+          "caller": "StockLossPage",
+          "callee": "href",
+          "lineNumber": 232
+        },
+        {
+          "caller": "StockLossPage",
+          "callee": "href",
+          "lineNumber": 240
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/list-stock-missing-reports-input.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 8,
+      "exports": [
+        {
+          "name": "listStockMissingReportsInputSchema",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/list-stock-missing-reports.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 186,
+      "nonEmptyLines": 178,
+      "functions": [
+        {
+          "name": "listStockMissingReports",
+          "startLine": 38,
+          "endLine": 186,
+          "params": [
+            "rawInput"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "listStockMissingReports",
+          "line": 38,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "listStockMissingReports",
+          "callee": "listStockMissingReportsInputSchema.parse",
+          "lineNumber": 39
+        },
+        {
+          "caller": "listStockMissingReports",
+          "callee": "Prisma.sql",
+          "lineNumber": 41
+        },
+        {
+          "caller": "listStockMissingReports",
+          "callee": "Prisma.sql",
+          "lineNumber": 42
+        },
+        {
+          "caller": "listStockMissingReports",
+          "callee": "input.q.replace",
+          "lineNumber": 46
+        },
+        {
+          "caller": "listStockMissingReports",
+          "callee": "conditions.push",
+          "lineNumber": 47
+        },
+        {
+          "caller": "listStockMissingReports",
+          "callee": "Prisma.sql",
+          "lineNumber": 47
+        },
+        {
+          "caller": "listStockMissingReports",
+          "callee": "Prisma.sql",
+          "lineNumber": 61
+        },
+        {
+          "caller": "listStockMissingReports",
+          "callee": "Prisma.join",
+          "lineNumber": 117
+        },
+        {
+          "caller": "listStockMissingReports",
+          "callee": "Prisma.sql",
+          "lineNumber": 121
+        },
+        {
+          "caller": "listStockMissingReports",
+          "callee": "Prisma.sql",
+          "lineNumber": 122
+        },
+        {
+          "caller": "listStockMissingReports",
+          "callee": "db.$transaction",
+          "lineNumber": 124
+        },
+        {
+          "caller": "listStockMissingReports",
+          "callee": "await tx.$queryRaw",
+          "lineNumber": 125
+        },
+        {
+          "caller": "listStockMissingReports",
+          "callee": "Prisma.sql",
+          "lineNumber": 125
+        },
+        {
+          "caller": "listStockMissingReports",
+          "callee": "await tx.$queryRaw",
+          "lineNumber": 130
+        },
+        {
+          "caller": "listStockMissingReports",
+          "callee": "Prisma.sql",
+          "lineNumber": 130
+        },
+        {
+          "caller": "listStockMissingReports",
+          "callee": "Number",
+          "lineNumber": 138
+        },
+        {
+          "caller": "listStockMissingReports",
+          "callee": "rows.map",
+          "lineNumber": 141
+        },
+        {
+          "caller": "listStockMissingReports",
+          "callee": "String(row.unitNumber).padStart",
+          "lineNumber": 154
+        },
+        {
+          "caller": "listStockMissingReports",
+          "callee": "String",
+          "lineNumber": 154
+        },
+        {
+          "caller": "listStockMissingReports",
+          "callee": "Math.ceil",
+          "lineNumber": 179
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/stock-locations.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 14,
+      "nonEmptyLines": 12,
+      "functions": [
+        {
+          "name": "getStockLocations",
+          "startLine": 5,
+          "endLine": 14,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "getStockLocations",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getStockLocations",
+          "callee": "db.location.findMany",
+          "lineNumber": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/inventory-page.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 200,
+      "nonEmptyLines": 179,
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,1456 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 16,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 16,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 16,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 273,
+      "nonEmptyLines": 254,
+      "functions": [
+        {
+          "name": "BorrowingDetailPage",
+          "startLine": 31,
+          "endLine": 273,
+          "params": [
+            "{\n  params,\n  searchParams,\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "BorrowingDetailPage",
+          "line": 31,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "requireActiveUser",
+          "lineNumber": 38
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "hasPermission",
+          "lineNumber": 40
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "hasPermission",
+          "lineNumber": 41
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "redirect",
+          "lineNumber": 43
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "guestVisitIdSchema.safeParse",
+          "lineNumber": 48
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "borrowingDetailInputSchema.shape.borrowingId.safeParse",
+          "lineNumber": 49
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "notFound",
+          "lineNumber": 51
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "encodeURIComponent",
+          "lineNumber": 54
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "encodeURIComponent",
+          "lineNumber": 55
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "encodeURIComponent",
+          "lineNumber": 55
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "borrowingDetailInputSchema.safeParse",
+          "lineNumber": 57
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "Object.hasOwn",
+          "lineNumber": 62
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "listGuestBorrowings",
+          "lineNumber": 81
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "String",
+          "lineNumber": 85
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "String",
+          "lineNumber": 86
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "notFound",
+          "lineNumber": 91
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "Math.max",
+          "lineNumber": 94
+        },
+        {
+          "caller": "href",
+          "callee": "String",
+          "lineNumber": 96
+        },
+        {
+          "caller": "href",
+          "callee": "String",
+          "lineNumber": 96
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "redirect",
+          "lineNumber": 98
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "href",
+          "lineNumber": 98
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "time.format",
+          "lineNumber": 107
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "[\n          [\"Jumlah unit\", summary.totalLines],\n          [statuses.OUTSTANDING, summary.outstandingLines],\n          [statuses.RETURNED, summary.returnedLines],\n          [statuses.SETTLED, summary.settledLines],\n        ].map",
+          "lineNumber": 116
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "Object.entries(statuses).map",
+          "lineNumber": 155
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "Object.entries",
+          "lineNumber": 155
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "lines.map",
+          "lineNumber": 179
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "unitDisplayName",
+          "lineNumber": 183
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "time.format",
+          "lineNumber": 199
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "time.format",
+          "lineNumber": 211
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "hasPermission",
+          "lineNumber": 216
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "line.lossReports.map",
+          "lineNumber": 217
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "encodeURIComponent",
+          "lineNumber": 220
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "line.photos.map",
+          "lineNumber": 234
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "href",
+          "lineNumber": 254
+        },
+        {
+          "caller": "BorrowingDetailPage",
+          "callee": "href",
+          "lineNumber": 262
+        }
+      ],
+      "metrics": {
+        "importCount": 10,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(workspace)/guests/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 299,
+      "nonEmptyLines": 286,
+      "functions": [
+        {
+          "name": "GuestsPage",
+          "startLine": 31,
+          "endLine": 299,
+          "params": [
+            "{\r\n  searchParams,\r\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "GuestsPage",
+          "line": 31,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GuestsPage",
+          "callee": "requireActiveUser",
+          "lineNumber": 36
+        },
+        {
+          "caller": "GuestsPage",
+          "callee": "hasPermission",
+          "lineNumber": 37
+        },
+        {
+          "caller": "GuestsPage",
+          "callee": "redirect",
+          "lineNumber": 37
+        },
+        {
+          "caller": "GuestsPage",
+          "callee": "listGuestVisitsInputSchema.safeParse",
+          "lineNumber": 40
+        },
+        {
+          "caller": "GuestsPage",
+          "callee": "listGuestVisits",
+          "lineNumber": 66
+        },
+        {
+          "caller": "GuestsPage",
+          "callee": "String",
+          "lineNumber": 67
+        },
+        {
+          "caller": "GuestsPage",
+          "callee": "Math.max",
+          "lineNumber": 72
+        },
+        {
+          "caller": "GuestsPage",
+          "callee": "redirect",
+          "lineNumber": 73
+        },
+        {
+          "caller": "href",
+          "callee": "String",
+          "lineNumber": 79
+        },
+        {
+          "caller": "href",
+          "callee": "params.set",
+          "lineNumber": 80
+        },
+        {
+          "caller": "GuestsPage",
+          "callee": "Math.min",
+          "lineNumber": 86
+        },
+        {
+          "caller": "GuestsPage",
+          "callee": "hasPermission",
+          "lineNumber": 103
+        },
+        {
+          "caller": "GuestsPage",
+          "callee": "Object.entries(statusLabels).map",
+          "lineNumber": 144
+        },
+        {
+          "caller": "GuestsPage",
+          "callee": "Object.entries",
+          "lineNumber": 144
+        },
+        {
+          "caller": "GuestsPage",
+          "callee": "result.visits.map",
+          "lineNumber": 196
+        },
+        {
+          "caller": "GuestsPage",
+          "callee": "dateFormat.format",
+          "lineNumber": 226
+        },
+        {
+          "caller": "GuestsPage",
+          "callee": "dateFormat.format",
+          "lineNumber": 227
+        },
+        {
+          "caller": "GuestsPage",
+          "callee": "href",
+          "lineNumber": 268
+        },
+        {
+          "caller": "GuestsPage",
+          "callee": "Math.max",
+          "lineNumber": 275
+        },
+        {
+          "caller": "GuestsPage",
+          "callee": "href",
+          "lineNumber": 289
+        }
+      ],
+      "metrics": {
+        "importCount": 9,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/borrowings/[borrowingId]/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 63,
+      "nonEmptyLines": 54,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 9,
+          "endLine": 63,
+          "params": [
+            "request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GET",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 13
+        },
+        {
+          "caller": "GET",
+          "callee": "[...query.keys()].some",
+          "lineNumber": 19
+        },
+        {
+          "caller": "GET",
+          "callee": "query.keys",
+          "lineNumber": 19
+        },
+        {
+          "caller": "GET",
+          "callee": "allowedQueryKeys.includes",
+          "lineNumber": 20
+        },
+        {
+          "caller": "GET",
+          "callee": "query.getAll",
+          "lineNumber": 20
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 22
+        },
+        {
+          "caller": "GET",
+          "callee": "listGuestBorrowings",
+          "lineNumber": 32
+        },
+        {
+          "caller": "GET",
+          "callee": "query.get",
+          "lineNumber": 35
+        },
+        {
+          "caller": "GET",
+          "callee": "query.get",
+          "lineNumber": 36
+        },
+        {
+          "caller": "GET",
+          "callee": "query.get",
+          "lineNumber": 37
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 43
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 49
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 52
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/guest-visits/[visitId]/borrowings/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 47,
+      "nonEmptyLines": 39,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 8,
+          "endLine": 47,
+          "params": [
+            "request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GET",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 12
+        },
+        {
+          "caller": "GET",
+          "callee": "listGuestBorrowings",
+          "lineNumber": 19
+        },
+        {
+          "caller": "GET",
+          "callee": "query.get",
+          "lineNumber": 21
+        },
+        {
+          "caller": "GET",
+          "callee": "query.get",
+          "lineNumber": 22
+        },
+        {
+          "caller": "GET",
+          "callee": "query.get",
+          "lineNumber": 23
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 27
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 33
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 36
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/guest-visits/[visitId]/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 83,
+      "nonEmptyLines": 77,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 13,
+          "endLine": 21,
+          "params": [
+            "_request",
+            "context"
+          ]
+        },
+        {
+          "name": "PATCH",
+          "startLine": 23,
+          "endLine": 83,
+          "params": [
+            "request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GET",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "PATCH",
+          "line": 23,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 14
+        },
+        {
+          "caller": "GET",
+          "callee": "guestVisitIdSchema.safeParse",
+          "lineNumber": 16
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 17
+        },
+        {
+          "caller": "GET",
+          "callee": "db.guestVisit.findUnique",
+          "lineNumber": 18
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 19
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 20
+        },
+        {
+          "caller": "PATCH",
+          "callee": "authorizeApi",
+          "lineNumber": 27
+        },
+        {
+          "caller": "PATCH",
+          "callee": "validateMutationRequest",
+          "lineNumber": 29
+        },
+        {
+          "caller": "PATCH",
+          "callee": "readJsonBody",
+          "lineNumber": 34
+        },
+        {
+          "caller": "PATCH",
+          "callee": "Response.json",
+          "lineNumber": 38
+        },
+        {
+          "caller": "PATCH",
+          "callee": "updateGuestVisit",
+          "lineNumber": 51
+        },
+        {
+          "caller": "PATCH",
+          "callee": "Response.json",
+          "lineNumber": 56
+        },
+        {
+          "caller": "PATCH",
+          "callee": "Response.json",
+          "lineNumber": 59
+        },
+        {
+          "caller": "PATCH",
+          "callee": "error.issues.map",
+          "lineNumber": 63
+        },
+        {
+          "caller": "PATCH",
+          "callee": "issue.path.join",
+          "lineNumber": 64
+        },
+        {
+          "caller": "PATCH",
+          "callee": "Response.json",
+          "lineNumber": 72
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/account-administration-input.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 63,
+      "nonEmptyLines": 53,
+      "exports": [
+        {
+          "name": "accountIdSchema",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "createAccountInputSchema",
+          "line": 20,
+          "isDefault": false
+        },
+        {
+          "name": "updateAccountAccessInputSchema",
+          "line": 32,
+          "isDefault": false
+        },
+        {
+          "name": "resetAccountPasswordInputSchema",
+          "line": 46,
+          "isDefault": false
+        },
+        {
+          "name": "listAccountsInputSchema",
+          "line": 55,
+          "isDefault": false
+        },
+        {
+          "name": "accountDetailInputSchema",
+          "line": 61,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 6,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/checkout-guest-visit.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 95,
+      "nonEmptyLines": 86,
+      "functions": [
+        {
+          "name": "checkoutGuestVisit",
+          "startLine": 22,
+          "endLine": 95,
+          "params": [
+            "visitId",
+            "rawInput",
+            "actorId"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "GuestVisitCheckoutError",
+          "startLine": 11,
+          "endLine": 20,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "GuestVisitCheckoutError",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "checkoutGuestVisit",
+          "line": 22,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 17
+        },
+        {
+          "caller": "checkoutGuestVisit",
+          "callee": "guestVisitIdSchema.parse",
+          "lineNumber": 27
+        },
+        {
+          "caller": "checkoutGuestVisit",
+          "callee": "checkoutGuestVisitInputSchema.parse",
+          "lineNumber": 28
+        },
+        {
+          "caller": "checkoutGuestVisit",
+          "callee": "db.$transaction",
+          "lineNumber": 30
+        },
+        {
+          "caller": "checkoutGuestVisit",
+          "callee": "await tx.$queryRaw<{ id: string }[]>",
+          "lineNumber": 33
+        },
+        {
+          "caller": "checkoutGuestVisit",
+          "callee": "tx.guestVisit.findUniqueOrThrow",
+          "lineNumber": 43
+        },
+        {
+          "caller": "checkoutGuestVisit",
+          "callee": "tx.borrowingLine.count",
+          "lineNumber": 47
+        },
+        {
+          "caller": "checkoutGuestVisit",
+          "callee": "tx.guestVisit.update",
+          "lineNumber": 64
+        },
+        {
+          "caller": "checkoutGuestVisit",
+          "callee": "tx.auditEvent.create",
+          "lineNumber": 69
+        },
+        {
+          "caller": "checkoutGuestVisit",
+          "callee": "visit.checkedOutAt?.toISOString",
+          "lineNumber": 77
+        },
+        {
+          "caller": "checkoutGuestVisit",
+          "callee": "checkedOutAt.toISOString",
+          "lineNumber": 81
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/server/guest-visit-input.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 54,
+      "nonEmptyLines": 51,
+      "functions": [
+        {
+          "name": "text",
+          "startLine": 10,
+          "endLine": 16,
+          "params": [
+            "max"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "guestVisitIdSchema",
+          "line": 18,
+          "isDefault": false
+        },
+        {
+          "name": "checkoutGuestVisitInputSchema",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "updateGuestVisitInputSchema",
+          "line": 22,
+          "isDefault": false
+        },
+        {
+          "name": "registerGuestVisitInputSchema",
+          "line": 41,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "text",
+          "callee": "z\r\n    .string()\r\n    .trim()\r\n    .min(1)\r\n    .max(max)\r\n    .transform",
+          "lineNumber": 11
+        },
+        {
+          "caller": "text",
+          "callee": "z\r\n    .string()\r\n    .trim()\r\n    .min(1)\r\n    .max",
+          "lineNumber": 11
+        },
+        {
+          "caller": "text",
+          "callee": "z\r\n    .string()\r\n    .trim()\r\n    .min",
+          "lineNumber": 11
+        },
+        {
+          "caller": "text",
+          "callee": "z\r\n    .string()\r\n    .trim",
+          "lineNumber": 11
+        },
+        {
+          "caller": "text",
+          "callee": "z\r\n    .string",
+          "lineNumber": 11
+        },
+        {
+          "caller": "text",
+          "callee": "value.replace",
+          "lineNumber": 16
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/guest-visits.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 177,
+      "nonEmptyLines": 167,
+      "functions": [
+        {
+          "name": "lockGuestVisitRoom",
+          "startLine": 32,
+          "endLine": 38,
+          "params": [
+            "tx",
+            "roomNumber"
+          ]
+        },
+        {
+          "name": "findOverlappingGuestVisit",
+          "startLine": 40,
+          "endLine": 66,
+          "params": [
+            "tx",
+            "input"
+          ]
+        },
+        {
+          "name": "registerGuestVisit",
+          "startLine": 68,
+          "endLine": 177,
+          "params": [
+            "rawInput",
+            "actorId"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "GuestVisitRegistrationError",
+          "startLine": 8,
+          "endLine": 16,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "GuestVisitRegistrationError",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "guestVisitSelect",
+          "line": 18,
+          "isDefault": false
+        },
+        {
+          "name": "lockGuestVisitRoom",
+          "line": 32,
+          "isDefault": false
+        },
+        {
+          "name": "findOverlappingGuestVisit",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "registerGuestVisit",
+          "line": 68,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 14
+        },
+        {
+          "caller": "lockGuestVisitRoom",
+          "callee": "tx.$queryRaw",
+          "lineNumber": 37
+        },
+        {
+          "caller": "findOverlappingGuestVisit",
+          "callee": "await tx.$queryRaw<{ id: string }[]>",
+          "lineNumber": 53
+        },
+        {
+          "caller": "registerGuestVisit",
+          "callee": "registerGuestVisitInputSchema.parse",
+          "lineNumber": 69
+        },
+        {
+          "caller": "registerGuestVisit",
+          "callee": "input.primaryGuestName.toLowerCase",
+          "lineNumber": 70
+        },
+        {
+          "caller": "registerGuestVisit",
+          "callee": "createHash(\"sha256\")\r\n    .update(\r\n      JSON.stringify({\r\n        primaryGuestName: input.primaryGuestName,\r\n        roomNumber: input.roomNumber,\r\n        bookingNumber: input.bookingNumber,\r\n        checkInDate: input.checkInDate,\r\n        plannedCheckoutDate: input.plannedCheckoutDate,\r\n        // Preserve fingerprints of existing registrations without an override.\r\n        duplicateOverrideReason: null,\r\n      }),\r\n    )\r\n    .digest",
+          "lineNumber": 71
+        },
+        {
+          "caller": "registerGuestVisit",
+          "callee": "createHash(\"sha256\")\r\n    .update",
+          "lineNumber": 71
+        },
+        {
+          "caller": "registerGuestVisit",
+          "callee": "createHash",
+          "lineNumber": 71
+        },
+        {
+          "caller": "registerGuestVisit",
+          "callee": "JSON.stringify",
+          "lineNumber": 73
+        },
+        {
+          "caller": "replay",
+          "callee": "client.guestVisit.findUnique",
+          "lineNumber": 86
+        },
+        {
+          "caller": "registerGuestVisit",
+          "callee": "db.$transaction",
+          "lineNumber": 106
+        },
+        {
+          "caller": "registerGuestVisit",
+          "callee": "lockGuestVisitRoom",
+          "lineNumber": 108
+        },
+        {
+          "caller": "registerGuestVisit",
+          "callee": "replay",
+          "lineNumber": 109
+        },
+        {
+          "caller": "registerGuestVisit",
+          "callee": "findOverlappingGuestVisit",
+          "lineNumber": 116
+        },
+        {
+          "caller": "registerGuestVisit",
+          "callee": "tx.guestVisit.create",
+          "lineNumber": 129
+        },
+        {
+          "caller": "registerGuestVisit",
+          "callee": "tx.auditEvent.create",
+          "lineNumber": 146
+        },
+        {
+          "caller": "registerGuestVisit",
+          "callee": "replay",
+          "lineNumber": 172
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 5,
+        "functionCount": 3,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/server/list-guest-borrowings-input.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 17,
+      "nonEmptyLines": 14,
+      "exports": [
+        {
+          "name": "listGuestBorrowingsInputSchema",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "borrowingDetailInputSchema",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/list-guest-borrowings.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 190,
+      "nonEmptyLines": 181,
+      "functions": [
+        {
+          "name": "listGuestBorrowings",
+          "startLine": 12,
+          "endLine": 190,
+          "params": [
+            "rawInput",
+            "scope"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "listGuestBorrowings",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "listGuestBorrowings",
+          "callee": "borrowingDetailInputSchema.parse",
+          "lineNumber": 17
+        },
+        {
+          "caller": "listGuestBorrowings",
+          "callee": "listGuestBorrowingsInputSchema.parse",
+          "lineNumber": 18
+        },
+        {
+          "caller": "listGuestBorrowings",
+          "callee": "db.$transaction",
+          "lineNumber": 21
+        },
+        {
+          "caller": "listGuestBorrowings",
+          "callee": "tx.borrowing.findUnique",
+          "lineNumber": 24
+        },
+        {
+          "caller": "listGuestBorrowings",
+          "callee": "tx.guestVisit.findUnique",
+          "lineNumber": 41
+        },
+        {
+          "caller": "listGuestBorrowings",
+          "callee": "tx.borrowingLine.groupBy",
+          "lineNumber": 52
+        },
+        {
+          "caller": "listGuestBorrowings",
+          "callee": "tx.borrowing.count",
+          "lineNumber": 71
+        },
+        {
+          "caller": "listGuestBorrowings",
+          "callee": "tx.borrowingLine.findMany",
+          "lineNumber": 74
+        },
+        {
+          "caller": "listGuestBorrowings",
+          "callee": "lines.map",
+          "lineNumber": 165
+        },
+        {
+          "caller": "listGuestBorrowings",
+          "callee": "line.lossReports.map",
+          "lineNumber": 167
+        },
+        {
+          "caller": "listGuestBorrowings",
+          "callee": "borrowingLossReportView",
+          "lineNumber": 167
+        },
+        {
+          "caller": "listGuestBorrowings",
+          "callee": "String(line.unit.unitNumber).padStart",
+          "lineNumber": 170
+        },
+        {
+          "caller": "listGuestBorrowings",
+          "callee": "String",
+          "lineNumber": 170
+        },
+        {
+          "caller": "listGuestBorrowings",
+          "callee": "line.photos.map",
+          "lineNumber": 172
+        },
+        {
+          "caller": "listGuestBorrowings",
+          "callee": "Math.ceil",
+          "lineNumber": 183
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/list-guest-visits-input.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 22,
+      "nonEmptyLines": 22,
+      "exports": [
+        {
+          "name": "listGuestVisitsInputSchema",
+          "line": 2,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/list-guest-visits.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 43,
+      "nonEmptyLines": 39,
+      "functions": [
+        {
+          "name": "listGuestVisits",
+          "startLine": 8,
+          "endLine": 43,
+          "params": [
+            "rawInput"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "listGuestVisits",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "listGuestVisits",
+          "callee": "listGuestVisitsInputSchema.parse",
+          "lineNumber": 9
+        },
+        {
+          "caller": "listGuestVisits",
+          "callee": "q.replace",
+          "lineNumber": 10
+        },
+        {
+          "caller": "listGuestVisits",
+          "callee": "db.$transaction",
+          "lineNumber": 22
+        },
+        {
+          "caller": "listGuestVisits",
+          "callee": "db.guestVisit.findMany",
+          "lineNumber": 23
+        },
+        {
+          "caller": "listGuestVisits",
+          "callee": "db.guestVisit.count",
+          "lineNumber": 30
+        },
+        {
+          "caller": "listGuestVisits",
+          "callee": "Math.ceil",
+          "lineNumber": 39
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/update-guest-visit.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 145,
+      "nonEmptyLines": 134,
+      "functions": [
+        {
+          "name": "updateGuestVisit",
+          "startLine": 29,
+          "endLine": 145,
+          "params": [
+            "visitId",
+            "rawInput",
+            "actorId"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "GuestVisitUpdateError",
+          "startLine": 15,
+          "endLine": 27,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "GuestVisitUpdateError",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "updateGuestVisit",
+          "line": 29,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 24
+        },
+        {
+          "caller": "updateGuestVisit",
+          "callee": "guestVisitIdSchema.parse",
+          "lineNumber": 34
+        },
+        {
+          "caller": "updateGuestVisit",
+          "callee": "updateGuestVisitInputSchema.parse",
+          "lineNumber": 35
+        },
+        {
+          "caller": "updateGuestVisit",
+          "callee": "db.$transaction",
+          "lineNumber": 37
+        },
+        {
+          "caller": "updateGuestVisit",
+          "callee": "tx.guestVisit.findUnique",
+          "lineNumber": 39
+        },
+        {
+          "caller": "updateGuestVisit",
+          "callee": "lockGuestVisitRoom",
+          "lineNumber": 50
+        },
+        {
+          "caller": "updateGuestVisit",
+          "callee": "await tx.$queryRaw<{ id: string }[]>",
+          "lineNumber": 52
+        },
+        {
+          "caller": "updateGuestVisit",
+          "callee": "tx.guestVisit.findUniqueOrThrow",
+          "lineNumber": 62
+        },
+        {
+          "caller": "updateGuestVisit",
+          "callee": "current.updatedAt.getTime",
+          "lineNumber": 67
+        },
+        {
+          "caller": "updateGuestVisit",
+          "callee": "new Date(input.expectedUpdatedAt).getTime",
+          "lineNumber": 68
+        },
+        {
+          "caller": "updateGuestVisit",
+          "callee": "findOverlappingGuestVisit",
+          "lineNumber": 89
+        },
+        {
+          "caller": "updateGuestVisit",
+          "callee": "current.checkInDate.toISOString().slice",
+          "lineNumber": 91
+        },
+        {
+          "caller": "updateGuestVisit",
+          "callee": "current.checkInDate.toISOString",
+          "lineNumber": 91
+        },
+        {
+          "caller": "updateGuestVisit",
+          "callee": "current.plannedCheckoutDate\r\n                .toISOString()\r\n                .slice",
+          "lineNumber": 92
+        },
+        {
+          "caller": "updateGuestVisit",
+          "callee": "current.plannedCheckoutDate\r\n                .toISOString",
+          "lineNumber": 92
+        },
+        {
+          "caller": "updateGuestVisit",
+          "callee": "Math.max",
+          "lineNumber": 107
+        },
+        {
+          "caller": "updateGuestVisit",
+          "callee": "Date.now",
+          "lineNumber": 107
+        },
+        {
+          "caller": "updateGuestVisit",
+          "callee": "current.updatedAt.getTime",
+          "lineNumber": 107
+        },
+        {
+          "caller": "updateGuestVisit",
+          "callee": "tx.guestVisit.update",
+          "lineNumber": 109
+        },
+        {
+          "caller": "updateGuestVisit",
+          "callee": "primaryGuestName.toLowerCase",
+          "lineNumber": 113
+        },
+        {
+          "caller": "updateGuestVisit",
+          "callee": "tx.auditEvent.create",
+          "lineNumber": 120
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "tests/unit/guest-visit-input.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 92,
+      "nonEmptyLines": 85,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/list-guest-visits-input.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 37,
+      "nonEmptyLines": 34,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

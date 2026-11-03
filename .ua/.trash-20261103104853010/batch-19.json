@@ -1,0 +1,284 @@
+{
+  "nodes": [
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/_sections.md",
+      "type": "document",
+      "name": "_sections.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/_sections.md",
+      "summary": "Lists the eight performance-rule categories and their names, priorities, and identifiers.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "taxonomy"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/_template.md",
+      "type": "document",
+      "name": "_template.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/_template.md",
+      "summary": "Provides a reusable structure for authoring an individual React or Next.js performance rule.",
+      "tags": [
+        "documentation",
+        "react",
+        "rule-authoring"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/advanced-effect-event-deps.md",
+      "type": "document",
+      "name": "advanced-effect-event-deps.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/advanced-effect-event-deps.md",
+      "summary": "Documents the React and Next.js performance guideline “Do Not Put Effect Events in Dependency Arrays,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "advanced-patterns"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/advanced-event-handler-refs.md",
+      "type": "document",
+      "name": "advanced-event-handler-refs.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/advanced-event-handler-refs.md",
+      "summary": "Documents the React and Next.js performance guideline “Store Event Handlers in Refs,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "advanced-patterns"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/advanced-init-once.md",
+      "type": "document",
+      "name": "advanced-init-once.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/advanced-init-once.md",
+      "summary": "Documents the React and Next.js performance guideline “Initialize App Once, Not Per Mount,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "advanced-patterns"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/advanced-use-latest.md",
+      "type": "document",
+      "name": "advanced-use-latest.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/advanced-use-latest.md",
+      "summary": "Documents the React and Next.js performance guideline “useEffectEvent for Stable Callback Refs,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "advanced-patterns"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/async-api-routes.md",
+      "type": "document",
+      "name": "async-api-routes.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/async-api-routes.md",
+      "summary": "Documents the React and Next.js performance guideline “Prevent Waterfall Chains in API Routes,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "async-performance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/async-cheap-condition-before-await.md",
+      "type": "document",
+      "name": "async-cheap-condition-before-await.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/async-cheap-condition-before-await.md",
+      "summary": "Documents the React and Next.js performance guideline “Check Cheap Conditions Before Async Flags,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "async-performance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/async-defer-await.md",
+      "type": "document",
+      "name": "async-defer-await.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/async-defer-await.md",
+      "summary": "Documents the React and Next.js performance guideline “Defer Await Until Needed,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "async-performance"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/async-dependencies.md",
+      "type": "document",
+      "name": "async-dependencies.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/async-dependencies.md",
+      "summary": "Documents the React and Next.js performance guideline “Dependency-Based Parallelization,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "async-performance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/async-parallel.md",
+      "type": "document",
+      "name": "async-parallel.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/async-parallel.md",
+      "summary": "Documents the React and Next.js performance guideline “Promise.all() for Independent Operations,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "async-performance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/async-suspense-boundaries.md",
+      "type": "document",
+      "name": "async-suspense-boundaries.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/async-suspense-boundaries.md",
+      "summary": "Documents the React and Next.js performance guideline “Strategic Suspense Boundaries,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "async-performance"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/bundle-analyzable-paths.md",
+      "type": "document",
+      "name": "bundle-analyzable-paths.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/bundle-analyzable-paths.md",
+      "summary": "Documents the React and Next.js performance guideline “Prefer Statically Analyzable Paths,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "bundle-optimization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/bundle-barrel-imports.md",
+      "type": "document",
+      "name": "bundle-barrel-imports.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/bundle-barrel-imports.md",
+      "summary": "Documents the React and Next.js performance guideline “Avoid Barrel File Imports,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "bundle-optimization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/bundle-conditional.md",
+      "type": "document",
+      "name": "bundle-conditional.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/bundle-conditional.md",
+      "summary": "Documents the React and Next.js performance guideline “Conditional Module Loading,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "bundle-optimization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/bundle-defer-third-party.md",
+      "type": "document",
+      "name": "bundle-defer-third-party.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/bundle-defer-third-party.md",
+      "summary": "Documents the React and Next.js performance guideline “Defer Non-Critical Third-Party Libraries,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "bundle-optimization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/bundle-dynamic-imports.md",
+      "type": "document",
+      "name": "bundle-dynamic-imports.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/bundle-dynamic-imports.md",
+      "summary": "Documents the React and Next.js performance guideline “Dynamic Imports for Heavy Components,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "bundle-optimization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/bundle-preload.md",
+      "type": "document",
+      "name": "bundle-preload.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/bundle-preload.md",
+      "summary": "Documents the React and Next.js performance guideline “Preload Based on User Intent,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "bundle-optimization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/client-event-listeners.md",
+      "type": "document",
+      "name": "client-event-listeners.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/client-event-listeners.md",
+      "summary": "Documents the React and Next.js performance guideline “Deduplicate Global Event Listeners,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "client-performance"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/client-localstorage-schema.md",
+      "type": "document",
+      "name": "client-localstorage-schema.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/client-localstorage-schema.md",
+      "summary": "Documents the React and Next.js performance guideline “Version and Minimize localStorage Data,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "client-performance"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": []
+}

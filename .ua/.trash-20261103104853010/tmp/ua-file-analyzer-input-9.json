@@ -1,0 +1,257 @@
+{
+  "projectRoot": "D:\\Raphael\\Projects\\Housekeeping\\housekeeping",
+  "batchFiles": [
+    {
+      "path": "src/app/access-denied/page.tsx",
+      "language": "typescript",
+      "sizeLines": 52,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/api/dashboard/summary/route.ts",
+      "language": "typescript",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/login/login-form.tsx",
+      "language": "typescript",
+      "sizeLines": 137,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/login/page.tsx",
+      "language": "typescript",
+      "sizeLines": 111,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/start/page.tsx",
+      "language": "typescript",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/logout-button.tsx",
+      "language": "typescript",
+      "sizeLines": 52,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/workspace-back-button.tsx",
+      "language": "typescript",
+      "sizeLines": 23,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/workspace-breadcrumbs.tsx",
+      "language": "typescript",
+      "sizeLines": 27,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/workspace-icon.tsx",
+      "language": "typescript",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/workspace-page-heading.tsx",
+      "language": "typescript",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/auth-client.ts",
+      "language": "typescript",
+      "sizeLines": 2,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/navigation.ts",
+      "language": "typescript",
+      "sizeLines": 65,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/panel-motion.ts",
+      "language": "typescript",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/workspace-breadcrumbs.ts",
+      "language": "typescript",
+      "sizeLines": 32,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/dashboard-summary.ts",
+      "language": "typescript",
+      "sizeLines": 61,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/item-reactivation-input.ts",
+      "language": "typescript",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/item-reactivation.ts",
+      "language": "typescript",
+      "sizeLines": 238,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/require-active-user.ts",
+      "language": "typescript",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/require-permission.ts",
+      "language": "typescript",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/integration/dashboard-summary-api.test.ts",
+      "language": "typescript",
+      "sizeLines": 138,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/integration/require-active-user.test.ts",
+      "language": "typescript",
+      "sizeLines": 167,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/dashboard-page.test.ts",
+      "language": "typescript",
+      "sizeLines": 156,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/loss-navigation.test.ts",
+      "language": "typescript",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/maintenance-navigation.test.ts",
+      "language": "typescript",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/require-permission.test.ts",
+      "language": "typescript",
+      "sizeLines": 75,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/workspace-page-navigation.test.ts",
+      "language": "typescript",
+      "sizeLines": 76,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/app/access-denied/page.tsx": [
+      "src/components/logout-button.tsx",
+      "src/lib/navigation.ts",
+      "src/server/require-active-user.ts"
+    ],
+    "src/app/api/dashboard/summary/route.ts": [
+      "src/server/authorize-api.ts",
+      "src/server/dashboard-summary.ts"
+    ],
+    "src/app/login/login-form.tsx": [
+      "src/lib/auth-client.ts"
+    ],
+    "src/app/login/page.tsx": [
+      "src/app/login/login-form.tsx"
+    ],
+    "src/app/start/page.tsx": [
+      "src/lib/navigation.ts",
+      "src/server/require-active-user.ts"
+    ],
+    "src/components/logout-button.tsx": [
+      "src/components/workspace-control-icon.tsx",
+      "src/lib/auth-client.ts"
+    ],
+    "src/components/workspace-back-button.tsx": [
+      "src/components/workspace-control-icon.tsx"
+    ],
+    "src/components/workspace-breadcrumbs.tsx": [
+      "src/lib/workspace-breadcrumbs.ts"
+    ],
+    "src/components/workspace-icon.tsx": [],
+    "src/components/workspace-page-heading.tsx": [
+      "src/components/workspace-back-button.tsx"
+    ],
+    "src/lib/auth-client.ts": [],
+    "src/lib/navigation.ts": [
+      "src/lib/permissions.ts"
+    ],
+    "src/lib/panel-motion.ts": [],
+    "src/lib/workspace-breadcrumbs.ts": [],
+    "src/server/dashboard-summary.ts": [
+      "src/server/db.ts"
+    ],
+    "src/server/item-reactivation-input.ts": [
+      "src/server/list-items-input.ts"
+    ],
+    "src/server/item-reactivation.ts": [
+      "src/server/db.ts",
+      "src/server/item-reactivation-input.ts"
+    ],
+    "src/server/require-active-user.ts": [
+      "src/server/get-active-user.ts"
+    ],
+    "src/server/require-permission.ts": [
+      "src/lib/permissions.ts",
+      "src/server/require-active-user.ts"
+    ],
+    "tests/integration/dashboard-summary-api.test.ts": [
+      "src/app/api/dashboard/summary/route.ts",
+      "src/server/dashboard-summary.ts",
+      "src/server/db.ts",
+      "src/server/get-active-user.ts"
+    ],
+    "tests/integration/require-active-user.test.ts": [
+      "src/server/auth.ts",
+      "src/server/db.ts",
+      "src/server/require-active-user.ts",
+      "src/server/require-permission.ts"
+    ],
+    "tests/unit/dashboard-page.test.ts": [
+      "src/app/(workspace)/dashboard/error.tsx",
+      "src/app/(workspace)/dashboard/loading.tsx",
+      "src/app/(workspace)/dashboard/page.tsx",
+      "src/server/dashboard-summary.ts",
+      "src/server/require-active-user.ts"
+    ],
+    "tests/unit/loss-navigation.test.ts": [
+      "src/lib/navigation.ts",
+      "src/lib/workspace-breadcrumbs.ts"
+    ],
+    "tests/unit/maintenance-navigation.test.ts": [
+      "src/lib/navigation.ts",
+      "src/lib/workspace-breadcrumbs.ts"
+    ],
+    "tests/unit/require-permission.test.ts": [
+      "src/server/require-active-user.ts",
+      "src/server/require-permission.ts"
+    ],
+    "tests/unit/workspace-page-navigation.test.ts": [
+      "src/components/workspace-back-button.tsx",
+      "src/components/workspace-breadcrumbs.tsx",
+      "src/components/workspace-page-heading.tsx",
+      "src/lib/navigation.ts",
+      "src/lib/workspace-breadcrumbs.ts"
+    ]
+  }
+}

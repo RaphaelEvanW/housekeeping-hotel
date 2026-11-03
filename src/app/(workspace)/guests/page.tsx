@@ -182,7 +182,7 @@ export default async function GuestsPage({
           <>
             <div
               aria-hidden="true"
-              className="hidden grid-cols-[minmax(0,1.2fr)_minmax(110px,0.55fr)_minmax(190px,0.9fr)_minmax(110px,0.45fr)] gap-5 border-b border-ws-divider px-5 py-3 text-xs text-ws-text md:grid"
+              className="hidden grid-cols-[minmax(0,1.2fr)_minmax(0,0.55fr)_minmax(0,0.9fr)_minmax(0,0.45fr)] gap-5 border-b border-ws-divider px-5 py-3 text-xs text-ws-text md:grid"
             >
               <span>Tamu & booking</span>
               <span>Kamar</span>
@@ -196,16 +196,16 @@ export default async function GuestsPage({
               {result.visits.map((visit) => (
                 <li
                   key={visit.id}
-                  className="grid min-w-0 gap-3 p-4 md:grid-cols-[minmax(0,1.2fr)_minmax(110px,0.55fr)_minmax(190px,0.9fr)_minmax(110px,0.45fr)] md:items-center md:gap-5 md:px-5"
+                  className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2 p-4 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.55fr)_minmax(0,0.9fr)_minmax(0,0.45fr)] md:items-center md:gap-5 md:px-5"
                 >
                   <div className="min-w-0">
                     <Link href={`/guests/${visit.id}`} className="inline-flex min-h-11 items-center break-words rounded text-sm font-medium text-ws-strong underline decoration-ws-divider underline-offset-4 hover:text-ws-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-primary">
                       {visit.primaryGuestName}
                     </Link>
-                    <p className="mt-1 break-all text-xs leading-5">
+                    <p className={`break-words text-xs leading-5 ${visit.bookingNumber ? "" : "font-medium text-ws-warning"}`}>
                       {visit.bookingNumber
                         ? `Booking ${visit.bookingNumber}`
-                        : "Nomor booking tidak tersedia"}
+                        : "Nomor booking belum dicatat"}
                     </p>
                     {visit.isDuplicate ? (
                       <span className="mt-2 inline-flex rounded bg-ws-warning/10 px-2 py-1 text-xs font-medium text-ws-warning">
@@ -213,23 +213,17 @@ export default async function GuestsPage({
                       </span>
                     ) : null}
                   </div>
-                  <p className="text-sm">
+                  <p className="min-w-0 break-words text-right text-sm md:text-left">
                     <span className="mb-1 block text-xs text-ws-text md:hidden">
                       Kamar
                     </span>
                     {visit.roomNumber}
                   </p>
-                  <p className="text-sm tabular-nums">
-                    <span className="mb-1 block text-xs text-ws-text md:hidden">
-                      Menginap
-                    </span>
+                  <p className="min-w-0 text-xs leading-5 tabular-nums md:text-sm">
                     {dateFormat.format(visit.checkInDate)} –{" "}
                     {dateFormat.format(visit.plannedCheckoutDate)}
                   </p>
-                  <div>
-                    <span className="mb-1 block text-xs text-ws-text md:hidden">
-                      Status
-                    </span>
+                  <div className="text-right md:text-left">
                     <span
                       className={`inline-flex rounded px-2 py-1 text-xs font-medium ${visit.status === "STAYING" ? "bg-ws-success/10 text-ws-success" : "bg-ws-inset text-ws-text"}`}
                     >

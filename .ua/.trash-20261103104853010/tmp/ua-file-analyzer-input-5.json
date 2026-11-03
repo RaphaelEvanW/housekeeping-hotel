@@ -1,0 +1,280 @@
+{
+  "projectRoot": "D:\\Raphael\\Projects\\Housekeeping\\housekeeping",
+  "batchFiles": [
+    {
+      "path": "src/app/(workspace)/inventory/verification-unit-picker.tsx",
+      "language": "typescript",
+      "sizeLines": 145,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/verify-units-dialog.tsx",
+      "language": "typescript",
+      "sizeLines": 390,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/loss/operation-dialog.tsx",
+      "language": "typescript",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "language": "typescript",
+      "sizeLines": 467,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/maintenance/[handoverId]/page.tsx",
+      "language": "typescript",
+      "sizeLines": 104,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/maintenance/unit-picker.tsx",
+      "language": "typescript",
+      "sizeLines": 89,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/maintenance/workflow-dialog.tsx",
+      "language": "typescript",
+      "sizeLines": 148,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/api/unit-maintenance/[handoverId]/route.ts",
+      "language": "typescript",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/api/unit-maintenance/complete/route.ts",
+      "language": "typescript",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/field-error.tsx",
+      "language": "typescript",
+      "sizeLines": 3,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/item-name-disclosure.tsx",
+      "language": "typescript",
+      "sizeLines": 35,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/pagination-chevron.tsx",
+      "language": "typescript",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/workspace-control-icon.tsx",
+      "language": "typescript",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/workspace-operation-dialog.tsx",
+      "language": "typescript",
+      "sizeLines": 162,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/borrowable-units.ts",
+      "language": "typescript",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/borrowing-loss-report.ts",
+      "language": "typescript",
+      "sizeLines": 79,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/borrowing-upload.ts",
+      "language": "typescript",
+      "sizeLines": 29,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/guest-checkout.ts",
+      "language": "typescript",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/inventory-form-validation.ts",
+      "language": "typescript",
+      "sizeLines": 30,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/item-deactivation-actions.ts",
+      "language": "typescript",
+      "sizeLines": 46,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/item-deactivation-view.ts",
+      "language": "typescript",
+      "sizeLines": 30,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/item-filter-options.ts",
+      "language": "typescript",
+      "sizeLines": 23,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/item-unit-history-view.ts",
+      "language": "typescript",
+      "sizeLines": 333,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/loss-workflow.ts",
+      "language": "typescript",
+      "sizeLines": 136,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/maintenance-workflow.ts",
+      "language": "typescript",
+      "sizeLines": 75,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/return-upload.ts",
+      "language": "typescript",
+      "sizeLines": 69,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/stock-upload.ts",
+      "language": "typescript",
+      "sizeLines": 50,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/app/(workspace)/inventory/verification-unit-picker.tsx": [
+      "src/components/workspace-control-icon.tsx",
+      "src/lib/unit-display-name.ts",
+      "src/lib/unit-state-labels.ts",
+      "src/lib/unit-verification.ts"
+    ],
+    "src/app/(workspace)/inventory/verify-units-dialog.tsx": [
+      "src/app/(workspace)/inventory/unit-photo-field.tsx",
+      "src/app/(workspace)/inventory/verification-unit-picker.tsx",
+      "src/components/field-error.tsx",
+      "src/components/workspace-control-icon.tsx",
+      "src/lib/stock-upload.ts",
+      "src/lib/unit-display-name.ts",
+      "src/lib/unit-state-labels.ts",
+      "src/lib/unit-verification.ts",
+      "src/lib/use-inventory-form.ts",
+      "src/server/verify-units-input.ts"
+    ],
+    "src/app/(workspace)/loss/operation-dialog.tsx": [
+      "src/components/workspace-operation-dialog.tsx",
+      "src/lib/loss-workflow.ts"
+    ],
+    "src/app/(workspace)/loss/workflow-dialogs.tsx": [
+      "src/app/(workspace)/inventory/deactivation-requests/item-filter.tsx",
+      "src/app/(workspace)/inventory/unit-photo-field.tsx",
+      "src/app/(workspace)/loss/operation-dialog.tsx",
+      "src/components/field-error.tsx",
+      "src/lib/loss-workflow.ts",
+      "src/lib/unit-state-labels.ts"
+    ],
+    "src/app/(workspace)/maintenance/[handoverId]/page.tsx": [
+      "src/app/(workspace)/inventory/unit-history-photo.tsx",
+      "src/app/(workspace)/inventory/unit-history.tsx",
+      "src/app/(workspace)/maintenance/workflow-dialog.tsx",
+      "src/components/workspace-page-heading.tsx",
+      "src/lib/maintenance-workflow.ts",
+      "src/lib/permissions.ts",
+      "src/lib/unit-display-name.ts",
+      "src/lib/unit-state-labels.ts",
+      "src/server/complete-maintenance.ts",
+      "src/server/db.ts",
+      "src/server/maintenance-log.ts",
+      "src/server/require-active-user.ts",
+      "src/server/stock-locations.ts",
+      "src/server/unit-maintenance-input.ts",
+      "src/server/unit-maintenance.ts"
+    ],
+    "src/app/(workspace)/maintenance/unit-picker.tsx": [
+      "src/app/(workspace)/maintenance/workflow-dialog.tsx",
+      "src/lib/unit-display-name.ts",
+      "src/lib/unit-state-labels.ts"
+    ],
+    "src/app/(workspace)/maintenance/workflow-dialog.tsx": [
+      "src/app/(workspace)/inventory/unit-photo-field.tsx",
+      "src/components/field-error.tsx",
+      "src/components/workspace-operation-dialog.tsx",
+      "src/lib/maintenance-workflow.ts",
+      "src/lib/unit-display-name.ts",
+      "src/lib/unit-state-labels.ts"
+    ],
+    "src/app/api/unit-maintenance/[handoverId]/route.ts": [
+      "src/server/authorize-api.ts",
+      "src/server/unit-maintenance.ts"
+    ],
+    "src/app/api/unit-maintenance/complete/route.ts": [
+      "src/server/complete-maintenance.ts",
+      "src/server/unit-condition-post.ts",
+      "src/server/unit-maintenance-input.ts",
+      "src/server/unit-maintenance.ts"
+    ],
+    "src/components/field-error.tsx": [],
+    "src/components/item-name-disclosure.tsx": [
+      "src/components/workspace-control-icon.tsx"
+    ],
+    "src/components/pagination-chevron.tsx": [
+      "src/components/workspace-control-icon.tsx"
+    ],
+    "src/components/workspace-control-icon.tsx": [],
+    "src/components/workspace-operation-dialog.tsx": [
+      "src/components/field-error.tsx",
+      "src/lib/use-inventory-form.ts"
+    ],
+    "src/lib/borrowable-units.ts": [],
+    "src/lib/borrowing-loss-report.ts": [],
+    "src/lib/borrowing-upload.ts": [
+      "src/lib/stock-upload.ts",
+      "src/server/issue-borrowing-input.ts"
+    ],
+    "src/lib/guest-checkout.ts": [],
+    "src/lib/inventory-form-validation.ts": [],
+    "src/lib/item-deactivation-actions.ts": [],
+    "src/lib/item-deactivation-view.ts": [],
+    "src/lib/item-filter-options.ts": [],
+    "src/lib/item-unit-history-view.ts": [
+      "src/lib/unit-state-labels.ts"
+    ],
+    "src/lib/loss-workflow.ts": [
+      "src/lib/stock-upload.ts"
+    ],
+    "src/lib/maintenance-workflow.ts": [
+      "src/lib/stock-upload.ts",
+      "src/lib/unit-handover.ts",
+      "src/lib/unit-maintenance-view.ts",
+      "src/lib/unit-verification.ts",
+      "src/server/unit-maintenance-input.ts"
+    ],
+    "src/lib/return-upload.ts": [
+      "src/lib/stock-upload.ts",
+      "src/server/receive-return-input.ts"
+    ],
+    "src/lib/stock-upload.ts": []
+  }
+}

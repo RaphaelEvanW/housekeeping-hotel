@@ -1,0 +1,174 @@
+{
+  "nodes": [
+    {
+      "id": "config:.env.example",
+      "type": "config",
+      "name": ".env.example",
+      "filePath": ".env.example",
+      "summary": "Local-only example environment variables for development and test PostgreSQL credentials, connection URLs, optional photo storage, and development-user passwords.",
+      "tags": [
+        "configuration",
+        "environment",
+        "local-development",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:AGENTS.md",
+      "type": "document",
+      "name": "AGENTS.md",
+      "filePath": "AGENTS.md",
+      "summary": "Repository guidance for coding agents, including project boundaries, workflow, domain invariants, security, testing, and communication rules.",
+      "tags": [
+        "documentation",
+        "development",
+        "project-rules",
+        "agent-guidance"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:PRODUCT.md",
+      "type": "document",
+      "name": "PRODUCT.md",
+      "filePath": "PRODUCT.md",
+      "summary": "Durable product context describing Housekeeping users, purpose, workflows, language, and design constraints; PROJECT.md remains the authoritative business specification.",
+      "tags": [
+        "documentation",
+        "product-specification",
+        "housekeeping",
+        "ux"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:PROJECT.md",
+      "type": "document",
+      "name": "PROJECT.md",
+      "filePath": "PROJECT.md",
+      "summary": "Authoritative business specification for the standalone Housekeeping application, covering domain rules, roles, workflows, technical direction, delivery milestones, and acceptance criteria.",
+      "tags": [
+        "documentation",
+        "business-rules",
+        "product-specification",
+        "source-of-truth"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Project overview and local setup guide for running the Next.js application with PostgreSQL development and test containers, followed by validation and test commands.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "setup",
+        "nextjs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "service:compose.yaml",
+      "type": "service",
+      "name": "compose.yaml",
+      "filePath": "compose.yaml",
+      "summary": "Docker Compose configuration for separate PostgreSQL 17 development and disposable test databases, bound to loopback with health checks.",
+      "tags": [
+        "containerization",
+        "local-development",
+        "database",
+        "testing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "package.json",
+      "summary": "NPM manifest defining the Next.js application scripts and runtime/development dependencies, including Prisma, Better Auth, Tailwind CSS, and Vitest.",
+      "tags": [
+        "configuration",
+        "dependencies",
+        "build-system",
+        "scripts"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:skills-lock.json",
+      "type": "config",
+      "name": "skills-lock.json",
+      "filePath": "skills-lock.json",
+      "summary": "Lock metadata for the repository-installed agent skills used during project work.",
+      "tags": [
+        "configuration",
+        "skills",
+        "development",
+        "tooling"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:tsconfig.json",
+      "type": "config",
+      "name": "tsconfig.json",
+      "filePath": "tsconfig.json",
+      "summary": "TypeScript compiler configuration for the application, including path aliases and source inclusion/exclusion rules.",
+      "tags": [
+        "configuration",
+        "typescript",
+        "compiler",
+        "build-system"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:.env.example",
+      "target": "service:compose.yaml",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:README.md",
+      "target": "config:package.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "document:PROJECT.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:PRODUCT.md",
+      "target": "document:PROJECT.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:package.json",
+      "target": "file:src/app/page.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tsconfig.json",
+      "target": "file:src/app/page.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

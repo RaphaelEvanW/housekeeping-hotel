@@ -1,0 +1,111 @@
+{
+  "nodes": [
+    {
+      "id": "config:.impeccable/mocks/inventory-a.json",
+      "type": "config",
+      "name": "inventory-a.json",
+      "filePath": ".impeccable/mocks/inventory-a.json",
+      "summary": "Unapproved synthetic design-comp input for the Housekeeping inventory screen, with composition a, design prompt, and example data.",
+      "tags": [
+        "design-mock",
+        "configuration",
+        "synthetic-data",
+        "inventory-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.impeccable/mocks/inventory-a.prompt.txt",
+      "type": "document",
+      "name": "inventory-a.prompt.txt",
+      "filePath": ".impeccable/mocks/inventory-a.prompt.txt",
+      "summary": "Design brief for inventory-a, specifying an Indonesian internal inventory interface, sample labels and statuses, and a distinct desktop layout composition.",
+      "tags": [
+        "documentation",
+        "design-brief",
+        "inventory-ui",
+        "synthetic-data"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.impeccable/mocks/inventory-b.json",
+      "type": "config",
+      "name": "inventory-b.json",
+      "filePath": ".impeccable/mocks/inventory-b.json",
+      "summary": "Unapproved synthetic design-comp input for the Housekeeping inventory screen, with composition b, design prompt, and example data.",
+      "tags": [
+        "design-mock",
+        "configuration",
+        "synthetic-data",
+        "inventory-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.impeccable/mocks/inventory-b.prompt.txt",
+      "type": "document",
+      "name": "inventory-b.prompt.txt",
+      "filePath": ".impeccable/mocks/inventory-b.prompt.txt",
+      "summary": "Design brief for inventory-b, specifying an Indonesian internal inventory interface, sample labels and statuses, and a distinct desktop layout composition.",
+      "tags": [
+        "documentation",
+        "design-brief",
+        "inventory-ui",
+        "synthetic-data"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.impeccable/mocks/inventory-c.json",
+      "type": "config",
+      "name": "inventory-c.json",
+      "filePath": ".impeccable/mocks/inventory-c.json",
+      "summary": "Unapproved synthetic design-comp input for the Housekeeping inventory screen, with composition c, design prompt, and example data.",
+      "tags": [
+        "design-mock",
+        "configuration",
+        "synthetic-data",
+        "inventory-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.impeccable/mocks/inventory-c.prompt.txt",
+      "type": "document",
+      "name": "inventory-c.prompt.txt",
+      "filePath": ".impeccable/mocks/inventory-c.prompt.txt",
+      "summary": "Design brief for inventory-c, specifying an Indonesian internal inventory interface, sample labels and statuses, and a distinct desktop layout composition.",
+      "tags": [
+        "documentation",
+        "design-brief",
+        "inventory-ui",
+        "synthetic-data"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:.impeccable/mocks/inventory-a.prompt.txt",
+      "target": "config:.impeccable/mocks/inventory-a.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.impeccable/mocks/inventory-b.prompt.txt",
+      "target": "config:.impeccable/mocks/inventory-b.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.impeccable/mocks/inventory-c.prompt.txt",
+      "target": "config:.impeccable/mocks/inventory-c.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

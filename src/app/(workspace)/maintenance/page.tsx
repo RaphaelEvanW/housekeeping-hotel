@@ -28,27 +28,28 @@ export default async function MaintenancePage({ searchParams }: {
   const { total, totalPages, hasNextPage } = result.pagination;
   if (page > Math.max(1, totalPages)) redirect(href(1));
   return <main className="mx-auto max-w-[1440px] space-y-6 p-4 md:p-6 lg:p-8">
-    <header className="flex flex-wrap items-start justify-between gap-4">
-      <WorkspacePageHeading fallbackHref="/inventory">
+    <header className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-ws-divider bg-ws-surface p-4 md:p-5">
+      <WorkspacePageHeading>
+        <p className="mb-1 text-xs font-medium text-ws-primary">Operasional unit fisik</p>
         <h1 className="font-heading text-2xl leading-9 font-semibold text-ws-strong sm:text-[28px]">Inspeksi & Perawatan</h1>
-        <p className="mt-1 text-sm leading-6">Pantau perawatan unit, hasil pekerjaan, dan verifikasinya.</p>
+        <p className="mt-1 text-sm leading-6">Pantau unit yang sedang dirawat, hasil pekerjaan, dan verifikasinya.</p>
       </WorkspacePageHeading>
-      {hasPermission(user.roles, "maintenance:handover") ? <Link href="/maintenance/new" className="ws-button-secondary">Catat perawatan</Link> : null}
+      {hasPermission(user.roles, "maintenance:handover") ? <Link href="/maintenance/new" className="ws-button-gold">Mulai perawatan unit</Link> : null}
     </header>
     <section aria-labelledby="maintenance-list-title" className="rounded-lg border border-ws-divider bg-ws-surface">
-      <div className="space-y-4 border-b border-ws-divider p-4 md:p-5">
-        <div><h2 id="maintenance-list-title" className="font-medium text-ws-strong">Riwayat perawatan</h2>
+      <div className="space-y-4 border-b border-ws-divider bg-ws-inset/55 p-4 md:p-5">
+        <div><h2 id="maintenance-list-title" className="font-medium text-ws-strong">Riwayat perawatan unit</h2>
           <p className="mt-1 text-xs tabular-nums">{total} catatan · Terbaru lebih dulu</p></div>
         <form action="/maintenance" className="flex flex-wrap items-end gap-3">
           <div className="min-w-0 flex-1 basis-64">
-            <label htmlFor="maintenance-search" className="block text-xs font-medium">Cari barang</label>
+            <label htmlFor="maintenance-search" className="block text-xs font-medium">Cari unit</label>
             <input id="maintenance-search" name="q" type="search" maxLength={100} defaultValue={q}
               placeholder="Nama barang, nomor seri, atau kode unit"
               className="mt-2 min-h-11 w-full rounded-md border border-ws-control bg-ws-inset px-3 text-sm text-ws-strong focus-visible:outline-2 focus-visible:outline-ws-primary" />
           </div>
           <StatusFilter key={status} label="Status perawatan" initialValue={status}
             options={Object.entries({ ALL: "Semua status", ...maintenanceLabels }).map(([value, label]) => ({ value, label }))} />
-          <button type="submit" className="ws-button-secondary">Terapkan</button>
+          <button type="submit" className="ws-button-gold">Terapkan</button>
         </form>
       </div>
       {result.maintenance.length ? <ol className="divide-y divide-ws-divider">
@@ -66,8 +67,11 @@ export default async function MaintenancePage({ searchParams }: {
             <Link href={"/maintenance/" + row.id} className="ws-button-secondary mt-3">Detail perawatan<span className="sr-only"> {name}</span></Link>
           </li>;
         })}
-      </ol> : <p className="p-8 text-sm leading-6">Tidak ada catatan perawatan yang sesuai. Gunakan Catat perawatan untuk memilih unit yang akan ditangani.</p>}
-      <nav aria-label="Halaman riwayat perawatan" className="flex flex-wrap items-center justify-between gap-3 border-t border-ws-divider p-4 text-xs tabular-nums">
+      </ol> : <div className="space-y-1 p-6 md:p-8">
+        <p className="text-sm font-medium text-ws-strong">{q || status !== "ALL" ? "Tidak ada perawatan yang cocok" : "Belum ada riwayat perawatan"}</p>
+        <p className="text-sm leading-6">{q || status !== "ALL" ? "Ubah kata kunci atau status perawatan untuk melihat catatan lain." : "Riwayat akan muncul setelah unit diserahkan untuk perawatan."}</p>
+      </div>}
+      {total > 0 ? <nav aria-label="Halaman riwayat perawatan" className="flex flex-wrap items-center justify-between gap-3 border-t border-ws-divider p-4 text-xs tabular-nums">
         <p>Menampilkan {total ? (page - 1) * 10 + 1 : 0}–{Math.min(page * 10, total)} dari {total} catatan</p>
         <div className="flex items-center gap-3">
           {page > 1 ? <Link href={href(page - 1)} className="ws-button-secondary">Sebelumnya</Link> : <button disabled className="ws-button-secondary">Sebelumnya</button>}
@@ -75,7 +79,7 @@ export default async function MaintenancePage({ searchParams }: {
           {hasNextPage && page < 1000 ? <Link href={href(page + 1)} className="ws-button-secondary">Berikutnya</Link> : <button disabled className="ws-button-secondary">Berikutnya</button>}
         </div>
         {page === 1000 && hasNextPage ? <p>Persempit pencarian untuk melihat catatan lainnya.</p> : null}
-      </nav>
+      </nav> : null}
     </section>
   </main>;
 }

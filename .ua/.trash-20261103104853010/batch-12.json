@@ -1,0 +1,1231 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/(workspace)/guests/status-filter.tsx",
+      "type": "file",
+      "name": "status-filter.tsx",
+      "filePath": "src/app/(workspace)/guests/status-filter.tsx",
+      "summary": "Workspace screen for guests, composing server data, permission checks, and focused Housekeeping controls.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/guests/status-filter.tsx:StatusFilter",
+      "type": "function",
+      "name": "StatusFilter",
+      "filePath": "src/app/(workspace)/guests/status-filter.tsx",
+      "lineRange": [
+        6,
+        38
+      ],
+      "summary": "Renders the guests interface and its user actions.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/history/error.tsx",
+      "type": "file",
+      "name": "error.tsx",
+      "filePath": "src/app/(workspace)/history/error.tsx",
+      "summary": "Workspace screen for operational history, composing server data, permission checks, and focused Housekeeping controls.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/history/error.tsx:HistoryError",
+      "type": "function",
+      "name": "HistoryError",
+      "filePath": "src/app/(workspace)/history/error.tsx",
+      "lineRange": [
+        3,
+        9
+      ],
+      "summary": "Renders the operational history interface and its user actions.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/history/history-filters.tsx",
+      "type": "file",
+      "name": "history-filters.tsx",
+      "filePath": "src/app/(workspace)/history/history-filters.tsx",
+      "summary": "Workspace screen for operational history, composing server data, permission checks, and focused Housekeeping controls.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/history/history-filters.tsx:GlobalHistoryFilters",
+      "type": "function",
+      "name": "GlobalHistoryFilters",
+      "filePath": "src/app/(workspace)/history/history-filters.tsx",
+      "lineRange": [
+        9,
+        51
+      ],
+      "summary": "Renders the operational history interface and its user actions.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/history/history-view.tsx",
+      "type": "file",
+      "name": "history-view.tsx",
+      "filePath": "src/app/(workspace)/history/history-view.tsx",
+      "summary": "Renders the global history result state, including activity rows, empty and invalid states, and pagination context.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "nextjs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/history/history-view.tsx:GlobalHistoryView",
+      "type": "function",
+      "name": "GlobalHistoryView",
+      "filePath": "src/app/(workspace)/history/history-view.tsx",
+      "lineRange": [
+        10,
+        39
+      ],
+      "summary": "Maps persisted operational history events into the list or detail representation used by the UI.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/history/history-view.tsx:HistoryResults",
+      "type": "function",
+      "name": "HistoryResults",
+      "filePath": "src/app/(workspace)/history/history-view.tsx",
+      "lineRange": [
+        40,
+        79
+      ],
+      "summary": "Renders the operational history interface and its user actions.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/history/loading.tsx",
+      "type": "file",
+      "name": "loading.tsx",
+      "filePath": "src/app/(workspace)/history/loading.tsx",
+      "summary": "Workspace screen for operational history, composing server data, permission checks, and focused Housekeeping controls.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/history/loading.tsx:HistoryLoading",
+      "type": "function",
+      "name": "HistoryLoading",
+      "filePath": "src/app/(workspace)/history/loading.tsx",
+      "lineRange": [
+        2,
+        4
+      ],
+      "summary": "Renders the operational history interface and its user actions.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/history/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/(workspace)/history/page.tsx",
+      "summary": "Validates history query filters, checks history-view permission, and renders the global activity feed.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/history/page.tsx:HistoryPage",
+      "type": "function",
+      "name": "HistoryPage",
+      "filePath": "src/app/(workspace)/history/page.tsx",
+      "lineRange": [
+        12,
+        40
+      ],
+      "summary": "Loads and renders the operational history page, applying the route's active-user and permission checks.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/deactivation-requests/status-filter.tsx",
+      "type": "file",
+      "name": "status-filter.tsx",
+      "filePath": "src/app/(workspace)/inventory/deactivation-requests/status-filter.tsx",
+      "summary": "Workspace screen for deactivation requests, composing server data, permission checks, and focused Housekeeping controls.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/deactivation-requests/status-filter.tsx:StatusFilter",
+      "type": "function",
+      "name": "StatusFilter",
+      "filePath": "src/app/(workspace)/inventory/deactivation-requests/status-filter.tsx",
+      "lineRange": [
+        6,
+        34
+      ],
+      "summary": "Renders the deactivation requests interface and its user actions.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/maintenance/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/(workspace)/maintenance/page.tsx",
+      "summary": "Presents searchable maintenance and inspection cycles with status filters, pagination, and permission-gated handover access.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "nextjs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/maintenance/page.tsx:MaintenancePage",
+      "type": "function",
+      "name": "MaintenancePage",
+      "filePath": "src/app/(workspace)/maintenance/page.tsx",
+      "lineRange": [
+        13,
+        81
+      ],
+      "summary": "Loads and renders the unit maintenance and verification page, applying the route's active-user and permission checks.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "react"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/unit-maintenance/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/unit-maintenance/route.ts",
+      "summary": "Next.js API route for unit maintenance and verification; delegates request validation and authorized state changes or reads to the server layer.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/unit-maintenance/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/unit-maintenance/route.ts",
+      "lineRange": [
+        5,
+        18
+      ],
+      "summary": "GET route handler for unit maintenance and verification; passes the request through server-side validation and authorization, then returns the operation result.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/workspace-filter-dropdown.tsx",
+      "type": "file",
+      "name": "workspace-filter-dropdown.tsx",
+      "filePath": "src/components/workspace-filter-dropdown.tsx",
+      "summary": "Reusable interface component for components.",
+      "tags": [
+        "component",
+        "reusable-ui",
+        "react"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/workspace-filter-dropdown.tsx:closeFilterDropdown",
+      "type": "function",
+      "name": "closeFilterDropdown",
+      "filePath": "src/components/workspace-filter-dropdown.tsx",
+      "lineRange": [
+        8,
+        14
+      ],
+      "summary": "Implements close filter dropdown for components.",
+      "tags": [
+        "utility",
+        "application-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/workspace-filter-dropdown.tsx:WorkspaceFilterDropdown",
+      "type": "function",
+      "name": "WorkspaceFilterDropdown",
+      "filePath": "src/components/workspace-filter-dropdown.tsx",
+      "lineRange": [
+        16,
+        57
+      ],
+      "summary": "Implements workspace filter dropdown for components.",
+      "tags": [
+        "utility",
+        "application-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/global-history-view.ts",
+      "type": "file",
+      "name": "global-history-view.ts",
+      "filePath": "src/lib/global-history-view.ts",
+      "summary": "Defines activity filter choices and builds localized titles and links for global history records.",
+      "tags": [
+        "utility",
+        "shared-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/global-history-view.ts:globalHistoryTitle",
+      "type": "function",
+      "name": "globalHistoryTitle",
+      "filePath": "src/lib/global-history-view.ts",
+      "lineRange": [
+        38,
+        53
+      ],
+      "summary": "Implements global history title for operational history.",
+      "tags": [
+        "utility",
+        "application-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/global-history-view.ts:historyPageHref",
+      "type": "function",
+      "name": "historyPageHref",
+      "filePath": "src/lib/global-history-view.ts",
+      "lineRange": [
+        54,
+        62
+      ],
+      "summary": "Implements history page href for operational history.",
+      "tags": [
+        "utility",
+        "application-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/global-history-view.ts:historyDetailLink",
+      "type": "function",
+      "name": "historyDetailLink",
+      "filePath": "src/lib/global-history-view.ts",
+      "lineRange": [
+        63,
+        71
+      ],
+      "summary": "Implements history detail link for operational history.",
+      "tags": [
+        "utility",
+        "application-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/global-history-input.ts",
+      "type": "file",
+      "name": "global-history-input.ts",
+      "filePath": "src/server/global-history-input.ts",
+      "summary": "Validates global history filters and computes inclusive date bounds for database queries.",
+      "tags": [
+        "service",
+        "server-side",
+        "domain-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/global-history-input.ts:historyDateBounds",
+      "type": "function",
+      "name": "historyDateBounds",
+      "filePath": "src/server/global-history-input.ts",
+      "lineRange": [
+        28,
+        35
+      ],
+      "summary": "Implements history date bounds for operational history.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/global-history.ts",
+      "type": "file",
+      "name": "global-history.ts",
+      "filePath": "src/server/global-history.ts",
+      "summary": "Queries and maps audited borrowing, loss, maintenance, and inventory activity into a searchable, paginated history feed.",
+      "tags": [
+        "service",
+        "server-side",
+        "domain-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/global-history.ts:detailFor",
+      "type": "function",
+      "name": "detailFor",
+      "filePath": "src/server/global-history.ts",
+      "lineRange": [
+        58,
+        80
+      ],
+      "summary": "Implements detail for for operational history.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/global-history.ts:listGlobalHistory",
+      "type": "function",
+      "name": "listGlobalHistory",
+      "filePath": "src/server/global-history.ts",
+      "lineRange": [
+        82,
+        172
+      ],
+      "summary": "Validates filters and retrieves paginated operational history records for the calling workflow.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/maintenance-log.ts",
+      "type": "file",
+      "name": "maintenance-log.ts",
+      "filePath": "src/server/maintenance-log.ts",
+      "summary": "Builds maintenance-cycle status from audit events and returns filtered, paginated maintenance records for inspection and verification tracking.",
+      "tags": [
+        "service",
+        "server-side",
+        "domain-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/maintenance-log.ts:cycleRows",
+      "type": "function",
+      "name": "cycleRows",
+      "filePath": "src/server/maintenance-log.ts",
+      "lineRange": [
+        17,
+        57
+      ],
+      "summary": "Maps persisted unit maintenance and verification events into the list or detail representation used by the UI.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/maintenance-log.ts:listMaintenance",
+      "type": "function",
+      "name": "listMaintenance",
+      "filePath": "src/server/maintenance-log.ts",
+      "lineRange": [
+        58,
+        72
+      ],
+      "summary": "Validates filters and retrieves paginated unit maintenance and verification records for the calling workflow.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/maintenance-log.ts:getMaintenanceRow",
+      "type": "function",
+      "name": "getMaintenanceRow",
+      "filePath": "src/server/maintenance-log.ts",
+      "lineRange": [
+        73,
+        76
+      ],
+      "summary": "Retrieves and maps unit maintenance and verification data for an authorized server or page consumer.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/global-history-input.test.ts",
+      "type": "file",
+      "name": "global-history-input.test.ts",
+      "filePath": "tests/unit/global-history-input.test.ts",
+      "summary": "Automated unit coverage for operational history, including representative request, validation, and state-transition behavior.",
+      "tags": [
+        "test",
+        "unit-test",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/unit/global-history-page.test.ts",
+      "type": "file",
+      "name": "global-history-page.test.ts",
+      "filePath": "tests/unit/global-history-page.test.ts",
+      "summary": "Automated unit coverage for operational history, including representative request, validation, and state-transition behavior.",
+      "tags": [
+        "test",
+        "unit-test",
+        "validation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tests/unit/global-history-page.test.ts:historyResult",
+      "type": "function",
+      "name": "historyResult",
+      "filePath": "tests/unit/global-history-page.test.ts",
+      "lineRange": [
+        38,
+        66
+      ],
+      "summary": "Builds test input or exercises operational history behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "unit-test",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/status-filter.test.ts",
+      "type": "file",
+      "name": "status-filter.test.ts",
+      "filePath": "tests/unit/status-filter.test.ts",
+      "summary": "Automated unit coverage for unit, including representative request, validation, and state-transition behavior.",
+      "tags": [
+        "test",
+        "unit-test",
+        "validation"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/(workspace)/guests/status-filter.tsx",
+      "target": "function:src/app/(workspace)/guests/status-filter.tsx:StatusFilter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/status-filter.tsx",
+      "target": "function:src/app/(workspace)/guests/status-filter.tsx:StatusFilter",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/history/error.tsx",
+      "target": "function:src/app/(workspace)/history/error.tsx:HistoryError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/history/error.tsx",
+      "target": "function:src/app/(workspace)/history/error.tsx:HistoryError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/history/history-filters.tsx",
+      "target": "function:src/app/(workspace)/history/history-filters.tsx:GlobalHistoryFilters",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/history/history-filters.tsx",
+      "target": "function:src/app/(workspace)/history/history-filters.tsx:GlobalHistoryFilters",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/history/history-view.tsx",
+      "target": "function:src/app/(workspace)/history/history-view.tsx:GlobalHistoryView",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/history/history-view.tsx",
+      "target": "function:src/app/(workspace)/history/history-view.tsx:GlobalHistoryView",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/history/history-view.tsx",
+      "target": "function:src/app/(workspace)/history/history-view.tsx:HistoryResults",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/history/loading.tsx",
+      "target": "function:src/app/(workspace)/history/loading.tsx:HistoryLoading",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/history/loading.tsx",
+      "target": "function:src/app/(workspace)/history/loading.tsx:HistoryLoading",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/history/page.tsx",
+      "target": "function:src/app/(workspace)/history/page.tsx:HistoryPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/history/page.tsx",
+      "target": "function:src/app/(workspace)/history/page.tsx:HistoryPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/status-filter.tsx",
+      "target": "function:src/app/(workspace)/inventory/deactivation-requests/status-filter.tsx:StatusFilter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/status-filter.tsx",
+      "target": "function:src/app/(workspace)/inventory/deactivation-requests/status-filter.tsx:StatusFilter",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/page.tsx",
+      "target": "function:src/app/(workspace)/maintenance/page.tsx:MaintenancePage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/page.tsx",
+      "target": "function:src/app/(workspace)/maintenance/page.tsx:MaintenancePage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/unit-maintenance/route.ts",
+      "target": "function:src/app/api/unit-maintenance/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/unit-maintenance/route.ts",
+      "target": "function:src/app/api/unit-maintenance/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/workspace-filter-dropdown.tsx",
+      "target": "function:src/components/workspace-filter-dropdown.tsx:closeFilterDropdown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/workspace-filter-dropdown.tsx",
+      "target": "function:src/components/workspace-filter-dropdown.tsx:closeFilterDropdown",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/workspace-filter-dropdown.tsx",
+      "target": "function:src/components/workspace-filter-dropdown.tsx:WorkspaceFilterDropdown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/workspace-filter-dropdown.tsx",
+      "target": "function:src/components/workspace-filter-dropdown.tsx:WorkspaceFilterDropdown",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/global-history-view.ts",
+      "target": "function:src/lib/global-history-view.ts:globalHistoryTitle",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/global-history-view.ts",
+      "target": "function:src/lib/global-history-view.ts:globalHistoryTitle",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/global-history-view.ts",
+      "target": "function:src/lib/global-history-view.ts:historyPageHref",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/global-history-view.ts",
+      "target": "function:src/lib/global-history-view.ts:historyPageHref",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/global-history-view.ts",
+      "target": "function:src/lib/global-history-view.ts:historyDetailLink",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/global-history-view.ts",
+      "target": "function:src/lib/global-history-view.ts:historyDetailLink",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/global-history-input.ts",
+      "target": "function:src/server/global-history-input.ts:historyDateBounds",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/global-history-input.ts",
+      "target": "function:src/server/global-history-input.ts:historyDateBounds",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/global-history.ts",
+      "target": "function:src/server/global-history.ts:detailFor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/global-history.ts",
+      "target": "function:src/server/global-history.ts:listGlobalHistory",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/global-history.ts",
+      "target": "function:src/server/global-history.ts:listGlobalHistory",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/maintenance-log.ts",
+      "target": "function:src/server/maintenance-log.ts:cycleRows",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/maintenance-log.ts",
+      "target": "function:src/server/maintenance-log.ts:listMaintenance",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/maintenance-log.ts",
+      "target": "function:src/server/maintenance-log.ts:listMaintenance",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/maintenance-log.ts",
+      "target": "function:src/server/maintenance-log.ts:getMaintenanceRow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/maintenance-log.ts",
+      "target": "function:src/server/maintenance-log.ts:getMaintenanceRow",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/unit/global-history-page.test.ts",
+      "target": "function:tests/unit/global-history-page.test.ts:historyResult",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/status-filter.tsx",
+      "target": "file:src/components/workspace-filter-dropdown.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/history/error.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/history/history-filters.tsx",
+      "target": "file:src/components/workspace-filter-dropdown.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/history/history-filters.tsx",
+      "target": "file:src/lib/global-history-view.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/history/history-view.tsx",
+      "target": "file:src/app/(workspace)/history/history-filters.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/history/history-view.tsx",
+      "target": "file:src/components/pagination-chevron.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/history/history-view.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/history/history-view.tsx",
+      "target": "file:src/lib/global-history-view.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/history/history-view.tsx",
+      "target": "file:src/lib/unit-display-name.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/history/loading.tsx",
+      "target": "file:src/app/(workspace)/history/history-view.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/history/page.tsx",
+      "target": "file:src/app/(workspace)/history/history-view.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/history/page.tsx",
+      "target": "file:src/lib/permissions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/history/page.tsx",
+      "target": "file:src/server/global-history-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/history/page.tsx",
+      "target": "file:src/server/global-history.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/history/page.tsx",
+      "target": "file:src/server/require-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/status-filter.tsx",
+      "target": "file:src/components/workspace-filter-dropdown.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/page.tsx",
+      "target": "file:src/app/(workspace)/guests/status-filter.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/page.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/page.tsx",
+      "target": "file:src/lib/maintenance-workflow.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/page.tsx",
+      "target": "file:src/lib/permissions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/page.tsx",
+      "target": "file:src/lib/unit-display-name.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/page.tsx",
+      "target": "file:src/server/maintenance-log.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/page.tsx",
+      "target": "file:src/server/require-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/unit-maintenance/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/unit-maintenance/route.ts",
+      "target": "file:src/server/maintenance-log.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/workspace-filter-dropdown.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/global-history-view.ts",
+      "target": "file:src/lib/item-unit-history-view.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/global-history-input.ts",
+      "target": "file:src/server/list-items-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/global-history.ts",
+      "target": "file:src/lib/global-history-view.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/global-history.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/global-history.ts",
+      "target": "file:src/server/global-history-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/maintenance-log.ts",
+      "target": "file:src/lib/maintenance-workflow.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/maintenance-log.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/maintenance-log.ts",
+      "target": "file:src/server/list-items-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/global-history-input.test.ts",
+      "target": "file:src/server/global-history-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/global-history-input.ts",
+      "target": "file:tests/unit/global-history-input.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/global-history-page.test.ts",
+      "target": "file:src/app/(workspace)/history/error.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/global-history-page.test.ts",
+      "target": "file:src/app/(workspace)/history/loading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/global-history-page.test.ts",
+      "target": "file:src/app/(workspace)/history/page.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/global-history-page.test.ts",
+      "target": "file:src/lib/global-history-view.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/global-history-page.test.ts",
+      "target": "file:src/server/global-history.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/global-history-page.test.ts",
+      "target": "file:src/server/require-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/history/error.tsx",
+      "target": "file:tests/unit/global-history-page.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/(workspace)/history/loading.tsx",
+      "target": "file:tests/unit/global-history-page.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/(workspace)/history/page.tsx",
+      "target": "file:tests/unit/global-history-page.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/global-history-view.ts",
+      "target": "file:tests/unit/global-history-page.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/server/global-history.ts",
+      "target": "file:tests/unit/global-history-page.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/server/require-active-user.ts",
+      "target": "file:tests/unit/global-history-page.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/status-filter.test.ts",
+      "target": "file:src/app/(workspace)/inventory/deactivation-requests/status-filter.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/status-filter.tsx",
+      "target": "file:tests/unit/status-filter.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

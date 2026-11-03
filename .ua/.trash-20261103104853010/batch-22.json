@@ -1,0 +1,173 @@
+{
+  "nodes": [
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rerender-use-deferred-value.md",
+      "type": "document",
+      "name": "rerender-use-deferred-value.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rerender-use-deferred-value.md",
+      "summary": "Vercel React guidance for Use useDeferredValue for Expensive Derived Renders, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rerender-use-deferred-value"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rerender-use-ref-transient-values.md",
+      "type": "document",
+      "name": "rerender-use-ref-transient-values.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rerender-use-ref-transient-values.md",
+      "summary": "Vercel React guidance for Use useRef for Transient Values, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rerender-use-ref-transient-values"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/server-after-nonblocking.md",
+      "type": "document",
+      "name": "server-after-nonblocking.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/server-after-nonblocking.md",
+      "summary": "Vercel React guidance for Use after() for Non-Blocking Operations, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "server-after-nonblocking"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/server-auth-actions.md",
+      "type": "document",
+      "name": "server-auth-actions.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/server-auth-actions.md",
+      "summary": "Vercel React guidance for Authenticate Server Actions Like API Routes, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "server-auth-actions"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/server-cache-lru.md",
+      "type": "document",
+      "name": "server-cache-lru.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/server-cache-lru.md",
+      "summary": "Vercel React guidance for Cross-Request LRU Caching, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "server-cache-lru"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/server-cache-react.md",
+      "type": "document",
+      "name": "server-cache-react.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/server-cache-react.md",
+      "summary": "Vercel React guidance for Per-Request Deduplication with React.cache(), with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "server-cache-react"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/server-dedup-props.md",
+      "type": "document",
+      "name": "server-dedup-props.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/server-dedup-props.md",
+      "summary": "Vercel React guidance for Avoid Duplicate Serialization in RSC Props, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "server-dedup-props"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/server-hoist-static-io.md",
+      "type": "document",
+      "name": "server-hoist-static-io.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/server-hoist-static-io.md",
+      "summary": "Vercel React guidance for Hoist Static I/O to Module Level, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "server-hoist-static-io"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/server-no-shared-module-state.md",
+      "type": "document",
+      "name": "server-no-shared-module-state.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/server-no-shared-module-state.md",
+      "summary": "Vercel React guidance for Avoid Shared Module State for Request Data, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "server-no-shared-module-state"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/server-parallel-fetching.md",
+      "type": "document",
+      "name": "server-parallel-fetching.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/server-parallel-fetching.md",
+      "summary": "Vercel React guidance for Parallel Data Fetching with Component Composition, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "server-parallel-fetching"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/server-parallel-nested-fetching.md",
+      "type": "document",
+      "name": "server-parallel-nested-fetching.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/server-parallel-nested-fetching.md",
+      "summary": "Vercel React guidance for Parallel Nested Data Fetching, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "server-parallel-nested-fetching"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/server-serialization.md",
+      "type": "document",
+      "name": "server-serialization.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/server-serialization.md",
+      "summary": "Vercel React guidance for Minimize Serialization at RSC Boundaries, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "server-serialization"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": []
+}

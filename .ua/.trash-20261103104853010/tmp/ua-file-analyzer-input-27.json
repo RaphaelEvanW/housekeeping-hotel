@@ -1,0 +1,91 @@
+{
+  "projectRoot": "D:\\Raphael\\Projects\\Housekeeping\\housekeeping",
+  "batchFiles": [
+    {
+      "path": "docs/CONTEXT.md",
+      "language": "markdown",
+      "sizeLines": 62,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/DATABASE-QUERY-SERIALIZATION.md",
+      "language": "markdown",
+      "sizeLines": 25,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/DESIGN_SYSTEM.md",
+      "language": "markdown",
+      "sizeLines": 301,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/DEVLOG.md",
+      "language": "markdown",
+      "sizeLines": 1430,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/FRONTEND-INVENTORY-READ.md",
+      "language": "markdown",
+      "sizeLines": 294,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/GUEST-VISIT-REGISTRATION.md",
+      "language": "markdown",
+      "sizeLines": 59,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/INVENTORY-DESIGN.md",
+      "language": "markdown",
+      "sizeLines": 67,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/ITEM-CATALOG-STORAGE.md",
+      "language": "markdown",
+      "sizeLines": 36,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/LOGIN-DESIGN.md",
+      "language": "markdown",
+      "sizeLines": 43,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/QA-FINDINGS.md",
+      "language": "markdown",
+      "sizeLines": 44,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/UNIT-NAME-ROLLOUT.md",
+      "language": "markdown",
+      "sizeLines": 11,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/UNIT-NAMES.md",
+      "language": "markdown",
+      "sizeLines": 23,
+      "fileCategory": "docs"
+    }
+  ],
+  "batchImportData": {
+    "docs/CONTEXT.md": [],
+    "docs/DATABASE-QUERY-SERIALIZATION.md": [],
+    "docs/DESIGN_SYSTEM.md": [],
+    "docs/DEVLOG.md": [],
+    "docs/FRONTEND-INVENTORY-READ.md": [],
+    "docs/GUEST-VISIT-REGISTRATION.md": [],
+    "docs/INVENTORY-DESIGN.md": [],
+    "docs/ITEM-CATALOG-STORAGE.md": [],
+    "docs/LOGIN-DESIGN.md": [],
+    "docs/QA-FINDINGS.md": [],
+    "docs/UNIT-NAME-ROLLOUT.md": [],
+    "docs/UNIT-NAMES.md": []
+  }
+}

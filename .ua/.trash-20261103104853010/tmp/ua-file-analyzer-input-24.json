@@ -1,0 +1,49 @@
+{
+  "projectRoot": "D:\\Raphael\\Projects\\Housekeeping\\housekeeping",
+  "batchImportData": {
+    ".impeccable/mocks/inventory-a.json": [],
+    ".impeccable/mocks/inventory-a.prompt.txt": [],
+    ".impeccable/mocks/inventory-b.json": [],
+    ".impeccable/mocks/inventory-b.prompt.txt": [],
+    ".impeccable/mocks/inventory-c.json": [],
+    ".impeccable/mocks/inventory-c.prompt.txt": []
+  },
+  "batchFiles": [
+    {
+      "path": ".impeccable/mocks/inventory-a.json",
+      "language": "json",
+      "sizeLines": 1,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".impeccable/mocks/inventory-a.prompt.txt",
+      "language": "txt",
+      "sizeLines": 1,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".impeccable/mocks/inventory-b.json",
+      "language": "json",
+      "sizeLines": 1,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".impeccable/mocks/inventory-b.prompt.txt",
+      "language": "txt",
+      "sizeLines": 1,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".impeccable/mocks/inventory-c.json",
+      "language": "json",
+      "sizeLines": 1,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".impeccable/mocks/inventory-c.prompt.txt",
+      "language": "txt",
+      "sizeLines": 1,
+      "fileCategory": "docs"
+    }
+  ]
+}

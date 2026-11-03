@@ -1,0 +1,284 @@
+{
+  "nodes": [
+    {
+      "id": "document:output/playwright/refinement-visual-check.pw.txt",
+      "type": "document",
+      "name": "refinement-visual-check.pw.txt",
+      "filePath": "output/playwright/refinement-visual-check.pw.txt",
+      "summary": "Captures the refined application UI at selected viewport sizes for visual review.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/rename-action-row-check.pw.txt",
+      "type": "document",
+      "name": "rename-action-row-check.pw.txt",
+      "filePath": "output/playwright/rename-action-row-check.pw.txt",
+      "summary": "Checks the rename action row layout and interaction behavior.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/rename-item-check.pw.txt",
+      "type": "document",
+      "name": "rename-item-check.pw.txt",
+      "filePath": "output/playwright/rename-item-check.pw.txt",
+      "summary": "Exercises the item rename flow and captures its UI states.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "inventory",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/rename-session.pw.txt",
+      "type": "document",
+      "name": "rename-session.pw.txt",
+      "filePath": "output/playwright/rename-session.pw.txt",
+      "summary": "Stores a one-line session marker for a rename UI review.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/sidebar-drawer-check.pw.txt",
+      "type": "document",
+      "name": "sidebar-drawer-check.pw.txt",
+      "filePath": "output/playwright/sidebar-drawer-check.pw.txt",
+      "summary": "Checks the sidebar and drawer layout across the application.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/sidebar-drawer-interactions.pw.txt",
+      "type": "document",
+      "name": "sidebar-drawer-interactions.pw.txt",
+      "filePath": "output/playwright/sidebar-drawer-interactions.pw.txt",
+      "summary": "Exercises open and close interactions between the sidebar and drawer.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/spinner-diagnosis.pw.txt",
+      "type": "document",
+      "name": "spinner-diagnosis.pw.txt",
+      "filePath": "output/playwright/spinner-diagnosis.pw.txt",
+      "summary": "Inspects the loading spinner behavior and its rendered styles.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/stock-accordion-location-check.pw.txt",
+      "type": "document",
+      "name": "stock-accordion-location-check.pw.txt",
+      "filePath": "output/playwright/stock-accordion-location-check.pw.txt",
+      "summary": "Checks stock form disclosure behavior and the initial storage location selection.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "inventory",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/stock-catalog-check.pw.txt",
+      "type": "document",
+      "name": "stock-catalog-check.pw.txt",
+      "filePath": "output/playwright/stock-catalog-check.pw.txt",
+      "summary": "Exercises catalog and stock interactions, including item creation, stock registration, and unit details.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "inventory",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/stock-pending-check.pw.txt",
+      "type": "document",
+      "name": "stock-pending-check.pw.txt",
+      "filePath": "output/playwright/stock-pending-check.pw.txt",
+      "summary": "Checks pending stock submission, duplicate submission prevention, cancellation rules, and API rejection recovery.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "inventory",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/stock-usability-check.pw.txt",
+      "type": "document",
+      "name": "stock-usability-check.pw.txt",
+      "filePath": "output/playwright/stock-usability-check.pw.txt",
+      "summary": "Checks stock form controls, optional unit data, per-unit conditions, detail presentation, and responsive fit.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "inventory",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/validate-interactions.pw.txt",
+      "type": "document",
+      "name": "validate-interactions.pw.txt",
+      "filePath": "output/playwright/validate-interactions.pw.txt",
+      "summary": "Exercises inventory pagination, card/table switching, search, item selection, empty state, and mobile navigation.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/validate-layout.pw.txt",
+      "type": "document",
+      "name": "validate-layout.pw.txt",
+      "filePath": "output/playwright/validate-layout.pw.txt",
+      "summary": "Measures dashboard and inventory layout at desktop, tablet, and mobile viewport widths.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:output/playwright/refinement-visual-check.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/rename-action-row-check.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/rename-item-check.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/rename-session.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/sidebar-drawer-check.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/sidebar-drawer-interactions.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/spinner-diagnosis.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/stock-accordion-location-check.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/stock-catalog-check.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/stock-pending-check.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/stock-usability-check.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/validate-interactions.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/validate-layout.pw.txt",
+      "target": "file:src/app/(workspace)/dashboard/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

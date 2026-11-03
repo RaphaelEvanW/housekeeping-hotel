@@ -1,3 +1,4 @@
+import { WorkspaceControlIcon } from "@/components/workspace-control-icon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -159,13 +160,11 @@ export default async function BorrowingDetailPage({
                 ))}
               </select>
             </div>
-            <button type="submit" className="ws-button-secondary">
+            <button type="submit" className="ws-button-gold">
               Terapkan
             </button>
             {status !== "ALL" ? (
-              <Link href={path} className="ws-button-secondary">
-                Hapus filter
-              </Link>
+              <Link href={path} aria-label="Hapus filter" title="Hapus filter" className="ws-button-secondary size-11 shrink-0 p-0!"><WorkspaceControlIcon name="close" /></Link>
             ) : null}
           </form>
         </div>

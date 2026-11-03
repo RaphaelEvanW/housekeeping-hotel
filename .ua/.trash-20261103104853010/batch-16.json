@@ -1,0 +1,135 @@
+{
+  "nodes": [
+    {
+      "id": "document:.agents/skills/security-best-practices/references/golang-general-backend-security.md",
+      "type": "document",
+      "name": "golang-general-backend-security.md",
+      "filePath": ".agents/skills/security-best-practices/references/golang-general-backend-security.md",
+      "summary": "Provides secure-by-default requirements and audit checks for Go HTTP backends, including secrets, transport, input handling, and server controls.",
+      "tags": [
+        "documentation",
+        "reference",
+        "project-guidance"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:.agents/skills/security-best-practices/references/javascript-express-web-server-security.md",
+      "type": "document",
+      "name": "javascript-express-web-server-security.md",
+      "filePath": ".agents/skills/security-best-practices/references/javascript-express-web-server-security.md",
+      "summary": "Specifies secure Express server patterns and audit checks for request handling, middleware, sessions, and common backend risks.",
+      "tags": [
+        "documentation",
+        "reference",
+        "project-guidance"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:.agents/skills/security-best-practices/references/javascript-general-web-frontend-security.md",
+      "type": "document",
+      "name": "javascript-general-web-frontend-security.md",
+      "filePath": ".agents/skills/security-best-practices/references/javascript-general-web-frontend-security.md",
+      "summary": "Summarizes browser-side security requirements and audit checks for safe DOM use, navigation, storage, and client input.",
+      "tags": [
+        "documentation",
+        "reference",
+        "project-guidance"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:.agents/skills/security-best-practices/references/javascript-jquery-web-frontend-security.md",
+      "type": "document",
+      "name": "javascript-jquery-web-frontend-security.md",
+      "filePath": ".agents/skills/security-best-practices/references/javascript-jquery-web-frontend-security.md",
+      "summary": "Covers security risks and review guidance for jQuery browser code, including DOM insertion and event-driven flows.",
+      "tags": [
+        "documentation",
+        "reference",
+        "project-guidance"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:.agents/skills/security-best-practices/references/javascript-typescript-nextjs-web-server-security.md",
+      "type": "document",
+      "name": "javascript-typescript-nextjs-web-server-security.md",
+      "filePath": ".agents/skills/security-best-practices/references/javascript-typescript-nextjs-web-server-security.md",
+      "summary": "Defines secure Next.js server patterns for Route Handlers, Server Actions, authorization, cookies, headers, and request validation.",
+      "tags": [
+        "documentation",
+        "reference",
+        "project-guidance"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:.agents/skills/security-best-practices/references/javascript-typescript-react-web-frontend-security.md",
+      "type": "document",
+      "name": "javascript-typescript-react-web-frontend-security.md",
+      "filePath": ".agents/skills/security-best-practices/references/javascript-typescript-react-web-frontend-security.md",
+      "summary": "Defines security checks for React interfaces, focusing on safe rendering, client state, URL handling, and browser-facing data.",
+      "tags": [
+        "documentation",
+        "reference",
+        "project-guidance"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:.agents/skills/security-best-practices/references/javascript-typescript-vue-web-frontend-security.md",
+      "type": "document",
+      "name": "javascript-typescript-vue-web-frontend-security.md",
+      "filePath": ".agents/skills/security-best-practices/references/javascript-typescript-vue-web-frontend-security.md",
+      "summary": "Provides security review guidance for Vue interfaces, including template rendering, client-side routing, and unsafe browser APIs.",
+      "tags": [
+        "documentation",
+        "reference",
+        "project-guidance"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:.agents/skills/security-best-practices/references/python-django-web-server-security.md",
+      "type": "document",
+      "name": "python-django-web-server-security.md",
+      "filePath": ".agents/skills/security-best-practices/references/python-django-web-server-security.md",
+      "summary": "Sets secure coding and review requirements for Django web servers, including request, session, CSRF, and deployment controls.",
+      "tags": [
+        "documentation",
+        "reference",
+        "project-guidance"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:.agents/skills/security-best-practices/references/python-fastapi-web-server-security.md",
+      "type": "document",
+      "name": "python-fastapi-web-server-security.md",
+      "filePath": ".agents/skills/security-best-practices/references/python-fastapi-web-server-security.md",
+      "summary": "Sets secure coding and review requirements for FastAPI services, including validation, authentication, responses, and deployment.",
+      "tags": [
+        "documentation",
+        "reference",
+        "project-guidance"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:.agents/skills/security-best-practices/references/python-flask-web-server-security.md",
+      "type": "document",
+      "name": "python-flask-web-server-security.md",
+      "filePath": ".agents/skills/security-best-practices/references/python-flask-web-server-security.md",
+      "summary": "Provides security implementation and audit guidance for Flask services, covering request parsing, sessions, templates, and deployment.",
+      "tags": [
+        "documentation",
+        "reference",
+        "project-guidance"
+      ],
+      "complexity": "complex"
+    }
+  ],
+  "edges": []
+}

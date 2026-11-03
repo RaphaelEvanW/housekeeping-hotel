@@ -1,0 +1,1413 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 26,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 26,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 26,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/app/access-denied/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 53,
+      "nonEmptyLines": 45,
+      "functions": [
+        {
+          "name": "AccessDeniedPage",
+          "startLine": 8,
+          "endLine": 53,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AccessDeniedPage",
+          "line": 8,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "AccessDeniedPage",
+          "callee": "requireActiveUser",
+          "lineNumber": 9
+        },
+        {
+          "caller": "AccessDeniedPage",
+          "callee": "getNavigationItems(user.roles).filter",
+          "lineNumber": 11
+        },
+        {
+          "caller": "AccessDeniedPage",
+          "callee": "getNavigationItems",
+          "lineNumber": 11
+        },
+        {
+          "caller": "AccessDeniedPage",
+          "callee": "availablePages.map",
+          "lineNumber": 30
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/dashboard/summary/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 11,
+      "nonEmptyLines": 9,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 4,
+          "endLine": 11,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "GET",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 5
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 8
+        },
+        {
+          "caller": "GET",
+          "callee": "getDashboardSummary",
+          "lineNumber": 8
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/login/login-form.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 137,
+      "nonEmptyLines": 121,
+      "functions": [
+        {
+          "name": "LoginForm",
+          "startLine": 7,
+          "endLine": 137,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "LoginForm",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "LoginForm",
+          "callee": "useState",
+          "lineNumber": 8
+        },
+        {
+          "caller": "LoginForm",
+          "callee": "useState",
+          "lineNumber": 9
+        },
+        {
+          "caller": "LoginForm",
+          "callee": "useState",
+          "lineNumber": 10
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "event.preventDefault",
+          "lineNumber": 13
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "String(formData.get(\"email\") ?? \"\").trim",
+          "lineNumber": 18
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "String",
+          "lineNumber": 18
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "formData.get",
+          "lineNumber": 18
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "String",
+          "lineNumber": 19
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "formData.get",
+          "lineNumber": 19
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setIsPending",
+          "lineNumber": 21
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setMessage",
+          "lineNumber": 22
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "authClient.signIn.email",
+          "lineNumber": 25
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setMessage",
+          "lineNumber": 31
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "window.location.replace",
+          "lineNumber": 37
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setMessage",
+          "lineNumber": 39
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setIsPending",
+          "lineNumber": 41
+        },
+        {
+          "caller": "LoginForm",
+          "callee": "setShowPassword",
+          "lineNumber": 98
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/login/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 111,
+      "nonEmptyLines": 98,
+      "functions": [
+        {
+          "name": "LoginPage",
+          "startLine": 14,
+          "endLine": 111,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "LoginPage",
+          "line": 14,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "LoginPage",
+          "callee": "(await headers()).get",
+          "lineNumber": 19
+        },
+        {
+          "caller": "LoginPage",
+          "callee": "headers",
+          "lineNumber": 19
+        },
+        {
+          "caller": "LoginPage",
+          "callee": "loopbackHosts.map",
+          "lineNumber": 20
+        },
+        {
+          "caller": "LoginPage",
+          "callee": "loopbackHosts.includes",
+          "lineNumber": 21
+        },
+        {
+          "caller": "LoginPage",
+          "callee": "localHosts.includes",
+          "lineNumber": 21
+        },
+        {
+          "caller": "LoginPage",
+          "callee": "redirect",
+          "lineNumber": 22
+        },
+        {
+          "caller": "LoginPage",
+          "callee": "new URL(\"/login\", canonical).toString",
+          "lineNumber": 22
+        },
+        {
+          "caller": "LoginPage",
+          "callee": "getImageProps",
+          "lineNumber": 31
+        },
+        {
+          "caller": "LoginPage",
+          "callee": "getImageProps",
+          "lineNumber": 36
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/start/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 14,
+      "nonEmptyLines": 10,
+      "functions": [
+        {
+          "name": "StartPage",
+          "startLine": 6,
+          "endLine": 14,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "StartPage",
+          "line": 6,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "StartPage",
+          "callee": "requireActiveUser",
+          "lineNumber": 7
+        },
+        {
+          "caller": "StartPage",
+          "callee": "getNavigationItems(user.roles).find",
+          "lineNumber": 9
+        },
+        {
+          "caller": "StartPage",
+          "callee": "getNavigationItems",
+          "lineNumber": 9
+        },
+        {
+          "caller": "StartPage",
+          "callee": "redirect",
+          "lineNumber": 13
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/logout-button.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 52,
+      "nonEmptyLines": 42,
+      "functions": [
+        {
+          "name": "LogoutButton",
+          "startLine": 8,
+          "endLine": 52,
+          "params": [
+            "{ compact = false }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "LogoutButton",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "LogoutButton",
+          "callee": "useState",
+          "lineNumber": 9
+        },
+        {
+          "caller": "LogoutButton",
+          "callee": "useState",
+          "lineNumber": 10
+        },
+        {
+          "caller": "handleLogout",
+          "callee": "setIsPending",
+          "lineNumber": 15
+        },
+        {
+          "caller": "handleLogout",
+          "callee": "setMessage",
+          "lineNumber": 16
+        },
+        {
+          "caller": "handleLogout",
+          "callee": "authClient.signOut",
+          "lineNumber": 19
+        },
+        {
+          "caller": "handleLogout",
+          "callee": "setMessage",
+          "lineNumber": 22
+        },
+        {
+          "caller": "handleLogout",
+          "callee": "window.location.replace",
+          "lineNumber": 26
+        },
+        {
+          "caller": "handleLogout",
+          "callee": "setMessage",
+          "lineNumber": 28
+        },
+        {
+          "caller": "handleLogout",
+          "callee": "setIsPending",
+          "lineNumber": 30
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/workspace-back-button.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 23,
+      "nonEmptyLines": 20,
+      "functions": [
+        {
+          "name": "WorkspaceBackButton",
+          "startLine": 6,
+          "endLine": 23,
+          "params": [
+            "{ fallbackHref = \"/start\" }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "WorkspaceBackButton",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "WorkspaceBackButton",
+          "callee": "useRouter",
+          "lineNumber": 7
+        },
+        {
+          "caller": "WorkspaceBackButton",
+          "callee": "router.back",
+          "lineNumber": 15
+        },
+        {
+          "caller": "WorkspaceBackButton",
+          "callee": "router.replace",
+          "lineNumber": 16
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/workspace-breadcrumbs.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 27,
+      "nonEmptyLines": 24,
+      "functions": [
+        {
+          "name": "WorkspaceBreadcrumbs",
+          "startLine": 7,
+          "endLine": 27,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "WorkspaceBreadcrumbs",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "WorkspaceBreadcrumbs",
+          "callee": "workspaceBreadcrumbs",
+          "lineNumber": 8
+        },
+        {
+          "caller": "WorkspaceBreadcrumbs",
+          "callee": "usePathname",
+          "lineNumber": 8
+        },
+        {
+          "caller": "WorkspaceBreadcrumbs",
+          "callee": "trail.map",
+          "lineNumber": 14
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/workspace-icon.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 18,
+      "functions": [
+        {
+          "name": "WorkspaceIcon",
+          "startLine": 11,
+          "endLine": 20,
+          "params": [
+            "{ href }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "WorkspaceIcon",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/workspace-page-heading.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 14,
+      "functions": [
+        {
+          "name": "WorkspacePageHeading",
+          "startLine": 4,
+          "endLine": 15,
+          "params": [
+            "{ children, fallbackHref, className = \"\" }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "WorkspacePageHeading",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/auth-client.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 3,
+      "nonEmptyLines": 2,
+      "exports": [
+        {
+          "name": "authClient",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/navigation.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 65,
+      "nonEmptyLines": 61,
+      "functions": [
+        {
+          "name": "getNavigationItems",
+          "startLine": 58,
+          "endLine": 65,
+          "params": [
+            "roles"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "getNavigationItems",
+          "line": 58,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getNavigationItems",
+          "callee": "navigationItems\r\n    .filter((item) => hasPermission(roles, item.permission))\r\n    .map",
+          "lineNumber": 59
+        },
+        {
+          "caller": "getNavigationItems",
+          "callee": "navigationItems\r\n    .filter",
+          "lineNumber": 59
+        },
+        {
+          "caller": "getNavigationItems",
+          "callee": "hasPermission",
+          "lineNumber": 60
+        },
+        {
+          "caller": "getNavigationItems",
+          "callee": "availableRoutes.has",
+          "lineNumber": 63
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/panel-motion.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 17,
+      "nonEmptyLines": 16,
+      "functions": [
+        {
+          "name": "slidePanel",
+          "startLine": 1,
+          "endLine": 17,
+          "params": [
+            "dialog",
+            "side",
+            "phase"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "slidePanel",
+          "line": 1,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "slidePanel",
+          "callee": "getComputedStyle",
+          "lineNumber": 7
+        },
+        {
+          "caller": "slidePanel",
+          "callee": "dialog.getAnimations().forEach",
+          "lineNumber": 8
+        },
+        {
+          "caller": "slidePanel",
+          "callee": "dialog.getAnimations",
+          "lineNumber": 8
+        },
+        {
+          "caller": "slidePanel",
+          "callee": "animation.cancel",
+          "lineNumber": 8
+        },
+        {
+          "caller": "slidePanel",
+          "callee": "String",
+          "lineNumber": 9
+        },
+        {
+          "caller": "slidePanel",
+          "callee": "window.matchMedia",
+          "lineNumber": 10
+        },
+        {
+          "caller": "slidePanel",
+          "callee": "dialog.animate",
+          "lineNumber": 12
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/workspace-breadcrumbs.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 32,
+      "nonEmptyLines": 31,
+      "functions": [
+        {
+          "name": "workspaceBreadcrumbs",
+          "startLine": 12,
+          "endLine": 32,
+          "params": [
+            "pathname"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "workspaceBreadcrumbs",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "workspaceBreadcrumbs",
+          "callee": "pages.filter",
+          "lineNumber": 13
+        },
+        {
+          "caller": "workspaceBreadcrumbs",
+          "callee": "pathname.startsWith",
+          "lineNumber": 13
+        },
+        {
+          "caller": "workspaceBreadcrumbs",
+          "callee": "trail.push",
+          "lineNumber": 15
+        },
+        {
+          "caller": "workspaceBreadcrumbs",
+          "callee": "/^\\/inventory\\/[^/]+\\/reactivations\\/?$/.test",
+          "lineNumber": 17
+        },
+        {
+          "caller": "workspaceBreadcrumbs",
+          "callee": "trail.push",
+          "lineNumber": 18
+        },
+        {
+          "caller": "workspaceBreadcrumbs",
+          "callee": "/^\\/guests\\/[^/]+\\/?$/.test",
+          "lineNumber": 20
+        },
+        {
+          "caller": "workspaceBreadcrumbs",
+          "callee": "trail.push",
+          "lineNumber": 20
+        },
+        {
+          "caller": "workspaceBreadcrumbs",
+          "callee": "/^\\/guests\\/([^/]+)\\/borrowings\\/[^/]+\\/?$/.exec",
+          "lineNumber": 21
+        },
+        {
+          "caller": "workspaceBreadcrumbs",
+          "callee": "trail.push",
+          "lineNumber": 23
+        },
+        {
+          "caller": "workspaceBreadcrumbs",
+          "callee": "/^\\/loss\\/[^/]+\\/?$/.test",
+          "lineNumber": 28
+        },
+        {
+          "caller": "workspaceBreadcrumbs",
+          "callee": "trail.push",
+          "lineNumber": 28
+        },
+        {
+          "caller": "workspaceBreadcrumbs",
+          "callee": "trail.push",
+          "lineNumber": 29
+        },
+        {
+          "caller": "workspaceBreadcrumbs",
+          "callee": "/^\\/maintenance\\/[^/]+\\/?$/.test",
+          "lineNumber": 30
+        },
+        {
+          "caller": "workspaceBreadcrumbs",
+          "callee": "trail.push",
+          "lineNumber": 30
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/dashboard-summary.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 61,
+      "nonEmptyLines": 57,
+      "functions": [
+        {
+          "name": "getDashboardSummary",
+          "startLine": 17,
+          "endLine": 61,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "getDashboardSummary",
+          "line": 17,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getDashboardSummary",
+          "callee": "await db.$queryRaw<SummaryRecord[]>",
+          "lineNumber": 18
+        },
+        {
+          "caller": "getDashboardSummary",
+          "callee": "Number",
+          "lineNumber": 50
+        },
+        {
+          "caller": "getDashboardSummary",
+          "callee": "Number",
+          "lineNumber": 51
+        },
+        {
+          "caller": "getDashboardSummary",
+          "callee": "Number",
+          "lineNumber": 52
+        },
+        {
+          "caller": "getDashboardSummary",
+          "callee": "Number",
+          "lineNumber": 53
+        },
+        {
+          "caller": "getDashboardSummary",
+          "callee": "Number",
+          "lineNumber": 54
+        },
+        {
+          "caller": "getDashboardSummary",
+          "callee": "Number",
+          "lineNumber": 55
+        },
+        {
+          "caller": "getDashboardSummary",
+          "callee": "Number",
+          "lineNumber": 56
+        },
+        {
+          "caller": "getDashboardSummary",
+          "callee": "Number",
+          "lineNumber": 57
+        },
+        {
+          "caller": "getDashboardSummary",
+          "callee": "Number",
+          "lineNumber": 59
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/item-reactivation-input.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 14,
+      "exports": [
+        {
+          "name": "reactivationItemIdSchema",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "reactivateItemInputSchema",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "listItemReactivationsInputSchema",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 3,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/item-reactivation.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 238,
+      "nonEmptyLines": 219,
+      "functions": [
+        {
+          "name": "reactivationView",
+          "startLine": 44,
+          "endLine": 64,
+          "params": [
+            "event"
+          ]
+        },
+        {
+          "name": "reactivateItem",
+          "startLine": 66,
+          "endLine": 192,
+          "params": [
+            "rawItemId",
+            "rawInput",
+            "actorId"
+          ]
+        },
+        {
+          "name": "listItemReactivations",
+          "startLine": 194,
+          "endLine": 238,
+          "params": [
+            "rawInput"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ItemReactivationError",
+          "startLine": 21,
+          "endLine": 26,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ItemReactivationError",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "reactivateItem",
+          "line": 66,
+          "isDefault": false
+        },
+        {
+          "name": "listItemReactivations",
+          "line": 194,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 23
+        },
+        {
+          "caller": "reactivationView",
+          "callee": "Array.isArray",
+          "lineNumber": 49
+        },
+        {
+          "caller": "reactivateItem",
+          "callee": "reactivationItemIdSchema.parse",
+          "lineNumber": 71
+        },
+        {
+          "caller": "reactivateItem",
+          "callee": "reactivateItemInputSchema.parse",
+          "lineNumber": 72
+        },
+        {
+          "caller": "reactivateItem",
+          "callee": "createHash(\"sha256\")\r\n    .update(JSON.stringify({ itemId, ...input }))\r\n    .digest",
+          "lineNumber": 73
+        },
+        {
+          "caller": "reactivateItem",
+          "callee": "createHash(\"sha256\")\r\n    .update",
+          "lineNumber": 73
+        },
+        {
+          "caller": "reactivateItem",
+          "callee": "createHash",
+          "lineNumber": 73
+        },
+        {
+          "caller": "reactivateItem",
+          "callee": "JSON.stringify",
+          "lineNumber": 74
+        },
+        {
+          "caller": "reactivateItem",
+          "callee": "db.$transaction",
+          "lineNumber": 78
+        },
+        {
+          "caller": "reactivateItem",
+          "callee": "tx.$queryRaw",
+          "lineNumber": 80
+        },
+        {
+          "caller": "reactivateItem",
+          "callee": "tx.auditEvent.findUnique",
+          "lineNumber": 84
+        },
+        {
+          "caller": "reactivateItem",
+          "callee": "Array.isArray",
+          "lineNumber": 97
+        },
+        {
+          "caller": "reactivateItem",
+          "callee": "reactivationView",
+          "lineNumber": 106
+        },
+        {
+          "caller": "reactivateItem",
+          "callee": "tx.$queryRaw",
+          "lineNumber": 111
+        },
+        {
+          "caller": "reactivateItem",
+          "callee": "tx.item.findUnique",
+          "lineNumber": 114
+        },
+        {
+          "caller": "reactivateItem",
+          "callee": "item.updatedAt.toISOString",
+          "lineNumber": 124
+        },
+        {
+          "caller": "reactivateItem",
+          "callee": "Math.max",
+          "lineNumber": 138
+        },
+        {
+          "caller": "reactivateItem",
+          "callee": "Date.now",
+          "lineNumber": 138
+        },
+        {
+          "caller": "reactivateItem",
+          "callee": "item.updatedAt.getTime",
+          "lineNumber": 138
+        },
+        {
+          "caller": "reactivateItem",
+          "callee": "tx.item.update",
+          "lineNumber": 140
+        },
+        {
+          "caller": "reactivateItem",
+          "callee": "tx.auditEvent.create",
+          "lineNumber": 149
+        },
+        {
+          "caller": "reactivateItem",
+          "callee": "updatedAt.toISOString",
+          "lineNumber": 160
+        },
+        {
+          "caller": "reactivateItem",
+          "callee": "reactivationView",
+          "lineNumber": 168
+        },
+        {
+          "caller": "listItemReactivations",
+          "callee": "listItemReactivationsInputSchema.parse",
+          "lineNumber": 196
+        },
+        {
+          "caller": "listItemReactivations",
+          "callee": "db.$transaction",
+          "lineNumber": 198
+        },
+        {
+          "caller": "listItemReactivations",
+          "callee": "tx.item.findUnique",
+          "lineNumber": 199
+        },
+        {
+          "caller": "listItemReactivations",
+          "callee": "tx.auditEvent.findMany",
+          "lineNumber": 215
+        },
+        {
+          "caller": "listItemReactivations",
+          "callee": "tx.auditEvent.count",
+          "lineNumber": 222
+        },
+        {
+          "caller": "listItemReactivations",
+          "callee": "events.map",
+          "lineNumber": 226
+        },
+        {
+          "caller": "listItemReactivations",
+          "callee": "Math.ceil",
+          "lineNumber": 231
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/server/require-active-user.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 10,
+      "functions": [
+        {
+          "name": "requireActiveUser",
+          "startLine": 7,
+          "endLine": 15,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "requireActiveUser",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "requireActiveUser",
+          "callee": "getActiveUser",
+          "lineNumber": 8
+        },
+        {
+          "caller": "requireActiveUser",
+          "callee": "redirect",
+          "lineNumber": 11
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/require-permission.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 21,
+      "nonEmptyLines": 16,
+      "functions": [
+        {
+          "name": "requirePermission",
+          "startLine": 13,
+          "endLine": 21,
+          "params": [
+            "permission"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "PermissionDeniedError",
+          "startLine": 6,
+          "endLine": 11,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "PermissionDeniedError",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "requirePermission",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 8
+        },
+        {
+          "caller": "requirePermission",
+          "callee": "requireActiveUser",
+          "lineNumber": 14
+        },
+        {
+          "caller": "requirePermission",
+          "callee": "hasPermission",
+          "lineNumber": 16
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "tests/integration/dashboard-summary-api.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 138,
+      "nonEmptyLines": 131,
+      "functions": [
+        {
+          "name": "readSummary",
+          "startLine": 15,
+          "endLine": 19,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "readSummary",
+          "callee": "GET",
+          "lineNumber": 16
+        },
+        {
+          "caller": "readSummary",
+          "callee": "expect(response.status).toBe",
+          "lineNumber": 17
+        },
+        {
+          "caller": "readSummary",
+          "callee": "expect",
+          "lineNumber": 17
+        },
+        {
+          "caller": "readSummary",
+          "callee": "response.json",
+          "lineNumber": 18
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/integration/require-active-user.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 167,
+      "nonEmptyLines": 136,
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/dashboard-page.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 156,
+      "nonEmptyLines": 130,
+      "functions": [
+        {
+          "name": "displayedCounts",
+          "startLine": 41,
+          "endLine": 48,
+          "params": [
+            "html"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "displayedCounts",
+          "callee": "Object.fromEntries",
+          "lineNumber": 42
+        },
+        {
+          "caller": "displayedCounts",
+          "callee": "Array.from",
+          "lineNumber": 43
+        },
+        {
+          "caller": "displayedCounts",
+          "callee": "html.matchAll",
+          "lineNumber": 44
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/loss-navigation.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 17,
+      "nonEmptyLines": 16,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/maintenance-navigation.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 18,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/require-permission.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 75,
+      "nonEmptyLines": 60,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/workspace-page-navigation.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 76,
+      "nonEmptyLines": 66,
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

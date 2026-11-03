@@ -1,0 +1,107 @@
+{
+  "projectRoot": "D:\\Raphael\\Projects\\Housekeeping\\housekeeping",
+  "batchFiles": [
+    {
+      "path": "src/app/(workspace)/guests/error.tsx",
+      "language": "typescript",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/guests/loading.tsx",
+      "language": "typescript",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/loss/[reportId]/not-found.tsx",
+      "language": "typescript",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/loss/error.tsx",
+      "language": "typescript",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/loss/loading.tsx",
+      "language": "typescript",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/maintenance/[handoverId]/not-found.tsx",
+      "language": "typescript",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/maintenance/error.tsx",
+      "language": "typescript",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/maintenance/loading.tsx",
+      "language": "typescript",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/globals.css",
+      "language": "css",
+      "sizeLines": 98,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "language": "typescript",
+      "sizeLines": 29,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/login/login.module.css",
+      "language": "css",
+      "sizeLines": 415,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "language": "typescript",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/setup.ts",
+      "language": "typescript",
+      "sizeLines": 3,
+      "fileCategory": "code"
+    },
+    {
+      "path": "vitest.config.mts",
+      "language": "mts",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/app/(workspace)/guests/error.tsx": [],
+    "src/app/(workspace)/guests/loading.tsx": [],
+    "src/app/(workspace)/loss/[reportId]/not-found.tsx": [],
+    "src/app/(workspace)/loss/error.tsx": [],
+    "src/app/(workspace)/loss/loading.tsx": [],
+    "src/app/(workspace)/maintenance/[handoverId]/not-found.tsx": [],
+    "src/app/(workspace)/maintenance/error.tsx": [],
+    "src/app/(workspace)/maintenance/loading.tsx": [],
+    "src/app/globals.css": [],
+    "src/app/layout.tsx": [
+      "src/app/globals.css"
+    ],
+    "src/app/login/login.module.css": [],
+    "src/app/page.tsx": [],
+    "tests/setup.ts": [],
+    "vitest.config.mts": []
+  }
+}

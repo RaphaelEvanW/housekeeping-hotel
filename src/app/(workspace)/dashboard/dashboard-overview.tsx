@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { WorkspacePageHeading } from "@/components/workspace-page-heading";
 import type { getDashboardSummary } from "@/server/dashboard-summary";
@@ -9,6 +10,8 @@ type Metric = readonly [label: string, value: number | undefined];
 const numberFormat = new Intl.NumberFormat("id-ID");
 const primaryLinkClass =
   "inline-flex min-h-11 items-center justify-center rounded-md bg-ws-primary px-4 text-sm font-medium tracking-[0.01em] text-white hover:bg-ws-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-primary";
+const navyLinkClass =
+  "inline-flex min-h-11 max-w-full items-center justify-center rounded-md border border-ws-sidebar bg-ws-sidebar px-3 py-2 text-center text-xs leading-4 font-medium text-white hover:bg-ws-sidebar/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-primary sm:px-4 sm:text-sm";
 
 function Count({ value }: { value: number | undefined }) {
   return value === undefined ? (
@@ -25,10 +28,12 @@ function StatusGroup({
   id,
   title,
   metrics,
+  footer,
 }: {
   id: string;
   title: string;
   metrics: readonly Metric[];
+  footer?: ReactNode;
 }) {
   return (
     <section
@@ -48,6 +53,7 @@ function StatusGroup({
           </div>
         ))}
       </dl>
+      {footer ? <div className="border-t border-ws-divider py-3">{footer}</div> : null}
     </section>
   );
 }
@@ -98,32 +104,34 @@ export function DashboardOverview({
             Ringkasan unit
           </h2>
           <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-ws-divider bg-ws-divider text-sm sm:grid-cols-3">
-            <div className="col-span-2 min-w-0 bg-ws-inset p-4 sm:col-span-1 sm:p-5">
-              <dt className="font-medium text-ws-strong">Siap dipinjam</dt>
-              <dd className="mt-1 break-words font-heading text-3xl font-semibold text-ws-strong tabular-nums">
+            <div className="col-span-2 min-w-0 bg-ws-sidebar p-5 text-white sm:col-span-1 sm:p-6">
+              <dt className="font-medium text-white/85">Siap dipinjam</dt>
+              <dd className="mt-1 break-words font-heading text-4xl font-semibold text-ws-accent tabular-nums">
                 <Count value={inventory?.readyUnits} />
               </dd>
             </div>
-            <div className="min-w-0 bg-ws-surface p-4 sm:p-5">
+            <div className="min-w-0 bg-ws-surface p-4 sm:p-6">
               <dt>Unit fisik terdaftar</dt>
               <dd className="mt-1 break-words font-heading text-2xl font-semibold text-ws-strong tabular-nums">
                 <Count value={inventory?.registeredUnits} />
               </dd>
             </div>
-            <div className="min-w-0 bg-ws-surface p-4 sm:p-5">
+            <div className="min-w-0 bg-ws-surface p-4 sm:p-6">
               <dt>Unit dengan pinjaman terbuka</dt>
               <dd className="mt-1 break-words font-heading text-2xl font-semibold text-ws-strong tabular-nums">
                 <Count value={summary?.borrowings.outstandingUnits} />
               </dd>
+              {links?.guests ? (
+                <dd className="mt-4">
+                  <Link href="/guests?status=ALL" className={navyLinkClass}>
+                    Buka daftar tamu
+                  </Link>
+                </dd>
+              ) : null}
             </div>
           </dl>
           {inventory?.registeredUnits === 0 ? (
             <p className="text-sm">Belum ada unit fisik terdaftar.</p>
-          ) : null}
-          {links?.guests ? (
-            <Link href="/guests?status=ALL" className="ws-button-secondary">
-              Buka daftar tamu
-            </Link>
           ) : null}
         </section>
 
@@ -152,17 +160,17 @@ export function DashboardOverview({
                 ["Dikonfirmasi hilang", inventory?.lostUnits],
                 ["Dipensiunkan", inventory?.retiredUnits],
               ]}
+              footer={links?.history ? (
+                <Link href="/history?activity=LOSS" className={navyLinkClass}>
+                  Riwayat kehilangan
+                </Link>
+              ) : null}
             />
           </div>
           <p className="text-xs leading-5">
             Unit yang belum ditemukan atau hilang juga bisa tercatat di bagian
             Kesiapan unit.
           </p>
-          {links?.history ? (
-            <Link href="/history?activity=LOSS" className="ws-button-secondary">
-              Riwayat kehilangan
-            </Link>
-          ) : null}
         </section>
       </div>
     </main>

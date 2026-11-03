@@ -1,0 +1,1389 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/lib/unit-display-name.ts",
+      "type": "file",
+      "name": "unit-display-name.ts",
+      "filePath": "src/lib/unit-display-name.ts",
+      "summary": "Normalizes and chooses a physical unit’s display name.",
+      "tags": [
+        "utility",
+        "physical-units",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/unit-display-name.ts:unitDisplayName",
+      "type": "function",
+      "name": "unitDisplayName",
+      "filePath": "src/lib/unit-display-name.ts",
+      "lineRange": [
+        1,
+        3
+      ],
+      "summary": "Chooses the preferred display label for a physical unit.",
+      "tags": [
+        "physical-units",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/unit-display-name.ts:normalizeUnitName",
+      "type": "function",
+      "name": "normalizeUnitName",
+      "filePath": "src/lib/unit-display-name.ts",
+      "lineRange": [
+        4,
+        6
+      ],
+      "summary": "Trims and normalizes an optional physical-unit name.",
+      "tags": [
+        "physical-units",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/unit-handover.ts",
+      "type": "file",
+      "name": "unit-handover.ts",
+      "filePath": "src/lib/unit-handover.ts",
+      "summary": "Parses the unit handover response used to place an item with Engineering or a vendor.",
+      "tags": [
+        "utility",
+        "physical-units",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/unit-handover.ts:confirmedUnitHandover",
+      "type": "function",
+      "name": "confirmedUnitHandover",
+      "filePath": "src/lib/unit-handover.ts",
+      "lineRange": [
+        32,
+        58
+      ],
+      "summary": "Parses a successful handover response for a physical unit.",
+      "tags": [
+        "physical-units",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/unit-maintenance-view.ts",
+      "type": "file",
+      "name": "unit-maintenance-view.ts",
+      "filePath": "src/lib/unit-maintenance-view.ts",
+      "summary": "Parses maintenance handover and receipt responses and checks attached photos belong to the unit.",
+      "tags": [
+        "utility",
+        "maintenance",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/unit-maintenance-view.ts:photosBelongToUnit",
+      "type": "function",
+      "name": "photosBelongToUnit",
+      "filePath": "src/lib/unit-maintenance-view.ts",
+      "lineRange": [
+        44,
+        56
+      ],
+      "summary": "Checks that submitted maintenance photos belong to the target unit.",
+      "tags": [
+        "maintenance",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/unit-maintenance-view.ts:maintenanceHandoverId",
+      "type": "function",
+      "name": "maintenanceHandoverId",
+      "filePath": "src/lib/unit-maintenance-view.ts",
+      "lineRange": [
+        58,
+        73
+      ],
+      "summary": "Extracts a handover identifier from maintenance response data.",
+      "tags": [
+        "maintenance",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/unit-maintenance-view.ts:parseUnitMaintenance",
+      "type": "function",
+      "name": "parseUnitMaintenance",
+      "filePath": "src/lib/unit-maintenance-view.ts",
+      "lineRange": [
+        75,
+        113
+      ],
+      "summary": "Parses the maintenance handover and related unit details.",
+      "tags": [
+        "maintenance",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/unit-maintenance-view.ts:confirmedUnitReceipt",
+      "type": "function",
+      "name": "confirmedUnitReceipt",
+      "filePath": "src/lib/unit-maintenance-view.ts",
+      "lineRange": [
+        115,
+        145
+      ],
+      "summary": "Parses a successful unit receipt response.",
+      "tags": [
+        "maintenance",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/unit-state-labels.ts",
+      "type": "file",
+      "name": "unit-state-labels.ts",
+      "filePath": "src/lib/unit-state-labels.ts",
+      "summary": "Defines presentation labels for physical condition, readiness, and custody states.",
+      "tags": [
+        "utility",
+        "physical-units",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/unit-verification.ts",
+      "type": "file",
+      "name": "unit-verification.ts",
+      "filePath": "src/lib/unit-verification.ts",
+      "summary": "Checks unit verification eligibility and parses verification request and response data.",
+      "tags": [
+        "utility",
+        "unit-verification",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/unit-verification.ts:canVerifyUnit",
+      "type": "function",
+      "name": "canVerifyUnit",
+      "filePath": "src/lib/unit-verification.ts",
+      "lineRange": [
+        48,
+        50
+      ],
+      "summary": "Determines whether the unit state permits verification.",
+      "tags": [
+        "unit-verification",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/unit-verification.ts:parseVerificationUnits",
+      "type": "function",
+      "name": "parseVerificationUnits",
+      "filePath": "src/lib/unit-verification.ts",
+      "lineRange": [
+        52,
+        67
+      ],
+      "summary": "Parses the selected physical units and verification request data.",
+      "tags": [
+        "unit-verification",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/unit-verification.ts:confirmedUnitVerification",
+      "type": "function",
+      "name": "confirmedUnitVerification",
+      "filePath": "src/lib/unit-verification.ts",
+      "lineRange": [
+        69,
+        107
+      ],
+      "summary": "Parses the result of a completed verification round.",
+      "tags": [
+        "unit-verification",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/use-inventory-form.ts",
+      "type": "file",
+      "name": "use-inventory-form.ts",
+      "filePath": "src/lib/use-inventory-form.ts",
+      "summary": "Provides shared React state and validation behavior for inventory operation forms.",
+      "tags": [
+        "utility",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/use-inventory-form.ts:useInventoryForm",
+      "type": "function",
+      "name": "useInventoryForm",
+      "filePath": "src/lib/use-inventory-form.ts",
+      "lineRange": [
+        6,
+        23
+      ],
+      "summary": "Provides reusable form state, submission, and validation handling for inventory operations.",
+      "tags": [
+        "workspace",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/use-photo-selection.ts",
+      "type": "file",
+      "name": "use-photo-selection.ts",
+      "filePath": "src/lib/use-photo-selection.ts",
+      "summary": "Appends selected photos and exposes reusable photo-selection state to forms.",
+      "tags": [
+        "utility",
+        "photo-storage",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/use-photo-selection.ts:appendPhotoSelection",
+      "type": "function",
+      "name": "appendPhotoSelection",
+      "filePath": "src/lib/use-photo-selection.ts",
+      "lineRange": [
+        6,
+        22
+      ],
+      "summary": "Appends new photo selections to the existing selection without replacing prior files.",
+      "tags": [
+        "photo-storage",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/use-photo-selection.ts:usePhotoSelection",
+      "type": "function",
+      "name": "usePhotoSelection",
+      "filePath": "src/lib/use-photo-selection.ts",
+      "lineRange": [
+        24,
+        97
+      ],
+      "summary": "Provides React state and handlers for selecting, removing, and clearing photos.",
+      "tags": [
+        "photo-storage",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/complete-maintenance.ts",
+      "type": "file",
+      "name": "complete-maintenance.ts",
+      "filePath": "src/server/complete-maintenance.ts",
+      "summary": "Validates maintenance completion data and records the completed maintenance transaction.",
+      "tags": [
+        "service",
+        "maintenance",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/complete-maintenance.ts:readMaintenanceCompletion",
+      "type": "function",
+      "name": "readMaintenanceCompletion",
+      "filePath": "src/server/complete-maintenance.ts",
+      "lineRange": [
+        23,
+        29
+      ],
+      "summary": "Validates the maintenance completion request body.",
+      "tags": [
+        "maintenance",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/complete-maintenance.ts:completeMaintenance",
+      "type": "function",
+      "name": "completeMaintenance",
+      "filePath": "src/server/complete-maintenance.ts",
+      "lineRange": [
+        30,
+        97
+      ],
+      "summary": "Records maintenance completion and associated unit-state transitions transactionally.",
+      "tags": [
+        "maintenance",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/unit-maintenance-input.ts",
+      "type": "file",
+      "name": "unit-maintenance-input.ts",
+      "filePath": "src/server/unit-maintenance-input.ts",
+      "summary": "Defines validation for unit maintenance handover and completion requests.",
+      "tags": [
+        "service",
+        "maintenance",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/unit-maintenance.ts",
+      "type": "file",
+      "name": "unit-maintenance.ts",
+      "filePath": "src/server/unit-maintenance.ts",
+      "summary": "Implements transactional handover, maintenance, receipt, replay, and history queries for physical units.",
+      "tags": [
+        "service",
+        "maintenance",
+        "typescript"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/server/unit-maintenance.ts:eventView",
+      "type": "function",
+      "name": "eventView",
+      "filePath": "src/server/unit-maintenance.ts",
+      "lineRange": [
+        81,
+        102
+      ],
+      "summary": "Builds the maintenance handover and receipt view from stored event records.",
+      "tags": [
+        "maintenance",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/unit-maintenance.ts:findReceipt",
+      "type": "function",
+      "name": "findReceipt",
+      "filePath": "src/server/unit-maintenance.ts",
+      "lineRange": [
+        108,
+        122
+      ],
+      "summary": "Finds the recorded receipt associated with a maintenance handover.",
+      "tags": [
+        "maintenance",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/unit-maintenance.ts:findReplay",
+      "type": "function",
+      "name": "findReplay",
+      "filePath": "src/server/unit-maintenance.ts",
+      "lineRange": [
+        124,
+        166
+      ],
+      "summary": "Detects an already completed maintenance operation for idempotent request replay.",
+      "tags": [
+        "maintenance",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/unit-maintenance.ts:handoverUnit",
+      "type": "function",
+      "name": "handoverUnit",
+      "filePath": "src/server/unit-maintenance.ts",
+      "lineRange": [
+        172,
+        179
+      ],
+      "summary": "Creates the handover event and custody transition for a physical unit.",
+      "tags": [
+        "maintenance",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/unit-maintenance.ts:receiveMaintainedUnit",
+      "type": "function",
+      "name": "receiveMaintainedUnit",
+      "filePath": "src/server/unit-maintenance.ts",
+      "lineRange": [
+        181,
+        188
+      ],
+      "summary": "Records the unit received back from an external maintenance location.",
+      "tags": [
+        "maintenance",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/unit-maintenance.ts:recordMaintenance",
+      "type": "function",
+      "name": "recordMaintenance",
+      "filePath": "src/server/unit-maintenance.ts",
+      "lineRange": [
+        190,
+        572
+      ],
+      "summary": "Executes the maintenance workflow, event recording, idempotency, and unit-state updates.",
+      "tags": [
+        "maintenance",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/server/unit-maintenance.ts:getUnitMaintenance",
+      "type": "function",
+      "name": "getUnitMaintenance",
+      "filePath": "src/server/unit-maintenance.ts",
+      "lineRange": [
+        574,
+        595
+      ],
+      "summary": "Loads paginated maintenance history and handover details for a unit.",
+      "tags": [
+        "maintenance",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/server/unit-maintenance.ts:UnitMaintenanceError",
+      "type": "class",
+      "name": "UnitMaintenanceError",
+      "filePath": "src/server/unit-maintenance.ts",
+      "lineRange": [
+        40,
+        48
+      ],
+      "summary": "Implements Unit Maintenance Error behavior for unit maintenance transactions.",
+      "tags": [
+        "maintenance",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/borrowable-units.test.ts",
+      "type": "file",
+      "name": "borrowable-units.test.ts",
+      "filePath": "tests/unit/borrowable-units.test.ts",
+      "summary": "Provides borrowable unit parsing for the Housekeeping application.",
+      "tags": [
+        "utility",
+        "borrowing",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/borrowing-loss-report.test.ts",
+      "type": "file",
+      "name": "borrowing-loss-report.test.ts",
+      "filePath": "tests/unit/borrowing-loss-report.test.ts",
+      "summary": "Provides borrowing-loss response parsing for the Housekeeping application.",
+      "tags": [
+        "utility",
+        "lost-assets",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/unit/borrowing-upload.test.ts",
+      "type": "file",
+      "name": "borrowing-upload.test.ts",
+      "filePath": "tests/unit/borrowing-upload.test.ts",
+      "summary": "Provides borrowing request uploads for the Housekeeping application.",
+      "tags": [
+        "utility",
+        "borrowing",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/guest-checkout.test.ts",
+      "type": "file",
+      "name": "guest-checkout.test.ts",
+      "filePath": "tests/unit/guest-checkout.test.ts",
+      "summary": "Provides guest checkout response parsing for the Housekeeping application.",
+      "tags": [
+        "utility",
+        "physical-units",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/item-deactivation-actions.test.ts",
+      "type": "file",
+      "name": "item-deactivation-actions.test.ts",
+      "filePath": "tests/unit/item-deactivation-actions.test.ts",
+      "summary": "Provides item deactivation actions for the Housekeeping application.",
+      "tags": [
+        "utility",
+        "items",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/item-deactivation-view.test.ts",
+      "type": "file",
+      "name": "item-deactivation-view.test.ts",
+      "filePath": "tests/unit/item-deactivation-view.test.ts",
+      "summary": "Provides item deactivation response parsing for the Housekeeping application.",
+      "tags": [
+        "utility",
+        "items",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/unit/item-deactivation-view.test.ts:responseBody",
+      "type": "function",
+      "name": "responseBody",
+      "filePath": "tests/unit/item-deactivation-view.test.ts",
+      "lineRange": [
+        9,
+        19
+      ],
+      "summary": "Implements response Body behavior for item deactivation response parsing.",
+      "tags": [
+        "items",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/item-filter-options.test.ts",
+      "type": "file",
+      "name": "item-filter-options.test.ts",
+      "filePath": "tests/unit/item-filter-options.test.ts",
+      "summary": "Provides item list filters for the Housekeeping application.",
+      "tags": [
+        "utility",
+        "items",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/item-name-disclosure.test.ts",
+      "type": "file",
+      "name": "item-name-disclosure.test.ts",
+      "filePath": "tests/unit/item-name-disclosure.test.ts",
+      "summary": "Provides item-name display UI for the Housekeeping application.",
+      "tags": [
+        "utility",
+        "items",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/item-unit-history-view.test.ts",
+      "type": "file",
+      "name": "item-unit-history-view.test.ts",
+      "filePath": "tests/unit/item-unit-history-view.test.ts",
+      "summary": "Provides physical-unit history display for the Housekeeping application.",
+      "tags": [
+        "utility",
+        "items",
+        "typescript"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tests/unit/item-unit-history-view.test.ts:historyBody",
+      "type": "function",
+      "name": "historyBody",
+      "filePath": "tests/unit/item-unit-history-view.test.ts",
+      "lineRange": [
+        54,
+        82
+      ],
+      "summary": "Implements history Body behavior for physical-unit history display.",
+      "tags": [
+        "items",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/loss-workflow.test.ts",
+      "type": "file",
+      "name": "loss-workflow.test.ts",
+      "filePath": "tests/unit/loss-workflow.test.ts",
+      "summary": "Provides loss operation request handling for the Housekeeping application.",
+      "tags": [
+        "utility",
+        "lost-assets",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/unit/maintenance-workflow.test.ts",
+      "type": "file",
+      "name": "maintenance-workflow.test.ts",
+      "filePath": "tests/unit/maintenance-workflow.test.ts",
+      "summary": "Provides maintenance request handling for the Housekeeping application.",
+      "tags": [
+        "utility",
+        "maintenance",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/return-upload.test.ts",
+      "type": "file",
+      "name": "return-upload.test.ts",
+      "filePath": "tests/unit/return-upload.test.ts",
+      "summary": "Provides unit return uploads for the Housekeeping application.",
+      "tags": [
+        "utility",
+        "returns",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/unit/stock-upload.test.ts",
+      "type": "file",
+      "name": "stock-upload.test.ts",
+      "filePath": "tests/unit/stock-upload.test.ts",
+      "summary": "Provides stock photo uploads for the Housekeeping application.",
+      "tags": [
+        "utility",
+        "physical-units",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/unit-display-name.test.ts",
+      "type": "file",
+      "name": "unit-display-name.test.ts",
+      "filePath": "tests/unit/unit-display-name.test.ts",
+      "summary": "Provides physical-unit display labels for the Housekeeping application.",
+      "tags": [
+        "utility",
+        "physical-units",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/unit-handover.test.ts",
+      "type": "file",
+      "name": "unit-handover.test.ts",
+      "filePath": "tests/unit/unit-handover.test.ts",
+      "summary": "Provides unit handover response parsing for the Housekeeping application.",
+      "tags": [
+        "utility",
+        "physical-units",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/unit/unit-handover.test.ts:response",
+      "type": "function",
+      "name": "response",
+      "filePath": "tests/unit/unit-handover.test.ts",
+      "lineRange": [
+        21,
+        47
+      ],
+      "summary": "Builds a server response used by unit-handover tests.",
+      "tags": [
+        "physical-units",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/unit-maintenance-view.test.ts",
+      "type": "file",
+      "name": "unit-maintenance-view.test.ts",
+      "filePath": "tests/unit/unit-maintenance-view.test.ts",
+      "summary": "Provides maintenance response parsing for the Housekeeping application.",
+      "tags": [
+        "utility",
+        "maintenance",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/unit/unit-maintenance-view.test.ts:handover",
+      "type": "function",
+      "name": "handover",
+      "filePath": "tests/unit/unit-maintenance-view.test.ts",
+      "lineRange": [
+        29,
+        53
+      ],
+      "summary": "Creates a maintenance handover fixture for view tests.",
+      "tags": [
+        "maintenance",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/unit/unit-maintenance-view.test.ts:receipt",
+      "type": "function",
+      "name": "receipt",
+      "filePath": "tests/unit/unit-maintenance-view.test.ts",
+      "lineRange": [
+        55,
+        83
+      ],
+      "summary": "Creates a maintenance receipt fixture for view tests.",
+      "tags": [
+        "maintenance",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/unit-verification.test.ts",
+      "type": "file",
+      "name": "unit-verification.test.ts",
+      "filePath": "tests/unit/unit-verification.test.ts",
+      "summary": "Provides unit verification parsing for the Housekeeping application.",
+      "tags": [
+        "utility",
+        "unit-verification",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/unit/unit-verification.test.ts:unit",
+      "type": "function",
+      "name": "unit",
+      "filePath": "tests/unit/unit-verification.test.ts",
+      "lineRange": [
+        21,
+        37
+      ],
+      "summary": "Creates a physical-unit fixture for verification tests.",
+      "tags": [
+        "unit-verification",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/lib/unit-display-name.ts",
+      "target": "function:src/lib/unit-display-name.ts:unitDisplayName",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/unit-display-name.ts",
+      "target": "function:src/lib/unit-display-name.ts:unitDisplayName",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/unit-display-name.ts",
+      "target": "function:src/lib/unit-display-name.ts:normalizeUnitName",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/unit-display-name.ts",
+      "target": "function:src/lib/unit-display-name.ts:normalizeUnitName",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/unit-handover.ts",
+      "target": "function:src/lib/unit-handover.ts:confirmedUnitHandover",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/unit-handover.ts",
+      "target": "function:src/lib/unit-handover.ts:confirmedUnitHandover",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/unit-handover.ts",
+      "target": "file:src/server/unit-maintenance-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/unit-maintenance-view.ts",
+      "target": "function:src/lib/unit-maintenance-view.ts:photosBelongToUnit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/unit-maintenance-view.ts",
+      "target": "function:src/lib/unit-maintenance-view.ts:maintenanceHandoverId",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/unit-maintenance-view.ts",
+      "target": "function:src/lib/unit-maintenance-view.ts:maintenanceHandoverId",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/unit-maintenance-view.ts",
+      "target": "function:src/lib/unit-maintenance-view.ts:parseUnitMaintenance",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/unit-maintenance-view.ts",
+      "target": "function:src/lib/unit-maintenance-view.ts:parseUnitMaintenance",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/unit-maintenance-view.ts",
+      "target": "function:src/lib/unit-maintenance-view.ts:confirmedUnitReceipt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/unit-maintenance-view.ts",
+      "target": "function:src/lib/unit-maintenance-view.ts:confirmedUnitReceipt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/unit-maintenance-view.ts",
+      "target": "file:src/lib/unit-handover.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/unit-maintenance-view.ts",
+      "target": "file:src/server/unit-maintenance-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/unit-verification.ts",
+      "target": "function:src/lib/unit-verification.ts:canVerifyUnit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/unit-verification.ts",
+      "target": "function:src/lib/unit-verification.ts:canVerifyUnit",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/unit-verification.ts",
+      "target": "function:src/lib/unit-verification.ts:parseVerificationUnits",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/unit-verification.ts",
+      "target": "function:src/lib/unit-verification.ts:parseVerificationUnits",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/unit-verification.ts",
+      "target": "function:src/lib/unit-verification.ts:confirmedUnitVerification",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/unit-verification.ts",
+      "target": "function:src/lib/unit-verification.ts:confirmedUnitVerification",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/unit-verification.ts",
+      "target": "file:src/server/verify-units-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/use-inventory-form.ts",
+      "target": "function:src/lib/use-inventory-form.ts:useInventoryForm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/use-inventory-form.ts",
+      "target": "function:src/lib/use-inventory-form.ts:useInventoryForm",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/use-inventory-form.ts",
+      "target": "file:src/lib/inventory-form-validation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/use-photo-selection.ts",
+      "target": "function:src/lib/use-photo-selection.ts:appendPhotoSelection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/use-photo-selection.ts",
+      "target": "function:src/lib/use-photo-selection.ts:appendPhotoSelection",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/use-photo-selection.ts",
+      "target": "function:src/lib/use-photo-selection.ts:usePhotoSelection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/use-photo-selection.ts",
+      "target": "function:src/lib/use-photo-selection.ts:usePhotoSelection",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/use-photo-selection.ts",
+      "target": "file:src/lib/stock-upload.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/complete-maintenance.ts",
+      "target": "function:src/server/complete-maintenance.ts:readMaintenanceCompletion",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/complete-maintenance.ts",
+      "target": "function:src/server/complete-maintenance.ts:readMaintenanceCompletion",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/complete-maintenance.ts",
+      "target": "function:src/server/complete-maintenance.ts:completeMaintenance",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/complete-maintenance.ts",
+      "target": "function:src/server/complete-maintenance.ts:completeMaintenance",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/complete-maintenance.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/complete-maintenance.ts",
+      "target": "file:src/server/unit-maintenance-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/complete-maintenance.ts",
+      "target": "file:src/server/unit-maintenance.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/unit-maintenance.ts",
+      "target": "function:src/server/unit-maintenance.ts:eventView",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/unit-maintenance.ts",
+      "target": "function:src/server/unit-maintenance.ts:findReceipt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/unit-maintenance.ts",
+      "target": "function:src/server/unit-maintenance.ts:findReplay",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/unit-maintenance.ts",
+      "target": "function:src/server/unit-maintenance.ts:handoverUnit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/unit-maintenance.ts",
+      "target": "function:src/server/unit-maintenance.ts:handoverUnit",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/unit-maintenance.ts",
+      "target": "function:src/server/unit-maintenance.ts:receiveMaintainedUnit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/unit-maintenance.ts",
+      "target": "function:src/server/unit-maintenance.ts:receiveMaintainedUnit",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/unit-maintenance.ts",
+      "target": "function:src/server/unit-maintenance.ts:recordMaintenance",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/unit-maintenance.ts",
+      "target": "function:src/server/unit-maintenance.ts:getUnitMaintenance",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/unit-maintenance.ts",
+      "target": "function:src/server/unit-maintenance.ts:getUnitMaintenance",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/unit-maintenance.ts",
+      "target": "class:src/server/unit-maintenance.ts:UnitMaintenanceError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/unit-maintenance.ts",
+      "target": "class:src/server/unit-maintenance.ts:UnitMaintenanceError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/unit-maintenance.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/unit-maintenance.ts",
+      "target": "file:src/server/unit-maintenance-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/unit-maintenance.ts",
+      "target": "file:src/server/unit-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/borrowable-units.test.ts",
+      "target": "file:src/lib/borrowable-units.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/borrowing-loss-report.test.ts",
+      "target": "file:src/lib/borrowing-loss-report.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/borrowing-upload.test.ts",
+      "target": "file:src/lib/borrowing-upload.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/guest-checkout.test.ts",
+      "target": "file:src/lib/guest-checkout.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/item-deactivation-actions.test.ts",
+      "target": "file:src/lib/item-deactivation-actions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/item-deactivation-view.test.ts",
+      "target": "function:tests/unit/item-deactivation-view.test.ts:responseBody",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/unit/item-deactivation-view.test.ts",
+      "target": "file:src/lib/item-deactivation-view.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/item-filter-options.test.ts",
+      "target": "file:src/lib/item-filter-options.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/item-name-disclosure.test.ts",
+      "target": "file:src/components/item-name-disclosure.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/item-unit-history-view.test.ts",
+      "target": "function:tests/unit/item-unit-history-view.test.ts:historyBody",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/unit/item-unit-history-view.test.ts",
+      "target": "file:src/lib/item-unit-history-view.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/loss-workflow.test.ts",
+      "target": "file:src/lib/loss-workflow.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/maintenance-workflow.test.ts",
+      "target": "file:src/lib/maintenance-workflow.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/return-upload.test.ts",
+      "target": "file:src/lib/return-upload.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/return-upload.test.ts",
+      "target": "file:src/lib/stock-upload.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/stock-upload.test.ts",
+      "target": "file:src/lib/stock-upload.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/unit-display-name.test.ts",
+      "target": "file:src/lib/unit-display-name.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/unit-handover.test.ts",
+      "target": "function:tests/unit/unit-handover.test.ts:response",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/unit/unit-handover.test.ts",
+      "target": "file:src/lib/unit-handover.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/unit-maintenance-view.test.ts",
+      "target": "function:tests/unit/unit-maintenance-view.test.ts:handover",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/unit/unit-maintenance-view.test.ts",
+      "target": "function:tests/unit/unit-maintenance-view.test.ts:receipt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/unit/unit-maintenance-view.test.ts",
+      "target": "file:src/lib/unit-maintenance-view.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/unit-verification.test.ts",
+      "target": "function:tests/unit/unit-verification.test.ts:unit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/unit/unit-verification.test.ts",
+      "target": "file:src/lib/unit-verification.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

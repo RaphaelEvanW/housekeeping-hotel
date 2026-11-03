@@ -1,0 +1,1711 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 12,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 12,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 12
+    }
+  },
+  "results": [
+    {
+      "path": "docs/CONTEXT.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 62,
+      "nonEmptyLines": 49,
+      "sections": [
+        {
+          "heading": "Housekeeping working context",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Fase aktif dan batas bukti",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Urutan baca dan skills",
+          "level": 2,
+          "line": 13
+        },
+        {
+          "heading": "Stack dan aturan kerja",
+          "level": 2,
+          "line": 21
+        },
+        {
+          "heading": "Peta BE committed",
+          "level": 2,
+          "line": 30
+        },
+        {
+          "heading": "Posisi FE hasil inspeksi 7ba2a7c",
+          "level": 2,
+          "line": 44
+        },
+        {
+          "heading": "Foto, pengujian dan handoff",
+          "level": 2,
+          "line": 54
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 7
+      }
+    },
+    {
+      "path": "docs/DATABASE-QUERY-SERIALIZATION.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 25,
+      "nonEmptyLines": 13,
+      "sections": [
+        {
+          "heading": "Runtime transaction query serialization",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Evidence",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Implementation",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "Verification and rollout",
+          "level": 2,
+          "line": 19
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 4
+      }
+    },
+    {
+      "path": "docs/DESIGN_SYSTEM.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 301,
+      "nonEmptyLines": 190,
+      "sections": [
+        {
+          "heading": "Housekeeping — arah desain aplikasi",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. Otoritas dan batas",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "2. Warna",
+          "level": 2,
+          "line": 14
+        },
+        {
+          "heading": "3. Tipografi",
+          "level": 2,
+          "line": 38
+        },
+        {
+          "heading": "4. Layout dan permukaan",
+          "level": 2,
+          "line": 56
+        },
+        {
+          "heading": "5. Sidebar dan akun",
+          "level": 2,
+          "line": 63
+        },
+        {
+          "heading": "6. Inventaris dan jenis barang",
+          "level": 2,
+          "line": 79
+        },
+        {
+          "heading": "7. Panel kanan detail barang/unit",
+          "level": 2,
+          "line": 91
+        },
+        {
+          "heading": "8. Motion dan feedback",
+          "level": 2,
+          "line": 105
+        },
+        {
+          "heading": "9. Login",
+          "level": 2,
+          "line": 123
+        },
+        {
+          "heading": "10. Komponen, state dan aksesibilitas",
+          "level": 2,
+          "line": 134
+        },
+        {
+          "heading": "Form tambah jenis barang — implementasi pertama",
+          "level": 3,
+          "line": 149
+        },
+        {
+          "heading": "Tambah unit — kontrol + dan form",
+          "level": 3,
+          "line": 161
+        },
+        {
+          "heading": "Edit jenis barang",
+          "level": 3,
+          "line": 173
+        },
+        {
+          "heading": "Detail jenis dan detail unit: arah yang dikonfirmasi23Oktober2026",
+          "level": 3,
+          "line": 181
+        },
+        {
+          "heading": "11. Dashboard dan scope bisnis",
+          "level": 2,
+          "line": 198
+        },
+        {
+          "heading": "12. Panduan penerimaan dan implementasi berikutnya",
+          "level": 2,
+          "line": 204
+        },
+        {
+          "heading": "Pengecualian tombol pengajuan penonaktifan — 23 Oktober 2026",
+          "level": 3,
+          "line": 217
+        },
+        {
+          "heading": "Daftar pengajuan penonaktifan — 23 Oktober 2026",
+          "level": 3,
+          "line": 221
+        },
+        {
+          "heading": "Review keputusan dan pembatalan pengajuan — 23 Oktober 2026",
+          "level": 3,
+          "line": 229
+        },
+        {
+          "heading": "Standar navigasi halaman dan header dinamis — 23 Oktober 2026",
+          "level": 3,
+          "line": 237
+        },
+        {
+          "heading": "Filter jenis barang dan warna aksi pengajuan — revisi23Oktober2026",
+          "level": 3,
+          "line": 247
+        },
+        {
+          "heading": "Konsistensi popup filter dan pagination ikon — revisi23Oktober2026",
+          "level": 3,
+          "line": 257
+        },
+        {
+          "heading": "Hierarki aksi drawer jenis barang — revisi23Oktober2026",
+          "level": 3,
+          "line": 265
+        },
+        {
+          "heading": "Konfirmasi edit dan reset filter — 23 Oktober 2026",
+          "level": 3,
+          "line": 275
+        },
+        {
+          "heading": "Detail tamu dan peminjaman (26 Oktober 2026)",
+          "level": 2,
+          "line": 283
+        },
+        {
+          "heading": "Revisi layout operasional (27 Oktober 2026)",
+          "level": 2,
+          "line": 291
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 27
+      }
+    },
+    {
+      "path": "docs/DEVLOG.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 1430,
+      "nonEmptyLines": 992,
+      "sections": [
+        {
+          "heading": "Development History",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "2026-10-15 | Project-local antislop skill",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "2026-10-14 | Phase 1, Step 1: Database Toolchain & Baseline Tests",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "2026-10-14 | Phase 1, Step 2: Foundation Schema & Seed",
+          "level": 2,
+          "line": 22
+        },
+        {
+          "heading": "2026-10-15 | Project skills and compact working context",
+          "level": 2,
+          "line": 35
+        },
+        {
+          "heading": "2026-10-15 | Guided login setup: owner-confirmed page and endpoint",
+          "level": 2,
+          "line": 43
+        },
+        {
+          "heading": "2026-10-15 | Owner-confirmed credential login and session checks",
+          "level": 2,
+          "line": 52
+        },
+        {
+          "heading": "2026-10-15 | Owner-confirmed protected dashboard access",
+          "level": 2,
+          "line": 59
+        },
+        {
+          "heading": "2026-10-15 | Owner-confirmed navigation after login",
+          "level": 2,
+          "line": 65
+        },
+        {
+          "heading": "2026-10-15 | Owner-confirmed logout flow",
+          "level": 2,
+          "line": 71
+        },
+        {
+          "heading": "2026-10-15 | Inactive-account authentication test: RED",
+          "level": 2,
+          "line": 78
+        },
+        {
+          "heading": "2026-10-15 | Inactive-account authentication test: focused GREEN",
+          "level": 2,
+          "line": 85
+        },
+        {
+          "heading": "2026-10-15 | Owner-confirmed checks after inactive-account hook",
+          "level": 2,
+          "line": 91
+        },
+        {
+          "heading": "2026-10-15 | Owner-confirmed account deactivation/reactivation exercise",
+          "level": 2,
+          "line": 98
+        },
+        {
+          "heading": "2026-10-15 | Active-user helper extraction: source inspected, checks pending",
+          "level": 2,
+          "line": 105
+        },
+        {
+          "heading": "2026-10-15 | Owner-confirmed helper refactor checks",
+          "level": 2,
+          "line": 111
+        },
+        {
+          "heading": "2026-10-15 | Active-user helper integration tests: focused pass",
+          "level": 2,
+          "line": 117
+        },
+        {
+          "heading": "2026-10-15 | Owner-confirmed frontend password visibility toggle",
+          "level": 2,
+          "line": 124
+        },
+        {
+          "heading": "2026-10-15 | Approved login visual implementation",
+          "level": 2,
+          "line": 131
+        },
+        {
+          "heading": "2026-10-16 | Owner-requested smaller login proportions",
+          "level": 2,
+          "line": 139
+        },
+        {
+          "heading": "2026-10-16 | Portrait mobile asset prepared",
+          "level": 2,
+          "line": 145
+        },
+        {
+          "heading": "2026-10-16 | Owner-confirmed responsive login checks",
+          "level": 2,
+          "line": 150
+        },
+        {
+          "heading": "2026-10-16 | Impeccable product initialization",
+          "level": 2,
+          "line": 156
+        },
+        {
+          "heading": "2026-10-16 | RBAC foundation and owner-confirmed access policy",
+          "level": 2,
+          "line": 163
+        },
+        {
+          "heading": "2026-10-16 | RBAC type-error correction, owner will verify",
+          "level": 2,
+          "line": 169
+        },
+        {
+          "heading": "2026-10-16 | Owner-confirmed RBAC correction checks",
+          "level": 2,
+          "line": 175
+        },
+        {
+          "heading": "2026-10-16 | Owner-confirmed active-user lookup extraction",
+          "level": 2,
+          "line": 180
+        },
+        {
+          "heading": "2026-10-20 | Resume after owner-confirmed master item API checks",
+          "level": 2,
+          "line": 185
+        },
+        {
+          "heading": "2026-10-20 | ItemUnit relation correction and schema review",
+          "level": 2,
+          "line": 193
+        },
+        {
+          "heading": "2026-10-20 | Send root route directly to login",
+          "level": 2,
+          "line": 199
+        },
+        {
+          "heading": "2026-10-20 | Owner-confirmed Add Stock checks and next inventory read slice",
+          "level": 2,
+          "line": 204
+        },
+        {
+          "heading": "2026-10-20 | Owner-confirmed mutation request guard checks",
+          "level": 2,
+          "line": 210
+        },
+        {
+          "heading": "2026-10-21 | Owner-confirmed bounded JSON checks",
+          "level": 2,
+          "line": 216
+        },
+        {
+          "heading": "2026-10-21 | Owner-confirmed item list pagination checks",
+          "level": 2,
+          "line": 222
+        },
+        {
+          "heading": "2026-10-21 | Ponytail skill and usage routing",
+          "level": 2,
+          "line": 228
+        },
+        {
+          "heading": "2026-10-21 | Deactivation approval decision and owner-confirmed rename tests",
+          "level": 2,
+          "line": 235
+        },
+        {
+          "heading": "2026-10-21 | Deactivation request schema completion",
+          "level": 2,
+          "line": 241
+        },
+        {
+          "heading": "2026-10-21 | Owner-confirmed deactivation schema checks",
+          "level": 2,
+          "line": 247
+        },
+        {
+          "heading": "2026-10-21 | Owner-confirmed deactivation submission checks",
+          "level": 2,
+          "line": 252
+        },
+        {
+          "heading": "2026-10-21 | Owner-confirmed Supervisor decision tests",
+          "level": 2,
+          "line": 257
+        },
+        {
+          "heading": "2026-10-21 | Owner-confirmed cancellation checks",
+          "level": 2,
+          "line": 262
+        },
+        {
+          "heading": "2026-10-21 | Humanizer skill installation and routing",
+          "level": 2,
+          "line": 267
+        },
+        {
+          "heading": "2026-10-21 | Deactivation list checks confirmed and development handoff refreshed",
+          "level": 2,
+          "line": 273
+        },
+        {
+          "heading": "2026-10-21 | ItemUnit correction input: owner-run RED",
+          "level": 2,
+          "line": 282
+        },
+        {
+          "heading": "2026-10-21 | ItemUnit correction input: owner-confirmed pass",
+          "level": 2,
+          "line": 288
+        },
+        {
+          "heading": "2026-10-21 | ItemUnit correction service: owner-run RED",
+          "level": 2,
+          "line": 294
+        },
+        {
+          "heading": "2026-10-21 | Owner-confirmed guidance without temporary production stubs",
+          "level": 2,
+          "line": 300
+        },
+        {
+          "heading": "2026-10-21 | ItemUnit correction service: initial owner-confirmed pass",
+          "level": 2,
+          "line": 305
+        },
+        {
+          "heading": "2026-10-21 | ItemUnit correction service: extended owner-confirmed pass",
+          "level": 2,
+          "line": 311
+        },
+        {
+          "heading": "2026-10-21 | ItemUnit correction route present; owner reports checks succeeded",
+          "level": 2,
+          "line": 317
+        },
+        {
+          "heading": "2026-10-21 | ItemUnit correction API: owner-confirmed focused pass",
+          "level": 2,
+          "line": 323
+        },
+        {
+          "heading": "2026-10-21 | Full suite owner-confirmed pass after unit correction API",
+          "level": 2,
+          "line": 330
+        },
+        {
+          "heading": "2026-10-21 | ItemUnit history schema/query present; owner-confirmed typecheck",
+          "level": 2,
+          "line": 337
+        },
+        {
+          "heading": "2026-10-21 | ItemUnit history route present; owner reports checks passed",
+          "level": 2,
+          "line": 343
+        },
+        {
+          "heading": "2026-10-21 | Unit audit history checks confirmed; GuestVisit schema guidance next",
+          "level": 2,
+          "line": 349
+        },
+        {
+          "heading": "2026-10-21 | GuestVisit schema owner-confirmed valid; migration guidance next",
+          "level": 2,
+          "line": 356
+        },
+        {
+          "heading": "2026-10-21 | GuestVisit migration/client setup owner-confirmed successful",
+          "level": 2,
+          "line": 362
+        },
+        {
+          "heading": "2026-10-21 | GuestVisit schema tests confirmed; next milestone choice requested",
+          "level": 2,
+          "line": 368
+        },
+        {
+          "heading": "2026-10-21 | Owner selected dark inventory frontend",
+          "level": 2,
+          "line": 375
+        },
+        {
+          "heading": "2026-10-21 | Backend checkpoint present on frontend branch",
+          "level": 2,
+          "line": 383
+        },
+        {
+          "heading": "2026-10-21 | Better Icons skill and CLI installation",
+          "level": 2,
+          "line": 390
+        },
+        {
+          "heading": "2026-10-22 | Global frontend design and Playwright skills",
+          "level": 2,
+          "line": 396
+        },
+        {
+          "heading": "2026-10-22 | Flat frontend development resumed",
+          "level": 2,
+          "line": 405
+        },
+        {
+          "heading": "2026-10-22 | Shell checks reported passed; anonymous dashboard redirect verified",
+          "level": 2,
+          "line": 411
+        },
+        {
+          "heading": "2026-10-22 | Login lint warning identified",
+          "level": 2,
+          "line": 418
+        },
+        {
+          "heading": "2026-10-22 | Login-only glass exception requested",
+          "level": 2,
+          "line": 423
+        },
+        {
+          "heading": "2026-10-22 | Login visually accepted; selected navigation glass requested",
+          "level": 2,
+          "line": 429
+        },
+        {
+          "heading": "2026-10-22 | Owner rejected thin shell result; inventory read guidance prepared",
+          "level": 2,
+          "line": 435
+        },
+        {
+          "heading": "2026-10-22 | Inventory read implemented with one-time source authorization",
+          "level": 2,
+          "line": 442
+        },
+        {
+          "heading": "2026-10-22 | Figma Phase 2 approved; workspace presentation applied",
+          "level": 2,
+          "line": 452
+        },
+        {
+          "heading": "2026-10-22 | Authenticated Figma comparison and responsive validation",
+          "level": 2,
+          "line": 462
+        },
+        {
+          "heading": "2026-10-22 | Login colors aligned with Figma workspace",
+          "level": 2,
+          "line": 472
+        },
+        {
+          "heading": "2026-10-22 | Restore login glass material after owner feedback",
+          "level": 2,
+          "line": 479
+        },
+        {
+          "heading": "2026-10-22 | Approved right unit panel, compact fallback and responsive sidebar",
+          "level": 2,
+          "line": 485
+        },
+        {
+          "heading": "2026-10-22 | Owner sidebar motion, glass and compact inventory revision",
+          "level": 2,
+          "line": 494
+        },
+        {
+          "heading": "2026-10-22 | Larger photo area, centered card grid and simplified password field",
+          "level": 2,
+          "line": 505
+        },
+        {
+          "heading": "2026-10-22 | Readable dashboard CTA and consolidated design source of truth",
+          "level": 2,
+          "line": 512
+        },
+        {
+          "heading": "2026-10-22 | Frontend catch-up: create item type using existing API",
+          "level": 2,
+          "line": 520
+        },
+        {
+          "heading": "2026-10-22 | Catalog metadata/photos, visible creation result and Add Stock UI",
+          "level": 2,
+          "line": 529
+        },
+        {
+          "heading": "2026-10-22 | Unit registration and detail-panel usability revisions",
+          "level": 2,
+          "line": 543
+        },
+        {
+          "heading": "2026-10-22 — Accordion unit dan satu lokasi awal per batch",
+          "level": 3,
+          "line": 552
+        },
+        {
+          "heading": "2026-10-23 | Frontend audited item rename",
+          "level": 2,
+          "line": 561
+        },
+        {
+          "heading": "2026-10-23 | Rename action row and Edge test viewport diagnosis",
+          "level": 3,
+          "line": 572
+        },
+        {
+          "heading": "2026-10-23 | Check and repair owner EditItemDialog description preparation",
+          "level": 2,
+          "line": 579
+        },
+        {
+          "heading": "2026-10-23 | Restart stale dev CSS and connect catalog edit backend",
+          "level": 2,
+          "line": 587
+        },
+        {
+          "heading": "2026-10-23 | Confirm initial unit photos and integrated unit history direction",
+          "level": 2,
+          "line": 596
+        },
+        {
+          "heading": "2026-10-23 | Simplify Add unit name disclosure",
+          "level": 2,
+          "line": 604
+        },
+        {
+          "heading": "2026-10-23 | Align item detail and unit form header",
+          "level": 2,
+          "line": 609
+        },
+        {
+          "heading": "2026-10-23 | Standardize light secondary button states",
+          "level": 2,
+          "line": 615
+        },
+        {
+          "heading": "2026-10-23 | Connect physical-unit detail and audited corrections frontend",
+          "level": 2,
+          "line": 622
+        },
+        {
+          "heading": "2026-10-23 | Optional unit names, inline validation and compact inventory — verification deferred",
+          "level": 2,
+          "line": 630
+        },
+        {
+          "heading": "2026-10-23 | Fix unsupported ItemUnit.name query; restore FE-only boundary",
+          "level": 2,
+          "line": 642
+        },
+        {
+          "heading": "2026-10-23 — Owner implements unit audit history; FE source review",
+          "level": 2,
+          "line": 649
+        },
+        {
+          "heading": "2026-10-23 — Deactivation trigger styling only (FE)",
+          "level": 2,
+          "line": 656
+        },
+        {
+          "heading": "2026-10-23 — FE deactivation request list, filters and pagination",
+          "level": 2,
+          "line": 662
+        },
+        {
+          "heading": "2026-10-23 — FE pagination contract fix and deactivation decisions/cancellation",
+          "level": 2,
+          "line": 671
+        },
+        {
+          "heading": "2026-10-23 — pg warning diagnosis/fix and shared FE navigation",
+          "level": 2,
+          "line": 680
+        },
+        {
+          "heading": "2026-10-23 — FE root navigation and request filters/buttons revision",
+          "level": 2,
+          "line": 689
+        },
+        {
+          "heading": "2026-10-23 — FE matching filter popups and compact pagination",
+          "level": 2,
+          "line": 697
+        },
+        {
+          "heading": "2026-10-23 — FE duplicate filter keys and refs-during-render correction",
+          "level": 2,
+          "line": 703
+        },
+        {
+          "heading": "2026-10-23 — FE selected-item drawer action hierarchy",
+          "level": 2,
+          "line": 710
+        },
+        {
+          "heading": "2026-10-23 — FE bounded unit list and persistent drawer actions",
+          "level": 2,
+          "line": 718
+        },
+        {
+          "heading": "2026-10-23 — FE compact edit confirmation, reset filters and readiness copy",
+          "level": 2,
+          "line": 727
+        },
+        {
+          "heading": "2026-10-23 — FE compact catalog-table actions",
+          "level": 2,
+          "line": 735
+        },
+        {
+          "heading": "2026-10-23 — FE final table plus sizing",
+          "level": 2,
+          "line": 740
+        },
+        {
+          "heading": "2026-10-23 — Documentation handoff synchronized after workspace commit",
+          "level": 2,
+          "line": 745
+        },
+        {
+          "heading": "2026-10-26 — BE nama unit melalui alur inventaris existing",
+          "level": 2,
+          "line": 754
+        },
+        {
+          "heading": "2026-10-26 — FE integrasi nama unit ke BE existing (checks owner)",
+          "level": 2,
+          "line": 765
+        },
+        {
+          "heading": "2026-10-26 — Playwright callback artifact warning",
+          "level": 2,
+          "line": 774
+        },
+        {
+          "heading": "2026-10-26 — BE private unit-photo storage foundation correction",
+          "level": 2,
+          "line": 779
+        },
+        {
+          "heading": "2026-10-26 — Owner storage checks passed; evidence metadata/read guide",
+          "level": 2,
+          "line": 786
+        },
+        {
+          "heading": "2026-10-26 — Photo schema P1012 correction",
+          "level": 2,
+          "line": 792
+        },
+        {
+          "heading": "2026-10-26 — Stock multipart photo implementation guide after BE checkpoint",
+          "level": 2,
+          "line": 797
+        },
+        {
+          "heading": "2026-10-26 — Apply BE mandatory initial unit photos",
+          "level": 2,
+          "line": 805
+        },
+        {
+          "heading": "2026-10-26 — FE initial unit photos and history attachments",
+          "level": 2,
+          "line": 814
+        },
+        {
+          "heading": "2026-10-26 — Owner FE tests passed; next checkpoint",
+          "level": 2,
+          "line": 824
+        },
+        {
+          "heading": "2026-10-26 — BE GuestVisit registration and manual booking number",
+          "level": 2,
+          "line": 829
+        },
+        {
+          "heading": "2026-10-26 — Confirm visit-level borrowing flow; owner-applied BE list patch",
+          "level": 2,
+          "line": 839
+        },
+        {
+          "heading": "2026-10-26 — Complete owner-applied guest list",
+          "level": 2,
+          "line": 847
+        },
+        {
+          "heading": "2026-10-26 — Confirm deactivation borrowing policy",
+          "level": 2,
+          "line": 852
+        },
+        {
+          "heading": "2026-10-26 — Isolate seed assertions from concurrent fixtures",
+          "level": 2,
+          "line": 856
+        },
+        {
+          "heading": "2026-10-26 — Add borrowable-unit selection filter",
+          "level": 2,
+          "line": 861
+        },
+        {
+          "heading": "2026-10-26 — Add per-visit borrowing history read model",
+          "level": 2,
+          "line": 866
+        },
+        {
+          "heading": "2026-10-26 — Resume FE guest registration and list",
+          "level": 2,
+          "line": 872
+        },
+        {
+          "heading": "2026-10-26 — Upgrade Next.js patch release",
+          "level": 2,
+          "line": 877
+        },
+        {
+          "heading": "2026-10-26 — Implement FE guest list and registration",
+          "level": 2,
+          "line": 882
+        },
+        {
+          "heading": "2026-10-26 — FE visit detail and borrowing issue form",
+          "level": 2,
+          "line": 888
+        },
+        {
+          "heading": "2026-10-26 — Diagnose development transaction-start timeout",
+          "level": 2,
+          "line": 896
+        },
+        {
+          "heading": "2026-10-26 — BE multiple catalog photos before FE accumulation",
+          "level": 2,
+          "line": 901
+        },
+        {
+          "heading": "2026-10-26 — Update test fixtures for catalog photo arrays",
+          "level": 2,
+          "line": 909
+        },
+        {
+          "heading": "2026-10-26 — Correct duplicate-name detection for adapter-pg metadata",
+          "level": 2,
+          "line": 914
+        },
+        {
+          "heading": "2026-10-26 — Reload stale development Prisma client after gallery generation",
+          "level": 2,
+          "line": 919
+        },
+        {
+          "heading": "2026-10-26 — FE akumulasi foto unit dan katalog",
+          "level": 2,
+          "line": 924
+        },
+        {
+          "heading": "2026-10-27 — Pisahkan ref dan state picker katalog",
+          "level": 2,
+          "line": 929
+        },
+        {
+          "heading": "2026-10-27 — Sambungkan BE combined dan partial return",
+          "level": 2,
+          "line": 933
+        },
+        {
+          "heading": "2026-10-27 — Longgarkan matcher detail return history",
+          "level": 2,
+          "line": 938
+        },
+        {
+          "heading": "2026-10-27 — Review return dan lanjut BE checkout",
+          "level": 2,
+          "line": 942
+        },
+        {
+          "heading": "2026-10-27 — Tambah laporan kerusakan unit BE",
+          "level": 2,
+          "line": 948
+        },
+        {
+          "heading": "2026-10-27 — Koreksi pemakaian helper test kerusakan",
+          "level": 2,
+          "line": 953
+        },
+        {
+          "heading": "2026-10-27 — Selaraskan unit fixture laporan kerusakan",
+          "level": 2,
+          "line": 957
+        },
+        {
+          "heading": "2026-10-27 — Tambah verifikasi Supervisor BE",
+          "level": 2,
+          "line": 961
+        },
+        {
+          "heading": "2026-10-27 — Sambungkan FE pengembalian dan checkout tamu",
+          "level": 2,
+          "line": 966
+        },
+        {
+          "heading": "2026-10-27 — Rapikan scroll dialog setelah memilih foto",
+          "level": 2,
+          "line": 972
+        },
+        {
+          "heading": "2026-10-27 — Cegah pembatalan file picker menutup dialog",
+          "level": 2,
+          "line": 976
+        },
+        {
+          "heading": "2026-10-27 — Tampilkan alur operasional di riwayat unit FE",
+          "level": 2,
+          "line": 980
+        },
+        {
+          "heading": "2026-10-27 — Revisi katalog, dialog, foto dan konflik registrasi FE",
+          "level": 2,
+          "line": 985
+        },
+        {
+          "heading": "2026-10-27 — Perjelas timeline unit dan ringkas toolbar katalog FE",
+          "level": 2,
+          "line": 992
+        },
+        {
+          "heading": "2026-10-27 — Koreksi sumber foto barang dan accordion riwayat FE",
+          "level": 2,
+          "line": 998
+        },
+        {
+          "heading": "2026-10-27 — Kembalikan lampiran peminjaman pada aktivitas unit",
+          "level": 2,
+          "line": 1004
+        },
+        {
+          "heading": "2026-10-27 — Form edit data tamu FE",
+          "level": 2,
+          "line": 1008
+        },
+        {
+          "heading": "2026-10-27 — Sambungkan laporan kerusakan FE setelah pengembalian",
+          "level": 2,
+          "line": 1013
+        },
+        {
+          "heading": "2026-10-27 — Sambungkan verifikasi unit batch Supervisor FE",
+          "level": 2,
+          "line": 1018
+        },
+        {
+          "heading": "2026-10-27 — Batasi scroll form Tambah unit setelah pemilih foto",
+          "level": 2,
+          "line": 1023
+        },
+        {
+          "heading": "2026-10-27 — Siapkan empat akun role untuk testing lokal",
+          "level": 2,
+          "line": 1028
+        },
+        {
+          "heading": "2026-10-27 — Temukan penyebab login akun testing gagal",
+          "level": 2,
+          "line": 1033
+        },
+        {
+          "heading": "2026-10-27 — E2E parsial dan handoff commit FE",
+          "level": 2,
+          "line": 1038
+        },
+        {
+          "heading": "2026-10-27 — Revisi BE konflik kamar dan rentang menginap",
+          "level": 2,
+          "line": 1044
+        },
+        {
+          "heading": "2026-10-27 — Hapus import tidak terpakai pada dialog verifikasi",
+          "level": 2,
+          "line": 1050
+        },
+        {
+          "heading": "2026-10-27 — Koreksi tipe event Cancel input foto",
+          "level": 2,
+          "line": 1054
+        },
+        {
+          "heading": "2026-10-28 — Tolak pemulihan kondisi lewat pengembalian",
+          "level": 2,
+          "line": 1059
+        },
+        {
+          "heading": "2026-10-28 — Perbarui kondisi umum dan keputusan serah/terima Engineering",
+          "level": 2,
+          "line": 1064
+        },
+        {
+          "heading": "2026-10-28 — Koreksi simulasi kegagalan audit pembaruan kondisi",
+          "level": 2,
+          "line": 1071
+        },
+        {
+          "heading": "2026-10-28 — Catat serah dan penerimaan unit dari Engineering",
+          "level": 2,
+          "line": 1076
+        },
+        {
+          "heading": "2026-10-28 — Sambungkan pemeriksaan kondisi umum dari detail unit",
+          "level": 2,
+          "line": 1083
+        },
+        {
+          "heading": "2026-10-28 — Revisi bahasa pemeriksaan dan foto wajib di FE",
+          "level": 2,
+          "line": 1089
+        },
+        {
+          "heading": "2026-10-28 — Sambungkan UI serah/terima Engineering",
+          "level": 2,
+          "line": 1096
+        },
+        {
+          "heading": "2026-10-28 — Pindahkan waktu default dari render",
+          "level": 2,
+          "line": 1103
+        },
+        {
+          "heading": "2026-10-28 — Selaraskan tipe helper riwayat maintenance",
+          "level": 2,
+          "line": 1108
+        },
+        {
+          "heading": "2026-10-28 — Wajibkan foto untuk pembaruan kondisi di BE",
+          "level": 2,
+          "line": 1113
+        },
+        {
+          "heading": "2026-10-28 — Dasar laporan kehilangan unit pinjaman",
+          "level": 2,
+          "line": 1118
+        },
+        {
+          "heading": "2026-10-28 — Antrean laporan kehilangan dan diagnosis query pinjaman",
+          "level": 2,
+          "line": 1125
+        },
+        {
+          "heading": "2026-10-28 — Muat ulang Prisma Client runtime",
+          "level": 2,
+          "line": 1131
+        },
+        {
+          "heading": "2026-10-28 — Penerimaan fisik unit hilang dari pinjaman",
+          "level": 2,
+          "line": 1136
+        },
+        {
+          "heading": "2026-10-28 — Pengajuan dan keputusan kompensasi kehilangan",
+          "level": 2,
+          "line": 1143
+        },
+        {
+          "heading": "2026-10-28 — Penyelesaian kehilangan dengan barang pengganti",
+          "level": 2,
+          "line": 1150
+        },
+        {
+          "heading": "2026-10-28 — WRITE_OFF dengan keputusan Management",
+          "level": 2,
+          "line": 1158
+        },
+        {
+          "heading": "2026-10-28 — Handoff BE kehilangan dan settlement untuk commit",
+          "level": 2,
+          "line": 1166
+        },
+        {
+          "heading": "2026-10-29 — Audit catatan konteks setelah commit BE",
+          "level": 2,
+          "line": 1173
+        },
+        {
+          "heading": "2026-10-29 — FE pengajuan kehilangan dari Detail tamu",
+          "level": 2,
+          "line": 1179
+        },
+        {
+          "heading": "2026-10-29 — FE keputusan laporan kehilangan",
+          "level": 2,
+          "line": 1185
+        },
+        {
+          "heading": "2026-10-29 — Verifikasi browser keputusan kehilangan",
+          "level": 2,
+          "line": 1191
+        },
+        {
+          "heading": "2026-10-29 — Audit seluruh FE kehilangan terhadap BE dan runner QA permanen",
+          "level": 2,
+          "line": 1198
+        },
+        {
+          "heading": "2026-10-29 — Penerapan FE Riwayat dan koreksi origin login lokal",
+          "level": 2,
+          "line": 1205
+        },
+        {
+          "heading": "2026-10-29 — Ikon menu operasional",
+          "level": 2,
+          "line": 1212
+        },
+        {
+          "heading": "2026-10-29 — Bahasa panel detail kehilangan",
+          "level": 2,
+          "line": 1217
+        },
+        {
+          "heading": "2026-10-29 — BE riwayat global; owner mengonfirmasi test passed",
+          "level": 2,
+          "line": 1222
+        },
+        {
+          "heading": "2026-10-29 — BE dashboard; owner mengonfirmasi test passed",
+          "level": 2,
+          "line": 1228
+        },
+        {
+          "heading": "2026-10-29 — Pelaporan stok MISSING dan batas hasil test owner",
+          "level": 2,
+          "line": 1234
+        },
+        {
+          "heading": "2026-10-29 — Konfirmasi LOST stok MISSING",
+          "level": 2,
+          "line": 1240
+        },
+        {
+          "heading": "2026-10-29 — Konfirmasi hasil owner dan persiapan recovery stok",
+          "level": 2,
+          "line": 1247
+        },
+        {
+          "heading": "2026-10-29 — Penerimaan fisik stok LOST tanpa pinjaman",
+          "level": 2,
+          "line": 1252
+        },
+        {
+          "heading": "2026-10-29 — Hasil owner recovery dan persiapan retirement",
+          "level": 2,
+          "line": 1257
+        },
+        {
+          "heading": "2026-10-29 — Keputusan bukti retirement",
+          "level": 2,
+          "line": 1262
+        },
+        {
+          "heading": "Verifikasi BE retirement",
+          "level": 2,
+          "line": 1267
+        },
+        {
+          "heading": "2026-10-29 — Hasil owner retirement dan paket reactivation",
+          "level": 2,
+          "line": 1271
+        },
+        {
+          "heading": "2026-10-29 — Reaktivasi diterapkan dan hasil test owner",
+          "level": 2,
+          "line": 1276
+        },
+        {
+          "heading": "2026-10-29 — Detail unit BE dan hasil test owner",
+          "level": 2,
+          "line": 1282
+        },
+        {
+          "heading": "2026-10-29 — Isolasi tes agregat dashboard dan riwayat",
+          "level": 2,
+          "line": 1288
+        },
+        {
+          "heading": "2026-10-29 — Checkpoint BE committed dan hasil akhir owner",
+          "level": 2,
+          "line": 1294
+        },
+        {
+          "heading": "2026-11-02 — Recovery MISSING dan hasil test owner",
+          "level": 2,
+          "line": 1301
+        },
+        {
+          "heading": "2026-11-02 — Detail borrowing diterapkan; hasil test owner",
+          "level": 2,
+          "line": 1309
+        },
+        {
+          "heading": "2026-11-02 — Retirement API coverage dan hasil test owner",
+          "level": 2,
+          "line": 1316
+        },
+        {
+          "heading": "2026-11-02 — Reactivation API coverage dan hasil test owner",
+          "level": 2,
+          "line": 1322
+        },
+        {
+          "heading": "2026-11-02 — Detail/foto unit passed; keputusan paket reaktivasi jenis barang",
+          "level": 2,
+          "line": 1328
+        },
+        {
+          "heading": "2026-11-02 — Review penerapan reaktivasi jenis barang; hasil test owner",
+          "level": 2,
+          "line": 1335
+        },
+        {
+          "heading": "2026-11-02 — Keputusan administrasi akun operasional",
+          "level": 2,
+          "line": 1342
+        },
+        {
+          "heading": "2026-11-02 — Administrasi akun passed; penyederhanaan akses Management",
+          "level": 2,
+          "line": 1348
+        },
+        {
+          "heading": "2026-11-02 — Agent memeriksa dan menjalankan tes atas izin satu kali",
+          "level": 2,
+          "line": 1355
+        },
+        {
+          "heading": "2026-11-02 — Daftar stok MISSING dan koreksi tipe tes dikonfirmasi",
+          "level": 2,
+          "line": 1363
+        },
+        {
+          "heading": "2026-11-02 — Koreksi nullable callback diterapkan atas instruksi owner",
+          "level": 2,
+          "line": 1369
+        },
+        {
+          "heading": "2026-11-02 — Reset password diterapkan; perluasan tes recovery LOST berikutnya",
+          "level": 2,
+          "line": 1374
+        },
+        {
+          "heading": "2026-11-02 — Tes LOST diterapkan; persiapan pemeriksaan penyimpanan foto",
+          "level": 2,
+          "line": 1380
+        },
+        {
+          "heading": "2026-11-02 — Audit dasar foto diterapkan dan dilaporkan berhasil",
+          "level": 2,
+          "line": 1386
+        },
+        {
+          "heading": "2026-11-02 — DECODE dan koreksi Buffer dikonfirmasi; integrasi CLI berikutnya",
+          "level": 2,
+          "line": 1392
+        },
+        {
+          "heading": "2026-11-02 — Integrasi CLI diterapkan; inventaris kandidat foto tanpa referensi berikutnya",
+          "level": 2,
+          "line": 1399
+        },
+        {
+          "heading": "2026-11-02 — Audit posisi BE setelah paket terulang",
+          "level": 2,
+          "line": 1405
+        },
+        {
+          "heading": "2026-11-02 — Owner mengirim hasil production build lokal",
+          "level": 2,
+          "line": 1412
+        },
+        {
+          "heading": "2026-11-02 — BE committed ea8e95b; handoff integrasi FE",
+          "level": 2,
+          "line": 1418
+        },
+        {
+          "heading": "2026-11-03 — Riwayat Global tersambung; hasil tes owner",
+          "level": 2,
+          "line": 1427
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 219
+      }
+    },
+    {
+      "path": "docs/FRONTEND-INVENTORY-READ.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 294,
+      "nonEmptyLines": 245,
+      "sections": [
+        {
+          "heading": "Langkah frontend: inventory read",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. Buat src/app/(workspace)/inventory/page.tsx",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "2. Buat src/app/(workspace)/inventory/loading.tsx",
+          "level": 2,
+          "line": 190
+        },
+        {
+          "heading": "3. Buat src/app/(workspace)/inventory/error.tsx",
+          "level": 2,
+          "line": 207
+        },
+        {
+          "heading": "4. Aktifkan route di src/lib/navigation.ts",
+          "level": 2,
+          "line": 226
+        },
+        {
+          "heading": "5. Koreksi logout yang tenggelam di background gelap",
+          "level": 2,
+          "line": 238
+        },
+        {
+          "heading": "6. Lengkapi identitas navigasi",
+          "level": 2,
+          "line": 254
+        },
+        {
+          "heading": "Prasyarat dan pemeriksaan",
+          "level": 2,
+          "line": 281
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 8
+      }
+    },
+    {
+      "path": "docs/GUEST-VISIT-REGISTRATION.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 59,
+      "nonEmptyLines": 37,
+      "sections": [
+        {
+          "heading": "Registrasi kunjungan tamu",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Kontrak",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Konflik kamar dan rentang menginap",
+          "level": 2,
+          "line": 28
+        },
+        {
+          "heading": "Penyimpanan dan kompatibilitas",
+          "level": 2,
+          "line": 40
+        },
+        {
+          "heading": "Checks oleh owner",
+          "level": 2,
+          "line": 48
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "docs/INVENTORY-DESIGN.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 67,
+      "nonEmptyLines": 47,
+      "sections": [
+        {
+          "heading": "Inventory workspace direction",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Kondisi aktif — 26 Oktober 2026",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Arsip proposal awal",
+          "level": 2,
+          "line": 21
+        },
+        {
+          "heading": "Confirmed brief",
+          "level": 2,
+          "line": 25
+        },
+        {
+          "heading": "Proposed treatment",
+          "level": 2,
+          "line": 33
+        },
+        {
+          "heading": "First screen",
+          "level": 2,
+          "line": 49
+        },
+        {
+          "heading": "Composition previews",
+          "level": 2,
+          "line": 63
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 7
+      }
+    },
+    {
+      "path": "docs/ITEM-CATALOG-STORAGE.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 36,
+      "nonEmptyLines": 24,
+      "sections": [
+        {
+          "heading": "Item catalog metadata and photo storage",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Contract and persistence",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Reads and access",
+          "level": 2,
+          "line": 17
+        },
+        {
+          "heading": "Deployment and backups",
+          "level": 2,
+          "line": 23
+        },
+        {
+          "heading": "Runtime storage audits, committed in ea8e95b",
+          "level": 2,
+          "line": 31
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "docs/LOGIN-DESIGN.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 43,
+      "nonEmptyLines": 25,
+      "sections": [
+        {
+          "heading": "Login visual design",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Kondisi aktif — 22 Oktober 2026",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Riwayat dan provenance aset",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "Direction and implementation",
+          "level": 2,
+          "line": 15
+        },
+        {
+          "heading": "Assets",
+          "level": 2,
+          "line": 21
+        },
+        {
+          "heading": "2026-10-22 — Workspace palette alignment (current)",
+          "level": 2,
+          "line": 35
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 6
+      }
+    },
+    {
+      "path": "docs/QA-FINDINGS.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 44,
+      "nonEmptyLines": 26,
+      "sections": [
+        {
+          "heading": "Temuan QA Housekeeping",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "QA-001 — Kata sandi masuk ke URL sebelum form login siap",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "QA-002 — Tautan perawatan dari Riwayat belum bisa diverifikasi",
+          "level": 2,
+          "line": 13
+        },
+        {
+          "heading": "QA-003 — Retry setelah kegagalan baca server belum diuji lewat browser",
+          "level": 2,
+          "line": 19
+        },
+        {
+          "heading": "QA-004 — URL detail pinjaman yang salah mengembalikan HTTP 200",
+          "level": 2,
+          "line": 25
+        },
+        {
+          "heading": "QA-005 — Fixture belum mencakup dua transaksi per kunjungan dan riwayat unit multihalaman",
+          "level": 2,
+          "line": 33
+        },
+        {
+          "heading": "QA-006 — Koneksi database lokal tidak stabil saat uji stok dan akun",
+          "level": 2,
+          "line": 39
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 7
+      }
+    },
+    {
+      "path": "docs/UNIT-NAME-ROLLOUT.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 11,
+      "nonEmptyLines": 8,
+      "sections": [
+        {
+          "heading": "Nama unit — status FE saja",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "docs/UNIT-NAMES.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 23,
+      "nonEmptyLines": 16,
+      "sections": [
+        {
+          "heading": "Nama unit — backend",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Data dan kontrak",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Rollout dan batas FE",
+          "level": 2,
+          "line": 14
+        },
+        {
+          "heading": "Verifikasi26Oktober",
+          "level": 2,
+          "line": 21
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 4
+      }
+    }
+  ]
+}

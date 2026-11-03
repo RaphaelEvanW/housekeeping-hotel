@@ -1,0 +1,182 @@
+{
+  "projectRoot": "D:\\Raphael\\Projects\\Housekeeping\\housekeeping",
+  "batchFiles": [
+    {
+      "path": ".agents/skills/antislop/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 724,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/antislop/VERSION",
+      "language": "unknown",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": ".agents/skills/housekeeping-context/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 30,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/playwright/agents/openai.yaml",
+      "language": "yaml",
+      "sizeLines": 6,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".agents/skills/playwright/references/cli.md",
+      "language": "markdown",
+      "sizeLines": 116,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/playwright/references/workflows.md",
+      "language": "markdown",
+      "sizeLines": 95,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/playwright/scripts/playwright_cli.sh",
+      "language": "shell",
+      "sizeLines": 25,
+      "fileCategory": "script"
+    },
+    {
+      "path": ".agents/skills/security-best-practices/LICENSE.txt",
+      "language": "txt",
+      "sizeLines": 201,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/security-best-practices/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 86,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/security-best-practices/agents/openai.yaml",
+      "language": "yaml",
+      "sizeLines": 4,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".agents/skills/systematic-debugging/condition-based-waiting-example.ts",
+      "language": "typescript",
+      "sizeLines": 158,
+      "fileCategory": "code"
+    },
+    {
+      "path": ".agents/skills/test-driven-development/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 330,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/test-driven-development/writing-good-tests.md",
+      "language": "markdown",
+      "sizeLines": 198,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/verification-before-completion/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 120,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/web-design-guidelines/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 39,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".impeccable/config.json",
+      "language": "json",
+      "sizeLines": 10,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".impeccable/config.local.json",
+      "language": "json",
+      "sizeLines": 5,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".impeccable/live/config.json",
+      "language": "json",
+      "sizeLines": 6,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/config.json",
+      "language": "json",
+      "sizeLines": 1,
+      "fileCategory": "config"
+    },
+    {
+      "path": "docs/design-history/DESIGN_SYSTEM-before-consolidation-2026-10-22.md",
+      "language": "markdown",
+      "sizeLines": 281,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/guides/UNIT-PHOTO-STOCK-IMPLEMENTATION.md",
+      "language": "markdown",
+      "sizeLines": 641,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "language": "javascript",
+      "sizeLines": 19,
+      "fileCategory": "code"
+    },
+    {
+      "path": "innerWidth",
+      "language": "unknown",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "l.includes('cursor",
+      "language": "includes('cursor",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "next.config.ts",
+      "language": "typescript",
+      "sizeLines": 19,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    ".agents/skills/antislop/SKILL.md": [],
+    ".agents/skills/antislop/VERSION": [],
+    ".agents/skills/housekeeping-context/SKILL.md": [],
+    ".agents/skills/playwright/agents/openai.yaml": [],
+    ".agents/skills/playwright/references/cli.md": [],
+    ".agents/skills/playwright/references/workflows.md": [],
+    ".agents/skills/playwright/scripts/playwright_cli.sh": [],
+    ".agents/skills/security-best-practices/LICENSE.txt": [],
+    ".agents/skills/security-best-practices/SKILL.md": [],
+    ".agents/skills/security-best-practices/agents/openai.yaml": [],
+    ".agents/skills/systematic-debugging/condition-based-waiting-example.ts": [],
+    ".agents/skills/test-driven-development/SKILL.md": [],
+    ".agents/skills/test-driven-development/writing-good-tests.md": [],
+    ".agents/skills/verification-before-completion/SKILL.md": [],
+    ".agents/skills/web-design-guidelines/SKILL.md": [],
+    ".impeccable/config.json": [],
+    ".impeccable/config.local.json": [],
+    ".impeccable/live/config.json": [],
+    ".ua/config.json": [],
+    "docs/design-history/DESIGN_SYSTEM-before-consolidation-2026-10-22.md": [],
+    "docs/guides/UNIT-PHOTO-STOCK-IMPLEMENTATION.md": [],
+    "eslint.config.mjs": [],
+    "innerWidth": [],
+    "l.includes('cursor": [],
+    "next.config.ts": []
+  }
+}

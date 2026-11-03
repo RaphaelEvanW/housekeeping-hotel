@@ -35,8 +35,9 @@ export function WorkspaceNotes({ id, error, required = true, label = "Catatan" }
     <FieldError id={id + "-error"} message={error} />
   </div>;
 }
-export function WorkspaceOperationDialog({ title, trigger, description, build, parseFailure, children, onSaved }: {
+export function WorkspaceOperationDialog({ title, trigger, triggerClassName = "ws-button-secondary", description, build, parseFailure, children, onSaved }: {
   title: string; trigger: string; description: string; onSaved?: () => void;
+  triggerClassName?: string;
   build: (data: FormData, id: string) => Promise<WorkspaceAttempt>;
   parseFailure: (body: unknown, status: number) => WorkspaceFailure | null;
   children: (view: FormView) => ReactNode;
@@ -119,11 +120,12 @@ export function WorkspaceOperationDialog({ title, trigger, description, build, p
     } finally { inFlight.current = false; setPending(false); }
   }
   return <>
-    <button type="button" aria-haspopup="dialog" className="ws-button-secondary" onClick={() => {
+    <button type="button" aria-haspopup="dialog" className={triggerClassName} onClick={() => {
       attempt.current = null; validation.reset(); setExtraErrors({});
       setError(""); setExpired(false); setSaved(false); setUncertain(false); setOpen(true);
     }}>{trigger}</button>
     {open ? <dialog ref={dialog} aria-labelledby={id + "-title"} aria-describedby={id + "-description"}
+      onKeyDown={event => { if (event.key === "Escape") event.stopPropagation(); }}
       onCancel={event => { event.preventDefault(); close(); }}
       className="fixed inset-0 m-auto max-h-[calc(100svh-2rem)] w-[calc(100%-2rem)] max-w-xl flex-col overflow-hidden rounded-lg bg-ws-surface p-0 text-ws-text backdrop:bg-black/40 open:flex">
       <header className="flex shrink-0 items-start justify-between gap-3 border-b border-ws-divider px-5 py-4 sm:px-7">
@@ -139,7 +141,7 @@ export function WorkspaceOperationDialog({ title, trigger, description, build, p
         <footer className="flex shrink-0 justify-end border-t border-ws-divider px-5 py-4 sm:px-7">
           <button ref={successButton} type="button" onClick={close} className={primary}>Kembali ke riwayat</button>
         </footer>
-      </> : <form noValidate onSubmit={submit} aria-busy={pending}
+      </> : <form method="post" noValidate onSubmit={submit} aria-busy={pending}
         onInput={event => {
           validation.onInput(event);
           const target = event.target;

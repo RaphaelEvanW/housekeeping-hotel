@@ -1,0 +1,431 @@
+{
+  "nodes": [
+    {
+      "id": "document:output/playwright/antislop-behavior.pw.txt",
+      "type": "document",
+      "name": "antislop-behavior.pw.txt",
+      "filePath": "output/playwright/antislop-behavior.pw.txt",
+      "summary": "Checks mobile inventory item selection, table layout, and navigation behavior across small-screen routes.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/antislop-keyboard.pw.txt",
+      "type": "document",
+      "name": "antislop-keyboard.pw.txt",
+      "filePath": "output/playwright/antislop-keyboard.pw.txt",
+      "summary": "Exercises keyboard-only navigation, search, table switching, empty results, mobile menu, and invalid-query recovery.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/antislop-measurements.pw.txt",
+      "type": "document",
+      "name": "antislop-measurements.pw.txt",
+      "filePath": "output/playwright/antislop-measurements.pw.txt",
+      "summary": "Measures responsive layout, target sizes, image dimensions, console errors, and text contrast on dashboard and inventory.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/catalog-size-check.pw.txt",
+      "type": "document",
+      "name": "catalog-size-check.pw.txt",
+      "filePath": "output/playwright/catalog-size-check.pw.txt",
+      "summary": "Checks catalog card and photo dimensions at several viewport widths, then verifies the login password remains masked.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/create-item-check.pw.txt",
+      "type": "document",
+      "name": "create-item-check.pw.txt",
+      "filePath": "output/playwright/create-item-check.pw.txt",
+      "summary": "Exercises item type creation validation, duplicate handling, API error states, pending submission behavior, and responsive dialog fit.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "inventory",
+        "housekeeping"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:output/playwright/create-item-nested-check.pw.txt",
+      "type": "document",
+      "name": "create-item-nested-check.pw.txt",
+      "filePath": "output/playwright/create-item-nested-check.pw.txt",
+      "summary": "Verifies Escape closes the nested item form while preserving the selected item units and current search.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "inventory",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/cursor-diagnosis.pw.txt",
+      "type": "document",
+      "name": "cursor-diagnosis.pw.txt",
+      "filePath": "output/playwright/cursor-diagnosis.pw.txt",
+      "summary": "Inspects the emitted CSS and matching rules to diagnose pointer cursor styling on the add-item action.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/dashboard-type-check.pw.txt",
+      "type": "document",
+      "name": "dashboard-type-check.pw.txt",
+      "filePath": "output/playwright/dashboard-type-check.pw.txt",
+      "summary": "Checks the dashboard inventory link typography, target size, responsive fit, and navigation destination.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/edge-clear-emulation.pw.txt",
+      "type": "document",
+      "name": "edge-clear-emulation.pw.txt",
+      "filePath": "output/playwright/edge-clear-emulation.pw.txt",
+      "summary": "Resets Chromium device emulation and records the resulting viewport and layout metrics.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/edge-fit-window.pw.txt",
+      "type": "document",
+      "name": "edge-fit-window.pw.txt",
+      "filePath": "output/playwright/edge-fit-window.pw.txt",
+      "summary": "Captures browser viewport and layout measurements while diagnosing a window sizing issue.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/edge-native-window.pw.txt",
+      "type": "document",
+      "name": "edge-native-window.pw.txt",
+      "filePath": "output/playwright/edge-native-window.pw.txt",
+      "summary": "Records native browser window and viewport metrics for a layout diagnosis.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/edge-viewport-diagnosis.pw.txt",
+      "type": "document",
+      "name": "edge-viewport-diagnosis.pw.txt",
+      "filePath": "output/playwright/edge-viewport-diagnosis.pw.txt",
+      "summary": "Captures viewport width and document scroll width to diagnose horizontal overflow.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/edit-item-backend-check.pw.txt",
+      "type": "document",
+      "name": "edit-item-backend-check.pw.txt",
+      "filePath": "output/playwright/edit-item-backend-check.pw.txt",
+      "summary": "Checks item editing behavior against the item update API and records the observed result.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "inventory",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/edit-item-description-check.pw.txt",
+      "type": "document",
+      "name": "edit-item-description-check.pw.txt",
+      "filePath": "output/playwright/edit-item-description-check.pw.txt",
+      "summary": "Exercises item type name and description editing, validation, save feedback, and responsive form behavior.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "inventory",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/inspect-existing-items.pw.txt",
+      "type": "document",
+      "name": "inspect-existing-items.pw.txt",
+      "filePath": "output/playwright/inspect-existing-items.pw.txt",
+      "summary": "Collects a small snapshot of existing inventory item names for visual inspection.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "inventory",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/inspect-layout.pw.txt",
+      "type": "document",
+      "name": "inspect-layout.pw.txt",
+      "filePath": "output/playwright/inspect-layout.pw.txt",
+      "summary": "Inspects rendered layout geometry and styles in the running application.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/login-glass.pw.txt",
+      "type": "document",
+      "name": "login-glass.pw.txt",
+      "filePath": "output/playwright/login-glass.pw.txt",
+      "summary": "Captures login screen styling and surface treatment for visual review.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/login-palette.pw.txt",
+      "type": "document",
+      "name": "login-palette.pw.txt",
+      "filePath": "output/playwright/login-palette.pw.txt",
+      "summary": "Captures login palette and color styling for visual review.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/motion-baseline.pw.txt",
+      "type": "document",
+      "name": "motion-baseline.pw.txt",
+      "filePath": "output/playwright/motion-baseline.pw.txt",
+      "summary": "Records baseline animation and motion behavior in the application UI.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:output/playwright/refinement-motion-check.pw.txt",
+      "type": "document",
+      "name": "refinement-motion-check.pw.txt",
+      "filePath": "output/playwright/refinement-motion-check.pw.txt",
+      "summary": "Checks refined UI motion behavior and captures interaction results.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "browser-check",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:output/playwright/antislop-behavior.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/antislop-keyboard.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/antislop-measurements.pw.txt",
+      "target": "file:src/app/(workspace)/dashboard/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/catalog-size-check.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/create-item-check.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/create-item-nested-check.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/cursor-diagnosis.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/dashboard-type-check.pw.txt",
+      "target": "file:src/app/(workspace)/dashboard/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/edge-clear-emulation.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/edge-fit-window.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/edge-native-window.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/edge-viewport-diagnosis.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/edit-item-backend-check.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/edit-item-description-check.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/inspect-existing-items.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/inspect-layout.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/login-glass.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/login-palette.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/motion-baseline.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:output/playwright/refinement-motion-check.pw.txt",
+      "target": "file:src/app/(workspace)/inventory/page.tsx",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

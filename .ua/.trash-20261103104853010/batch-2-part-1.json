@@ -1,0 +1,1581 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/server/maintenance-verification-context.ts",
+      "type": "file",
+      "name": "maintenance-verification-context.ts",
+      "filePath": "src/server/maintenance-verification-context.ts",
+      "summary": "Provides server-side server maintenance verification context logic, including maintenance Verification Context. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/read-item-form.ts",
+      "type": "file",
+      "name": "read-item-form.ts",
+      "filePath": "src/server/read-item-form.ts",
+      "summary": "Provides server-side server read item form logic, including read Item Form. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/read-json-body.ts",
+      "type": "file",
+      "name": "read-json-body.ts",
+      "filePath": "src/server/read-json-body.ts",
+      "summary": "Provides server-side server read json body logic, including MAX JSON BODY BYTES, Payload Too Large Error, read Json Body. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/read-stock-request.ts",
+      "type": "file",
+      "name": "read-stock-request.ts",
+      "filePath": "src/server/read-stock-request.ts",
+      "summary": "Provides server-side server read stock request logic, including MAX STOCK FORM BYTES, read Stock Request. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/read-unit-photo-form.ts",
+      "type": "file",
+      "name": "read-unit-photo-form.ts",
+      "filePath": "src/server/read-unit-photo-form.ts",
+      "summary": "Provides server-side server read unit photo form logic, including MAX UNIT PHOTO FORM BYTES, read Unit Photo Form. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/receive-return-input.ts",
+      "type": "file",
+      "name": "receive-return-input.ts",
+      "filePath": "src/server/receive-return-input.ts",
+      "summary": "Provides server-side server receive return input logic, including receive Return Input Schema. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/receive-return.ts",
+      "type": "file",
+      "name": "receive-return.ts",
+      "filePath": "src/server/receive-return.ts",
+      "summary": "Provides server-side server receive return logic, including Receive Return Error, receive Return. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/server/recover-stock-unit.ts",
+      "type": "file",
+      "name": "recover-stock-unit.ts",
+      "filePath": "src/server/recover-stock-unit.ts",
+      "summary": "Provides server-side server recover stock unit logic, including recover Stock Unit. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/report-stock-missing-input.ts",
+      "type": "file",
+      "name": "report-stock-missing-input.ts",
+      "filePath": "src/server/report-stock-missing-input.ts",
+      "summary": "Provides server-side server report stock missing input logic, including report Stock Missing Input Schema. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/report-stock-missing.ts",
+      "type": "file",
+      "name": "report-stock-missing.ts",
+      "filePath": "src/server/report-stock-missing.ts",
+      "summary": "Provides server-side server report stock missing logic, including STOCK MISSING ACTION, Stock Missing Error, report Stock Missing. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/unit-photo.ts",
+      "type": "file",
+      "name": "unit-photo.ts",
+      "filePath": "src/server/unit-photo.ts",
+      "summary": "Provides server-side server unit photo logic, including MAX PHOTO BYTES, Invalid Unit Photo Error, prepare Unit Photo, store Unit Photo. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/validate-mutation-request.ts",
+      "type": "file",
+      "name": "validate-mutation-request.ts",
+      "filePath": "src/server/validate-mutation-request.ts",
+      "summary": "Provides server-side server validate mutation request logic, including validate Mutation Request. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/verify-units-input.ts",
+      "type": "file",
+      "name": "verify-units-input.ts",
+      "filePath": "src/server/verify-units-input.ts",
+      "summary": "Provides server-side server verify units input logic, including verify Units Input Schema. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/verify-units.ts",
+      "type": "file",
+      "name": "verify-units.ts",
+      "filePath": "src/server/verify-units.ts",
+      "summary": "Provides server-side server verify units logic, including Verify Units Error, verify Units. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:tests/integration/account-administration-api.test.ts",
+      "type": "file",
+      "name": "account-administration-api.test.ts",
+      "filePath": "tests/integration/account-administration-api.test.ts",
+      "summary": "Integration tests exercise Account Administration Api behavior and verify the expected request, validation, and state outcomes.",
+      "tags": [
+        "test",
+        "integration",
+        "housekeeping",
+        "behavior"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:tests/integration/add-stock-api.test.ts",
+      "type": "file",
+      "name": "add-stock-api.test.ts",
+      "filePath": "tests/integration/add-stock-api.test.ts",
+      "summary": "Integration tests exercise Add Stock Api behavior and verify the expected request, validation, and state outcomes.",
+      "tags": [
+        "test",
+        "integration",
+        "housekeeping",
+        "behavior"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:tests/integration/global-history-api.test.ts",
+      "type": "file",
+      "name": "global-history-api.test.ts",
+      "filePath": "tests/integration/global-history-api.test.ts",
+      "summary": "Integration tests exercise Global History Api behavior and verify the expected request, validation, and state outcomes.",
+      "tags": [
+        "test",
+        "integration",
+        "housekeeping",
+        "behavior"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/integration/guest-visits-api.test.ts",
+      "type": "file",
+      "name": "guest-visits-api.test.ts",
+      "filePath": "tests/integration/guest-visits-api.test.ts",
+      "summary": "Integration tests exercise Guest Visits Api behavior and verify the expected request, validation, and state outcomes.",
+      "tags": [
+        "test",
+        "integration",
+        "housekeeping",
+        "behavior"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/server/maintenance-verification-context.ts:maintenanceVerificationContext",
+      "type": "function",
+      "name": "maintenanceVerificationContext",
+      "filePath": "src/server/maintenance-verification-context.ts",
+      "lineRange": [
+        5,
+        25
+      ],
+      "summary": "Handles maintenance verification context as part of the maintenance verification context workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/read-item-form.ts:readItemForm",
+      "type": "function",
+      "name": "readItemForm",
+      "filePath": "src/server/read-item-form.ts",
+      "lineRange": [
+        8,
+        31
+      ],
+      "summary": "Reads or assembles item form as part of the read item form workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/read-json-body.ts:readJsonBody",
+      "type": "function",
+      "name": "readJsonBody",
+      "filePath": "src/server/read-json-body.ts",
+      "lineRange": [
+        12,
+        44
+      ],
+      "summary": "Reads or assembles json body as part of the read json body workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/server/read-json-body.ts:PayloadTooLargeError",
+      "type": "class",
+      "name": "PayloadTooLargeError",
+      "filePath": "src/server/read-json-body.ts",
+      "lineRange": [
+        5,
+        10
+      ],
+      "summary": "Defines payload too large error as a reusable type for read json body.",
+      "tags": [
+        "class",
+        "housekeeping",
+        "domain-type"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/read-stock-request.ts:readStockRequest",
+      "type": "function",
+      "name": "readStockRequest",
+      "filePath": "src/server/read-stock-request.ts",
+      "lineRange": [
+        12,
+        29
+      ],
+      "summary": "Reads or assembles stock request as part of the read stock request workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/read-unit-photo-form.ts:readUnitPhotoForm",
+      "type": "function",
+      "name": "readUnitPhotoForm",
+      "filePath": "src/server/read-unit-photo-form.ts",
+      "lineRange": [
+        11,
+        52
+      ],
+      "summary": "Reads or assembles unit photo form as part of the read unit photo form workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/receive-return.ts:findReplay",
+      "type": "function",
+      "name": "findReplay",
+      "filePath": "src/server/receive-return.ts",
+      "lineRange": [
+        61,
+        83
+      ],
+      "summary": "Handles find replay as part of the receive return workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/receive-return.ts:receiveReturn",
+      "type": "function",
+      "name": "receiveReturn",
+      "filePath": "src/server/receive-return.ts",
+      "lineRange": [
+        85,
+        502
+      ],
+      "summary": "Processes receipt of return as part of the receive return workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/server/receive-return.ts:ReceiveReturnError",
+      "type": "class",
+      "name": "ReceiveReturnError",
+      "filePath": "src/server/receive-return.ts",
+      "lineRange": [
+        26,
+        34
+      ],
+      "summary": "Defines receive return error as a reusable type for receive return.",
+      "tags": [
+        "class",
+        "housekeeping",
+        "domain-type"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/recover-stock-unit.ts:recoveryView",
+      "type": "function",
+      "name": "recoveryView",
+      "filePath": "src/server/recover-stock-unit.ts",
+      "lineRange": [
+        32,
+        45
+      ],
+      "summary": "Processes recovery of recovery view as part of the recover stock unit workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/recover-stock-unit.ts:recoverStockUnit",
+      "type": "function",
+      "name": "recoverStockUnit",
+      "filePath": "src/server/recover-stock-unit.ts",
+      "lineRange": [
+        47,
+        199
+      ],
+      "summary": "Processes recovery of stock unit as part of the recover stock unit workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/report-stock-missing.ts:reportStockMissing",
+      "type": "function",
+      "name": "reportStockMissing",
+      "filePath": "src/server/report-stock-missing.ts",
+      "lineRange": [
+        34,
+        141
+      ],
+      "summary": "Records a report for stock missing as part of the report stock missing workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/server/report-stock-missing.ts:StockMissingError",
+      "type": "class",
+      "name": "StockMissingError",
+      "filePath": "src/server/report-stock-missing.ts",
+      "lineRange": [
+        10,
+        15
+      ],
+      "summary": "Defines stock missing error as a reusable type for report stock missing.",
+      "tags": [
+        "class",
+        "housekeeping",
+        "domain-type"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/unit-photo.ts:storeUnitPhoto",
+      "type": "function",
+      "name": "storeUnitPhoto",
+      "filePath": "src/server/unit-photo.ts",
+      "lineRange": [
+        11,
+        13
+      ],
+      "summary": "Handles store unit photo as part of the unit photo workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/unit-photo.ts:readUnitPhoto",
+      "type": "function",
+      "name": "readUnitPhoto",
+      "filePath": "src/server/unit-photo.ts",
+      "lineRange": [
+        15,
+        17
+      ],
+      "summary": "Reads or assembles unit photo as part of the unit photo workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/unit-photo.ts:removeUnitPhoto",
+      "type": "function",
+      "name": "removeUnitPhoto",
+      "filePath": "src/server/unit-photo.ts",
+      "lineRange": [
+        20,
+        22
+      ],
+      "summary": "Handles remove unit photo as part of the unit photo workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/validate-mutation-request.ts:readAllowedOrigins",
+      "type": "function",
+      "name": "readAllowedOrigins",
+      "filePath": "src/server/validate-mutation-request.ts",
+      "lineRange": [
+        3,
+        37
+      ],
+      "summary": "Reads or assembles allowed origins as part of the validate mutation request workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/validate-mutation-request.ts:validateMutationRequest",
+      "type": "function",
+      "name": "validateMutationRequest",
+      "filePath": "src/server/validate-mutation-request.ts",
+      "lineRange": [
+        39,
+        79
+      ],
+      "summary": "Validates or parses mutation request as part of the validate mutation request workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/verify-units.ts:findReplay",
+      "type": "function",
+      "name": "findReplay",
+      "filePath": "src/server/verify-units.ts",
+      "lineRange": [
+        60,
+        174
+      ],
+      "summary": "Handles find replay as part of the verify units workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/verify-units.ts:verifyUnits",
+      "type": "function",
+      "name": "verifyUnits",
+      "filePath": "src/server/verify-units.ts",
+      "lineRange": [
+        176,
+        456
+      ],
+      "summary": "Verifies units as part of the verify units workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/server/verify-units.ts:VerifyUnitsError",
+      "type": "class",
+      "name": "VerifyUnitsError",
+      "filePath": "src/server/verify-units.ts",
+      "lineRange": [
+        39,
+        47
+      ],
+      "summary": "Defines verify units error as a reusable type for verify units.",
+      "tags": [
+        "class",
+        "housekeeping",
+        "domain-type"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/account-administration-api.test.ts:createInput",
+      "type": "function",
+      "name": "createInput",
+      "filePath": "tests/integration/account-administration-api.test.ts",
+      "lineRange": [
+        33,
+        42
+      ],
+      "summary": "Exercises the create input scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/account-administration-api.test.ts:create",
+      "type": "function",
+      "name": "create",
+      "filePath": "tests/integration/account-administration-api.test.ts",
+      "lineRange": [
+        44,
+        53
+      ],
+      "summary": "Exercises the create scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/account-administration-api.test.ts:patch",
+      "type": "function",
+      "name": "patch",
+      "filePath": "tests/integration/account-administration-api.test.ts",
+      "lineRange": [
+        55,
+        67
+      ],
+      "summary": "Exercises the patch scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/account-administration-api.test.ts:updateInput",
+      "type": "function",
+      "name": "updateInput",
+      "filePath": "tests/integration/account-administration-api.test.ts",
+      "lineRange": [
+        80,
+        91
+      ],
+      "summary": "Exercises the update input scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/account-administration-api.test.ts:resetPassword",
+      "type": "function",
+      "name": "resetPassword",
+      "filePath": "tests/integration/account-administration-api.test.ts",
+      "lineRange": [
+        93,
+        105
+      ],
+      "summary": "Exercises the reset password scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/account-administration-api.test.ts:prepareCredential",
+      "type": "function",
+      "name": "prepareCredential",
+      "filePath": "tests/integration/account-administration-api.test.ts",
+      "lineRange": [
+        114,
+        125
+      ],
+      "summary": "Exercises the prepare credential scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/add-stock-api.test.ts:postLegacyStock",
+      "type": "function",
+      "name": "postLegacyStock",
+      "filePath": "tests/integration/add-stock-api.test.ts",
+      "lineRange": [
+        36,
+        47
+      ],
+      "summary": "Exercises the post legacy stock scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/add-stock-api.test.ts:postStock",
+      "type": "function",
+      "name": "postStock",
+      "filePath": "tests/integration/add-stock-api.test.ts",
+      "lineRange": [
+        56,
+        72
+      ],
+      "summary": "Exercises the post stock scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/add-stock-api.test.ts:expectCounts",
+      "type": "function",
+      "name": "expectCounts",
+      "filePath": "tests/integration/add-stock-api.test.ts",
+      "lineRange": [
+        82,
+        103
+      ],
+      "summary": "Exercises the expect counts scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/global-history-api.test.ts:record",
+      "type": "function",
+      "name": "record",
+      "filePath": "tests/integration/global-history-api.test.ts",
+      "lineRange": [
+        37,
+        55
+      ],
+      "summary": "Exercises the record scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/guest-visits-api.test.ts:post",
+      "type": "function",
+      "name": "post",
+      "filePath": "tests/integration/guest-visits-api.test.ts",
+      "lineRange": [
+        22,
+        34
+      ],
+      "summary": "Exercises the post scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/guest-visits-api.test.ts:checkout",
+      "type": "function",
+      "name": "checkout",
+      "filePath": "tests/integration/guest-visits-api.test.ts",
+      "lineRange": [
+        40,
+        53
+      ],
+      "summary": "Exercises the checkout scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/guest-visits-api.test.ts:patchVisit",
+      "type": "function",
+      "name": "patchVisit",
+      "filePath": "tests/integration/guest-visits-api.test.ts",
+      "lineRange": [
+        54,
+        71
+      ],
+      "summary": "Exercises the patch visit scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/guest-visits-api.test.ts:counts",
+      "type": "function",
+      "name": "counts",
+      "filePath": "tests/integration/guest-visits-api.test.ts",
+      "lineRange": [
+        77,
+        86
+      ],
+      "summary": "Exercises the counts scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/server/maintenance-verification-context.ts",
+      "target": "function:src/server/maintenance-verification-context.ts:maintenanceVerificationContext",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/maintenance-verification-context.ts",
+      "target": "function:src/server/maintenance-verification-context.ts:maintenanceVerificationContext",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/read-item-form.ts",
+      "target": "function:src/server/read-item-form.ts:readItemForm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/read-item-form.ts",
+      "target": "function:src/server/read-item-form.ts:readItemForm",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/read-item-form.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/read-json-body.ts",
+      "target": "function:src/server/read-json-body.ts:readJsonBody",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/read-json-body.ts",
+      "target": "function:src/server/read-json-body.ts:readJsonBody",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/read-json-body.ts",
+      "target": "class:src/server/read-json-body.ts:PayloadTooLargeError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/read-json-body.ts",
+      "target": "class:src/server/read-json-body.ts:PayloadTooLargeError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/read-stock-request.ts",
+      "target": "function:src/server/read-stock-request.ts:readStockRequest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/read-stock-request.ts",
+      "target": "function:src/server/read-stock-request.ts:readStockRequest",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/read-stock-request.ts",
+      "target": "file:src/server/add-stock-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/read-stock-request.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/read-stock-request.ts",
+      "target": "file:src/server/read-unit-photo-form.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/read-unit-photo-form.ts",
+      "target": "function:src/server/read-unit-photo-form.ts:readUnitPhotoForm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/read-unit-photo-form.ts",
+      "target": "function:src/server/read-unit-photo-form.ts:readUnitPhotoForm",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/read-unit-photo-form.ts",
+      "target": "file:src/server/read-item-form.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/read-unit-photo-form.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/receive-return.ts",
+      "target": "function:src/server/receive-return.ts:findReplay",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/receive-return.ts",
+      "target": "function:src/server/receive-return.ts:receiveReturn",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/receive-return.ts",
+      "target": "function:src/server/receive-return.ts:receiveReturn",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/receive-return.ts",
+      "target": "class:src/server/receive-return.ts:ReceiveReturnError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/receive-return.ts",
+      "target": "class:src/server/receive-return.ts:ReceiveReturnError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/receive-return.ts:receiveReturn",
+      "target": "function:src/server/receive-return.ts:findReplay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/receive-return.ts:receiveReturn",
+      "target": "function:src/server/receive-return.ts:findReplay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/receive-return.ts:receiveReturn",
+      "target": "function:src/server/receive-return.ts:findReplay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/receive-return.ts",
+      "target": "file:src/server/borrowing-loss.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/receive-return.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/receive-return.ts",
+      "target": "file:src/server/receive-return-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/receive-return.ts",
+      "target": "file:src/server/unit-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/recover-stock-unit.ts",
+      "target": "function:src/server/recover-stock-unit.ts:recoveryView",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/recover-stock-unit.ts",
+      "target": "function:src/server/recover-stock-unit.ts:recoverStockUnit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/recover-stock-unit.ts",
+      "target": "function:src/server/recover-stock-unit.ts:recoverStockUnit",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/recover-stock-unit.ts:recoverStockUnit",
+      "target": "function:src/server/recover-stock-unit.ts:recoveryView",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/recover-stock-unit.ts:recoverStockUnit",
+      "target": "function:src/server/recover-stock-unit.ts:recoveryView",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/recover-stock-unit.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/recover-stock-unit.ts",
+      "target": "file:src/server/recover-stock-unit-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/recover-stock-unit.ts",
+      "target": "file:src/server/report-stock-missing.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/report-stock-missing.ts",
+      "target": "function:src/server/report-stock-missing.ts:reportStockMissing",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/report-stock-missing.ts",
+      "target": "function:src/server/report-stock-missing.ts:reportStockMissing",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/report-stock-missing.ts",
+      "target": "class:src/server/report-stock-missing.ts:StockMissingError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/report-stock-missing.ts",
+      "target": "class:src/server/report-stock-missing.ts:StockMissingError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/report-stock-missing.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/report-stock-missing.ts",
+      "target": "file:src/server/report-stock-missing-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/unit-photo.ts",
+      "target": "function:src/server/unit-photo.ts:storeUnitPhoto",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/unit-photo.ts",
+      "target": "function:src/server/unit-photo.ts:storeUnitPhoto",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/unit-photo.ts",
+      "target": "function:src/server/unit-photo.ts:readUnitPhoto",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/unit-photo.ts",
+      "target": "function:src/server/unit-photo.ts:readUnitPhoto",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/unit-photo.ts",
+      "target": "function:src/server/unit-photo.ts:removeUnitPhoto",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/unit-photo.ts",
+      "target": "function:src/server/unit-photo.ts:removeUnitPhoto",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/unit-photo.ts",
+      "target": "file:src/server/item-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/validate-mutation-request.ts",
+      "target": "function:src/server/validate-mutation-request.ts:readAllowedOrigins",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/validate-mutation-request.ts",
+      "target": "function:src/server/validate-mutation-request.ts:validateMutationRequest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/validate-mutation-request.ts",
+      "target": "function:src/server/validate-mutation-request.ts:validateMutationRequest",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/validate-mutation-request.ts:validateMutationRequest",
+      "target": "function:src/server/validate-mutation-request.ts:readAllowedOrigins",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/verify-units.ts",
+      "target": "function:src/server/verify-units.ts:findReplay",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/verify-units.ts",
+      "target": "function:src/server/verify-units.ts:verifyUnits",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/verify-units.ts",
+      "target": "function:src/server/verify-units.ts:verifyUnits",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/verify-units.ts",
+      "target": "class:src/server/verify-units.ts:VerifyUnitsError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/verify-units.ts",
+      "target": "class:src/server/verify-units.ts:VerifyUnitsError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/verify-units.ts:verifyUnits",
+      "target": "function:src/server/verify-units.ts:findReplay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/verify-units.ts:verifyUnits",
+      "target": "function:src/server/verify-units.ts:findReplay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/verify-units.ts:verifyUnits",
+      "target": "function:src/server/verify-units.ts:findReplay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/verify-units.ts:verifyUnits",
+      "target": "function:src/server/verify-units.ts:findReplay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/verify-units.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/verify-units.ts",
+      "target": "file:src/server/maintenance-verification-context.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/verify-units.ts",
+      "target": "file:src/server/unit-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/verify-units.ts",
+      "target": "file:src/server/verify-units-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/account-administration-api.test.ts",
+      "target": "function:tests/integration/account-administration-api.test.ts:createInput",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/account-administration-api.test.ts",
+      "target": "function:tests/integration/account-administration-api.test.ts:create",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/account-administration-api.test.ts",
+      "target": "function:tests/integration/account-administration-api.test.ts:patch",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/account-administration-api.test.ts",
+      "target": "function:tests/integration/account-administration-api.test.ts:updateInput",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/account-administration-api.test.ts",
+      "target": "function:tests/integration/account-administration-api.test.ts:resetPassword",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/account-administration-api.test.ts",
+      "target": "function:tests/integration/account-administration-api.test.ts:prepareCredential",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/account-administration-api.test.ts",
+      "target": "file:prisma/seed-reference.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/account-administration-api.test.ts",
+      "target": "file:src/app/api/administration/users/[userId]/password-reset/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/account-administration-api.test.ts",
+      "target": "file:src/app/api/administration/users/[userId]/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/account-administration-api.test.ts",
+      "target": "file:src/app/api/administration/users/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/account-administration-api.test.ts",
+      "target": "file:src/server/auth.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/account-administration-api.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/account-administration-api.test.ts",
+      "target": "file:src/server/get-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/add-stock-api.test.ts",
+      "target": "function:tests/integration/add-stock-api.test.ts:postLegacyStock",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/add-stock-api.test.ts",
+      "target": "function:tests/integration/add-stock-api.test.ts:postStock",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/add-stock-api.test.ts",
+      "target": "function:tests/integration/add-stock-api.test.ts:expectCounts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:tests/integration/add-stock-api.test.ts:postStock",
+      "target": "function:tests/integration/add-stock-api.test.ts:postLegacyStock",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/integration/add-stock-api.test.ts",
+      "target": "file:src/app/api/items/[itemId]/reactivations/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/add-stock-api.test.ts",
+      "target": "file:src/app/api/stock-batches/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/add-stock-api.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/add-stock-api.test.ts",
+      "target": "file:src/server/get-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/add-stock-api.test.ts",
+      "target": "file:src/server/stock-locations.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/add-stock-api.test.ts",
+      "target": "file:src/server/unit-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/global-history-api.test.ts",
+      "target": "function:tests/integration/global-history-api.test.ts:record",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/global-history-api.test.ts",
+      "target": "file:src/app/api/history/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/global-history-api.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/global-history-api.test.ts",
+      "target": "file:src/server/get-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/guest-visits-api.test.ts",
+      "target": "function:tests/integration/guest-visits-api.test.ts:post",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/guest-visits-api.test.ts",
+      "target": "function:tests/integration/guest-visits-api.test.ts:checkout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/guest-visits-api.test.ts",
+      "target": "function:tests/integration/guest-visits-api.test.ts:patchVisit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/guest-visits-api.test.ts",
+      "target": "function:tests/integration/guest-visits-api.test.ts:counts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/guest-visits-api.test.ts",
+      "target": "file:src/app/api/guest-visits/[visitId]/checkout/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/guest-visits-api.test.ts",
+      "target": "file:src/app/api/guest-visits/[visitId]/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/guest-visits-api.test.ts",
+      "target": "file:src/app/api/guest-visits/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/guest-visits-api.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/guest-visits-api.test.ts",
+      "target": "file:src/server/get-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

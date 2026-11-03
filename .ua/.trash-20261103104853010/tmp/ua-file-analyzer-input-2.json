@@ -1,0 +1,389 @@
+{
+  "projectRoot": "D:\\Raphael\\Projects\\Housekeeping\\housekeeping",
+  "batchFiles": [
+    {
+      "path": "src/server/maintenance-verification-context.ts",
+      "language": "typescript",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/read-item-form.ts",
+      "language": "typescript",
+      "sizeLines": 31,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/read-json-body.ts",
+      "language": "typescript",
+      "sizeLines": 43,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/read-stock-request.ts",
+      "language": "typescript",
+      "sizeLines": 29,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/read-unit-photo-form.ts",
+      "language": "typescript",
+      "sizeLines": 51,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/receive-return-input.ts",
+      "language": "typescript",
+      "sizeLines": 35,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/receive-return.ts",
+      "language": "typescript",
+      "sizeLines": 502,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/recover-stock-unit.ts",
+      "language": "typescript",
+      "sizeLines": 199,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/report-stock-missing-input.ts",
+      "language": "typescript",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/report-stock-missing.ts",
+      "language": "typescript",
+      "sizeLines": 141,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/unit-photo.ts",
+      "language": "typescript",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/validate-mutation-request.ts",
+      "language": "typescript",
+      "sizeLines": 79,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/verify-units-input.ts",
+      "language": "typescript",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/verify-units.ts",
+      "language": "typescript",
+      "sizeLines": 456,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/integration/account-administration-api.test.ts",
+      "language": "typescript",
+      "sizeLines": 970,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/integration/add-stock-api.test.ts",
+      "language": "typescript",
+      "sizeLines": 805,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/integration/global-history-api.test.ts",
+      "language": "typescript",
+      "sizeLines": 208,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/integration/guest-visits-api.test.ts",
+      "language": "typescript",
+      "sizeLines": 696,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/integration/item-deactivation-api.test.ts",
+      "language": "typescript",
+      "sizeLines": 1103,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/integration/item-reactivation-api.test.ts",
+      "language": "typescript",
+      "sizeLines": 420,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/integration/stock-loss-confirmation-api.test.ts",
+      "language": "typescript",
+      "sizeLines": 143,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/integration/stock-missing-recovery-api.test.ts",
+      "language": "typescript",
+      "sizeLines": 901,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/integration/stock-missing-reports-api.test.ts",
+      "language": "typescript",
+      "sizeLines": 518,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/integration/unit-photo-api.test.ts",
+      "language": "typescript",
+      "sizeLines": 464,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/integration/unit-reactivation-api.test.ts",
+      "language": "typescript",
+      "sizeLines": 517,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/integration/unit-retirement-api.test.ts",
+      "language": "typescript",
+      "sizeLines": 409,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/integration/update-item-unit.test.ts",
+      "language": "typescript",
+      "sizeLines": 908,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/authorize-api.test.ts",
+      "language": "typescript",
+      "sizeLines": 94,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/issue-borrowing-input.test.ts",
+      "language": "typescript",
+      "sizeLines": 36,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/read-item-form.test.ts",
+      "language": "typescript",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/read-json-body.test.ts",
+      "language": "typescript",
+      "sizeLines": 95,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/read-stock-request.test.ts",
+      "language": "typescript",
+      "sizeLines": 95,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/receive-return-input.test.ts",
+      "language": "typescript",
+      "sizeLines": 101,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/report-stock-missing-input.test.ts",
+      "language": "typescript",
+      "sizeLines": 34,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/verify-units-input.test.ts",
+      "language": "typescript",
+      "sizeLines": 78,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/server/maintenance-verification-context.ts": [],
+    "src/server/read-item-form.ts": [
+      "src/server/read-json-body.ts"
+    ],
+    "src/server/read-json-body.ts": [],
+    "src/server/read-stock-request.ts": [
+      "src/server/add-stock-input.ts",
+      "src/server/read-json-body.ts",
+      "src/server/read-unit-photo-form.ts"
+    ],
+    "src/server/read-unit-photo-form.ts": [
+      "src/server/read-item-form.ts",
+      "src/server/read-json-body.ts"
+    ],
+    "src/server/receive-return-input.ts": [],
+    "src/server/receive-return.ts": [
+      "src/server/borrowing-loss.ts",
+      "src/server/db.ts",
+      "src/server/receive-return-input.ts",
+      "src/server/unit-photo.ts"
+    ],
+    "src/server/recover-stock-unit.ts": [
+      "src/server/db.ts",
+      "src/server/recover-stock-unit-input.ts",
+      "src/server/report-stock-missing.ts"
+    ],
+    "src/server/report-stock-missing-input.ts": [],
+    "src/server/report-stock-missing.ts": [
+      "src/server/db.ts",
+      "src/server/report-stock-missing-input.ts"
+    ],
+    "src/server/unit-photo.ts": [
+      "src/server/item-photo.ts"
+    ],
+    "src/server/validate-mutation-request.ts": [],
+    "src/server/verify-units-input.ts": [],
+    "src/server/verify-units.ts": [
+      "src/server/db.ts",
+      "src/server/maintenance-verification-context.ts",
+      "src/server/unit-photo.ts",
+      "src/server/verify-units-input.ts"
+    ],
+    "tests/integration/account-administration-api.test.ts": [
+      "prisma/seed-reference.ts",
+      "src/app/api/administration/users/[userId]/password-reset/route.ts",
+      "src/app/api/administration/users/[userId]/route.ts",
+      "src/app/api/administration/users/route.ts",
+      "src/server/auth.ts",
+      "src/server/db.ts",
+      "src/server/get-active-user.ts"
+    ],
+    "tests/integration/add-stock-api.test.ts": [
+      "src/app/api/items/[itemId]/reactivations/route.ts",
+      "src/app/api/stock-batches/route.ts",
+      "src/server/db.ts",
+      "src/server/get-active-user.ts",
+      "src/server/stock-locations.ts",
+      "src/server/unit-photo.ts"
+    ],
+    "tests/integration/global-history-api.test.ts": [
+      "src/app/api/history/route.ts",
+      "src/server/db.ts",
+      "src/server/get-active-user.ts"
+    ],
+    "tests/integration/guest-visits-api.test.ts": [
+      "src/app/api/guest-visits/[visitId]/checkout/route.ts",
+      "src/app/api/guest-visits/[visitId]/route.ts",
+      "src/app/api/guest-visits/route.ts",
+      "src/server/db.ts",
+      "src/server/get-active-user.ts"
+    ],
+    "tests/integration/item-deactivation-api.test.ts": [
+      "src/app/api/item-deactivation-requests/[requestId]/cancel/route.ts",
+      "src/app/api/item-deactivation-requests/[requestId]/decision/route.ts",
+      "src/app/api/item-deactivation-requests/route.ts",
+      "src/app/api/items/[itemId]/deactivation-requests/route.ts",
+      "src/server/db.ts",
+      "src/server/get-active-user.ts"
+    ],
+    "tests/integration/item-reactivation-api.test.ts": [
+      "src/app/api/items/[itemId]/reactivations/route.ts",
+      "src/server/db.ts",
+      "src/server/get-active-user.ts",
+      "src/server/item-deactivation.ts"
+    ],
+    "tests/integration/stock-loss-confirmation-api.test.ts": [
+      "src/app/api/item-unit-loss-confirmations/route.ts",
+      "src/app/api/item-unit-missing-reports/route.ts",
+      "src/server/db.ts",
+      "src/server/get-active-user.ts",
+      "src/server/item-unit-history.ts"
+    ],
+    "tests/integration/stock-missing-recovery-api.test.ts": [
+      "src/app/api/history/route.ts",
+      "src/app/api/item-unit-loss-confirmations/route.ts",
+      "src/app/api/item-unit-missing-recoveries/route.ts",
+      "src/app/api/item-unit-missing-reports/route.ts",
+      "src/app/api/item-unit-recoveries/route.ts",
+      "src/server/db.ts",
+      "src/server/get-active-user.ts",
+      "src/server/item-unit-history.ts"
+    ],
+    "tests/integration/stock-missing-reports-api.test.ts": [
+      "src/app/api/item-unit-loss-confirmations/route.ts",
+      "src/app/api/item-unit-missing-recoveries/route.ts",
+      "src/app/api/item-unit-missing-reports/route.ts",
+      "src/app/api/item-unit-recoveries/route.ts",
+      "src/app/api/item-unit-retirements/route.ts",
+      "src/server/db.ts",
+      "src/server/get-active-user.ts",
+      "src/server/item-unit-history.ts"
+    ],
+    "tests/integration/unit-photo-api.test.ts": [
+      "src/app/api/item-units/[unitId]/photos/[photoId]/route.ts",
+      "src/app/api/item-units/[unitId]/route.ts",
+      "src/server/db.ts",
+      "src/server/get-active-user.ts",
+      "src/server/item-unit-history.ts",
+      "src/server/unit-photo.ts"
+    ],
+    "tests/integration/unit-reactivation-api.test.ts": [
+      "src/app/api/item-unit-reactivations/route.ts",
+      "src/app/api/unit-verifications/route.ts",
+      "src/server/db.ts",
+      "src/server/get-active-user.ts",
+      "src/server/item-unit-history.ts",
+      "src/server/item-units.ts",
+      "src/server/unit-photo.ts",
+      "src/server/verify-units-input.ts"
+    ],
+    "tests/integration/unit-retirement-api.test.ts": [
+      "src/app/api/history/route.ts",
+      "src/app/api/item-unit-retirements/route.ts",
+      "src/server/db.ts",
+      "src/server/get-active-user.ts",
+      "src/server/item-unit-history.ts"
+    ],
+    "tests/integration/update-item-unit.test.ts": [
+      "src/app/api/item-units/[unitId]/history/route.ts",
+      "src/app/api/item-units/[unitId]/route.ts",
+      "src/server/db.ts",
+      "src/server/get-active-user.ts",
+      "src/server/item-units.ts"
+    ],
+    "tests/unit/authorize-api.test.ts": [
+      "src/server/authorize-api.ts",
+      "src/server/get-active-user.ts"
+    ],
+    "tests/unit/issue-borrowing-input.test.ts": [
+      "src/server/issue-borrowing-input.ts"
+    ],
+    "tests/unit/read-item-form.test.ts": [
+      "src/server/read-item-form.ts",
+      "src/server/read-json-body.ts"
+    ],
+    "tests/unit/read-json-body.test.ts": [
+      "src/server/read-json-body.ts"
+    ],
+    "tests/unit/read-stock-request.test.ts": [
+      "src/server/read-item-form.ts",
+      "src/server/read-json-body.ts",
+      "src/server/read-stock-request.ts"
+    ],
+    "tests/unit/receive-return-input.test.ts": [
+      "src/server/receive-return-input.ts"
+    ],
+    "tests/unit/report-stock-missing-input.test.ts": [
+      "src/server/report-stock-missing-input.ts"
+    ],
+    "tests/unit/verify-units-input.test.ts": [
+      "src/server/verify-units-input.ts"
+    ]
+  }
+}

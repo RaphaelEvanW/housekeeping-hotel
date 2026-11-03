@@ -15,7 +15,7 @@ export function workspaceBreadcrumbs(pathname: string) {
     trail.push({ href: pathname, label: "Laporan stok hilang" });
   }
   if (/^\/inventory\/[^/]+\/reactivations\/?$/.test(pathname)) {
-    trail.push({ href: pathname, label: "Reaktivasi jenis barang" });
+    trail.push({ href: pathname, label: "Aktivasi kembali jenis barang" });
   }
   if (/^\/guests\/[^/]+\/?$/.test(pathname)) trail.push({ href: pathname, label: "Detail tamu" });
   const borrowingDetail = /^\/guests\/([^/]+)\/borrowings\/[^/]+\/?$/.exec(pathname);
@@ -26,7 +26,7 @@ export function workspaceBreadcrumbs(pathname: string) {
     );
   }
   if (/^\/loss\/[^/]+\/?$/.test(pathname)) trail.push({ href: pathname, label: "Detail kehilangan" });
-  if (pathname === "/maintenance/new") trail.push({ href: pathname, label: "Catat perawatan" });
+  if (pathname === "/maintenance/new") trail.push({ href: pathname, label: "Mulai perawatan unit" });
   else if (/^\/maintenance\/[^/]+\/?$/.test(pathname)) trail.push({ href: pathname, label: "Detail perawatan" });
   return trail;
 }

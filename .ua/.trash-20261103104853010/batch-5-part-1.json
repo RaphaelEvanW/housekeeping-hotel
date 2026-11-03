@@ -1,0 +1,1258 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/(workspace)/inventory/verification-unit-picker.tsx",
+      "type": "file",
+      "name": "verification-unit-picker.tsx",
+      "filePath": "src/app/(workspace)/inventory/verification-unit-picker.tsx",
+      "summary": "Lists eligible physical units and lets staff select units for inspection.",
+      "tags": [
+        "component",
+        "unit-verification",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/verification-unit-picker.tsx:VerificationUnitPicker",
+      "type": "function",
+      "name": "VerificationUnitPicker",
+      "filePath": "src/app/(workspace)/inventory/verification-unit-picker.tsx",
+      "lineRange": [
+        20,
+        145
+      ],
+      "summary": "Builds the selectable physical-unit list for an item verification task.",
+      "tags": [
+        "unit-verification",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/verify-units-dialog.tsx",
+      "type": "file",
+      "name": "verify-units-dialog.tsx",
+      "filePath": "src/app/(workspace)/inventory/verify-units-dialog.tsx",
+      "summary": "Collects inspection outcomes for selected physical units and submits the verification operation.",
+      "tags": [
+        "component",
+        "unit-verification",
+        "typescript"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/verify-units-dialog.tsx:VerifyUnitsDialog",
+      "type": "function",
+      "name": "VerifyUnitsDialog",
+      "filePath": "src/app/(workspace)/inventory/verify-units-dialog.tsx",
+      "lineRange": [
+        39,
+        390
+      ],
+      "summary": "Coordinates unit selection, condition entry, validation, and submission for a verification round.",
+      "tags": [
+        "unit-verification",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/(workspace)/loss/operation-dialog.tsx",
+      "type": "file",
+      "name": "operation-dialog.tsx",
+      "filePath": "src/app/(workspace)/loss/operation-dialog.tsx",
+      "summary": "Adapts shared operation dialog controls for a lost-item workflow.",
+      "tags": [
+        "component",
+        "lost-assets",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/loss/operation-dialog.tsx:LossOperationDialog",
+      "type": "function",
+      "name": "LossOperationDialog",
+      "filePath": "src/app/(workspace)/loss/operation-dialog.tsx",
+      "lineRange": [
+        10,
+        21
+      ],
+      "summary": "Composes the reusable operation dialog with lost-item fields and actions.",
+      "tags": [
+        "lost-assets",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "type": "file",
+      "name": "workflow-dialogs.tsx",
+      "filePath": "src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "summary": "Provides dialogs for proposing and deciding lost-item settlements and recording recovered units.",
+      "tags": [
+        "component",
+        "lost-assets",
+        "typescript"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/(workspace)/loss/workflow-dialogs.tsx:receiptTime",
+      "type": "function",
+      "name": "receiptTime",
+      "filePath": "src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "lineRange": [
+        29,
+        45
+      ],
+      "summary": "Formats a recorded receipt timestamp for the loss workflow.",
+      "tags": [
+        "lost-assets",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/loss/workflow-dialogs.tsx:condition",
+      "type": "function",
+      "name": "condition",
+      "filePath": "src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "lineRange": [
+        50,
+        60
+      ],
+      "summary": "Reads and validates a physical-condition value from form data.",
+      "tags": [
+        "lost-assets",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/loss/workflow-dialogs.tsx:ConditionField",
+      "type": "function",
+      "name": "ConditionField",
+      "filePath": "src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "lineRange": [
+        61,
+        104
+      ],
+      "summary": "Renders a condition selector with error and fixed-value states.",
+      "tags": [
+        "lost-assets",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/loss/workflow-dialogs.tsx:ReceiptFields",
+      "type": "function",
+      "name": "ReceiptFields",
+      "filePath": "src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "lineRange": [
+        105,
+        118
+      ],
+      "summary": "Renders the receipt-time and evidence fields for a recovery operation.",
+      "tags": [
+        "lost-assets",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/loss/workflow-dialogs.tsx:ReplacementFields",
+      "type": "function",
+      "name": "ReplacementFields",
+      "filePath": "src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "lineRange": [
+        119,
+        172
+      ],
+      "summary": "Renders replacement details required by the selected settlement method.",
+      "tags": [
+        "lost-assets",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/loss/workflow-dialogs.tsx:ProposeSettlementDialog",
+      "type": "function",
+      "name": "ProposeSettlementDialog",
+      "filePath": "src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "lineRange": [
+        173,
+        288
+      ],
+      "summary": "Submits a proposed replacement or compensation settlement for a loss report.",
+      "tags": [
+        "lost-assets",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/loss/workflow-dialogs.tsx:DecideSettlementDialog",
+      "type": "function",
+      "name": "DecideSettlementDialog",
+      "filePath": "src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "lineRange": [
+        289,
+        365
+      ],
+      "summary": "Lets an authorized supervisor approve or reject a proposed loss settlement.",
+      "tags": [
+        "lost-assets",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/loss/workflow-dialogs.tsx:RecoverLossDialog",
+      "type": "function",
+      "name": "RecoverLossDialog",
+      "filePath": "src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "lineRange": [
+        366,
+        467
+      ],
+      "summary": "Records recovery of a missing unit, its condition, location, evidence, and loss resolution.",
+      "tags": [
+        "lost-assets",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/(workspace)/maintenance/[handoverId]/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/(workspace)/maintenance/[handoverId]/page.tsx",
+      "summary": "Loads and renders one maintenance handover, its unit history, and authorized actions for completing or receiving the unit.",
+      "tags": [
+        "component",
+        "maintenance",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/maintenance/[handoverId]/page.tsx:MaintenanceDetailPage",
+      "type": "function",
+      "name": "MaintenanceDetailPage",
+      "filePath": "src/app/(workspace)/maintenance/[handoverId]/page.tsx",
+      "lineRange": [
+        22,
+        104
+      ],
+      "summary": "Loads and renders a maintenance handover with its unit history and available completion actions.",
+      "tags": [
+        "maintenance",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/(workspace)/maintenance/unit-picker.tsx",
+      "type": "file",
+      "name": "unit-picker.tsx",
+      "filePath": "src/app/(workspace)/maintenance/unit-picker.tsx",
+      "summary": "Lets Housekeeping staff select physical units for a maintenance handover.",
+      "tags": [
+        "component",
+        "maintenance",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/maintenance/unit-picker.tsx:MaintenanceUnitPicker",
+      "type": "function",
+      "name": "MaintenanceUnitPicker",
+      "filePath": "src/app/(workspace)/maintenance/unit-picker.tsx",
+      "lineRange": [
+        20,
+        89
+      ],
+      "summary": "Loads eligible units and allows staff to choose a unit for maintenance.",
+      "tags": [
+        "maintenance",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/(workspace)/maintenance/workflow-dialog.tsx",
+      "type": "file",
+      "name": "workflow-dialog.tsx",
+      "filePath": "src/app/(workspace)/maintenance/workflow-dialog.tsx",
+      "summary": "Collects maintenance work, result, timing, location, and photo evidence for a unit operation.",
+      "tags": [
+        "component",
+        "maintenance",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/maintenance/workflow-dialog.tsx:MaintenanceActionDialog",
+      "type": "function",
+      "name": "MaintenanceActionDialog",
+      "filePath": "src/app/(workspace)/maintenance/workflow-dialog.tsx",
+      "lineRange": [
+        43,
+        148
+      ],
+      "summary": "Collects and submits a maintenance receipt or completion action for a physical unit.",
+      "tags": [
+        "maintenance",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/unit-maintenance/[handoverId]/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/unit-maintenance/[handoverId]/route.ts",
+      "summary": "Implements the API route with server-side authorization, input validation, and domain handling.",
+      "tags": [
+        "api-handler",
+        "maintenance",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/unit-maintenance/[handoverId]/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/unit-maintenance/[handoverId]/route.ts",
+      "lineRange": [
+        8,
+        38
+      ],
+      "summary": "Returns the requested unit-maintenance handover with authorization and not-found handling.",
+      "tags": [
+        "maintenance",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/unit-maintenance/complete/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/unit-maintenance/complete/route.ts",
+      "summary": "Implements the API route with server-side authorization, input validation, and domain handling.",
+      "tags": [
+        "api-handler",
+        "maintenance",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/field-error.tsx",
+      "type": "file",
+      "name": "field-error.tsx",
+      "filePath": "src/components/field-error.tsx",
+      "summary": "Renders an accessible field-level validation message.",
+      "tags": [
+        "component",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/field-error.tsx:FieldError",
+      "type": "function",
+      "name": "FieldError",
+      "filePath": "src/components/field-error.tsx",
+      "lineRange": [
+        1,
+        3
+      ],
+      "summary": "Displays a field validation message associated with its input.",
+      "tags": [
+        "workspace",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/item-name-disclosure.tsx",
+      "type": "file",
+      "name": "item-name-disclosure.tsx",
+      "filePath": "src/components/item-name-disclosure.tsx",
+      "summary": "Shows the full item name when a compact label needs disclosure.",
+      "tags": [
+        "component",
+        "items",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/item-name-disclosure.tsx:ItemNameDisclosure",
+      "type": "function",
+      "name": "ItemNameDisclosure",
+      "filePath": "src/components/item-name-disclosure.tsx",
+      "lineRange": [
+        3,
+        35
+      ],
+      "summary": "Displays an item name in the requested heading level with a disclosure affordance.",
+      "tags": [
+        "items",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/pagination-chevron.tsx",
+      "type": "file",
+      "name": "pagination-chevron.tsx",
+      "filePath": "src/components/pagination-chevron.tsx",
+      "summary": "Renders a directional chevron for pagination controls.",
+      "tags": [
+        "component",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/pagination-chevron.tsx:PaginationChevron",
+      "type": "function",
+      "name": "PaginationChevron",
+      "filePath": "src/components/pagination-chevron.tsx",
+      "lineRange": [
+        3,
+        5
+      ],
+      "summary": "Renders the previous or next pagination direction icon.",
+      "tags": [
+        "workspace",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/workspace-control-icon.tsx",
+      "type": "file",
+      "name": "workspace-control-icon.tsx",
+      "filePath": "src/components/workspace-control-icon.tsx",
+      "summary": "Provides the shared icon used by workspace controls.",
+      "tags": [
+        "component",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/workspace-control-icon.tsx:WorkspaceControlIcon",
+      "type": "function",
+      "name": "WorkspaceControlIcon",
+      "filePath": "src/components/workspace-control-icon.tsx",
+      "lineRange": [
+        13,
+        15
+      ],
+      "summary": "Selects and renders the icon used by a workspace control.",
+      "tags": [
+        "workspace",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/workspace-operation-dialog.tsx",
+      "type": "file",
+      "name": "workspace-operation-dialog.tsx",
+      "filePath": "src/components/workspace-operation-dialog.tsx",
+      "summary": "Renders reusable workspace operation dialogs with labeled fields and validation feedback.",
+      "tags": [
+        "component",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/workspace-operation-dialog.tsx:WorkspaceInput",
+      "type": "function",
+      "name": "WorkspaceInput",
+      "filePath": "src/components/workspace-operation-dialog.tsx",
+      "lineRange": [
+        16,
+        25
+      ],
+      "summary": "Renders a labeled text or date input used by workspace operation dialogs.",
+      "tags": [
+        "workspace",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/workspace-operation-dialog.tsx:WorkspaceNotes",
+      "type": "function",
+      "name": "WorkspaceNotes",
+      "filePath": "src/components/workspace-operation-dialog.tsx",
+      "lineRange": [
+        26,
+        37
+      ],
+      "summary": "Renders a labeled notes field and its validation feedback.",
+      "tags": [
+        "workspace",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/workspace-operation-dialog.tsx:WorkspaceOperationDialog",
+      "type": "function",
+      "name": "WorkspaceOperationDialog",
+      "filePath": "src/components/workspace-operation-dialog.tsx",
+      "lineRange": [
+        38,
+        162
+      ],
+      "summary": "Provides a common dialog shell for workspace operations and form submission.",
+      "tags": [
+        "workspace",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/components/workspace-operation-dialog.tsx:WorkspaceFieldIssue",
+      "type": "class",
+      "name": "WorkspaceFieldIssue",
+      "filePath": "src/components/workspace-operation-dialog.tsx",
+      "lineRange": [
+        12,
+        14
+      ],
+      "summary": "Implements Workspace Field Issue behavior for workspace operation UI.",
+      "tags": [
+        "workspace",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/(workspace)/inventory/verification-unit-picker.tsx",
+      "target": "function:src/app/(workspace)/inventory/verification-unit-picker.tsx:VerificationUnitPicker",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/verification-unit-picker.tsx",
+      "target": "function:src/app/(workspace)/inventory/verification-unit-picker.tsx:VerificationUnitPicker",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/verification-unit-picker.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/verification-unit-picker.tsx",
+      "target": "file:src/lib/unit-display-name.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/verification-unit-picker.tsx",
+      "target": "file:src/lib/unit-state-labels.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/verification-unit-picker.tsx",
+      "target": "file:src/lib/unit-verification.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/verify-units-dialog.tsx",
+      "target": "function:src/app/(workspace)/inventory/verify-units-dialog.tsx:VerifyUnitsDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/verify-units-dialog.tsx",
+      "target": "function:src/app/(workspace)/inventory/verify-units-dialog.tsx:VerifyUnitsDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/verify-units-dialog.tsx",
+      "target": "file:src/app/(workspace)/inventory/unit-photo-field.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/verify-units-dialog.tsx",
+      "target": "file:src/app/(workspace)/inventory/verification-unit-picker.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/verify-units-dialog.tsx",
+      "target": "file:src/components/field-error.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/verify-units-dialog.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/verify-units-dialog.tsx",
+      "target": "file:src/lib/stock-upload.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/verify-units-dialog.tsx",
+      "target": "file:src/lib/unit-display-name.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/verify-units-dialog.tsx",
+      "target": "file:src/lib/unit-state-labels.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/verify-units-dialog.tsx",
+      "target": "file:src/lib/unit-verification.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/verify-units-dialog.tsx",
+      "target": "file:src/lib/use-inventory-form.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/verify-units-dialog.tsx",
+      "target": "file:src/server/verify-units-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/operation-dialog.tsx",
+      "target": "function:src/app/(workspace)/loss/operation-dialog.tsx:LossOperationDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/operation-dialog.tsx",
+      "target": "function:src/app/(workspace)/loss/operation-dialog.tsx:LossOperationDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/operation-dialog.tsx",
+      "target": "file:src/components/workspace-operation-dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/operation-dialog.tsx",
+      "target": "file:src/lib/loss-workflow.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "target": "function:src/app/(workspace)/loss/workflow-dialogs.tsx:receiptTime",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "target": "function:src/app/(workspace)/loss/workflow-dialogs.tsx:condition",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "target": "function:src/app/(workspace)/loss/workflow-dialogs.tsx:ConditionField",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "target": "function:src/app/(workspace)/loss/workflow-dialogs.tsx:ReceiptFields",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "target": "function:src/app/(workspace)/loss/workflow-dialogs.tsx:ReplacementFields",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "target": "function:src/app/(workspace)/loss/workflow-dialogs.tsx:ProposeSettlementDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "target": "function:src/app/(workspace)/loss/workflow-dialogs.tsx:ProposeSettlementDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "target": "function:src/app/(workspace)/loss/workflow-dialogs.tsx:DecideSettlementDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "target": "function:src/app/(workspace)/loss/workflow-dialogs.tsx:DecideSettlementDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "target": "function:src/app/(workspace)/loss/workflow-dialogs.tsx:RecoverLossDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "target": "function:src/app/(workspace)/loss/workflow-dialogs.tsx:RecoverLossDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "target": "file:src/app/(workspace)/inventory/deactivation-requests/item-filter.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "target": "file:src/app/(workspace)/inventory/unit-photo-field.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "target": "file:src/app/(workspace)/loss/operation-dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "target": "file:src/components/field-error.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "target": "file:src/lib/loss-workflow.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/loss/workflow-dialogs.tsx",
+      "target": "file:src/lib/unit-state-labels.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/[handoverId]/page.tsx",
+      "target": "function:src/app/(workspace)/maintenance/[handoverId]/page.tsx:MaintenanceDetailPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/[handoverId]/page.tsx",
+      "target": "function:src/app/(workspace)/maintenance/[handoverId]/page.tsx:MaintenanceDetailPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/[handoverId]/page.tsx",
+      "target": "file:src/app/(workspace)/inventory/unit-history-photo.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/[handoverId]/page.tsx",
+      "target": "file:src/app/(workspace)/inventory/unit-history.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/[handoverId]/page.tsx",
+      "target": "file:src/app/(workspace)/maintenance/workflow-dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/[handoverId]/page.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/[handoverId]/page.tsx",
+      "target": "file:src/lib/maintenance-workflow.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/[handoverId]/page.tsx",
+      "target": "file:src/lib/permissions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/[handoverId]/page.tsx",
+      "target": "file:src/lib/unit-display-name.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/[handoverId]/page.tsx",
+      "target": "file:src/lib/unit-state-labels.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/[handoverId]/page.tsx",
+      "target": "file:src/server/complete-maintenance.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/[handoverId]/page.tsx",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/[handoverId]/page.tsx",
+      "target": "file:src/server/maintenance-log.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/[handoverId]/page.tsx",
+      "target": "file:src/server/require-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/[handoverId]/page.tsx",
+      "target": "file:src/server/stock-locations.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/[handoverId]/page.tsx",
+      "target": "file:src/server/unit-maintenance-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/[handoverId]/page.tsx",
+      "target": "file:src/server/unit-maintenance.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/unit-picker.tsx",
+      "target": "function:src/app/(workspace)/maintenance/unit-picker.tsx:MaintenanceUnitPicker",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/unit-picker.tsx",
+      "target": "function:src/app/(workspace)/maintenance/unit-picker.tsx:MaintenanceUnitPicker",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/unit-picker.tsx",
+      "target": "file:src/app/(workspace)/maintenance/workflow-dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/unit-picker.tsx",
+      "target": "file:src/lib/unit-display-name.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/unit-picker.tsx",
+      "target": "file:src/lib/unit-state-labels.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/workflow-dialog.tsx",
+      "target": "function:src/app/(workspace)/maintenance/workflow-dialog.tsx:MaintenanceActionDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/workflow-dialog.tsx",
+      "target": "function:src/app/(workspace)/maintenance/workflow-dialog.tsx:MaintenanceActionDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/workflow-dialog.tsx",
+      "target": "file:src/app/(workspace)/inventory/unit-photo-field.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/workflow-dialog.tsx",
+      "target": "file:src/components/field-error.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/workflow-dialog.tsx",
+      "target": "file:src/components/workspace-operation-dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/workflow-dialog.tsx",
+      "target": "file:src/lib/maintenance-workflow.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/workflow-dialog.tsx",
+      "target": "file:src/lib/unit-display-name.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/workflow-dialog.tsx",
+      "target": "file:src/lib/unit-state-labels.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/unit-maintenance/[handoverId]/route.ts",
+      "target": "function:src/app/api/unit-maintenance/[handoverId]/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/unit-maintenance/[handoverId]/route.ts",
+      "target": "function:src/app/api/unit-maintenance/[handoverId]/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/unit-maintenance/[handoverId]/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/unit-maintenance/[handoverId]/route.ts",
+      "target": "file:src/server/unit-maintenance.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/unit-maintenance/complete/route.ts",
+      "target": "file:src/server/complete-maintenance.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/unit-maintenance/complete/route.ts",
+      "target": "file:src/server/unit-condition-post.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/unit-maintenance/complete/route.ts",
+      "target": "file:src/server/unit-maintenance-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/unit-maintenance/complete/route.ts",
+      "target": "file:src/server/unit-maintenance.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/field-error.tsx",
+      "target": "function:src/components/field-error.tsx:FieldError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/field-error.tsx",
+      "target": "function:src/components/field-error.tsx:FieldError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/item-name-disclosure.tsx",
+      "target": "function:src/components/item-name-disclosure.tsx:ItemNameDisclosure",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/item-name-disclosure.tsx",
+      "target": "function:src/components/item-name-disclosure.tsx:ItemNameDisclosure",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/item-name-disclosure.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/pagination-chevron.tsx",
+      "target": "function:src/components/pagination-chevron.tsx:PaginationChevron",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/pagination-chevron.tsx",
+      "target": "function:src/components/pagination-chevron.tsx:PaginationChevron",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/pagination-chevron.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/workspace-control-icon.tsx",
+      "target": "function:src/components/workspace-control-icon.tsx:WorkspaceControlIcon",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/workspace-control-icon.tsx",
+      "target": "function:src/components/workspace-control-icon.tsx:WorkspaceControlIcon",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/workspace-operation-dialog.tsx",
+      "target": "function:src/components/workspace-operation-dialog.tsx:WorkspaceInput",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/workspace-operation-dialog.tsx",
+      "target": "function:src/components/workspace-operation-dialog.tsx:WorkspaceInput",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/workspace-operation-dialog.tsx",
+      "target": "function:src/components/workspace-operation-dialog.tsx:WorkspaceNotes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/workspace-operation-dialog.tsx",
+      "target": "function:src/components/workspace-operation-dialog.tsx:WorkspaceNotes",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/workspace-operation-dialog.tsx",
+      "target": "function:src/components/workspace-operation-dialog.tsx:WorkspaceOperationDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/workspace-operation-dialog.tsx",
+      "target": "function:src/components/workspace-operation-dialog.tsx:WorkspaceOperationDialog",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/workspace-operation-dialog.tsx",
+      "target": "class:src/components/workspace-operation-dialog.tsx:WorkspaceFieldIssue",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/workspace-operation-dialog.tsx",
+      "target": "class:src/components/workspace-operation-dialog.tsx:WorkspaceFieldIssue",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/workspace-operation-dialog.tsx",
+      "target": "file:src/components/field-error.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/workspace-operation-dialog.tsx",
+      "target": "file:src/lib/use-inventory-form.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

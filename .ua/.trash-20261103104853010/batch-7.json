@@ -1,0 +1,1398 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/server/list-items-input.ts",
+      "type": "file",
+      "name": "list-items-input.ts",
+      "filePath": "src/server/list-items-input.ts",
+      "summary": "Defines and parses filters for listing active and inactive item types.",
+      "tags": [
+        "service",
+        "items",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/list-items.ts",
+      "type": "file",
+      "name": "list-items.ts",
+      "filePath": "src/server/list-items.ts",
+      "summary": "Queries and shapes a paginated list of item types and derived physical stock totals.",
+      "tags": [
+        "service",
+        "items",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/list-items.ts:listItems",
+      "type": "function",
+      "name": "listItems",
+      "filePath": "src/server/list-items.ts",
+      "lineRange": [
+        11,
+        67
+      ],
+      "summary": "Lists filtered item types with computed physical-unit counts.",
+      "tags": [
+        "items",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/maintenance-candidates.ts",
+      "type": "file",
+      "name": "maintenance-candidates.ts",
+      "filePath": "src/server/maintenance-candidates.ts",
+      "summary": "Finds physical units eligible to enter a maintenance handover.",
+      "tags": [
+        "service",
+        "maintenance",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/maintenance-candidates.ts:listMaintenanceCandidates",
+      "type": "function",
+      "name": "listMaintenanceCandidates",
+      "filePath": "src/server/maintenance-candidates.ts",
+      "lineRange": [
+        6,
+        30
+      ],
+      "summary": "Finds currently eligible units that staff can hand over for maintenance.",
+      "tags": [
+        "maintenance",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/photo-storage-audit.ts",
+      "type": "file",
+      "name": "photo-storage-audit.ts",
+      "filePath": "src/server/photo-storage-audit.ts",
+      "summary": "Checks stored photo files and finds unreferenced or invalid assets for housekeeping storage.",
+      "tags": [
+        "service",
+        "photo-storage",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/photo-storage-audit.ts:checkFile",
+      "type": "function",
+      "name": "checkFile",
+      "filePath": "src/server/photo-storage-audit.ts",
+      "lineRange": [
+        22,
+        65
+      ],
+      "summary": "Validates one stored photo file against its database reference and storage rules.",
+      "tags": [
+        "photo-storage",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/photo-storage-audit.ts:findUnreferencedFiles",
+      "type": "function",
+      "name": "findUnreferencedFiles",
+      "filePath": "src/server/photo-storage-audit.ts",
+      "lineRange": [
+        67,
+        101
+      ],
+      "summary": "Finds photo files on disk that have no database reference.",
+      "tags": [
+        "photo-storage",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/photo-storage-audit.ts:auditPhotoFiles",
+      "type": "function",
+      "name": "auditPhotoFiles",
+      "filePath": "src/server/photo-storage-audit.ts",
+      "lineRange": [
+        103,
+        160
+      ],
+      "summary": "Audits stored photo paths and reports missing, invalid, and unreferenced files.",
+      "tags": [
+        "photo-storage",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/retire-unit-input.ts",
+      "type": "file",
+      "name": "retire-unit-input.ts",
+      "filePath": "src/server/retire-unit-input.ts",
+      "summary": "Validates retirement input and the photo evidence supplied for retiring a physical unit.",
+      "tags": [
+        "service",
+        "physical-units",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/retire-unit-input.ts:retirementPhotoIds",
+      "type": "function",
+      "name": "retirementPhotoIds",
+      "filePath": "src/server/retire-unit-input.ts",
+      "lineRange": [
+        19,
+        24
+      ],
+      "summary": "Parses the submitted photo identifiers for physical-unit retirement.",
+      "tags": [
+        "physical-units",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/retire-unit.ts",
+      "type": "file",
+      "name": "retire-unit.ts",
+      "filePath": "src/server/retire-unit.ts",
+      "summary": "Records physical-unit retirement with validated evidence and an audit event.",
+      "tags": [
+        "service",
+        "physical-units",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/retire-unit.ts:retirementView",
+      "type": "function",
+      "name": "retirementView",
+      "filePath": "src/server/retire-unit.ts",
+      "lineRange": [
+        25,
+        37
+      ],
+      "summary": "Builds the unit retirement result returned by the server.",
+      "tags": [
+        "physical-units",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/retire-unit.ts:retireUnit",
+      "type": "function",
+      "name": "retireUnit",
+      "filePath": "src/server/retire-unit.ts",
+      "lineRange": [
+        39,
+        145
+      ],
+      "summary": "Retires a physical unit and records required audit and photo evidence.",
+      "tags": [
+        "physical-units",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/server/retire-unit.ts:RetireUnitError",
+      "type": "class",
+      "name": "RetireUnitError",
+      "filePath": "src/server/retire-unit.ts",
+      "lineRange": [
+        11,
+        16
+      ],
+      "summary": "Implements Retire Unit Error behavior for unit retirement operation.",
+      "tags": [
+        "physical-units",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/serialized-prisma-pg.ts",
+      "type": "file",
+      "name": "serialized-prisma-pg.ts",
+      "filePath": "src/server/serialized-prisma-pg.ts",
+      "summary": "Serializes Prisma PostgreSQL adapter operations to keep database access ordered.",
+      "tags": [
+        "service",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/server/serialized-prisma-pg.ts:SerializedPrismaPg",
+      "type": "class",
+      "name": "SerializedPrismaPg",
+      "filePath": "src/server/serialized-prisma-pg.ts",
+      "lineRange": [
+        4,
+        29
+      ],
+      "summary": "Wraps PostgreSQL adapter operations so requests run through a serialized queue.",
+      "tags": [
+        "workspace",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/helpers/transaction.ts",
+      "type": "file",
+      "name": "transaction.ts",
+      "filePath": "tests/helpers/transaction.ts",
+      "summary": "Provides a rollback-wrapped transaction helper for integration tests.",
+      "tags": [
+        "utility",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/helpers/transaction.ts:withRollback",
+      "type": "function",
+      "name": "withRollback",
+      "filePath": "tests/helpers/transaction.ts",
+      "lineRange": [
+        5,
+        15
+      ],
+      "summary": "Runs a test operation inside a transaction that always rolls back.",
+      "tags": [
+        "workspace",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/integration/auth.test.ts",
+      "type": "file",
+      "name": "auth.test.ts",
+      "filePath": "tests/integration/auth.test.ts",
+      "summary": "Exercises authentication setup and session behavior against the test database.",
+      "tags": [
+        "utility",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/integration/borrowing-schema.test.ts",
+      "type": "file",
+      "name": "borrowing-schema.test.ts",
+      "filePath": "tests/integration/borrowing-schema.test.ts",
+      "summary": "Verifies borrowing, return, and related schema constraints in integration tests.",
+      "tags": [
+        "utility",
+        "borrowing",
+        "typescript"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tests/integration/borrowing-schema.test.ts:fixture",
+      "type": "function",
+      "name": "fixture",
+      "filePath": "tests/integration/borrowing-schema.test.ts",
+      "lineRange": [
+        9,
+        64
+      ],
+      "summary": "Creates test records needed by the associated integration cases.",
+      "tags": [
+        "borrowing",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/integration/borrowing-schema.test.ts:returnFixture",
+      "type": "function",
+      "name": "returnFixture",
+      "filePath": "tests/integration/borrowing-schema.test.ts",
+      "lineRange": [
+        229,
+        257
+      ],
+      "summary": "Creates a guest borrowing and return fixture for integration coverage.",
+      "tags": [
+        "borrowing",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/integration/db.test.ts",
+      "type": "file",
+      "name": "db.test.ts",
+      "filePath": "tests/integration/db.test.ts",
+      "summary": "Verifies database connectivity and test database behavior.",
+      "tags": [
+        "utility",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/integration/foundation.test.ts",
+      "type": "file",
+      "name": "foundation.test.ts",
+      "filePath": "tests/integration/foundation.test.ts",
+      "summary": "Checks the foundational database schema, reference data, and initial constraints.",
+      "tags": [
+        "utility",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:tests/integration/guest-visit-schema.test.ts",
+      "type": "file",
+      "name": "guest-visit-schema.test.ts",
+      "filePath": "tests/integration/guest-visit-schema.test.ts",
+      "summary": "Verifies guest visit schema constraints and stay registration data.",
+      "tags": [
+        "utility",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/integration/guest-visit-schema.test.ts:createFixture",
+      "type": "function",
+      "name": "createFixture",
+      "filePath": "tests/integration/guest-visit-schema.test.ts",
+      "lineRange": [
+        10,
+        29
+      ],
+      "summary": "Creates database records used by the corresponding integration tests.",
+      "tags": [
+        "workspace",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/integration/item-catalog.test.ts",
+      "type": "file",
+      "name": "item-catalog.test.ts",
+      "filePath": "tests/integration/item-catalog.test.ts",
+      "summary": "Tests item catalog API behavior, normalized names, descriptions, and catalog photos.",
+      "tags": [
+        "utility",
+        "items",
+        "typescript"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:tests/integration/item-deactivation-schema.test.ts",
+      "type": "file",
+      "name": "item-deactivation-schema.test.ts",
+      "filePath": "tests/integration/item-deactivation-schema.test.ts",
+      "summary": "Checks the item deactivation request schema and its decision history.",
+      "tags": [
+        "utility",
+        "items",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/integration/item-deactivation-schema.test.ts:createFixture",
+      "type": "function",
+      "name": "createFixture",
+      "filePath": "tests/integration/item-deactivation-schema.test.ts",
+      "lineRange": [
+        10,
+        38
+      ],
+      "summary": "Creates database records used by the corresponding integration tests.",
+      "tags": [
+        "items",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/integration/item-units-api.test.ts",
+      "type": "file",
+      "name": "item-units-api.test.ts",
+      "filePath": "tests/integration/item-units-api.test.ts",
+      "summary": "Exercises physical-unit API behavior, stock creation, details, and state changes.",
+      "tags": [
+        "utility",
+        "items",
+        "typescript"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tests/integration/item-units-api.test.ts:getUnits",
+      "type": "function",
+      "name": "getUnits",
+      "filePath": "tests/integration/item-units-api.test.ts",
+      "lineRange": [
+        45,
+        64
+      ],
+      "summary": "Fetches unit records from the item-units API during integration tests.",
+      "tags": [
+        "items",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/item-units-api.test.ts:createItem",
+      "type": "function",
+      "name": "createItem",
+      "filePath": "tests/integration/item-units-api.test.ts",
+      "lineRange": [
+        66,
+        77
+      ],
+      "summary": "Creates an item type through the API for integration tests.",
+      "tags": [
+        "items",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/integration/items-api.test.ts",
+      "type": "file",
+      "name": "items-api.test.ts",
+      "filePath": "tests/integration/items-api.test.ts",
+      "summary": "Exercises item type creation, edits, filtering, and API validation.",
+      "tags": [
+        "utility",
+        "items",
+        "typescript"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tests/integration/items-api.test.ts:postItem",
+      "type": "function",
+      "name": "postItem",
+      "filePath": "tests/integration/items-api.test.ts",
+      "lineRange": [
+        36,
+        47
+      ],
+      "summary": "Posts an item type payload and returns the API response.",
+      "tags": [
+        "items",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/items-api.test.ts:createEditableItem",
+      "type": "function",
+      "name": "createEditableItem",
+      "filePath": "tests/integration/items-api.test.ts",
+      "lineRange": [
+        49,
+        60
+      ],
+      "summary": "Creates an item fixture used for item update tests.",
+      "tags": [
+        "items",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/items-api.test.ts:patchItem",
+      "type": "function",
+      "name": "patchItem",
+      "filePath": "tests/integration/items-api.test.ts",
+      "lineRange": [
+        62,
+        81
+      ],
+      "summary": "Patches an item type through the API for integration tests.",
+      "tags": [
+        "items",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/integration/photo-storage-audit-cli.test.ts",
+      "type": "file",
+      "name": "photo-storage-audit-cli.test.ts",
+      "filePath": "tests/integration/photo-storage-audit-cli.test.ts",
+      "summary": "Verifies the photo storage audit command and its reported file findings.",
+      "tags": [
+        "utility",
+        "photo-storage",
+        "typescript"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tests/integration/photo-storage-audit-cli.test.ts:runAudit",
+      "type": "function",
+      "name": "runAudit",
+      "filePath": "tests/integration/photo-storage-audit-cli.test.ts",
+      "lineRange": [
+        14,
+        46
+      ],
+      "summary": "Runs the photo-storage audit command as a child process in a test.",
+      "tags": [
+        "photo-storage",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/photo-storage-audit-cli.test.ts:createFixture",
+      "type": "function",
+      "name": "createFixture",
+      "filePath": "tests/integration/photo-storage-audit-cli.test.ts",
+      "lineRange": [
+        48,
+        185
+      ],
+      "summary": "Creates database records used by the corresponding integration tests.",
+      "tags": [
+        "photo-storage",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/integration/seed.test.ts",
+      "type": "file",
+      "name": "seed.test.ts",
+      "filePath": "tests/integration/seed.test.ts",
+      "summary": "Checks development reference-data seeding and its repeatability.",
+      "tags": [
+        "utility",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/unit/env.test.ts",
+      "type": "file",
+      "name": "env.test.ts",
+      "filePath": "tests/unit/env.test.ts",
+      "summary": "Checks required environment variables and validation behavior.",
+      "tags": [
+        "utility",
+        "physical-units",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/unit/item-deactivation-page.test.ts",
+      "type": "file",
+      "name": "item-deactivation-page.test.ts",
+      "filePath": "tests/unit/item-deactivation-page.test.ts",
+      "summary": "Verifies the item deactivation request page and its displayed state.",
+      "tags": [
+        "utility",
+        "items",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/unit/item-deactivation-page.test.ts:result",
+      "type": "function",
+      "name": "result",
+      "filePath": "tests/unit/item-deactivation-page.test.ts",
+      "lineRange": [
+        23,
+        33
+      ],
+      "summary": "Builds the expected response object for page tests.",
+      "tags": [
+        "items",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/item-name-conflict.test.ts",
+      "type": "file",
+      "name": "item-name-conflict.test.ts",
+      "filePath": "tests/unit/item-name-conflict.test.ts",
+      "summary": "Checks normalized duplicate item-name detection.",
+      "tags": [
+        "utility",
+        "items",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/item-unit-input.test.ts",
+      "type": "file",
+      "name": "item-unit-input.test.ts",
+      "filePath": "tests/unit/item-unit-input.test.ts",
+      "summary": "Validates optional physical-unit name, serial, and notes inputs.",
+      "tags": [
+        "utility",
+        "items",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/unit/photo-storage-audit.test.ts",
+      "type": "file",
+      "name": "photo-storage-audit.test.ts",
+      "filePath": "tests/unit/photo-storage-audit.test.ts",
+      "summary": "Tests detection of missing, invalid, and unreferenced photo files.",
+      "tags": [
+        "utility",
+        "physical-units",
+        "typescript"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tests/unit/photo-storage-audit.test.ts:reference",
+      "type": "function",
+      "name": "reference",
+      "filePath": "tests/unit/photo-storage-audit.test.ts",
+      "lineRange": [
+        17,
+        27
+      ],
+      "summary": "Builds a photo reference for storage-audit tests.",
+      "tags": [
+        "physical-units",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/unit/photo-storage-audit.test.ts:encodedImage",
+      "type": "function",
+      "name": "encodedImage",
+      "filePath": "tests/unit/photo-storage-audit.test.ts",
+      "lineRange": [
+        29,
+        38
+      ],
+      "summary": "Creates encoded image data for photo validation tests.",
+      "tags": [
+        "physical-units",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/retire-unit-input.test.ts",
+      "type": "file",
+      "name": "retire-unit-input.test.ts",
+      "filePath": "tests/unit/retire-unit-input.test.ts",
+      "summary": "Validates physical-unit retirement request fields and evidence.",
+      "tags": [
+        "utility",
+        "physical-units",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/serialized-prisma-pg.test.ts",
+      "type": "file",
+      "name": "serialized-prisma-pg.test.ts",
+      "filePath": "tests/unit/serialized-prisma-pg.test.ts",
+      "summary": "Checks that database adapter operations are serialized in order.",
+      "tags": [
+        "utility",
+        "physical-units",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/unit/unit-photo.test.ts",
+      "type": "file",
+      "name": "unit-photo.test.ts",
+      "filePath": "tests/unit/unit-photo.test.ts",
+      "summary": "Validates physical-unit photo upload and persistence behavior.",
+      "tags": [
+        "utility",
+        "physical-units",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/server/list-items.ts",
+      "target": "function:src/server/list-items.ts:listItems",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/list-items.ts",
+      "target": "function:src/server/list-items.ts:listItems",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/list-items.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/list-items.ts",
+      "target": "file:src/server/item-catalog-view.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/list-items.ts",
+      "target": "file:src/server/list-items-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/maintenance-candidates.ts",
+      "target": "function:src/server/maintenance-candidates.ts:listMaintenanceCandidates",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/maintenance-candidates.ts",
+      "target": "function:src/server/maintenance-candidates.ts:listMaintenanceCandidates",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/maintenance-candidates.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/maintenance-candidates.ts",
+      "target": "file:src/server/list-items-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/photo-storage-audit.ts",
+      "target": "function:src/server/photo-storage-audit.ts:checkFile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/photo-storage-audit.ts",
+      "target": "function:src/server/photo-storage-audit.ts:findUnreferencedFiles",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/photo-storage-audit.ts",
+      "target": "function:src/server/photo-storage-audit.ts:auditPhotoFiles",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/photo-storage-audit.ts",
+      "target": "function:src/server/photo-storage-audit.ts:auditPhotoFiles",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/photo-storage-audit.ts",
+      "target": "file:src/server/item-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/retire-unit-input.ts",
+      "target": "function:src/server/retire-unit-input.ts:retirementPhotoIds",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/retire-unit-input.ts",
+      "target": "function:src/server/retire-unit-input.ts:retirementPhotoIds",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/retire-unit.ts",
+      "target": "function:src/server/retire-unit.ts:retirementView",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/retire-unit.ts",
+      "target": "function:src/server/retire-unit.ts:retireUnit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/retire-unit.ts",
+      "target": "function:src/server/retire-unit.ts:retireUnit",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/retire-unit.ts",
+      "target": "class:src/server/retire-unit.ts:RetireUnitError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/retire-unit.ts",
+      "target": "class:src/server/retire-unit.ts:RetireUnitError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/retire-unit.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/retire-unit.ts",
+      "target": "file:src/server/retire-unit-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/serialized-prisma-pg.ts",
+      "target": "class:src/server/serialized-prisma-pg.ts:SerializedPrismaPg",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/serialized-prisma-pg.ts",
+      "target": "class:src/server/serialized-prisma-pg.ts:SerializedPrismaPg",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/helpers/transaction.ts",
+      "target": "function:tests/helpers/transaction.ts:withRollback",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/helpers/transaction.ts",
+      "target": "function:tests/helpers/transaction.ts:withRollback",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/helpers/transaction.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/auth.test.ts",
+      "target": "file:src/server/auth.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/auth.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/borrowing-schema.test.ts",
+      "target": "function:tests/integration/borrowing-schema.test.ts:fixture",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/borrowing-schema.test.ts",
+      "target": "function:tests/integration/borrowing-schema.test.ts:returnFixture",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/borrowing-schema.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/borrowing-schema.test.ts",
+      "target": "file:tests/helpers/transaction.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/db.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/foundation.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/foundation.test.ts",
+      "target": "file:tests/helpers/transaction.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/guest-visit-schema.test.ts",
+      "target": "function:tests/integration/guest-visit-schema.test.ts:createFixture",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/guest-visit-schema.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/guest-visit-schema.test.ts",
+      "target": "file:tests/helpers/transaction.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/item-catalog.test.ts",
+      "target": "file:src/app/api/items/[itemId]/photo/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/item-catalog.test.ts",
+      "target": "file:src/app/api/items/[itemId]/photos/[photoId]/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/item-catalog.test.ts",
+      "target": "file:src/app/api/items/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/item-catalog.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/item-catalog.test.ts",
+      "target": "file:src/server/get-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/item-catalog.test.ts",
+      "target": "file:src/server/item-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/item-catalog.test.ts",
+      "target": "file:src/server/item-units.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/item-catalog.test.ts",
+      "target": "file:src/server/list-items.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/item-deactivation-schema.test.ts",
+      "target": "function:tests/integration/item-deactivation-schema.test.ts:createFixture",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/item-deactivation-schema.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/item-deactivation-schema.test.ts",
+      "target": "file:tests/helpers/transaction.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/item-units-api.test.ts",
+      "target": "function:tests/integration/item-units-api.test.ts:getUnits",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/item-units-api.test.ts",
+      "target": "function:tests/integration/item-units-api.test.ts:createItem",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/item-units-api.test.ts",
+      "target": "file:src/app/api/items/[itemId]/units/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/item-units-api.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/item-units-api.test.ts",
+      "target": "file:src/server/get-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/items-api.test.ts",
+      "target": "function:tests/integration/items-api.test.ts:postItem",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/items-api.test.ts",
+      "target": "function:tests/integration/items-api.test.ts:createEditableItem",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/items-api.test.ts",
+      "target": "function:tests/integration/items-api.test.ts:patchItem",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/items-api.test.ts",
+      "target": "file:src/app/api/items/[itemId]/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/items-api.test.ts",
+      "target": "file:src/app/api/items/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/items-api.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/items-api.test.ts",
+      "target": "file:src/server/get-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/photo-storage-audit-cli.test.ts",
+      "target": "function:tests/integration/photo-storage-audit-cli.test.ts:runAudit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/photo-storage-audit-cli.test.ts",
+      "target": "function:tests/integration/photo-storage-audit-cli.test.ts:createFixture",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/photo-storage-audit-cli.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/photo-storage-audit-cli.test.ts",
+      "target": "file:src/server/env.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/photo-storage-audit-cli.test.ts",
+      "target": "file:src/server/unit-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/seed.test.ts",
+      "target": "file:prisma/seed-reference.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/seed.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/seed.test.ts",
+      "target": "file:tests/helpers/transaction.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/env.test.ts",
+      "target": "file:src/server/env.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/item-deactivation-page.test.ts",
+      "target": "function:tests/unit/item-deactivation-page.test.ts:result",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/unit/item-deactivation-page.test.ts",
+      "target": "file:src/app/(workspace)/inventory/deactivation-requests/page.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/item-deactivation-page.test.ts",
+      "target": "file:src/server/item-deactivation-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/item-deactivation-page.test.ts",
+      "target": "file:src/server/item-units.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/item-deactivation-page.test.ts",
+      "target": "file:src/server/list-item-deactivation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/item-deactivation-page.test.ts",
+      "target": "file:src/server/require-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/item-name-conflict.test.ts",
+      "target": "file:src/server/item-name-conflict.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/item-unit-input.test.ts",
+      "target": "file:src/server/add-stock-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/item-unit-input.test.ts",
+      "target": "file:src/server/item-unit-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/photo-storage-audit.test.ts",
+      "target": "function:tests/unit/photo-storage-audit.test.ts:reference",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/unit/photo-storage-audit.test.ts",
+      "target": "function:tests/unit/photo-storage-audit.test.ts:encodedImage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/unit/photo-storage-audit.test.ts",
+      "target": "file:src/server/photo-storage-audit.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/retire-unit-input.test.ts",
+      "target": "file:src/server/retire-unit-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/serialized-prisma-pg.test.ts",
+      "target": "file:src/server/serialized-prisma-pg.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/unit-photo.test.ts",
+      "target": "file:src/server/item-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/unit-photo.test.ts",
+      "target": "file:src/server/unit-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

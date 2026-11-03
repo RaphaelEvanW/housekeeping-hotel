@@ -1,0 +1,216 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/CONTEXT.md",
+      "type": "document",
+      "name": "CONTEXT.md",
+      "filePath": "docs/CONTEXT.md",
+      "summary": "Compact Housekeeping handoff describing the active development phase, evidence limits, stack, committed backend map, current frontend state, and next verification boundaries.",
+      "tags": [
+        "project-context",
+        "development-handoff",
+        "architecture",
+        "verification-status"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/DATABASE-QUERY-SERIALIZATION.md",
+      "type": "document",
+      "name": "DATABASE-QUERY-SERIALIZATION.md",
+      "filePath": "docs/DATABASE-QUERY-SERIALIZATION.md",
+      "summary": "Decision note for serializing overlapping PostgreSQL transaction queries to address a runtime warning without changing schema or API contracts.",
+      "tags": [
+        "database",
+        "transactions",
+        "postgresql",
+        "decision-record"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/DESIGN_SYSTEM.md",
+      "type": "document",
+      "name": "DESIGN_SYSTEM.md",
+      "filePath": "docs/DESIGN_SYSTEM.md",
+      "summary": "Active product visual specification covering approved colors, typography, layout, navigation, forms, accessibility, and workspace-specific interaction decisions.",
+      "tags": [
+        "design-system",
+        "visual-guidelines",
+        "accessibility",
+        "workspace-ui"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/DEVLOG.md",
+      "type": "document",
+      "name": "DEVLOG.md",
+      "filePath": "docs/DEVLOG.md",
+      "summary": "Chronological development history of the Housekeeping application, recording owner decisions, implementation milestones, checks, handoffs, and known verification limits.",
+      "tags": [
+        "development-log",
+        "project-history",
+        "decisions",
+        "verification"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/FRONTEND-INVENTORY-READ.md",
+      "type": "document",
+      "name": "FRONTEND-INVENTORY-READ.md",
+      "filePath": "docs/FRONTEND-INVENTORY-READ.md",
+      "summary": "Historical implementation guide for the inventory read screen, noting which steps are already implemented and pointing to the current design specification.",
+      "tags": [
+        "implementation-guide",
+        "inventory",
+        "frontend",
+        "historical-reference"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/GUEST-VISIT-REGISTRATION.md",
+      "type": "document",
+      "name": "GUEST-VISIT-REGISTRATION.md",
+      "filePath": "docs/GUEST-VISIT-REGISTRATION.md",
+      "summary": "GuestVisit registration contract covering eligibility timing, room-overlap rules, read behavior, storage compatibility, and owner-run verification status.",
+      "tags": [
+        "guest-visits",
+        "registration",
+        "api-contract",
+        "business-rules"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/INVENTORY-DESIGN.md",
+      "type": "document",
+      "name": "INVENTORY-DESIGN.md",
+      "filePath": "docs/INVENTORY-DESIGN.md",
+      "summary": "Current inventory workspace direction with confirmed design decisions and clearly separated archived proposals and implementation previews.",
+      "tags": [
+        "inventory",
+        "design-brief",
+        "catalog",
+        "historical-proposals"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/ITEM-CATALOG-STORAGE.md",
+      "type": "document",
+      "name": "ITEM-CATALOG-STORAGE.md",
+      "filePath": "docs/ITEM-CATALOG-STORAGE.md",
+      "summary": "Decision and implementation note for item-type metadata and private catalog-photo persistence, including reads, access boundaries, backups, and runtime audits.",
+      "tags": [
+        "item-catalog",
+        "photo-storage",
+        "persistence",
+        "deployment"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/LOGIN-DESIGN.md",
+      "type": "document",
+      "name": "LOGIN-DESIGN.md",
+      "filePath": "docs/LOGIN-DESIGN.md",
+      "summary": "Login visual-design record that points to the active shared design system and preserves earlier design choices as provenance rather than current styling instructions.",
+      "tags": [
+        "login",
+        "visual-design",
+        "design-history",
+        "workspace-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/QA-FINDINGS.md",
+      "type": "document",
+      "name": "QA-FINDINGS.md",
+      "filePath": "docs/QA-FINDINGS.md",
+      "summary": "Open QA register for confirmed Housekeeping issues, including credential exposure in a login URL, navigation verification gaps, invalid-detail responses, and local test instability.",
+      "tags": [
+        "qa-findings",
+        "known-issues",
+        "authentication",
+        "test-coverage"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/UNIT-NAME-ROLLOUT.md",
+      "type": "document",
+      "name": "UNIT-NAME-ROLLOUT.md",
+      "filePath": "docs/UNIT-NAME-ROLLOUT.md",
+      "summary": "Historical frontend-only unit-name rollout note clarifying disabled UI behavior and explicitly withdrawn backend rollout instructions.",
+      "tags": [
+        "unit-names",
+        "rollout-status",
+        "frontend",
+        "historical-reference"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/UNIT-NAMES.md",
+      "type": "document",
+      "name": "UNIT-NAMES.md",
+      "filePath": "docs/UNIT-NAMES.md",
+      "summary": "Backend unit-name contract and rollout note covering data semantics, API behavior, audit history, and the separately tracked frontend integration status.",
+      "tags": [
+        "unit-names",
+        "api-contract",
+        "audit-history",
+        "rollout-status"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "type": "documents",
+      "direction": "forward",
+      "target": "document:docs/DESIGN_SYSTEM.md",
+      "source": "document:docs/CONTEXT.md",
+      "weight": 0.5
+    },
+    {
+      "type": "documents",
+      "direction": "forward",
+      "target": "document:docs/DEVLOG.md",
+      "source": "document:docs/CONTEXT.md",
+      "weight": 0.5
+    },
+    {
+      "type": "documents",
+      "direction": "forward",
+      "target": "document:docs/DESIGN_SYSTEM.md",
+      "source": "document:docs/INVENTORY-DESIGN.md",
+      "weight": 0.5
+    },
+    {
+      "type": "documents",
+      "direction": "forward",
+      "target": "document:docs/CONTEXT.md",
+      "source": "document:docs/INVENTORY-DESIGN.md",
+      "weight": 0.5
+    },
+    {
+      "type": "documents",
+      "direction": "forward",
+      "target": "document:docs/DEVLOG.md",
+      "source": "document:docs/INVENTORY-DESIGN.md",
+      "weight": 0.5
+    },
+    {
+      "type": "documents",
+      "direction": "forward",
+      "target": "document:docs/DESIGN_SYSTEM.md",
+      "source": "document:docs/LOGIN-DESIGN.md",
+      "weight": 0.5
+    }
+  ]
+}

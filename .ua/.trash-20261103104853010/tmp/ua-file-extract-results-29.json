@@ -1,0 +1,39 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 0,
+  "filesSkipped": [
+    "output/playwright/antislop-behavior.pw.txt",
+    "output/playwright/antislop-keyboard.pw.txt",
+    "output/playwright/antislop-measurements.pw.txt",
+    "output/playwright/catalog-size-check.pw.txt",
+    "output/playwright/create-item-check.pw.txt",
+    "output/playwright/create-item-nested-check.pw.txt",
+    "output/playwright/cursor-diagnosis.pw.txt",
+    "output/playwright/dashboard-type-check.pw.txt",
+    "output/playwright/edge-clear-emulation.pw.txt",
+    "output/playwright/edge-fit-window.pw.txt",
+    "output/playwright/edge-native-window.pw.txt",
+    "output/playwright/edge-viewport-diagnosis.pw.txt",
+    "output/playwright/edit-item-backend-check.pw.txt",
+    "output/playwright/edit-item-description-check.pw.txt",
+    "output/playwright/inspect-existing-items.pw.txt",
+    "output/playwright/inspect-layout.pw.txt",
+    "output/playwright/login-glass.pw.txt",
+    "output/playwright/login-palette.pw.txt",
+    "output/playwright/motion-baseline.pw.txt",
+    "output/playwright/refinement-motion-check.pw.txt"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 0,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": []
+}

@@ -1,0 +1,563 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 9,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 9,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 9
+    }
+  },
+  "results": [
+    {
+      "path": ".env.example",
+      "language": "config",
+      "fileCategory": "config",
+      "totalLines": 12,
+      "nonEmptyLines": 10,
+      "definitions": [
+        {
+          "name": "POSTGRES_DEV_PASSWORD",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 2,
+          "endLine": 2
+        },
+        {
+          "name": "POSTGRES_TEST_PASSWORD",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 3,
+          "endLine": 3
+        },
+        {
+          "name": "DATABASE_URL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 4,
+          "endLine": 4
+        },
+        {
+          "name": "TEST_DATABASE_URL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 5,
+          "endLine": 5
+        },
+        {
+          "name": "DEV_TEST_USERS_PASSWORD",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 12,
+          "endLine": 12
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 5
+      }
+    },
+    {
+      "path": "AGENTS.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 151,
+      "nonEmptyLines": 111,
+      "sections": [
+        {
+          "heading": "This is NOT the Next.js you know",
+          "level": 2,
+          "line": 4
+        },
+        {
+          "heading": "AGENTS.md — Hotel Housekeeping Web Application",
+          "level": 1,
+          "line": 14
+        },
+        {
+          "heading": "1. Mission and source of truth",
+          "level": 2,
+          "line": 20
+        },
+        {
+          "heading": "2. Hard project boundaries",
+          "level": 2,
+          "line": 33
+        },
+        {
+          "heading": "3. Development workflow",
+          "level": 2,
+          "line": 40
+        },
+        {
+          "heading": "4. Coding conventions",
+          "level": 2,
+          "line": 54
+        },
+        {
+          "heading": "5. Domain invariants — must remain correct",
+          "level": 2,
+          "line": 67
+        },
+        {
+          "heading": "6. Data and security",
+          "level": 2,
+          "line": 85
+        },
+        {
+          "heading": "7. Testing and quality gates",
+          "level": 2,
+          "line": 95
+        },
+        {
+          "heading": "8. Communication and documentation",
+          "level": 2,
+          "line": 106
+        },
+        {
+          "heading": "9. Initial delivery order",
+          "level": 2,
+          "line": 115
+        },
+        {
+          "heading": "Project-local antislop",
+          "level": 2,
+          "line": 128
+        },
+        {
+          "heading": "Project context and additional skills",
+          "level": 2,
+          "line": 137
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 13
+      }
+    },
+    {
+      "path": "PRODUCT.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 69,
+      "nonEmptyLines": 47,
+      "sections": [
+        {
+          "heading": "Housekeeping",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Platform",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Users",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "Product Purpose",
+          "level": 2,
+          "line": 18
+        },
+        {
+          "heading": "Operating Context",
+          "level": 2,
+          "line": 22
+        },
+        {
+          "heading": "Capabilities and Constraints",
+          "level": 2,
+          "line": 30
+        },
+        {
+          "heading": "Brand Commitments",
+          "level": 2,
+          "line": 51
+        },
+        {
+          "heading": "Evidence on Hand",
+          "level": 2,
+          "line": 55
+        },
+        {
+          "heading": "Product Principles",
+          "level": 2,
+          "line": 63
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    },
+    {
+      "path": "PROJECT.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 349,
+      "nonEmptyLines": 251,
+      "sections": [
+        {
+          "heading": "Hotel Housekeeping — Web Application Project Specification",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. Product and working principles",
+          "level": 2,
+          "line": 8
+        },
+        {
+          "heading": "2. Primary domain concepts",
+          "level": 2,
+          "line": 18
+        },
+        {
+          "heading": "3. Roles and authorization",
+          "level": 2,
+          "line": 47
+        },
+        {
+          "heading": "4. Guest visits and registration",
+          "level": 2,
+          "line": 66
+        },
+        {
+          "heading": "5. Master items, units and add stock",
+          "level": 2,
+          "line": 77
+        },
+        {
+          "heading": "5.1 Item master",
+          "level": 3,
+          "line": 79
+        },
+        {
+          "heading": "5.1.1 Master Item deactivation (owner-confirmed 21 October 2026)",
+          "level": 3,
+          "line": 91
+        },
+        {
+          "heading": "5.2 Bulk Add Stock",
+          "level": 3,
+          "line": 100
+        },
+        {
+          "heading": "5.2.1 Per-unit history and photo evidence (owner-confirmed 23 October 2026)",
+          "level": 3,
+          "line": 117
+        },
+        {
+          "heading": "5.3 Derived stock and borrowing eligibility",
+          "level": 3,
+          "line": 125
+        },
+        {
+          "heading": "6. Borrowing",
+          "level": 2,
+          "line": 138
+        },
+        {
+          "heading": "7. Combined and partial return",
+          "level": 2,
+          "line": 150
+        },
+        {
+          "heading": "8. Inspection, holds, maintenance and custody",
+          "level": 2,
+          "line": 165
+        },
+        {
+          "heading": "8.1 Reporting and holds",
+          "level": 3,
+          "line": 167
+        },
+        {
+          "heading": "8.2 Actual maintenance work, not a ticket-routing app",
+          "level": 3,
+          "line": 173
+        },
+        {
+          "heading": "8.3 Supervisor verification",
+          "level": 3,
+          "line": 182
+        },
+        {
+          "heading": "9. Lifecycle: retirement and reactivation",
+          "level": 2,
+          "line": 189
+        },
+        {
+          "heading": "10. LOST, MISSING, settlement, and recovery",
+          "level": 2,
+          "line": 198
+        },
+        {
+          "heading": "10.1 Guest-borrowed LOST",
+          "level": 3,
+          "line": 200
+        },
+        {
+          "heading": "10.2 Simple settlement form",
+          "level": 3,
+          "line": 206
+        },
+        {
+          "heading": "10.3 Missing/unborrowed stock and physical recovery",
+          "level": 3,
+          "line": 226
+        },
+        {
+          "heading": "11. Auditing and photos",
+          "level": 2,
+          "line": 235
+        },
+        {
+          "heading": "12. Core UI and screens",
+          "level": 2,
+          "line": 245
+        },
+        {
+          "heading": "13. Technical direction (review at implementation)",
+          "level": 2,
+          "line": 260
+        },
+        {
+          "heading": "14. Suggested incremental delivery",
+          "level": 2,
+          "line": 274
+        },
+        {
+          "heading": "15. Minimum acceptance tests",
+          "level": 2,
+          "line": 288
+        },
+        {
+          "heading": "16. Decision policy for OpenCode",
+          "level": 2,
+          "line": 301
+        },
+        {
+          "heading": "Historical implementation checkpoints",
+          "level": 3,
+          "line": 311
+        },
+        {
+          "heading": "2026-10-22 — Approved Figma implementation scope",
+          "level": 2,
+          "line": 343
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 30
+      }
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 78,
+      "nonEmptyLines": 55,
+      "sections": [
+        {
+          "heading": "Hotel Housekeeping",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Local setup (Phase 1, Steps 1–2)",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Checks",
+          "level": 2,
+          "line": 33
+        },
+        {
+          "heading": "Environment and database boundary",
+          "level": 2,
+          "line": 48
+        },
+        {
+          "heading": "Technical choices and scope",
+          "level": 2,
+          "line": 58
+        },
+        {
+          "heading": "Foundation schema and reference seed",
+          "level": 3,
+          "line": 62
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 6
+      }
+    },
+    {
+      "path": "compose.yaml",
+      "language": "yaml",
+      "fileCategory": "infra",
+      "totalLines": 37,
+      "nonEmptyLines": 34,
+      "sections": [
+        {
+          "heading": "name",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "services",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "volumes",
+          "level": 1,
+          "line": 36
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 3
+      }
+    },
+    {
+      "path": "package.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 57,
+      "nonEmptyLines": 57,
+      "sections": [
+        {
+          "heading": "name",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "version",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "private",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "scripts",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "dependencies",
+          "level": 1,
+          "line": 24
+        },
+        {
+          "heading": "devDependencies",
+          "level": 1,
+          "line": 37
+        },
+        {
+          "heading": "allowScripts",
+          "level": 1,
+          "line": 51
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 7
+      }
+    },
+    {
+      "path": "skills-lock.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 35,
+      "nonEmptyLines": 35,
+      "sections": [
+        {
+          "heading": "version",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "skills",
+          "level": 1,
+          "line": 3
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": "tsconfig.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 34,
+      "nonEmptyLines": 34,
+      "sections": [
+        {
+          "heading": "compilerOptions",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "include",
+          "level": 1,
+          "line": 25
+        },
+        {
+          "heading": "exclude",
+          "level": 1,
+          "line": 33
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 3
+      }
+    }
+  ]
+}
