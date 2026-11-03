@@ -17,7 +17,7 @@ export type HistoryRow = {
   detail: { type: "guest" | "loss" | "maintenance"; id: string } | null;
 };
 export type GlobalHistoryState =
-  | { status: "unavailable" | "loading" | "error" }
+  | { status: "invalid" | "loading" | "error" }
   | { status: "ready"; filters: HistoryFilters; rows: HistoryRow[]; pagination: { page: number; pageSize: 10; total: number } };
 const lossTitles: Record<string, string> = {
   BORROWING_LOSS_REPORTED: "Kehilangan dilaporkan",
@@ -36,7 +36,20 @@ const lossTitles: Record<string, string> = {
   BORROWING_WRITE_OFF_REJECTED: "Penghapusan kewajiban ditolak",
 };
 export function globalHistoryTitle(action: string) {
-  return Object.prototype.hasOwnProperty.call(lossTitles, action) ? lossTitles[action] : historyEventTitle(action);
+  switch (action) {
+    case "ITEM_UNIT_MISSING_REPORTED":
+      return "Stok dilaporkan tidak ditemukan";
+    case "ITEM_UNIT_LOST_CONFIRMED":
+      return "Stok dikonfirmasi hilang";
+    case "ITEM_UNIT_PHYSICALLY_RECOVERED":
+      return "Stok diterima kembali";
+    case "ITEM_UNIT_RETIRED":
+      return "Unit dipensiunkan";
+    default:
+      return Object.prototype.hasOwnProperty.call(lossTitles, action)
+        ? lossTitles[action]
+        : historyEventTitle(action);
+  }
 }
 export function historyPageHref(filters: HistoryFilters, page: number) {
   const query = new URLSearchParams();

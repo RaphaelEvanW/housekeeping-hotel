@@ -4,6 +4,7 @@ import {
   historyChanges,
   historyEventDetails,
   historyEventTitle,
+  parseUnitRegistrationPhotos,
   parseUnitHistory,
 } from "../../src/lib/item-unit-history-view";
 
@@ -12,13 +13,42 @@ const unitCode = "HK-000001";
 
 it("preserves event photo references scoped to this unit", () => {
   const body = historyBody();
-  const photo = { id: "photo-1", url: `/api/item-units/${unitId}/photos/photo-1` };
-  const withPhotos = { ...body, events: [{ ...body.events[0], photos: [photo] }] };
-  expect(parseUnitHistory(withPhotos, unitId, unitCode, 1)?.events[0].photos).toEqual([photo]);
-  for (const url of ["https://example.test/photo", "/api/item-units/other/photos/photo-1", "javascript:alert(1)"]) {
-    expect(parseUnitHistory({ ...body, events: [{ ...body.events[0], photos: [{ ...photo, url }] }] }, unitId, unitCode, 1)).toBeNull();
+  const photo = {
+    id: "photo-1",
+    url: `/api/item-units/${unitId}/photos/photo-1`,
+  };
+  const withPhotos = {
+    ...body,
+    events: [{ ...body.events[0], photos: [photo] }],
+  };
+  expect(
+    parseUnitHistory(withPhotos, unitId, unitCode, 1)?.events[0].photos,
+  ).toEqual([photo]);
+  for (const url of [
+    "https://example.test/photo",
+    "/api/item-units/other/photos/photo-1",
+    "javascript:alert(1)",
+  ]) {
+    expect(
+      parseUnitHistory(
+        {
+          ...body,
+          events: [{ ...body.events[0], photos: [{ ...photo, url }] }],
+        },
+        unitId,
+        unitCode,
+        1,
+      ),
+    ).toBeNull();
   }
-  expect(parseUnitHistory({ ...body, events: [{ ...body.events[0], photos: [photo, photo] }] }, unitId, unitCode, 1)).toBeNull();
+  expect(
+    parseUnitHistory(
+      { ...body, events: [{ ...body.events[0], photos: [photo, photo] }] },
+      unitId,
+      unitCode,
+      1,
+    ),
+  ).toBeNull();
 });
 
 function historyBody() {
@@ -57,24 +87,41 @@ it.each([
   { before: "Unit A", after: null },
 ])("shows the real audited name change %j", ({ before, after }) => {
   const event = historyBody().events[0];
-  expect(historyChanges({ ...event, oldValues: { name: before }, newValues: { name: after } })).toEqual([
-    { key: "name", label: "Nama unit", before, after },
-  ]);
+  expect(
+    historyChanges({
+      ...event,
+      oldValues: { name: before },
+      newValues: { name: after },
+    }),
+  ).toEqual([{ key: "name", label: "Nama unit", before, after }]);
 });
 
 it("shows a registration name without inventing names for legacy records", () => {
   const event = historyBody().events[0];
-  expect(historyChanges({ ...event, action: "STOCK_UNIT_CREATED", oldValues: null, newValues: { name: "Unit A" } })).toEqual([
+  expect(
+    historyChanges({
+      ...event,
+      action: "STOCK_UNIT_CREATED",
+      oldValues: null,
+      newValues: { name: "Unit A" },
+    }),
+  ).toEqual([
     { key: "name", label: "Nama unit", before: null, after: "Unit A" },
   ]);
-  expect(historyChanges({ ...event, oldValues: {}, newValues: { name: "Unit A" } })).toEqual([]);
-  expect(historyChanges({ ...event, oldValues: { name: "Unit A" }, newValues: { name: "Unit A" } })).toEqual([]);
+  expect(
+    historyChanges({ ...event, oldValues: {}, newValues: { name: "Unit A" } }),
+  ).toEqual([]);
+  expect(
+    historyChanges({
+      ...event,
+      oldValues: { name: "Unit A" },
+      newValues: { name: "Unit A" },
+    }),
+  ).toEqual([]);
 });
 
 it("accepts history for the requested unit and page", () => {
-  expect(
-    parseUnitHistory(historyBody(), unitId, unitCode, 1),
-  ).not.toBeNull();
+  expect(parseUnitHistory(historyBody(), unitId, unitCode, 1)).not.toBeNull();
 });
 
 it("rejects a different unit, asset code or page", () => {
@@ -82,29 +129,21 @@ it("rejects a different unit, asset code or page", () => {
     parseUnitHistory(historyBody(), "another-unit", unitCode, 1),
   ).toBeNull();
 
-  expect(
-    parseUnitHistory(historyBody(), unitId, "HK-999999", 1),
-  ).toBeNull();
+  expect(parseUnitHistory(historyBody(), unitId, "HK-999999", 1)).toBeNull();
 
-  expect(
-    parseUnitHistory(historyBody(), unitId, unitCode, 2),
-  ).toBeNull();
+  expect(parseUnitHistory(historyBody(), unitId, unitCode, 2)).toBeNull();
 });
 
 it("rejects malformed dates and inconsistent pagination", () => {
   const invalidDate = historyBody();
   invalidDate.events[0].createdAt = "invalid";
 
-  expect(
-    parseUnitHistory(invalidDate, unitId, unitCode, 1),
-  ).toBeNull();
+  expect(parseUnitHistory(invalidDate, unitId, unitCode, 1)).toBeNull();
 
   const invalidPagination = historyBody();
   invalidPagination.pagination.hasNextPage = true;
 
-  expect(
-    parseUnitHistory(invalidPagination, unitId, unitCode, 1),
-  ).toBeNull();
+  expect(parseUnitHistory(invalidPagination, unitId, unitCode, 1)).toBeNull();
 });
 
 it("accepts a genuinely empty history", () => {
@@ -120,18 +159,11 @@ it("accepts a genuinely empty history", () => {
     },
   };
 
-  expect(
-    parseUnitHistory(body, unitId, unitCode, 1)?.events,
-  ).toEqual([]);
+  expect(parseUnitHistory(body, unitId, unitCode, 1)?.events).toEqual([]);
 });
 
 it("shows audited changes including cleared descriptions", () => {
-  const data = parseUnitHistory(
-    historyBody(),
-    unitId,
-    unitCode,
-    1,
-  );
+  const data = parseUnitHistory(historyBody(), unitId, unitCode, 1);
 
   expect(data).not.toBeNull();
   if (!data) throw new Error("Invalid fixture");
@@ -160,12 +192,7 @@ it("shows audited changes including cleared descriptions", () => {
 });
 
 it("does not invent changes for unknown actions or malformed values", () => {
-  const data = parseUnitHistory(
-    historyBody(),
-    unitId,
-    unitCode,
-    1,
-  );
+  const data = parseUnitHistory(historyBody(), unitId, unitCode, 1);
 
   if (!data) throw new Error("Invalid fixture");
 
@@ -184,11 +211,9 @@ it("does not invent changes for unknown actions or malformed values", () => {
     }),
   ).toEqual([]);
 
-  expect(historyEventTitle("STOCK_UNIT_CREATED"))
-    .toBe("Unit ditambahkan");
+  expect(historyEventTitle("STOCK_UNIT_CREATED")).toBe("Unit ditambahkan");
 
-  expect(historyEventTitle("FUTURE_ACTION"))
-    .toBe("Aktivitas unit");
+  expect(historyEventTitle("FUTURE_ACTION")).toBe("Aktivitas unit");
 });
 
 it.each([
@@ -220,13 +245,23 @@ it("shows issue snapshots and a safe borrowing-history link without internal IDs
     facts: [
       { key: "primaryGuestNameSnapshot", label: "Tamu", value: "Ayu Guest" },
       { key: "roomNumberSnapshot", label: "Kamar", value: "201" },
-      { key: "conditionAtIssue", label: "Kondisi saat dipinjamkan", value: "Baik" },
+      {
+        key: "conditionAtIssue",
+        label: "Kondisi saat dipinjamkan",
+        value: "Baik",
+      },
     ],
-    visitHref: "/guests/c26f706a-d579-48f0-84d8-7aa67442bda0?status=ALL#riwayat-peminjaman",
+    visitHref:
+      "/guests/c26f706a-d579-48f0-84d8-7aa67442bda0?status=ALL#riwayat-peminjaman",
     photoLabel: "Foto peminjaman",
   });
   expect(historyChanges(event)).toEqual([
-    { key: "custody", label: "Pemegang unit", before: "Housekeeping", after: "Tamu" },
+    {
+      key: "custody",
+      label: "Pemegang unit",
+      before: "Housekeeping",
+      after: "Tamu",
+    },
   ]);
 });
 
@@ -251,11 +286,20 @@ it("shows the return snapshot, received time, condition and return photos", () =
     facts: [
       { key: "primaryGuestNameSnapshot", label: "Tamu", value: "Ayu Guest" },
       { key: "roomNumberSnapshot", label: "Kamar", value: "201" },
-      { key: "condition", label: "Kondisi saat dikembalikan", value: "Rusak ringan" },
-      { key: "readiness", label: "Kesiapan setelah kejadian", value: "Belum siap" },
+      {
+        key: "condition",
+        label: "Kondisi saat dikembalikan",
+        value: "Rusak ringan",
+      },
+      {
+        key: "readiness",
+        label: "Kesiapan setelah kejadian",
+        value: "Belum siap",
+      },
       { key: "receivedAt", label: "Diterima kembali" },
     ],
-    visitHref: "/guests/c26f706a-d579-48f0-84d8-7aa67442bda0?status=ALL#riwayat-peminjaman",
+    visitHref:
+      "/guests/c26f706a-d579-48f0-84d8-7aa67442bda0?status=ALL#riwayat-peminjaman",
     photoLabel: "Foto pengembalian",
   });
   const receivedAt = details.facts.find((fact) => fact.key === "receivedAt");
@@ -268,19 +312,32 @@ it("shows damage and verification state transitions without changing physical co
     ...base,
     action: "ITEM_UNIT_DAMAGE_REPORTED",
     oldValues: { condition: "GOOD", readiness: "CLEAR" },
-    newValues: { condition: "DAMAGED", readiness: "ON_HOLD", requestHash: "internal" },
+    newValues: {
+      condition: "DAMAGED",
+      readiness: "ON_HOLD",
+      requestHash: "internal",
+    },
   };
   expect(historyEventDetails(damage)).toMatchObject({
     facts: [
       { key: "condition", label: "Kondisi tercatat", value: "Rusak" },
-      { key: "readiness", label: "Kesiapan setelah kejadian", value: "Belum siap" },
+      {
+        key: "readiness",
+        label: "Kesiapan setelah kejadian",
+        value: "Belum siap",
+      },
     ],
     visitHref: null,
     photoLabel: "Foto laporan kerusakan",
   });
   expect(historyChanges(damage)).toEqual([
     { key: "condition", label: "Kondisi", before: "Baik", after: "Rusak" },
-    { key: "readiness", label: "Kesiapan", before: "Siap", after: "Belum siap" },
+    {
+      key: "readiness",
+      label: "Kesiapan",
+      before: "Siap",
+      after: "Belum siap",
+    },
   ]);
 
   const verification = {
@@ -330,19 +387,30 @@ it("shows Engineering handover and receipt as separate maintenance history event
     },
   };
 
-  expect(historyEventTitle(handover.action)).toBe("Unit diserahkan ke Engineering");
+  expect(historyEventTitle(handover.action)).toBe(
+    "Unit diserahkan ke Engineering",
+  );
   expect(historyEventDetails(handover)).toMatchObject({
     facts: [
       { key: "handedOverTo", label: "Penerima di Engineering" },
       { key: "condition", label: "Kondisi tercatat", value: "Rusak" },
-      { key: "readiness", label: "Kesiapan setelah kejadian", value: "Belum siap" },
+      {
+        key: "readiness",
+        label: "Kesiapan setelah kejadian",
+        value: "Belum siap",
+      },
       { key: "occurredAt", label: "Waktu penyerahan" },
     ],
     visitHref: null,
     photoLabel: "Foto bukti kerusakan",
   });
   expect(historyChanges(handover)).toEqual([
-    { key: "custody", label: "Pemegang unit", before: "Housekeeping", after: "Engineering" },
+    {
+      key: "custody",
+      label: "Pemegang unit",
+      before: "Housekeeping",
+      after: "Engineering",
+    },
   ]);
 
   const receipt = {
@@ -364,13 +432,19 @@ it("shows Engineering handover and receipt as separate maintenance history event
     },
   };
 
-  expect(historyEventTitle(receipt.action)).toBe("Unit diterima dari Engineering");
+  expect(historyEventTitle(receipt.action)).toBe(
+    "Unit diterima dari Engineering",
+  );
   expect(historyEventDetails(receipt)).toMatchObject({
     facts: [
       { key: "receivedFrom", label: "Diserahkan oleh" },
       { key: "performedBy", label: "Pelaksana perbaikan" },
       { key: "condition", label: "Kondisi tercatat", value: "Baik" },
-      { key: "readiness", label: "Kesiapan setelah kejadian", value: "Menunggu verifikasi" },
+      {
+        key: "readiness",
+        label: "Kesiapan setelah kejadian",
+        value: "Menunggu verifikasi",
+      },
       { key: "occurredAt", label: "Waktu penerimaan" },
       { key: "workCompletedAt", label: "Pekerjaan selesai" },
     ],
@@ -379,8 +453,18 @@ it("shows Engineering handover and receipt as separate maintenance history event
   });
   expect(historyChanges(receipt)).toEqual([
     { key: "condition", label: "Kondisi", before: "Rusak", after: "Baik" },
-    { key: "readiness", label: "Kesiapan", before: "Belum siap", after: "Menunggu verifikasi" },
-    { key: "custody", label: "Pemegang unit", before: "Engineering", after: "Housekeeping" },
+    {
+      key: "readiness",
+      label: "Kesiapan",
+      before: "Belum siap",
+      after: "Menunggu verifikasi",
+    },
+    {
+      key: "custody",
+      label: "Pemegang unit",
+      before: "Engineering",
+      after: "Housekeeping",
+    },
   ]);
 });
 
@@ -400,16 +484,83 @@ it("does not render malformed guest links or unrecognized audited values", () =>
     },
   };
   expect(historyEventDetails(event)).toEqual({
-    facts: [{ key: "primaryGuestNameSnapshot", label: "Tamu", value: "Ayu Guest" }],
+    facts: [
+      { key: "primaryGuestNameSnapshot", label: "Tamu", value: "Ayu Guest" },
+    ],
     visitHref: null,
     photoLabel: "Foto pengembalian",
   });
   expect(historyChanges(event)).toEqual([
-    { key: "custody", label: "Pemegang unit", before: "Tamu", after: "Housekeeping" },
+    {
+      key: "custody",
+      label: "Pemegang unit",
+      before: "Tamu",
+      after: "Housekeeping",
+    },
   ]);
   expect(historyEventDetails({ ...event, action: "FUTURE_ACTION" })).toEqual({
     facts: [],
     visitHref: null,
     photoLabel: "Foto aktivitas",
   });
+});
+
+it("accepts registration evidence only for the requested unit", () => {
+  const unitId = "69c4960b-a275-4c67-a384-57331403c677";
+  const otherUnitId = "1c884ffe-af17-42fc-8547-bebfbc6cfba0";
+  const id = "3b32fa7d-fc1b-49d2-91d1-8191c6f83208";
+  const photo = { id, url: `/api/item-units/${unitId}/photos/${id}` };
+
+  expect(
+    parseUnitRegistrationPhotos(
+      {
+        unit: { id: unitId, registrationPhotos: [photo] },
+      },
+      unitId,
+    ),
+  ).toEqual([photo]);
+
+  expect(
+    parseUnitRegistrationPhotos(
+      {
+        unit: { id: unitId, registrationPhotos: [] },
+      },
+      unitId,
+    ),
+  ).toEqual([]);
+
+  expect(
+    parseUnitRegistrationPhotos(
+      {
+        unit: { id: otherUnitId, registrationPhotos: [photo] },
+      },
+      unitId,
+    ),
+  ).toBeNull();
+
+  expect(
+    parseUnitRegistrationPhotos(
+      {
+        unit: {
+          id: unitId,
+          registrationPhotos: [
+            {
+              id,
+              url: `/api/item-units/${otherUnitId}/photos/${id}`,
+            },
+          ],
+        },
+      },
+      unitId,
+    ),
+  ).toBeNull();
+
+  expect(
+    parseUnitRegistrationPhotos(
+      {
+        unit: { id: unitId, registrationPhotos: [photo, photo] },
+      },
+      unitId,
+    ),
+  ).toBeNull();
 });

@@ -19,6 +19,7 @@ import { getStockLocations } from "@/server/stock-locations";
 import { EditItemDialog } from "./edit-item-dialog";
 import { ItemNameDisclosure } from "@/components/item-name-disclosure";
 import { UnitDetailsDialog } from "./unit-details-dialog";
+import { InventoryAction } from "./inventory-action";
 import { UnitHistoryPhoto } from "./unit-history-photo";
 import { RequestItemDeactivationDialog } from "./request-item-deactivation-dialog";
 import { WorkspacePageHeading } from "@/components/workspace-page-heading";
@@ -135,6 +136,11 @@ export default async function InventoryPage({
             </p>
           </WorkspacePageHeading>
           <div className="flex flex-wrap items-start gap-2">
+            {hasPermission(user.roles, "loss:view") ? (
+              <Link href="/inventory/stock-loss" className="ws-button-secondary">
+                Laporan stok hilang
+              </Link>
+            ) : null}
             <Link href="/inventory/deactivation-requests" className="inline-flex min-h-11 items-center justify-center rounded-md border border-ws-sidebar bg-ws-sidebar px-3 text-sm leading-5 font-medium tracking-[0.01em] text-white transition-colors duration-150 hover:bg-ws-sidebar/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-primary sm:min-h-9 sm:text-xs motion-reduce:transition-none">
               Pengajuan penonaktifan
             </Link>
@@ -409,6 +415,14 @@ export default async function InventoryPage({
                 <span>Riwayat pengajuan</span>
                 <WorkspaceControlIcon name="caretRight" />
               </Link>
+              <div className="mt-3 flex justify-end">
+                <Link
+                  href={`/inventory/${encodeURIComponent(selected.item.id)}/reactivations`}
+                  className="ws-button-secondary"
+                >
+                  {selected.item.isActive ? "Riwayat reaktivasi jenis" : "Reaktivasi jenis barang"}
+                </Link>
+              </div>
               {selected.item.isActive && hasPermission(user.roles, "inventory:item:deactivation:request") ? (
                 <div className="mt-3 flex justify-end">
                   <RequestItemDeactivationDialog key={selected.item.id} item={{ id: selected.item.id, name: selected.item.name }} actorId={user.id} />
@@ -593,6 +607,45 @@ export default async function InventoryPage({
                               ],
                             }}
                           />
+                          {unit.lossState === "NONE" ? (
+                            <div className="mt-2 space-y-2">
+                              {unit.lifecycle === "ACTIVE" && unit.custody === "HOUSEKEEPING" ? (
+                                <>
+                                  {hasPermission(user.roles, "inventory:unit:missing:report") ? (
+                                    <InventoryAction
+                                      key={`missing-${unit.updatedAt.toISOString()}`}
+                                      command={{
+                                        kind: "missing",
+                                        unitId: unit.id,
+                                        expectedUpdatedAt: unit.updatedAt.toISOString(),
+                                      }}
+                                    />
+                                  ) : null}
+                                  {hasPermission(user.roles, "inventory:unit:retire") ? (
+                                    <InventoryAction
+                                      key={`retire-${unit.updatedAt.toISOString()}`}
+                                      command={{
+                                        kind: "retire",
+                                        unitId: unit.id,
+                                        expectedUpdatedAt: unit.updatedAt.toISOString(),
+                                      }}
+                                    />
+                                  ) : null}
+                                </>
+                              ) : null}
+                              {unit.lifecycle === "RETIRED" && unit.custody !== "GUEST" &&
+                                hasPermission(user.roles, "inventory:unit:reactivate") ? (
+                                <InventoryAction
+                                  key={`reactivate-${unit.updatedAt.toISOString()}`}
+                                  command={{
+                                    kind: "reactivateUnit",
+                                    unitId: unit.id,
+                                    expectedUpdatedAt: unit.updatedAt.toISOString(),
+                                  }}
+                                />
+                              ) : null}
+                            </div>
+                          ) : null}
                         </th>
                         <td className="py-3 align-top leading-5">
                           <p className="font-medium text-ws-strong">

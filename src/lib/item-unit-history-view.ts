@@ -38,6 +38,35 @@ const historySchema = z.object({
 export type UnitHistoryData = z.infer<typeof historySchema>;
 export type UnitHistoryEvent = UnitHistoryData["events"][number];
 
+const registrationPhotoResponseSchema = z.object({
+  unit: z.object({
+    id: z.string().uuid(),
+    registrationPhotos: z.array(z.object({
+      id: z.string().uuid(),
+      url: z.string(),
+    })),
+  }),
+});
+
+export function parseUnitRegistrationPhotos(body: unknown, unitId: string) {
+  const parsed = registrationPhotoResponseSchema.safeParse(body);
+  if (!parsed.success || parsed.data.unit.id !== unitId) return null;
+
+  const photos = parsed.data.unit.registrationPhotos;
+  const uniqueIds = new Set(photos.map(photo => photo.id));
+
+  if (
+    uniqueIds.size !== photos.length ||
+    photos.some(photo =>
+      photo.url !== `/api/item-units/${encodeURIComponent(unitId)}/photos/${encodeURIComponent(photo.id)}`,
+    )
+  ) {
+    return null;
+  }
+
+  return photos;
+}
+
 export function parseUnitHistory(
   body: unknown,
   unitId: string,

@@ -84,6 +84,13 @@ export default async function GuestDetailPage({ params, searchParams }: {
         <div className="flex items-start gap-3"><span className="w-6 shrink-0 text-xs leading-5 tabular-nums">{(page - 1) * 10 + index + 1}.</span><div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-start justify-between gap-3"><div className="min-w-0"><h3 className="break-words text-sm font-semibold text-ws-strong">{unitDisplayName(line.unit)}</h3><p className="mt-1 break-words text-xs">{line.unit.item.name} · {line.unit.unitCode}</p></div><span className={`shrink-0 rounded px-2 py-1 text-xs ${line.status === "OUTSTANDING" ? "bg-ws-warning/10 text-ws-warning" : "bg-ws-inset text-ws-strong"}`}>{statusLabels[line.status]}</span></div>
           <p className="mt-3 text-xs leading-5">Dipinjamkan {time.format(line.borrowing.issuedAt)} WIB · {line.borrowing.issuedBy.name}</p>
+          <Link
+            href={`${path}/borrowings/${encodeURIComponent(line.borrowing.id)}`}
+            className="ws-button-secondary mt-3"
+            aria-label={`Detail pinjaman ${unitDisplayName(line.unit)}`}
+          >
+            Detail pinjaman
+          </Link>
           {hasPermission(user.roles, "loss:view") ? line.lossReports.map(report => <div key={report.id} className="mt-3 space-y-1 border-l-2 border-ws-control pl-3 text-xs leading-5">
             <p className="font-medium text-ws-strong">Laporan kehilangan · {lossReportLabels[report.status]}</p>
             <p>Dilaporkan {time.format(report.reportedAt)} WIB · {report.reportedBy.name}</p>

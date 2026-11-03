@@ -20,11 +20,17 @@ export function GlobalHistoryView({ state }: { state: GlobalHistoryState }) {
           {ready ? <p className="mt-1 text-xs tabular-nums">{ready.pagination.total} aktivitas · Terbaru lebih dulu</p> : null}</div>
         {ready ? <GlobalHistoryFilters key={JSON.stringify(ready.filters)} initial={ready.filters} /> : null}
       </div>
-      {state.status === "unavailable" ? <div className="space-y-2 p-6 text-sm leading-6">
-        <p className="font-medium text-ws-strong">Riwayat gabungan belum tersedia.</p>
-        <p>Riwayat tiap barang tetap dapat dilihat melalui inventaris.</p>
-        <Link href="/inventory" className="ws-button-secondary mt-2">Buka inventaris</Link>
-      </div> : null}
+      {state.status === "invalid" ? (
+        <div className="space-y-3 p-6 text-sm leading-6">
+          <p role="alert" className="text-ws-danger">
+            Filter riwayat tidak valid. Periksa pencarian, aktivitas,
+            tanggal, atau nomor halaman.
+          </p>
+          <Link href="/history" className="ws-button-secondary">
+            Hapus filter
+          </Link>
+        </div>
+      ) : null}
       {state.status === "loading" ? <p role="status" className="p-6 text-sm leading-6">Memuat riwayat aktivitas…</p> : null}
       {state.status === "error" ? <div className="space-y-3 p-6"><p role="alert" className="text-sm leading-6 text-ws-danger">Riwayat belum dapat dimuat. Coba muat ulang halaman.</p><a href="/history" className="ws-button-secondary">Coba lagi</a></div> : null}
       {ready ? <HistoryResults state={ready} /> : null}
@@ -36,6 +42,9 @@ function HistoryResults({ state }: { state: Extract<GlobalHistoryState, { status
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
   const start = rows.length ? (page - 1) * pageSize + 1 : 0;
   const end = rows.length ? start + rows.length - 1 : 0;
+  const applied = Boolean(
+    filters.q || filters.from || filters.to || filters.activity !== "ALL",
+  );
   if (page > totalPages) return <div className="space-y-3 p-6"><p className="text-sm leading-6">Halaman ini sudah tidak memiliki aktivitas.</p><Link href={historyPageHref(filters, 1)} className="ws-button-secondary">Ke halaman pertama</Link></div>;
   return <>
     {rows.length ? <ol className="divide-y divide-ws-divider">{rows.map(row => {
@@ -50,7 +59,13 @@ function HistoryResults({ state }: { state: Extract<GlobalHistoryState, { status
           {Number.isFinite(date.getTime()) ? <time dateTime={row.createdAt}>{time.format(date)} WIB</time> : "Waktu tidak tersedia"}</dd></div>
           <div><dt>Petugas</dt><dd className="mt-1 break-words text-ws-strong">{row.actorName?.trim() || "Petugas tidak tersedia"}</dd></div></dl>
       </li>;
-    })}</ol> : <p className="p-6 text-sm leading-6">Tidak ada aktivitas yang sesuai dengan filter.</p>}
+    })}</ol> : (
+      <p className="p-6 text-sm leading-6">
+        {applied
+          ? "Tidak ada aktivitas yang sesuai dengan filter."
+          : "Belum ada aktivitas barang tercatat."}
+      </p>
+    )}
     <nav aria-label="Halaman riwayat aktivitas" className="flex flex-wrap items-center justify-between gap-3 border-t border-ws-divider p-4 text-xs tabular-nums">
       <p>Menampilkan {start}–{end} dari {total} aktivitas</p>
       <div className="grid grid-cols-[44px_minmax(48px,auto)_44px] items-center gap-3">

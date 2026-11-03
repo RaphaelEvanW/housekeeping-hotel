@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import { WorkspaceControlIcon } from "@/components/workspace-control-icon";
 import { UnitHistoryPhoto } from "./unit-history-photo";
+import { UnitRegistrationPhotos } from "./unit-registration-photos";
 import {
   HISTORY_MAX_PAGE,
   HISTORY_PAGE_SIZE,
@@ -73,8 +74,6 @@ export function UnitHistory({
     revision: 0,
   });
   const [result, setResult] = useState<HistoryResult | null>(null);
-  const [preview, setPreview] = useState<{ unitId: string; event: UnitHistoryData["events"][number] } | null>(null);
-  const [photoError, setPhotoError] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
 
   useEffect(() => {
@@ -115,32 +114,6 @@ export function UnitHistory({
         if (!data) throw new Error("Invalid history response");
         if (controller.signal.aborted) return;
 
-        if (request.page === 1) {
-          let initialEvent = data.events.find((event) => event.action === "STOCK_UNIT_CREATED");
-          setPhotoError(false);
-          try {
-            const lastPage = data.pagination.totalPages;
-            if (!initialEvent && lastPage > 1) {
-              if (lastPage > HISTORY_MAX_PAGE) throw new Error("Initial photos outside history page limit");
-              const initialQuery = new URLSearchParams({ page: String(lastPage), pageSize: String(HISTORY_PAGE_SIZE) });
-              const initialResponse = await fetch(`/api/item-units/${encodeURIComponent(unitId)}/history?${initialQuery}`, {
-                cache: "no-store", credentials: "same-origin", signal: controller.signal,
-              });
-              if (!initialResponse.ok) throw new Error("Initial photos unavailable");
-              const oldest = parseUnitHistory(await initialResponse.json(), unitId, unitCode, lastPage);
-              if (!oldest) throw new Error("Invalid initial photo response");
-              initialEvent = oldest.events.find((event) => event.action === "STOCK_UNIT_CREATED");
-              if (!initialEvent && oldest.pagination.hasNextPage) throw new Error("Initial photo history changed; retry");
-            }
-            if (controller.signal.aborted) return;
-            setPreview(initialEvent ? { unitId, event: initialEvent } : null);
-          } catch {
-            if (controller.signal.aborted) return;
-            setPreview(null);
-            setPhotoError(true);
-          }
-        }
-
         setResult({
           request,
           unitId,
@@ -170,7 +143,6 @@ export function UnitHistory({
 
   const loading = current === null;
   const headingId = `unit-history-heading-${unitId}`;
-  const photoEvent = preview?.unitId === unitId ? preview.event : null;
   const contentId = `${headingId}-content`;
 
   function reload() {
@@ -182,21 +154,7 @@ export function UnitHistory({
 
   return (
     <>
-      <section aria-label="Foto unit" className="mb-5">
-        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="text-sm font-medium text-ws-strong">Foto barang</h3>
-          {photoEvent ? <time dateTime={photoEvent.createdAt} className="text-xs tabular-nums">{dateFormat.format(new Date(photoEvent.createdAt))} WIB</time> : null}
-        </div>
-        {photoEvent?.photos?.length ? (
-        <ul className="flex flex-wrap gap-3">
-          {photoEvent.photos.map((photo, index) => (
-            <UnitHistoryPhoto key={photo.id} url={photo.url} label={`Foto barang ${index + 1}`} size={index === 0 ? "preview" : "thumbnail"} />
-          ))}
-        </ul>
-        ) : loading && request.page === 1 ? <p role="status" className="text-xs leading-5">Memuat foto barang…</p>
-          : photoError || current?.status === "error" ? <div><p role="status" className="text-xs leading-5">Foto barang belum berhasil dimuat.</p><button type="button" onClick={reload} className="ws-button-secondary mt-2 text-xs">Muat ulang foto</button></div>
-          : <p className="text-xs leading-5">Foto barang belum tersedia.</p>}
-      </section>
+      <UnitRegistrationPhotos key={unitId} unitId={unitId} />
     {children}
     <section
       aria-labelledby={headingId}

@@ -1,6 +1,6 @@
 # Housekeeping working context
 
-Checkpoint 2 November 2026: branch feature/backend, HEAD ea8e95b. Paket BE penutupan sudah committed oleh owner; working tree dan staging bersih saat inspeksi awal handoff. Perubahan MD pada handoff ini belum committed. Jangan menganggap untracked berarti source belum diterapkan; periksa isi file dan Git.
+Checkpoint 3 November 2026: branch `feature/frontend`, HEAD `7ba2a7c` (parent `ea8e95b`), staging kosong saat inspeksi. Paket Riwayat Global sudah diterapkan lokal: tiga file source berubah dan `tests/unit/global-history-page.test.ts` belum dilacak Git. Owner melaporkan semua tes passed tanpa output atau rincian perintah; agent tidak menjalankan ulang checks.
 
 ## Fase aktif dan batas bukti
 
@@ -41,15 +41,15 @@ Checkpoint 2 November 2026: branch feature/backend, HEAD ea8e95b. Paket BE penut
 - Dashboard: server/dashboard-summary.ts, GET /api/dashboard/summary, dashboard:view. inventory berisi registered/ready/retired/onHold/pendingInspection/pendingVerification/missing/lost; borrowings.outstandingUnits. Jangan mengarang okupansi, SLA, due-date atau permintaan yang tidak ada di kontrak.
 - Akun: server/account-administration{,-input,-http}.ts; GET/POST /api/administration/users, GET/PATCH /[userId], POST /[userId]/password-reset. IT dapat create, aktif/nonaktif, role HK dan grant/revoke Management langsung, alasan/audit/version/replay/sessions. Guard hanya IT aktif terakhir; tidak ada approval Management/guard Management terakhir. ID akun opaque, bukan selalu UUID. Role/status tetap saat reset password.
 
-## Posisi FE hasil inspeksi ea8e95b
+## Posisi FE hasil inspeksi 7ba2a7c
 
 - Sudah ada dan jangan dibangun ulang: inventaris/stock, registrasi/daftar/detail tamu, issue/partial-full return/checkout, penonaktifan jenis, kondisi/verifikasi, Engineering handover/receive, kehilangan barang pinjaman/settlement/recovery. FE terakhir sebelumnya ada dalam f25fc9f; uji lagi saat diintegrasikan.
-- history/page.tsx masih memberikan GlobalHistoryView state unavailable; history-view.tsx, history-filters.tsx dan lib/global-history-view.ts sudah ada. Ini paket FE pertama: sambungkan layanan nyata, query/filter/pagination, detail links dan loading/empty/error/permission.
+- Riwayat Global tersambung lokal: `history/page.tsx` memeriksa `history:view`, memvalidasi query dengan schema existing, dan membaca `listGlobalHistory` di server. View menangani query invalid, hasil kosong dan halaman di luar hasil; filter, pagination, loading, retry dan link existing dipakai. Tes halaman tersedia; cakupan browser dengan sesi nyata belum dikonfirmasi.
 - dashboard/page.tsx masih angka Data demonstrasi; sambungkan metrik yang benar-benar tersedia. Jangan mempertahankan KPI contoh sebagai data operasional.
 - administration/page.tsx masih placeholder; perlu list/detail/create, status/role HK/Management, reset password, history dan guard UI sesuai permission/error server.
 - inventory/unit-details-dialog.tsx menggunakan PATCH existing; foto awal di unit-history.tsx masih dicari melalui halaman history. Perlu konsumsi GET detail/registrationPhotos agar tidak melakukan pencarian foto pendaftaran lewat pagination history.
 - GET detail borrowing sudah ada di BE, tetapi halaman/link FE khusus belum tersambung. Stok MISSING/konfirmasi LOST/recovery, retirement/reactivation unit dan reaktivasi jenis belum punya caller FE pada pencarian source ini; inspeksi kembali sebelum implementasi.
-- Prioritas setelah riwayat: dashboard nyata; detail/foto unit dan detail borrowing; paket stok MISSING/lifecycle/reaktivasi jenis; administrasi akun. Selesaikan satu alur lengkap per paket beserta tes, bukan seluruh FE sekaligus atau potongan satu-dua baris tanpa caller.
+- Paket aktif: dashboard dengan metrik nyata. Setelah diterapkan dan diuji, lanjutkan detail/foto unit dan detail borrowing, lalu stok MISSING/lifecycle/reaktivasi jenis dan administrasi akun. Selesaikan satu alur lengkap per paket beserta tes.
 
 ## Foto, pengujian dan handoff
 
