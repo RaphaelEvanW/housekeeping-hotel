@@ -940,7 +940,12 @@ it("records separate borrowing occasions under the same visit", async () => {
 });
 
 it("returns an empty borrowing history with visit wide summary", async () => {
-  const response = await getBorrowings();
+  const summaryQuery = vi.spyOn(db, "$queryRaw");
+  const response = await getBorrowings().finally(() => {
+    const calls = summaryQuery.mock.calls.length;
+    summaryQuery.mockRestore();
+    expect(calls).toBe(1);
+  });
   expect(response.status).toBe(200);
   expect(response.headers.get("Cache-Control")).toBe("no-store");
   expect(await response.json()).toMatchObject({
@@ -1007,7 +1012,12 @@ it("lists paginated line history and current outstanding lines after checkout", 
   });
   await db.item.update({ where: { id: itemId }, data: { isActive: false } });
 
-  const pageOne = await getBorrowings({ pageSize: "1" });
+  const summaryQuery = vi.spyOn(db, "$queryRaw");
+  const pageOne = await getBorrowings({ pageSize: "1" }).finally(() => {
+    const checksForReports = summaryQuery.mock.calls.some(([sql]) => String(sql).includes('"hasLossReports"'));
+    summaryQuery.mockRestore();
+    expect(checksForReports).toBe(true);
+  });
   expect(pageOne.status).toBe(200);
   const current = await pageOne.json();
   expect(current).toMatchObject({
@@ -3700,6 +3710,31 @@ it("rejects a second pending proposal without changing the unit or borrowing", a
   expect(await db.borrowingLossSettlement.count({ where: { lossReportId: reportId } })).toBe(1);
 });
 
+it("returns only card fields for the loss page while preserving filtered totals", async () => {
+  const { reportId } = await prepareApprovedLossRecovery();
+  const { listBorrowingLossCards, listBorrowingLossReports } = await import("../../src/server/list-borrowing-loss-reports");
+  const input = { status: "APPROVED", pageSize: "10" };
+  const [cards, full] = await Promise.all([
+    listBorrowingLossCards(input),
+    listBorrowingLossReports(input),
+  ]);
+  expect(cards.pagination).toEqual(full.pagination);
+  const card = cards.lossReports.find((entry) => entry.id === reportId);
+  const report = full.lossReports.find((entry) => entry.id === reportId);
+  expect(report).toBeDefined();
+  expect(card).toMatchObject({
+    id: reportId,
+    status: report?.status,
+    reportedAt: report?.reportedAt,
+    reportedBy: { name: report?.reportedBy.name },
+    borrowingLine: {
+      unit: { unitCode: report?.borrowingLine.unit.unitCode },
+    },
+  });
+  expect(card).not.toHaveProperty("settlements");
+  expect(card).not.toHaveProperty("notes");
+});
+
 it("approves compensation for exactly one borrowing line while preserving the lost unit", async () => {
   const { reportId, line } = await prepareApprovedLossRecovery();
   const before = await db.itemUnit.findUniqueOrThrow({ where: { id: line.unitId } });
@@ -4500,6 +4535,30 @@ async function verifyMaintenanceCycle(handoverId: string, result: "FIT_FOR_USE" 
     maintenanceHandoverId: handoverId, result, notes: "Pemeriksaan hasil perawatan.",
   }] }, [files[0]]);
 }
+
+it("reads maintenance rows and total in one statement even past the last page", async () => {
+  const { handover } = await startMaintenanceWorkflow();
+  const item = await db.item.findUniqueOrThrow({ where: { id: itemId } });
+  const input = { q: item.name, status: "MAINTENANCE", pageSize: "10" };
+  const query = vi.spyOn(db, "$queryRaw");
+  const transaction = vi.spyOn(db, "$transaction");
+  try {
+    const first = await listMaintenance({ ...input, page: "1" });
+    const beyond = await listMaintenance({ ...input, page: "2" });
+    expect(first.maintenance).toMatchObject([{ id: handover.requestId, status: "MAINTENANCE" }]);
+    expect(first.pagination.total).toBe(1);
+    expect(beyond).toMatchObject({
+      maintenance: [],
+      pagination: { total: 1, totalPages: 1, hasNextPage: false },
+    });
+    expect(query).toHaveBeenCalledTimes(2);
+    expect(transaction).not.toHaveBeenCalled();
+  } finally {
+    query.mockRestore();
+    transaction.mockRestore();
+  }
+});
+
 it("separates the four maintenance states without releasing the unit before receipt and verification", async () => {
   const { handover, complete } = await startMaintenanceWorkflow();
   expect((await maintenanceRowFor(handover.requestId))?.status).toBe("MAINTENANCE");

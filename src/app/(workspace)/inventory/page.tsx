@@ -120,11 +120,11 @@ export default async function InventoryPage({
           </WorkspacePageHeading>
           <div className="flex flex-wrap items-start gap-2">
             {hasPermission(user.roles, "loss:view") ? (
-              <Link href="/inventory/stock-loss" className="ws-button-secondary sm:min-h-9! sm:px-3! sm:text-xs!">
+              <Link href="/inventory/stock-loss" prefetch={false} className="ws-button-secondary sm:min-h-9! sm:px-3! sm:text-xs!">
                 Laporan stok hilang
               </Link>
             ) : null}
-            <Link href="/inventory/deactivation-requests" className="inline-flex min-h-11 items-center justify-center rounded-md border border-ws-sidebar bg-ws-sidebar px-3 text-sm leading-5 font-medium tracking-[0.01em] text-white transition-colors duration-150 hover:bg-ws-sidebar/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-primary sm:min-h-9 sm:text-xs motion-reduce:transition-none">
+            <Link href="/inventory/deactivation-requests" prefetch={false} className="inline-flex min-h-11 items-center justify-center rounded-md border border-ws-sidebar bg-ws-sidebar px-3 text-sm leading-5 font-medium tracking-[0.01em] text-white transition-colors duration-150 hover:bg-ws-sidebar/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-primary sm:min-h-9 sm:text-xs motion-reduce:transition-none">
               Pengajuan penonaktifan
             </Link>
             {hasPermission(user.roles, "inventory:item:create") ? (

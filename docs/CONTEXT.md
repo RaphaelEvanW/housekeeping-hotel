@@ -6,6 +6,10 @@ Checkpoint 3 November 2026: branch `feature/frontend`, HEAD `7ba2a7c` (parent `e
 
 ## Fase aktif dan batas bukti
 
+- Pilot navigasi Riwayat memakai Suspense hanya saat membuka dokumen dan indikator tertunda di sidebar saat transisi klien. Chrome produksi lokal, enam sampel per build, mencatat median buka ulang 327 → 131 ms dan klik pertama 397 → 368 ms. Pemeriksaan izin dan pembacaan server tetap ada pada setiap request data. Lihat DEVLOG untuk metode, biaya dan batas pengukuran.
+
+- Checkpoint performa 4 November 2026. Detail Tamu melewati relasi laporan kehilangan ketika snapshot memastikan tidak ada laporan. Halaman Kehilangan mengambil field kartu saja. Build produksi, typecheck, lint terfokus, dan 300 tes terkait lulus. Benchmark service dan browser tercatat di entri terakhir DEVLOG.md. Prioritas berikutnya adalah mengisolasi variasi klik pertama Riwayat dan Kehilangan dengan kontrol Dashboard dalam rangkaian yang sama.
+
 - Owner mengalihkan fase berikutnya ke integrasi FE dengan BE existing. Default tetap generate kode di chat; owner menerapkan dan menjalankan lint/typecheck/tes/build. Agent tidak mengedit source aplikasi/tes atau menjalankan checks tanpa instruksi baru. MD progres boleh diperbarui; jangan menaruh kode implementasi di MD.
 - Owner melaporkan semua checks passed pada penutupan BE setelah koreksi warning build. Output rebuild dan totals akhir tidak diberikan. Bukti output build sebelumnya menunjukkan compile/TypeScript/generasi40 halaman selesai dengan satu warning tracing; koreksi resolve turbopackIgnore kini ada dalam ea8e95b. Agent tidak menjalankan ulang checks.
 - Output photos:audit --decode yang dikirim owner pada 2 November09:02UTC:24 referensi,21 file unik,21 valid,issues kosong. Flag --unreferenced beserta unit/integration tests juga committed; totals kandidat pada data aktual belum diberikan.

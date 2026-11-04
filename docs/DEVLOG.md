@@ -1474,3 +1474,103 @@ Retrospective entry based on the implementation and verification recorded when S
 - Sidebar Tamu mengikuti pola Inventaris. Skeleton tersedia saat membuka dokumen, sementara navigasi klien memakai indikator tertunda di link. Hak akses, query, dan kebijakan cache data tamu tetap sama.
 - Chrome DevTools lokal mengukur klik awal Tamu 161 ms hingga heading daftar terlihat. Pengukuran terdahulu memakai heading halaman dan mencatat 317 ms. Respons server juga berbeda antar run, sehingga selisih tidak seluruhnya dapat dikaitkan dengan perubahan ini. Refresh build baru 261 ms pada satu sampel.
 - Build, lint terfokus, dan 38 tes lulus. Respons tanpa sesi mengalihkan halaman ke login dan API mengembalikan 401. Respons dokumen terautentikasi menampilkan skeleton sebelum daftar. Benchmark baca terpisah mencatat 151–372 ms setelah pemanggilan pertama. Optimasi jalur baca refresh masih terbuka.
+
+## 2026-11-04 — Optimasi pembacaan daftar Tamu default
+
+- Jalur default Menginap tanpa pencarian mengambil halaman dan total dalam satu pernyataan PostgreSQL dengan snapshot yang sama. Filter lain, otorisasi, no-store, dan frontend tetap memakai perilaku semula.
+- Prototipe read-only cocok dengan hasil lama pada halaman 1, 2, dan 1000. Median 15 pengulangan berpasangan turun dari 15 ms menjadi 4 ms. Dalam satu pasangan run Chrome produksi lokal, klik Tamu 149 → 131 ms dan refresh 308 → 301 ms. Dashboard pertama tetap sekitar 410 ms.
+- Build produksi, lint terfokus, dan 38 tes lulus. Tanpa sesi, halaman Tamu mengarah ke login dan API mengembalikan 401. Skema development tidak diubah. Database test lokal sementara disiapkan dengan migrasi yang sudah ada.
+
+## 2026-11-04 — Prefetch aksi sekunder Inventaris
+
+- Link Laporan stok hilang dan Pengajuan penonaktifan memakai prefetch=false. Prefetch menu sidebar, rute, layout, dan otorisasi tidak berubah.
+- Dua rute sekunder tidak muncul pada tiga trace perpindahan Inventaris ke Dashboard. Waktu sampai ringkasan siap 334–423 ms. Penghematan request terverifikasi, sedangkan percepatan waktu klik belum terisolasi. Build produksi, lint terfokus, dan 35 tes lulus.
+
+## 2026-11-04 — Diagnosis koneksi Dashboard
+
+- Build produksi lokal dengan probe sementara. Empat sesi QA valid, satu login 429 dikeluarkan. Klik hingga data siap 1147/225/271/296 ms. Waktu autentikasi dan akses 864/47/90/59 ms. Service ringkasan 44/51/10/85 ms.
+- Tiap sampel mencatat lima checkout koneksi untuk akses dan satu untuk ringkasan. Seluruh checkout membulat ke 0 ms, tanpa pool penuh atau koneksi baru. Query driver pada akses 769/37/70/36 ms secara total, dan ringkasan 38/50/7/84 ms. Durasi driver mencakup komunikasi dan penjadwalan Node. pg_stat_statements tidak tersedia pada database dev.
+- Pada sampel paling lambat, RSC Dashboard selesai 1123 ms setelah klik dan beberapa prefetch menu berimpitan. Ini belum membuktikan prefetch penyebab jeda query. Kandidat berikutnya adalah A/B prefetch hanya saat hover/fokus untuk Engineering dan Kehilangan, dengan menu utama tetap memakai prefetch bawaan. Trade-off: klik langsung ke dua menu tersebut mungkin menunggu lebih lama. Perubahan menunggu keputusan owner.
+
+## 2026-11-04 — A/B prefetch Engineering dan Kehilangan
+
+- Dua proses dari build yang sama, sesi browser baru tiap percobaan. Kontrol memakai prefetch bawaan. Varian menunggu hover atau fokus untuk Engineering dan Kehilangan. Dashboard desktop 955/584 ms pada kontrol dan 598/451 ms pada varian. Trace desktop kedua mencatat empat request sekunder berimpitan pada kontrol dan nol pada varian.
+- Emulasi ponsel sentuh 390 px dengan aktivasi link tanpa hover. Engineering 503/405 ms pada kontrol dan 677/461 ms pada varian. Kehilangan 645/497 ms pada kontrol dan 612/585 ms pada varian. Dua sampel per skenario. Belum ada uji perangkat fisik, jaringan produksi, atau keyboard.
+- Source eksperimen dipulihkan. Varian desktop saja adalah kandidat uji lanjut agar mobile mempertahankan prefetch bawaan.
+
+## 2026-11-04 — Prefetch sidebar khusus desktop
+
+- Engineering dan Kehilangan menunggu hover atau fokus hanya pada viewport desktop dengan pointer presisi. Menu utama dan perangkat sentuh mempertahankan prefetch bawaan. URL, layout, dan pemeriksaan akses tidak berubah.
+- Build produksi, lint terfokus, dan 4 tes lulus. Chrome desktop mencatat kedua rute sekunder mulai dimuat setelah fokus atau hover. Emulasi ponsel sentuh mencatat keduanya diprefetch tanpa hover. Navigasi ke Engineering berhasil pada kedua mode.
+
+## 2026-11-04 — Pembacaan daftar Riwayat
+
+- Riwayat membaca halaman dan total dalam satu pernyataan PostgreSQL. Filter, urutan, halaman di luar hasil, izin, kebijakan cache, layout, dan skeleton mempertahankan perilaku yang ada.
+- Pada 20 pengulangan berpasangan, median service 27,1 → 11,4 ms. Delapan skenario cocok, termasuk filter tanggal, aktivitas, pencarian literal, dan pagination.
+- Klik awal Chrome produksi lokal sampai daftar siap: baseline 1061/680/2554 ms, build baru 3248/633/718 ms. Median turun, sampel terburuk naik. Percepatan query terverifikasi, konsistensi navigasi belum terbukti.
+- Build produksi, lint terfokus, dan 67 tes lulus.
+
+## 2026-11-04 — Fase request Riwayat
+
+- Chrome desktop dan build produksi lokal, sesi baru tiap sampel. Klik langsung: total 890/563/672 ms, sesi 162/61/308 ms, akun-peran 120/14/149 ms, service riwayat 83/147/43 ms, respons tujuan selesai 681/287/533 ms setelah klik. Prefetch Dashboard, Tamu dan Riwayat berimpitan.
+- Setelah menunggu 1,2 detik: total 332/363 ms, sesi 43/51 ms, akun-peran 39/21 ms, service riwayat 33/42 ms, respons tujuan selesai 140/234 ms setelah klik. Prefetch selesai sebelum klik, tetapi request tujuan tetap terlihat. Satu login 429 dikeluarkan.
+- Probe diletakkan pada respons yang menampilkan data, bukan skeleton. Korelasi prefetch belum membuktikan penyebab. Jeda dari respons terakhir sampai daftar siap 129–276 ms. Source dipulihkan, tanpa perubahan perilaku.
+
+## 2026-11-04 — Kurangi pembacaan berulang Perawatan
+
+- Daftar Perawatan menyusun siklus yang cocok satu kali dalam satu pernyataan PostgreSQL, lalu memakai hasil yang sama untuk total dan halaman. Filter, status, urutan, detail, izin, dan frontend tidak diubah.
+- Benchmark PostgreSQL dengan 3.000 siklus sintetis dalam tabel sementara, 12 pasangan per status. Semua status 529,9 → 306,4 ms, Selesai 298,4 → 166,4 ms. Hasil cocok untuk empat skenario, termasuk pencarian dan halaman di luar hasil. Tabel sementara dibersihkan dengan rollback.
+- Build produksi, lint terfokus, dan 266 tes lulus. Waktu klik Perawatan pada browser dengan data padat belum diukur.
+- Kandidat katalog Inventaris tanpa galeri dibandingkan read-only pada 16 pasangan uji development. Median 313,9 → 81,7 ms dan empat skenario menghasilkan data yang sama. Prototipe belum masuk aplikasi.
+
+## 2026-11-04 — Katalog Inventaris dan request latar Tamu
+
+- Jalur katalog tanpa galeri membaca halaman dan total melalui satu pernyataan PostgreSQL. Galeri lengkap tetap memakai jalur lama. Tidak ada perubahan frontend, izin, maupun cache.
+- Benchmark 16 pasangan di DB development memberi median 105,6 → 39,6 ms. Lima skenario cocok, termasuk halaman kosong dan pencarian karakter literal. Chrome produksi lokal, tiga sesi baru tiap build, mencatat klik sampai katalog siap 2285/767/585 → 500/420/334 ms. Perbedaan beban antar-run membatasi atribusi angka browser.
+- Build produksi, lint terfokus, dan 88 tes lulus. Audit Tamu satu sesi mencatat 14 request detail menuju 10 kunjungan, 22.409 byte, tanpa klik detail. Setelah menunggu 700 ms tidak ada yang berimpitan dengan klik Inventaris. Prefetch Tamu tidak diubah.
+
+## 2026-11-04 — Audit detail Tamu dan transaksi
+
+- Ringkasan pinjaman menghitung kesempatan dan status unit dalam satu statement. Pembacaan relasi baris dilewati saat filter atau halaman pasti kosong. RepeatableRead, izin, kontrak data, dan tampilan tetap sama.
+- Benchmark 16 pasangan per skenario. Detail kosong 44,4 → 8,2 ms dan 26 → 2 pembacaan SQL. Detail berisi pinjaman 46,7 → 48,0 ms dan 26 → 25 pembacaan. Detail transaksi 45,4 → 46,2 ms dan tetap 27 pembacaan. Respons lama dan baru cocok pada 15 variasi fixture, scope, filter, dan halaman.
+- Chrome produksi lokal dengan tiga sesi baru per build dan link detail yang sama: 1013/662/448 → 896/524/586 ms. Build baru menampilkan satu baris. Respons RSC data sekitar 4,7 KB dan tidak ada request API tambahan pada klik. Perbedaan antar-run membatasi atribusi angka browser.
+- EXPLAIN ANALYZE agregat pada kunjungan dengan 12 baris memakai indeks borrowing_guestVisitId_issuedAt_idx dan borrowing_line_borrowingId_unitId_key. Eksekusi 0,449 ms. Belum ada dasar menambah indeks dari sampel ini.
+- Build produksi, lint terfokus, dan 261 tes integrasi lulus. Prioritas lanjutan adalah mengukur kueri relasi pada detail yang terisi dan menguji prefetch daftar Tamu secara terpisah.
+
+## 2026-11-04 — A/B prefetch detail dari daftar Tamu
+
+- Dua proses dari build yang sama, urutan kontrol/varian/varian/kontrol, dua sesi Chrome desktop per kebijakan. Varian hanya mematikan prefetch link detail kunjungan.
+- Klik Tamu ke Inventaris 966/526 → 934/472 ms. Klik Tamu ke Riwayat 460/488 → 425/533 ms. Klik detail Tamu 458/403 → 831/614 ms. Tidak ada prefetch detail lain yang tercatat berimpitan pada empat klik Inventaris maupun empat klik Riwayat. Salah satu klik detail kontrol berimpitan dengan sepuluh prefetch detail lain.
+- Perubahan tidak disimpan karena detail melambat dan menu lain belum menunjukkan manfaat yang konsisten. Source dipulihkan.
+
+### Pembanding development dan produksi
+
+- Chrome desktop, satu klik pertama per menu dan per mode. Port 3000 menyajikan aset development, port 3026 menyajikan build produksi biasa. Tamu 2719 → 1279 ms, Inventaris 1815 → 492 ms, Riwayat 2155 → 439 ms. Angka dari sesi baru, tanpa mengisolasi biaya kompilasi atau memastikan port yang dipakai owner. Port 3026 hanya mendengarkan loopback.
+
+## 2026-11-04 — Detail Tamu dan daftar Kehilangan
+
+- Detail Tamu memakai ringkasan dalam transaksi yang sama untuk melewati pembacaan relasi ketika kunjungan tidak memiliki laporan kehilangan. Uji kandidat dengan 20 pasangan mengurangi SELECT 25 → 14 dan median service 63,1 → 38,9 ms pada fixture tanpa laporan. Fixture dengan laporan tetap 25 SELECT, median 49,4 → 50,3 ms. Kandidat pemisahan relasi pada semua kunjungan ditolak karena memperlambat fixture dengan laporan.
+- Daftar Kehilangan mengambil field yang dipakai kartu. Detail dan API masih membaca data lengkap. Uji kandidat pada 20 pasangan mengurangi SELECT 14 → 7 dan median service 40,0 → 25,9 ms. Lima skenario menghasilkan data kartu yang sama.
+- Playwright dan Chrome CDP pada dua build produksi lokal, masing-masing tiga sampel. Median klik pertama/buka ulang dalam ms sebelum → sesudah: Dashboard 346/326 → 372/332, Tamu 241/78 → 276/103, Inventaris 302/112 → 348/130, Riwayat 348/330 → 463/328, Perawatan 381/338 → 413/338, Kehilangan 392/337 → 463/340, detail Tamu 421/333 → 427/326, detail Barang 262/107 → 123/107. Admin diukur melalui respons dokumen 425 → 215 ms. Variasi antar-build juga terlihat di Dashboard dan tidak mendukung atribusi perubahan latency browser. Sampel browser terlalu kecil untuk p95.
+- Build produksi, typecheck, dan lint terfokus lulus. Putaran awal suite gabungan mencatat 299 lulus dan satu timeout transaksi saat benchmark dan build berjalan bersamaan. Pengulangan tanpa beban benchmark atau build meluluskan seluruh 300 tes di tiga file.
+
+## 2026-11-04 — Pilot navigasi Riwayat
+
+- Sidebar mempertahankan node DOM yang sama pada seluruh sampel baseline dan pilot. Halaman memeriksa sesi aktif dan izin `history:view` pada request data. `requireActiveUser` memakai React `cache` untuk deduplikasi dalam satu render server. Probe sebelumnya menunjukkan sesi dan peran masih dapat menyumbang ratusan milidetik saat klik pertama.
+- Sebelumnya, prefetch otomatis Riwayat bisa mengambil fallback, lalu klik meminta hasil RSC. Pada semua sampel baseline fallback tampil sebelum daftar. Runtime React terpasang memiliki penundaan penggantian fallback hingga sekitar 300 ms. Pilot memakai Suspense hanya untuk dokumen, mengikuti pola Tamu dan Inventaris. Pada perpindahan klien, halaman asal tetap terlihat dan link sidebar menunjukkan indikator tertunda.
+- Chrome desktop headless 1440×900, loopback, dua build produksi dan enam konteks terautentikasi baru per build. Klik pertama dari Dashboard dilakukan setelah link terhidrasi. Buka ulang berarti klik Dashboard lalu klik Riwayat lagi dalam tab yang sama. Timer berakhir pada frame ketika hasil dan kontrol pagination tersedia. Dashboard diukur dari Inventaris sebagai kontrol.
+
+| Median | Riwayat klik pertama, awal → pilot | Riwayat buka ulang, awal → pilot |
+| --- | ---: | ---: |
+| Klik sampai hasil siap | 397 → 368 ms | 327 → 131 ms |
+| Klik sampai respons RSC tujuan terakhir selesai | 265 → 235 ms | 97 → 97 ms |
+| Respons selesai sampai hasil siap | 132 → 131 ms | 226 → 34 ms |
+| Request RSC seluruh rute yang selesai pada interval | 2 → 1 | 1 → 1 |
+| Semua request yang mulai setelah klik dan selesai sebelum hasil siap | 5 → 4 | 2 → 1 |
+| JavaScript / layout CDP | 150 / 29 → 137 / 22 ms | 22 / 5 → 31 / 8 ms |
+| Heap JS setelah hasil siap | 6,71 → 6,61 MiB | 7,28 → 8,10 MiB |
+
+- Dashboard mencatat 358 → 357 ms pada klik pertama dan 330 → 331 ms pada buka ulang. Seluruh sampel buka ulang Riwayat lebih cepat pada pilot (80–257 ms dibanding 317–346 ms). Klik pertama pilot bervariasi antara 197–613 ms. Sampel ini tidak cukup untuk mengestimasi p95, penghematan bundle, atau pertumbuhan heap jangka panjang. Payload RSC tujuan pada buka ulang bertambah sekitar 258 byte.
+- Riwayat merender daftar di server dengan paling banyak sepuluh baris per halaman. Filter tetap komponen klien. Satu request data tetap berjalan saat membuka ulang dari sidebar. Cache halaman penuh atau SWR/TanStack Query akan memerlukan invalidasi lintas mutasi dan isolasi sesi. Perbaikan yang terukur berasal dari perubahan boundary, sehingga pilot mempertahankan pembacaan server yang segar.
+- Chrome memverifikasi fallback dokumen, filter dan reset, pagination, API `no-store`, serta redirect login dan 401 tanpa sesi. Uji browser ini hanya membaca data. Perlakukan Kehilangan sebagai kandidat terpisah karena fallback induknya juga berlaku untuk halaman detail. Tamu dan Inventaris sudah memakai pola boundary dokumen.
+- Build produksi, typecheck, lint tiga file yang disentuh, dan 321 tes di lima file lulus. Tes mencakup boundary dokumen/RSC, izin, riwayat, serta transaksi pinjam dan kembali di PostgreSQL tes. Putaran browser tidak menjalankan mutasi.

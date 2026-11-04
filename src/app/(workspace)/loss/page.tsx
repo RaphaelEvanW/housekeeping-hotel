@@ -6,7 +6,7 @@ import { hasPermission } from "@/lib/permissions";
 import { lossStatusLabels } from "@/lib/loss-workflow";
 import { unitDisplayName } from "@/lib/unit-display-name";
 import { listBorrowingLossReportsInputSchema } from "@/server/borrowing-loss-input";
-import { listBorrowingLossReports } from "@/server/list-borrowing-loss-reports";
+import { listBorrowingLossCards } from "@/server/list-borrowing-loss-reports";
 import { requireActiveUser } from "@/server/require-active-user";
 import { StatusFilter } from "../guests/status-filter";
 
@@ -44,7 +44,7 @@ export default async function LossPage({
       </main>
     );
   const { q, status, page } = parsed.data;
-  const result = await listBorrowingLossReports({
+  const result = await listBorrowingLossCards({
     q,
     status,
     page: String(page),

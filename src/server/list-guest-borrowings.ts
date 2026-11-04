@@ -49,29 +49,31 @@ export async function listGuestBorrowings(
         borrowing: { guestVisitId: visitId },
         ...(borrowing ? { borrowingId: borrowing.id } : {}),
       };
-      const groupedCounts = await tx.borrowingLine.groupBy({
-        by: ["status"],
-        where: visitWhere,
-        _count: { _all: true },
-      });
-      const counts = {
-        OUTSTANDING: 0,
-        RETURNED: 0,
-        SETTLED: 0,
-      };
-
-      for (const group of groupedCounts) {
-        counts[group.status] = group._count._all;
-      }
+      const borrowingFilter = borrowing ? Prisma.sql`AND b.id = ${borrowing.id}` : Prisma.empty;
+      const [counts] = await tx.$queryRaw<{
+        OUTSTANDING: number;
+        RETURNED: number;
+        SETTLED: number;
+        totalOccasions: number;
+        hasLossReports: boolean;
+      }[]>`
+        SELECT COUNT(DISTINCT b.id)::integer AS "totalOccasions",
+          COUNT(*) FILTER (WHERE line.status = 'OUTSTANDING')::integer AS "OUTSTANDING",
+          COUNT(*) FILTER (WHERE line.status = 'RETURNED')::integer AS "RETURNED",
+          COUNT(*) FILTER (WHERE line.status = 'SETTLED')::integer AS "SETTLED",
+          COALESCE(BOOL_OR(EXISTS (
+            SELECT 1 FROM borrowing_loss_report report
+            WHERE report."borrowingLineId" = line.id
+          )), false) AS "hasLossReports"
+        FROM borrowing b
+        LEFT JOIN borrowing_line line ON line."borrowingId" = b.id
+        WHERE b."guestVisitId" = ${visitId} ${borrowingFilter}
+      `;
 
       const totalLines = counts.OUTSTANDING + counts.RETURNED + counts.SETTLED;
       const total = status === "ALL" ? totalLines : counts[status];
-      const totalOccasions = borrowing
-        ? 1
-        : await tx.borrowing.count({
-            where: { guestVisitId: visitId },
-          });
-      const lines = await tx.borrowingLine.findMany({
+      const offset = (page - 1) * pageSize;
+      const linePage = {
         where: {
           ...visitWhere,
           ...(status === "ALL" ? {} : { status }),
@@ -81,81 +83,90 @@ export async function listGuestBorrowings(
           { borrowingId: "desc" },
           { id: "asc" },
         ],
-        skip: (page - 1) * pageSize,
+        skip: offset,
         take: pageSize,
-        select: {
-          id: true,
-          status: true,
-          conditionAtIssue: true,
-          resolvedAt: true,
-          resolutionMethod: true,
-          borrowing: {
-            select: {
-              id: true,
-              issuedAt: true,
-              primaryGuestNameSnapshot: true,
-              roomNumberSnapshot: true,
-              issuedBy: { select: { id: true, name: true } },
-            },
-          },
-          returnLine: {
-            select: {
-              id: true,
-              condition: true,
-              location: { select: { id: true, code: true, name: true } },
-              returnBatch: {
-                select: {
-                  id: true,
-                  receivedAt: true,
-                  defaultLocationId: true,
-                  receivedBy: { select: { id: true, name: true } },
-                },
-              },
-            },
-          },
-          unit: {
-            select: {
-              id: true,
-              unitNumber: true,
-              name: true,
-              serialNumber: true,
-              condition: true,
-              lifecycle: true,
-              custody: true,
-              readiness: true,
-              lossState: true,
-              location: { select: { id: true, code: true, name: true } },
-              item: { select: { id: true, name: true, isActive: true } },
-            },
-          },
-          photos: {
-            where: {
-              auditEvent: {
-                action: { in: ["BORROWING_ISSUED", "BORROWING_RETURNED"] },
-              },
-            },
-            orderBy: [{ auditEvent: { createdAt: "asc" } }, { id: "asc" }],
-            select: {
-              id: true,
-              returnLineId: true,
-              auditEvent: {
-                select: { id: true, action: true, createdAt: true },
-              },
-            },
-          },
-          lossReports: {
-            orderBy: [{ reportedAt: "desc" }, { id: "desc" }],
-            take: 1,
-            select: borrowingLossReportSelect,
+      } satisfies Prisma.BorrowingLineFindManyArgs;
+      const lineSelect = {
+        id: true,
+        status: true,
+        conditionAtIssue: true,
+        resolvedAt: true,
+        resolutionMethod: true,
+        borrowing: {
+          select: {
+            id: true,
+            issuedAt: true,
+            primaryGuestNameSnapshot: true,
+            roomNumberSnapshot: true,
+            issuedBy: { select: { id: true, name: true } },
           },
         },
-      });
+        returnLine: {
+          select: {
+            id: true,
+            condition: true,
+            location: { select: { id: true, code: true, name: true } },
+            returnBatch: {
+              select: {
+                id: true,
+                receivedAt: true,
+                defaultLocationId: true,
+                receivedBy: { select: { id: true, name: true } },
+              },
+            },
+          },
+        },
+        unit: {
+          select: {
+            id: true,
+            unitNumber: true,
+            name: true,
+            serialNumber: true,
+            condition: true,
+            lifecycle: true,
+            custody: true,
+            readiness: true,
+            lossState: true,
+            location: { select: { id: true, code: true, name: true } },
+            item: { select: { id: true, name: true, isActive: true } },
+          },
+        },
+        photos: {
+          where: {
+            auditEvent: {
+              action: { in: ["BORROWING_ISSUED", "BORROWING_RETURNED"] },
+            },
+          },
+          orderBy: [{ auditEvent: { createdAt: "asc" } }, { id: "asc" }],
+          select: {
+            id: true,
+            returnLineId: true,
+            auditEvent: {
+              select: { id: true, action: true, createdAt: true },
+            },
+          },
+        },
+      } satisfies Prisma.BorrowingLineSelect;
+      const lines = total <= offset ? [] : counts.hasLossReports
+        ? await tx.borrowingLine.findMany({
+            ...linePage,
+            select: {
+              ...lineSelect,
+              lossReports: {
+                orderBy: [{ reportedAt: "desc" }, { id: "desc" }],
+                take: 1,
+                select: borrowingLossReportSelect,
+              },
+            },
+          })
+        : (await tx.borrowingLine.findMany({ ...linePage, select: lineSelect }))
+            .map((line) => ({ ...line, lossReports: [] }));
 
       return {
         ...(borrowing ? { borrowing } : {}),
         visit,
         summary: {
-          totalOccasions,
+          totalOccasions: counts.totalOccasions,
           totalLines,
           outstandingLines: counts.OUTSTANDING,
           returnedLines: counts.RETURNED,

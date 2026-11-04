@@ -1,9 +1,10 @@
-import { createElement } from "react";
+import { createElement, isValidElement, Suspense, type ReactElement } from "react";
+import { headers } from "next/headers";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, expect, it, vi } from "vitest";
 
 import HistoryPage from "../../src/app/(workspace)/history/page";
-import HistoryLoading from "../../src/app/(workspace)/history/loading";
+import HistoryLayout from "../../src/app/(workspace)/history/layout";
 import HistoryError from "../../src/app/(workspace)/history/error";
 import {
   globalHistoryTitle,
@@ -26,6 +27,7 @@ vi.mock("next/navigation", () => ({
     throw new Error(`REDIRECT:${path}`);
   },
 }));
+vi.mock("next/headers", () => ({ headers: vi.fn() }));
 
 type Query = Record<string, string | string[] | undefined>;
 type Result = Awaited<ReturnType<typeof listGlobalHistory>>;
@@ -318,8 +320,27 @@ it("propagates unexpected service errors to the route error boundary", async () 
   await expect(renderPage()).rejects.toThrow("database unavailable");
 });
 
-it("renders loading feedback and a safe error boundary", () => {
-  const loading = renderToStaticMarkup(createElement(HistoryLoading));
+it("streams loading feedback for document navigation", async () => {
+  vi.mocked(headers).mockResolvedValue(new Headers({ "sec-fetch-mode": "navigate" }));
+  const children = createElement("p", null, "History results");
+  const layout = await HistoryLayout({ children });
+  if (!isValidElement<{ fallback: ReactElement; children: ReactElement }>(layout)) {
+    throw new Error("Expected a document Suspense boundary");
+  }
+  expect(layout.type).toBe(Suspense);
+  expect(layout.props.children).toBe(children);
+  const loading = renderToStaticMarkup(layout.props.fallback);
+  expect(loading).toContain('aria-busy="true"');
+  expect(loading).toContain('role="status"');
+});
+
+it("keeps the current page visible until the history RSC response is ready", async () => {
+  vi.mocked(headers).mockResolvedValue(new Headers({ "sec-fetch-mode": "cors" }));
+  const children = createElement("p", null, "History results");
+  await expect(HistoryLayout({ children })).resolves.toBe(children);
+});
+
+it("renders a safe error boundary", () => {
   const error = renderToStaticMarkup(
     createElement(HistoryError, {
       error: new Error("private database detail"),
@@ -327,8 +348,6 @@ it("renders loading feedback and a safe error boundary", () => {
     }),
   );
 
-  expect(loading).toContain('aria-busy="true"');
-  expect(loading).toContain('role="status"');
   expect(error).toContain('role="alert"');
   expect(error).toContain("Coba lagi");
   expect(error).not.toContain("private database detail");

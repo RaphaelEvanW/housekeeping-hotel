@@ -61,14 +61,26 @@ export async function listMaintenance(rawInput: unknown) {
   const where = Prisma.sql`WHERE (${status}='ALL' OR status=${status})
     AND (${q}='' OR "unitName" ILIKE ${pattern} OR "itemName" ILIKE ${pattern}
       OR "serialNumber" ILIKE ${pattern} OR ('HK-'||LPAD("unitNumber"::text,6,'0')) ILIKE ${pattern})`;
-  return db.$transaction(async tx => {
-    const counts = await tx.$queryRaw<{ total: number }[]>`${cycleRows()} SELECT COUNT(*)::integer AS total FROM cycles ${where}`;
-    const total = counts[0].total;
-    const rows = await tx.$queryRaw<MaintenanceRow[]>`${cycleRows()} SELECT * FROM cycles ${where}
-      ORDER BY "startedAt" DESC,id DESC LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`;
-    return { maintenance: rows, pagination: { page, pageSize, total,
-      totalPages: Math.ceil(total / pageSize), hasNextPage: page * pageSize < total } };
-  }, { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead });
+  const rows = await db.$queryRaw<({ total: number } & (MaintenanceRow | { id: null }))[]>`
+    ${cycleRows()},
+    matching AS MATERIALIZED (SELECT * FROM cycles ${where})
+    SELECT totals.total, page.*
+    FROM (SELECT COUNT(*)::integer AS total FROM matching) totals
+    LEFT JOIN LATERAL (
+      SELECT * FROM matching
+      ORDER BY "startedAt" DESC, id DESC
+      LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}
+    ) page ON true
+    ORDER BY page."startedAt" DESC, page.id DESC
+  `;
+  const maintenance: MaintenanceRow[] = [];
+  let total = 0;
+  for (const { total: count, ...row } of rows) {
+    total = count;
+    if (row.id !== null) maintenance.push(row);
+  }
+  return { maintenance, pagination: { page, pageSize, total,
+    totalPages: Math.ceil(total / pageSize), hasNextPage: page * pageSize < total } };
 }
 export async function getMaintenanceRow(handoverId: string) {
   const rows = await db.$queryRaw<MaintenanceRow[]>`${cycleRows()} SELECT * FROM cycles WHERE id=${handoverId}`;

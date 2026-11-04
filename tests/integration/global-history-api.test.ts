@@ -92,6 +92,26 @@ afterEach(async () => {
 
 afterAll(() => db.$disconnect());
 
+it("reads the activity page and its total in one database statement", async () => {
+  const event = await record("STOCK_UNIT_CREATED");
+  const query = vi.spyOn(db, "$queryRaw");
+  const transaction = vi.spyOn(db, "$transaction");
+  try {
+    const first = await (await get({ page: "1" })).json();
+    const beyond = await (await get({ page: "2" })).json();
+    expect(first).toMatchObject({ rows: [{ id: event.id }], pagination: { total: 1 } });
+    expect(beyond).toMatchObject({
+      rows: [],
+      pagination: { total: 1, totalPages: 1, hasNextPage: false },
+    });
+    expect(query).toHaveBeenCalledTimes(2);
+    expect(transaction).not.toHaveBeenCalled();
+  } finally {
+    query.mockRestore();
+    transaction.mockRestore();
+  }
+});
+
 it("requires history permission and does not cache responses", async () => {
   mockGetActiveUser.mockResolvedValue(null);
   expect((await get()).status).toBe(401);

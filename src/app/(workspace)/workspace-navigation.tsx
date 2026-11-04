@@ -3,6 +3,7 @@
 import Link, { useLinkStatus } from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { useState, useSyncExternalStore } from "react";
 
 import { WorkspaceIcon } from "@/components/workspace-icon";
 import type { getNavigationItems } from "@/lib/navigation";
@@ -12,6 +13,22 @@ type WorkspaceNavigationProps = {
   collapsed?: boolean;
   onNavigate?: () => void;
 };
+
+const desktopHoverQuery = "(min-width: 1024px) and (hover: hover) and (pointer: fine)";
+
+function subscribeToDesktopHover(onChange: () => void) {
+  const media = window.matchMedia(desktopHoverQuery);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+function supportsDesktopHover() {
+  return window.matchMedia(desktopHoverQuery).matches;
+}
+
+function assumeDesktopUntilHydrated() {
+  return true;
+}
 
 function NavigationStatus({ label }: { label: string }) {
   const { pending } = useLinkStatus();
@@ -28,6 +45,12 @@ function NavigationStatus({ label }: { label: string }) {
 
 export function WorkspaceNavigation({ items, collapsed = false, onNavigate }: WorkspaceNavigationProps) {
   const pathname = usePathname();
+  const desktopHover = useSyncExternalStore(
+    subscribeToDesktopHover,
+    supportsDesktopHover,
+    assumeDesktopUntilHydrated,
+  );
+  const [prefetchIntent, setPrefetchIntent] = useState<string | null>(null);
   const availableItems = items.filter((item) => item.available);
   const activeIndex = availableItems.findIndex(item => pathname === item.href || pathname.startsWith(`${item.href}/`));
 
@@ -44,14 +67,23 @@ export function WorkspaceNavigation({ items, collapsed = false, onNavigate }: Wo
       {activeIndex >= 0 ? <span aria-hidden="true" className="sidebar-glass pointer-events-none absolute inset-x-0 top-0 h-11 rounded-md motion-safe:transition-transform motion-safe:duration-[380ms] motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]" style={{ transform: `translateY(${activeIndex * 48}px)` }} /> : null}
       <ul className="relative space-y-1">
         {availableItems.map((item) => {
+          const deferPrefetch = desktopHover && (item.href === "/maintenance" || item.href === "/loss");
+          const markPrefetchIntent = deferPrefetch ? () => setPrefetchIntent(item.href) : undefined;
           const isActive =
             pathname === item.href || pathname.startsWith(`${item.href}/`);
           const label = item.href === "/dashboard" ? "Dashboard Operasional" : item.href === "/inventory" ? "Inventaris & Aset" : item.label;
+          const pendingLabel =
+            item.href === "/inventory" ? "Memuat inventaris…" :
+            item.href === "/guests" ? "Memuat daftar tamu…" :
+            item.href === "/history" ? "Memuat riwayat aktivitas…" : null;
 
           return (
             <li key={item.href}>
               <Link
                 href={item.href}
+                prefetch={deferPrefetch && prefetchIntent !== item.href ? false : undefined}
+                onMouseEnter={markPrefetchIntent}
+                onFocus={markPrefetchIntent}
                 onNavigate={onNavigate}
                 aria-label={collapsed ? label : undefined}
                 title={collapsed ? label : undefined}
@@ -68,9 +100,7 @@ export function WorkspaceNavigation({ items, collapsed = false, onNavigate }: Wo
                   ) : <WorkspaceIcon href={item.href} />}
                   <span className={collapsed ? "sr-only" : "whitespace-nowrap"}>{label}</span>
                 </span>
-                {item.href === "/inventory" || item.href === "/guests" ? (
-                  <NavigationStatus label={item.href === "/inventory" ? "Memuat inventaris…" : "Memuat daftar tamu…"} />
-                ) : null}
+                {pendingLabel ? <NavigationStatus label={pendingLabel} /> : null}
               </Link>
             </li>
           );

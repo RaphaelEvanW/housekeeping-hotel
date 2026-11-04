@@ -405,6 +405,22 @@ it("lists real visits with stay filters, literal search and stable pagination", 
     status: "CHECKED_OUT", checkedOutAt: new Date(),
   } });
 
+  const transaction = vi.spyOn(db, "$transaction");
+  const queryRaw = vi.spyOn(db, "$queryRaw");
+  try {
+    const response = await listVisits({});
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
+    const result = await response.json();
+    expect(result.visits.map((visit: { id: string }) => visit.id)).toEqual([ids[1], ids[0]]);
+    expect(result.pagination.total).toBe(2);
+    expect(queryRaw).toHaveBeenCalledTimes(1);
+    expect(transaction).not.toHaveBeenCalled();
+  } finally {
+    queryRaw.mockRestore();
+    transaction.mockRestore();
+  }
+
   const staying = await listVisits({ q: token });
   expect(staying.status).toBe(200);
   expect(staying.headers.get("Cache-Control")).toBe("no-store");

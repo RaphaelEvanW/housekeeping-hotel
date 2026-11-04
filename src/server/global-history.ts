@@ -105,43 +105,44 @@ export async function listGlobalHistory(rawInput: unknown) {
   const where = Prisma.join(conditions, " AND ");
   const offset = (input.page - 1) * input.pageSize;
 
-  return db.$transaction(async (tx) => {
-    const [countRows, records] = await Promise.all([
-      tx.$queryRaw<{ total: bigint }[]>(Prisma.sql`
-        SELECT COUNT(*) AS total
-        FROM audit_event e
-        INNER JOIN item_unit u ON u.id = e."entityId"
-        INNER JOIN item i ON i.id = u."itemId"
-        INNER JOIN "user" actor ON actor.id = e."actorId"
-        WHERE ${where}
-      `),
-      tx.$queryRaw<HistoryRecord[]>(Prisma.sql`
-        SELECT
-          e.id,
-          e.action,
-          e."createdAt",
-          actor.name AS "actorName",
-          u.id AS "unitId",
-          u."itemId",
-          i.name AS "itemName",
-          u.name AS "unitName",
-          u."serialNumber",
-          u."unitNumber",
-          e."newValues"->>'guestVisitId' AS "guestVisitId",
-          e."newValues"->>'lossReportId' AS "lossReportId",
-          e."newValues"->>'handoverId' AS "handoverId",
-          e."newValues"->>'maintenanceHandoverId' AS "maintenanceHandoverId"
-        FROM audit_event e
-        INNER JOIN item_unit u ON u.id = e."entityId"
-        INNER JOIN item i ON i.id = u."itemId"
-        INNER JOIN "user" actor ON actor.id = e."actorId"
-        WHERE ${where}
-        ORDER BY e."createdAt" DESC, e.id DESC
-        LIMIT ${input.pageSize} OFFSET ${offset}
-      `),
-    ]);
-    const total = Number(countRows[0]?.total ?? BigInt(0));
-    const rows: HistoryRow[] = records.map((row) => ({
+  const records = await db.$queryRaw<({ total: bigint } & (HistoryRecord | { id: null }))[]>`
+    WITH matching AS NOT MATERIALIZED (
+      SELECT
+        e.id,
+        e.action,
+        e."createdAt",
+        actor.name AS "actorName",
+        u.id AS "unitId",
+        u."itemId",
+        i.name AS "itemName",
+        u.name AS "unitName",
+        u."serialNumber",
+        u."unitNumber",
+        e."newValues"->>'guestVisitId' AS "guestVisitId",
+        e."newValues"->>'lossReportId' AS "lossReportId",
+        e."newValues"->>'handoverId' AS "handoverId",
+        e."newValues"->>'maintenanceHandoverId' AS "maintenanceHandoverId"
+      FROM audit_event e
+      INNER JOIN item_unit u ON u.id = e."entityId"
+      INNER JOIN item i ON i.id = u."itemId"
+      INNER JOIN "user" actor ON actor.id = e."actorId"
+      WHERE ${where}
+    )
+    SELECT totals.total, page.*
+    FROM (SELECT COUNT(*) AS total FROM matching) totals
+    LEFT JOIN LATERAL (
+      SELECT * FROM matching
+      ORDER BY "createdAt" DESC, id DESC
+      LIMIT ${input.pageSize} OFFSET ${offset}
+    ) page ON true
+    ORDER BY page."createdAt" DESC, page.id DESC
+  `;
+
+  const total = Number(records[0]?.total ?? 0);
+  const rows: HistoryRow[] = [];
+  for (const row of records) {
+    if (row.id === null) continue;
+    rows.push({
       id: row.id,
       action: row.action,
       createdAt: row.createdAt.toISOString(),
@@ -155,18 +156,18 @@ export async function listGlobalHistory(rawInput: unknown) {
         unitCode: `HK-${String(row.unitNumber).padStart(6, "0")}`,
       },
       detail: detailFor(row),
-    }));
+    });
+  }
 
-    return {
-      filters: { q: input.q, activity: input.activity, from: input.from, to: input.to },
-      rows,
-      pagination: {
-        page: input.page,
-        pageSize: input.pageSize,
-        total,
-        totalPages: Math.ceil(total / input.pageSize),
-        hasNextPage: offset + rows.length < total,
-      },
-    };
-  }, { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead });
+  return {
+    filters: { q: input.q, activity: input.activity, from: input.from, to: input.to },
+    rows,
+    pagination: {
+      page: input.page,
+      pageSize: input.pageSize,
+      total,
+      totalPages: Math.ceil(total / input.pageSize),
+      hasNextPage: offset + rows.length < total,
+    },
+  };
 }

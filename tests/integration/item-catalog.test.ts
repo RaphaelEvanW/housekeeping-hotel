@@ -102,6 +102,17 @@ it("persists every catalog photo in selection order and serves only photos of th
     expect(await sharp(Buffer.from(await image.arrayBuffer())).metadata()).toMatchObject(index === 0 ? { width: 16, height: 12 } : { width: 9, height: 7 });
   }
   expect((await listItems({ page: 1, pageSize: 20, q: name.toLowerCase() })).items[0].photos).toEqual(item.photos);
+  const catalogQuery = vi.spyOn(db, "$queryRaw");
+  try {
+    const input = { page: 1, pageSize: 20, q: name.toLowerCase() };
+    const catalog = await listItems(input, { includeGallery: false });
+    const beyond = await listItems({ ...input, page: 2 }, { includeGallery: false });
+    expect(catalog.items).toMatchObject([{ id: item.id, photoUrl: item.photoUrl, photos: [] }]);
+    expect(beyond).toMatchObject({ items: [], pagination: { total: 1, totalPages: 1 } });
+    expect(catalogQuery).toHaveBeenCalledTimes(2);
+  } finally {
+    catalogQuery.mockRestore();
+  }
   const transaction = vi.spyOn(db, "$transaction");
   const query = vi.spyOn(db, "$queryRaw");
   expect((await getItemUnits(item.id))?.item.photos).toEqual(item.photos);
