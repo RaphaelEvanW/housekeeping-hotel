@@ -1,10 +1,11 @@
-import { createElement } from "react";
+import { createElement, isValidElement, Suspense, type ReactElement } from "react";
+import { headers } from "next/headers";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, expect, it, vi } from "vitest";
 
 import DashboardPage from "../../src/app/(workspace)/dashboard/page";
 import DashboardError from "../../src/app/(workspace)/dashboard/error";
-import DashboardLoading from "../../src/app/(workspace)/dashboard/loading";
+import DashboardLayout from "../../src/app/(workspace)/dashboard/layout";
 import { getDashboardSummary } from "../../src/server/dashboard-summary";
 import { requireActiveUser } from "../../src/server/require-active-user";
 
@@ -19,6 +20,7 @@ vi.mock("next/navigation", () => ({
     throw new Error(`REDIRECT:${path}`);
   },
 }));
+vi.mock("next/headers", () => ({ headers: vi.fn() }));
 
 const mockSummary = vi.mocked(getDashboardSummary);
 const mockUser = vi.mocked(requireActiveUser);
@@ -133,12 +135,26 @@ it("lets unexpected read failures reach the route error boundary", async () => {
   await expect(DashboardPage()).rejects.toThrow("dashboard unavailable");
 });
 
-it("renders an accessible loading state", () => {
-  const html = renderToStaticMarkup(createElement(DashboardLoading));
+it("streams accessible loading feedback for document navigation", async () => {
+  vi.mocked(headers).mockResolvedValue(new Headers({ "sec-fetch-mode": "navigate" }));
+  const children = createElement("p", null, "Dashboard results");
+  const layout = await DashboardLayout({ children });
+  if (!isValidElement<{ fallback: ReactElement; children: ReactElement }>(layout)) {
+    throw new Error("Expected a document Suspense boundary");
+  }
+  expect(layout.type).toBe(Suspense);
+  expect(layout.props.children).toBe(children);
+  const html = renderToStaticMarkup(layout.props.fallback);
 
   expect(html).toContain('aria-busy="true"');
   expect(html).toContain('role="status"');
   expect(html).toContain("Memuat ringkasan operasional…");
+});
+
+it("renders the dashboard RSC response without a loading boundary", async () => {
+  vi.mocked(headers).mockResolvedValue(new Headers({ "sec-fetch-mode": "cors" }));
+  const children = createElement("p", null, "Dashboard results");
+  await expect(DashboardLayout({ children })).resolves.toBe(children);
 });
 
 it("shows a safe retry state after summary errors", () => {

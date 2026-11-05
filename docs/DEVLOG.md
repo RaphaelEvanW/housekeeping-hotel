@@ -1574,3 +1574,37 @@ Retrospective entry based on the implementation and verification recorded when S
 - Riwayat merender daftar di server dengan paling banyak sepuluh baris per halaman. Filter tetap komponen klien. Satu request data tetap berjalan saat membuka ulang dari sidebar. Cache halaman penuh atau SWR/TanStack Query akan memerlukan invalidasi lintas mutasi dan isolasi sesi. Perbaikan yang terukur berasal dari perubahan boundary, sehingga pilot mempertahankan pembacaan server yang segar.
 - Chrome memverifikasi fallback dokumen, filter dan reset, pagination, API `no-store`, serta redirect login dan 401 tanpa sesi. Uji browser ini hanya membaca data. Perlakukan Kehilangan sebagai kandidat terpisah karena fallback induknya juga berlaku untuk halaman detail. Tamu dan Inventaris sudah memakai pola boundary dokumen.
 - Build produksi, typecheck, lint tiga file yang disentuh, dan 321 tes di lima file lulus. Tes mencakup boundary dokumen/RSC, izin, riwayat, serta transaksi pinjam dan kembali di PostgreSQL tes. Putaran browser tidak menjalankan mutasi.
+
+## 2026-11-05 — Bandingkan buka dokumen dan navigasi Dashboard
+
+- Dashboard mengikuti pola Riwayat. Suspense menyajikan fallback saat membuka dokumen. Saat klik sidebar, konten asal tetap terlihat dan link Dashboard menandai navigasi yang tertunda. Pemeriksaan sesi dan izin tetap berjalan sebelum membaca ringkasan.
+- Chrome desktop 1440×900, build produksi lokal, delapan putaran per build. Buka aplikasi diukur dari request `/start` dengan sesi Supervisor yang sudah valid sampai ringkasan tampil dan sidebar terhidrasi dalam konteks browser baru. Buka dokumen ulang memakai tab baru dalam konteks yang sudah terpakai. Klik pertama dari Inventaris dilakukan setelah sidebar terhidrasi, kemudian Dashboard dibuka ulang lewat Inventaris. Riwayat diukur sebagai pembanding. Durasi pengisian form login dan verifikasi kredensial berada di luar pengukuran.
+
+| Median hingga konten siap | Dashboard awal → varian | Riwayat pembanding awal → varian |
+| --- | ---: | ---: |
+| Buka aplikasi / dokumen pada konteks baru | 629 → 540 ms | 538 → 578 ms |
+| Buka ulang sebagai dokumen | 409 → 378 ms | 491 → 481 ms |
+| Klik pertama lewat sidebar | 342 → 121 ms | 304 → 226 ms |
+| Klik ulang lewat sidebar | 328 → 66 ms | 132 → 90 ms |
+
+- Buka ulang Dashboard masih memakai satu RSC. Jeda antara respons selesai dan hasil tampil turun dari 249 ke 15 ms. Total request pada interval itu turun dari dua ke satu, dengan tambahan sekitar 246 byte pada payload RSC. Median request RSC seluruh rute pada klik pertama Dashboard naik dari satu ke dua. Waktu respons tujuan klik pertama juga turun antarputaran, sehingga penghematan klik pertama tidak seluruhnya dapat dikaitkan dengan perubahan boundary.
+- Median waktu eksekusi JavaScript CDP selama klik pertama naik dari 61 ke 163 ms dan saat buka ulang dari 20 ke 29 ms. Pengukuran mencakup pekerjaan halaman asal yang masih berlangsung, sehingga angka ini tidak mengisolasi biaya komponen Dashboard. Median waktu layout berada di sekitar 20 ms pada klik pertama di kedua build.
+- Buka awal Dashboard lebih cepat secara median, dengan rentang 415–2877 ms pada baseline dan 450–1474 ms pada varian. Pembanding Riwayat lebih lambat 40 ms secara median saat dokumen dibuka dari konteks baru. Sampel lokal ini belum membuktikan percepatan buka awal yang konsisten.
+- Browser memverifikasi fallback dokumen, hasil ringkasan sesuai API, kebijakan `no-store`, redirect login dan API 401 tanpa sesi.
+- Build produksi, typecheck, lint terfokus dan 62 tes unit/integrasi di lima file lulus. Tes browser memeriksa fallback transisi yang muncul pada baseline dan hilang pada varian. Migrasi existing hanya diterapkan ke PostgreSQL tes.
+
+## 2026-11-05 — Navigasi Kehilangan dan Perawatan
+
+- Kedua daftar mengikuti pola Dashboard. Suspense menyajikan fallback saat membuka dokumen. Saat klik sidebar, konten asal tetap terlihat dan link menandai navigasi yang tertunda. Fallback konvensional tetap tersedia untuk detail Kehilangan, detail Perawatan, dan Mulai perawatan.
+- Chrome desktop 1440×900, enam putaran terautentikasi per build produksi lokal. Untuk navigasi sidebar dari Dashboard, pointer berada di link selama 250 ms sebelum klik. Waktu berakhir saat daftar siap dipakai. Buka dokumen diukur dalam konteks browser baru dan ulang di tab baru dalam konteks yang sudah terpakai.
+
+| Median hingga daftar siap | Kehilangan awal → varian | Perawatan awal → varian |
+| --- | ---: | ---: |
+| Buka dokumen di konteks baru | 487 → 494 ms | 562 → 530 ms |
+| Buka ulang sebagai dokumen | 591 → 414 ms | 524 → 481 ms |
+| Klik pertama lewat sidebar | 342 → 108 ms | 342 → 111 ms |
+| Buka ulang lewat sidebar | 331 → 93 ms | 323 → 62 ms |
+
+- Saat buka ulang, jeda dari respons selesai sampai daftar tampil turun dari 245 ke 20 ms pada Kehilangan dan dari 224 ke 16 ms pada Perawatan. Kedua daftar masih membutuhkan satu RSC tujuan dan median seluruh request turun dari dua ke satu. Buka dokumen lebih bervariasi. Sampel ini tidak cukup untuk menyimpulkan percepatan dokumen yang konsisten.
+- Browser memverifikasi kedua daftar, fallback dokumen, redirect login tanpa sesi, detail Kehilangan dan formulir Mulai perawatan. Data QA tidak punya catatan yang bisa dibuka sebagai detail Perawatan.
+- Build produksi, typecheck, lint terfokus dan 278 tes unit/integrasi di enam file lulus.

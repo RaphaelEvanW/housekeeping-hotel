@@ -73,9 +73,12 @@ export function WorkspaceNavigation({ items, collapsed = false, onNavigate }: Wo
             pathname === item.href || pathname.startsWith(`${item.href}/`);
           const label = item.href === "/dashboard" ? "Dashboard Operasional" : item.href === "/inventory" ? "Inventaris & Aset" : item.label;
           const pendingLabel =
+            item.href === "/dashboard" ? "Memuat ringkasan operasional…" :
             item.href === "/inventory" ? "Memuat inventaris…" :
             item.href === "/guests" ? "Memuat daftar tamu…" :
-            item.href === "/history" ? "Memuat riwayat aktivitas…" : null;
+            item.href === "/history" ? "Memuat riwayat aktivitas…" :
+            item.href === "/loss" ? "Memuat laporan dan riwayat kehilangan…" :
+            item.href === "/maintenance" ? "Memuat catatan perawatan…" : null;
 
           return (
             <li key={item.href}>

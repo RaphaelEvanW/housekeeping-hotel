@@ -7,6 +7,18 @@
 
 ## 1. Product and working principles
 
+### Perubahan inventaris yang disetujui 5 November 2026
+
+Bagian ini menjadi acuan untuk implementasi model stok baru. Bagian lain masih mendeskripsikan alur berbasis unit yang ada di aplikasi. Jika bertentangan, gunakan aturan di bagian ini untuk alur baru.
+
+- Inventaris mencatat jumlah per barang tanpa identitas unit fisik. Gunakan **Tambah Barang** untuk barang baru dan **Tambah Stok** untuk barang yang sudah ada. Staf memilih lokasi penerimaan sekali untuk seluruh jumlah.
+- Peminjaman mengurangi stok siap secara atomik. Pengembalian sebagian mengurangi kewajiban pada baris pinjaman asal sesuai jumlah yang benar-benar kembali. Satu transaksi pengembalian dapat membagi jumlah dari baris pinjaman yang sama menurut kondisi dan kebutuhan perawatan.
+- Form pengembalian menampilkan checkbox **Perlu perawatan** pada setiap baris, dengan teks bantuan *Centang jika barang perlu dicuci, dibersihkan, diperbaiki, atau memerlukan penanganan lain.* Barang rusak langsung masuk **Dalam perawatan**. Barang baik yang dicentang juga masuk **Dalam perawatan**. Barang baik lainnya dapat kembali ke **Siap dipinjam** jika memenuhi syarat.
+- Setelah penanganan selesai dan barang sudah berada dalam penguasaan HK, status menjadi **Menunggu verifikasi**. Hasil verifikasi layak mengembalikan jumlah ke **Siap dipinjam**. Hasil belum layak mengembalikannya ke **Dalam perawatan**. Perawatan dan verifikasi mencatat hasil, catatan, dan petugas tanpa foto wajib.
+- Foto wajib untuk registrasi stok awal dan peminjaman. Foto pengembalian opsional jika semua barang kembali baik dan wajib jika ada barang rusak. Foto peminjaman dan pengembalian melekat pada transaksi masing-masing.
+- Inventaris dan Dashboard menampilkan jumlah menurut status tanpa rincian lokasi. Staf dapat memakai angka ini untuk opname manual. Lokasi dan pihak yang memegang barang tetap dicatat pada transaksi agar stok fisik di HK dapat dibedakan dari stok pada tamu atau pihak yang merawatnya.
+- Izin reset database hanya berlaku untuk database development pada perubahan ini, jika diperlukan.
+
 Build a **standalone Next.js full-stack web app** for hotel Housekeeping inventory, guest borrowing, return, inspection, maintenance, lost-asset handling, and operational history.
 
 - The Next.js web app and AppSheet are **separate systems**. No shared database, synchronization, API integration, or dependence on AppSheet. Manual entry is the MVP; keep data-entry logic service-oriented so importing from a future source is possible, but **do not build an importer now**.

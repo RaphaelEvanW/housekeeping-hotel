@@ -6,6 +6,10 @@ Checkpoint 3 November 2026: branch `feature/frontend`, HEAD `7ba2a7c` (parent `e
 
 ## Fase aktif dan batas bukti
 
+- Daftar Kehilangan dan Perawatan mengikuti boundary dokumen Dashboard, dengan fallback detail dipertahankan. Enam putaran Chrome produksi mencatat median buka ulang lewat sidebar 331 → 93 ms dan 323 → 62 ms. Lihat DEVLOG untuk buka dokumen, klik pertama, dan cakupan browser.
+
+- Dashboard kini memakai Suspense untuk dokumen dan indikator sidebar untuk perpindahan klien. Delapan putaran Chrome produksi lokal mencatat median buka awal dari `/start` 629 → 540 ms, klik pertama 342 → 121 ms dan buka ulang 328 → 66 ms. Efek paling konsisten terlihat pada buka ulang. Lihat DEVLOG untuk pembanding dan keterbatasan buka dokumen.
+
 - Pilot navigasi Riwayat memakai Suspense hanya saat membuka dokumen dan indikator tertunda di sidebar saat transisi klien. Chrome produksi lokal, enam sampel per build, mencatat median buka ulang 327 → 131 ms dan klik pertama 397 → 368 ms. Pemeriksaan izin dan pembacaan server tetap ada pada setiap request data. Lihat DEVLOG untuk metode, biaya dan batas pengukuran.
 
 - Checkpoint performa 4 November 2026. Detail Tamu melewati relasi laporan kehilangan ketika snapshot memastikan tidak ada laporan. Halaman Kehilangan mengambil field kartu saja. Build produksi, typecheck, lint terfokus, dan 300 tes terkait lulus. Benchmark service dan browser tercatat di entri terakhir DEVLOG.md. Prioritas berikutnya adalah mengisolasi variasi klik pertama Riwayat dan Kehilangan dengan kontrol Dashboard dalam rangkaian yang sama.
