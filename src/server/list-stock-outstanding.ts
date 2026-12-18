@@ -21,7 +21,7 @@ export async function listStockOutstanding(visitId: string, departments: readonl
       select: {
         id: true,
         outstandingQuantity: true,
-        item: { select: { id: true, name: true } },
+        item: { select: { id: true, name: true, department: true } },
         borrowing: { select: { id: true, issuedAt: true } },
       },
     }),

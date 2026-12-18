@@ -449,7 +449,7 @@ it("lists only outstanding stock for the selected visit after checkout", async (
       lines: [{
         id: openLineId,
         outstandingQuantity: 5,
-        item: { id: fixture.item.id, name: fixture.item.name },
+        item: { id: fixture.item.id, name: fixture.item.name, department: "HK" },
         borrowing: {
           id: fixture.borrowing.id,
           issuedAt: fixture.borrowing.issuedAt.toISOString(),

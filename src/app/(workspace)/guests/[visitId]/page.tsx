@@ -5,7 +5,7 @@ import { notFound, redirect } from "next/navigation";
 import { WorkspacePageHeading } from "@/components/workspace-page-heading";
 import { PaginationChevron } from "@/components/pagination-chevron";
 import { guestVisitLabel } from "@/lib/guest-visit-label";
-import { getAccessibleDepartments, hasPermission } from "@/lib/permissions";
+import { getAccessibleDepartments, getOperableDepartments, hasPermission } from "@/lib/permissions";
 import { unitDisplayName } from "@/lib/unit-display-name";
 import { requireActiveUser } from "@/server/require-active-user";
 import { guestVisitIdSchema } from "@/server/guest-visit-input";
@@ -56,6 +56,8 @@ export default async function GuestDetailPage({ params, searchParams }: {
   if (!result) notFound();
   const { visit, summary, lines, pagination } = result;
   const stockLines = stockOutstanding?.lines ?? [];
+  // The return dialog only lists lines of departments the user may operate (see outstanding-stock API).
+  const operableDepartments = getOperableDepartments(user.roles);
   const stockQuantity = stockLines.reduce((sum, line) => sum + line.outstandingQuantity, 0);
   const stockQuantityLabel = stockOutstanding?.nextCursor ? `${stockQuantity}+` : String(stockQuantity);
   // Loans copied into stock_borrowing_line are counted once, as quantity stock.
@@ -78,7 +80,7 @@ export default async function GuestDetailPage({ params, searchParams }: {
       <div className="flex flex-wrap items-center gap-3">
         {hasPermission(user.roles, "guests:update") ? <EditGuestDialog key={visit.id} visit={{ ...visitIdentity, updatedAt: visit.updatedAt.toISOString() }} /> : null}
         {visit.status === "STAYING" && hasPermission(user.roles, "borrowing:create") ? <IssueBorrowingDialog visit={visitIdentity} /> : null}
-        {stockLines.length > 0 && hasPermission(user.roles, "returns:create") ? <ReceiveStockReturnDialog visit={visitIdentity} locations={locations} /> : null}
+        {stockLines.some(line => operableDepartments.includes(line.item.department)) && hasPermission(user.roles, "returns:create") ? <ReceiveStockReturnDialog visit={visitIdentity} locations={locations} /> : null}
         {legacyOutstanding > 0 && hasPermission(user.roles, "returns:create") ? <ReceiveReturnDialog visit={visitIdentity} locations={locations} /> : null}
         {visit.status === "STAYING" && hasPermission(user.roles, "guests:checkout") ? <CheckoutGuestDialog visit={visitIdentity} outstandingLines={outstandingTotal} /> : null}
       </div>

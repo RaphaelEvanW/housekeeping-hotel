@@ -64,7 +64,7 @@ export default async function DeactivationPage({ searchParams }: {
     listItemDeactivationRequests({
       page: String(page), pageSize: "10", status,
       ...(itemId ? { itemId } : {}),
-    }),
+    }, getAccessibleDepartments(user.roles)),
     itemId ? getItemUnits(itemId, undefined, false, getAccessibleDepartments(user.roles)) : Promise.resolve(null),
   ]);
 

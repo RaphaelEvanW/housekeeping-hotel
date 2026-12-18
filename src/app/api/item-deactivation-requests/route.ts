@@ -1,5 +1,6 @@
 import { ZodError } from "zod";
 
+import { getViewableDepartments } from "@/lib/permissions";
 import { authorizeApi } from "@/server/authorize-api";
 import { listItemDeactivationRequests } from "@/server/list-item-deactivation";
 
@@ -22,7 +23,7 @@ export async function GET(request: Request) {
       pageSize: searchParams.get("pageSize") ?? undefined,
       status: searchParams.get("status") ?? undefined,
       itemId: searchParams.get("itemId") ?? undefined,
-    });
+    }, getViewableDepartments(authorization.user.roles));
 
     return Response.json(result, {
       headers: responseHeaders,

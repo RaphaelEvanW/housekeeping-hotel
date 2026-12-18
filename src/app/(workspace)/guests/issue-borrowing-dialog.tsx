@@ -108,7 +108,9 @@ export function IssueBorrowingDialog({ visit, variant = "button" }: Props) {
       const response = await fetch("/api/items/" + encodeURIComponent(item.id) + "/stock", { cache: "no-store", credentials: "same-origin" });
       if (!response.ok) throw new Error(String(response.status));
       const stock = stockSchema.parse(await response.json());
-      const limit = Math.min(MAX_QUANTITY, stock.ready);
+      // While the item is frozen for an audit only the reserve may be lent; the server enforces the same cap.
+      const lendable = stock.isAuditFrozen === true ? Math.min(stock.ready, stock.auditAvailableReserve ?? 0) : stock.ready;
+      const limit = Math.min(MAX_QUANTITY, lendable);
       setAvailability({ item, ready: stock.ready, limit, frozen: stock.isAuditFrozen === true });
     } catch {
       setAvailability({ item, error: "Stok barang belum berhasil dimuat. Pilih barang lagi." });

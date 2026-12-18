@@ -48,7 +48,7 @@ it.each(["HK_STAFF", "HK_SUPERVISOR", "MANAGEMENT"] as const)("allows inventory 
   user.mockResolvedValueOnce({ id: "reader", name: "Reader", isActive: true, roles: [role] });
   const html = renderToStaticMarkup(await DeactivationPage({ searchParams: Promise.resolve({}) }));
   expect(html).toContain("Permintaan nonaktif");
-  expect(list).toHaveBeenCalledWith({ page: "1", pageSize: "10", status: "PENDING" });
+  expect(list).toHaveBeenCalledWith({ page: "1", pageSize: "10", status: "PENDING" }, expect.arrayContaining(["HK"]));
 });
 
 it("does not read data before authentication or authorization", async () => {
@@ -102,7 +102,7 @@ it.each([
 
 it("escapes content and preserves item/status filters in pagination and form", async () => {
   const html = renderToStaticMarkup(await DeactivationPage({ searchParams: Promise.resolve({ status: "ALL", itemId }) }));
-  expect(list).toHaveBeenCalledWith({ page: "1", pageSize: "10", status: "ALL", itemId });
+  expect(list).toHaveBeenCalledWith({ page: "1", pageSize: "10", status: "ALL", itemId }, expect.arrayContaining(["HK"]));
   expect(html).toContain("Setrika &lt;kamar&gt;");
   expect(html).toContain("Label &lt;lama&gt;");
   expect(html).toContain("Menunggu keputusan");

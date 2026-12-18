@@ -24,6 +24,20 @@ export async function itemsOutsideDepartments(
   return rows.map((row) => row.id);
 }
 
+/** True when a legacy borrowing has lines but none of them belongs to an item inside `departments`. */
+export async function isBorrowingOutsideDepartments(
+  borrowingId: string,
+  departments: readonly Department[],
+) {
+  const [total, visible] = await Promise.all([
+    db.borrowingLine.count({ where: { borrowingId } }),
+    db.borrowingLine.count({
+      where: { borrowingId, unit: { item: { department: { in: [...departments] } } } },
+    }),
+  ]);
+  return total > 0 && visible === 0;
+}
+
 export async function isItemOutsideDepartments(itemId: string, departments: readonly Department[]) {
   return (await itemsOutsideDepartments([itemId], departments)).length > 0;
 }

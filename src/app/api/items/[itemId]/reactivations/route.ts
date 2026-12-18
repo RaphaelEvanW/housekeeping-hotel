@@ -1,7 +1,7 @@
-import { ZodError } from "zod";
+import { z, ZodError } from "zod";
 
 import { departmentForbidden, isItemOutsideDepartments } from "@/server/department-scope";
-import { getOperableDepartments } from "@/lib/permissions";
+import { getOperableDepartments, getViewableDepartments } from "@/lib/permissions";
 import { authorizeApi } from "@/server/authorize-api";
 import {
   ItemReactivationError,
@@ -95,6 +95,16 @@ export async function GET(request: Request, context: Context) {
           message: "Parameter riwayat tidak valid atau berulang.",
         },
         { status: 400, headers },
+      );
+    }
+
+    // Reads are scoped like the inventory list: an item of another department looks like a missing one.
+    // A malformed id falls through to the input schema, which answers 400.
+    if (z.string().uuid().safeParse(itemId).success
+      && await isItemOutsideDepartments(itemId, getViewableDepartments(authorization.user.roles))) {
+      return Response.json(
+        { error: "ITEM_NOT_FOUND", message: "Jenis barang tidak ditemukan." },
+        { status: 404, headers },
       );
     }
 

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { getAccessibleDepartments } from "@/lib/permissions";
+import { getOperableDepartments } from "@/lib/permissions";
 import { authorizeApi } from "@/server/authorize-api";
 import { getItemStockSummaries } from "@/server/item-stock-summary";
 
@@ -24,7 +24,7 @@ export async function GET(
 
   const summaries = await getItemStockSummaries(
     [itemId],
-    getAccessibleDepartments(authorization.user.roles),
+    getOperableDepartments(authorization.user.roles),
   );
   const summary = summaries.get(itemId);
   if (!summary) {

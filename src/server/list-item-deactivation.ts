@@ -1,16 +1,21 @@
 import "server-only";
 
 import { Prisma } from "@/generated/prisma/client";
+import type { Department } from "@/generated/prisma/enums";
 import { db } from "@/server/db";
 import { listItemDeactivationsInputSchema } from "@/server/item-deactivation-input";
 
-export async function listItemDeactivationRequests(rawInput: unknown) {
+export async function listItemDeactivationRequests(
+  rawInput: unknown,
+  departments?: readonly Department[],
+) {
   const { page, pageSize, status, itemId } =
     listItemDeactivationsInputSchema.parse(rawInput);
 
   const where: Prisma.ItemDeactivationRequestWhereInput = {
     ...(status === "ALL" ? {} : { status }),
     ...(itemId ? { itemId } : {}),
+    ...(departments ? { item: { department: { in: [...departments] } } } : {}),
   };
 
   const [deactivationRequests, total] = await db.$transaction(

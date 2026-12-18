@@ -1,6 +1,8 @@
-import { ZodError } from "zod";
+import { z, ZodError } from "zod";
 
+import { getViewableDepartments } from "@/lib/permissions";
 import { authorizeApi } from "@/server/authorize-api";
+import { isBorrowingOutsideDepartments } from "@/server/department-scope";
 import { listGuestBorrowings } from "@/server/list-guest-borrowings";
 
 const headers = { "Cache-Control": "no-store" };
@@ -29,6 +31,15 @@ export async function GET(
   }
 
   try {
+    // A borrowing whose lines all belong to another department looks like a missing one.
+    if (z.string().uuid().safeParse(borrowingId).success
+      && await isBorrowingOutsideDepartments(borrowingId, getViewableDepartments(authorization.user.roles))) {
+      return Response.json(
+        { error: "NOT_FOUND", message: "Transaksi peminjaman tidak ditemukan." },
+        { status: 404, headers },
+      );
+    }
+
     const result = await listGuestBorrowings(
       {
         borrowingId,

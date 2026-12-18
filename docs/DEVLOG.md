@@ -1677,3 +1677,10 @@ Konteks: penyelarasan dengan AppSheet v1.000228 dan model stok kuantitas (revisi
 - Belum dicek: tambah stok FB (butuh unggah foto), pinjam/retur FB, dan akun Audit/Front Office/Duty Manager.
 - Keputusan owner: lokasi penerimaan stok tetap dipakai bersama lintas Department (tidak dibatasi per Department); dicatat di `PROJECT.md` bagian 1.
 - Cek browser akun Audit, Front Office, Duty Manager: ketiganya melihat semua divisi (label "Semua divisi"), inventaris dan tamu tanpa tombol tambah/pinjam; `/audit` hanya untuk Audit (Front Office diarahkan ke access-denied); `/loss` terbuka untuk Front Office. Audit membuat draft sesi FB (201, sekitar 6 detik) dan dialog Mulai Audit memakai `confirm()` yang tidak bisa dijawab di panel browser, jadi start/complete audit hanya terbukti lewat tes integrasi.
+
+## 2026-12-18 — Perbaikan temuan review (Department)
+
+- Form pinjam: `GET /api/items/[itemId]/stock` kini memakai departemen yang boleh dioperasikan (bukan yang boleh dilihat); `IssueBorrowingDialog` membatasi jumlah dengan cadangan audit saat barang dibekukan. Server tetap menolak lewat `DEPARTMENT_FORBIDDEN` / `AUDIT_RESERVE_EXCEEDED`.
+- Detail tamu: tombol retur stok hanya muncul bila ada baris pinjaman di departemen yang boleh dioperasikan (`list-stock-outstanding` menambah `item.department`).
+- Endpoint baca riwayat difilter Department: daftar permintaan nonaktif (API + halaman), `GET /items/[itemId]/reactivations` (404 untuk barang di luar cakupan lihat), dan `GET /borrowings/[borrowingId]` (404 bila semua baris milik departemen lain; helper `isBorrowingOutsideDepartments`).
+- Tes: 3 tes baru di `item-department-scope.test.ts`; ekspektasi `receive-stock-return` dan `item-deactivation-page` disesuaikan. Belum ada tes untuk filter `/borrowings/[borrowingId]`.
