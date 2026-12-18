@@ -83,19 +83,11 @@ export default async function LoginPage() {
           aria-labelledby="login-heading"
           className="w-full max-w-[400px] justify-self-center rounded-lg border border-white/20 bg-ws-sidebar/95 p-6 shadow-[0_12px_32px_#00000040] backdrop-blur-md supports-[backdrop-filter:blur(1px)]:bg-ws-sidebar/40 md:justify-self-end md:p-8"
         >
-          <header className="mb-8 text-center">
-            <BrandLogo onDark className="mb-4" />
-
-            <h2
-              id="login-heading"
-              className="text-2xl font-semibold tracking-tight text-white"
-            >
-              Housekeeping
+          <header className="mb-10 flex justify-center">
+            <BrandLogo onDark className="block" widthClass="w-[260px]" />
+            <h2 id="login-heading" className="sr-only">
+              Masuk ke Housekeeping
             </h2>
-
-            <p className="mt-2 text-sm leading-6">
-              Masuk dengan akun staf Anda.
-            </p>
           </header>
 
           <LoginForm />
