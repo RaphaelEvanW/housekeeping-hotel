@@ -1,0 +1,285 @@
+{
+  "nodes": [
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rendering-hoist-jsx.md",
+      "type": "document",
+      "name": "rendering-hoist-jsx.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rendering-hoist-jsx.md",
+      "summary": "Vercel React guidance for Hoist Static JSX Elements, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rendering-hoist-jsx"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rendering-hydration-no-flicker.md",
+      "type": "document",
+      "name": "rendering-hydration-no-flicker.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rendering-hydration-no-flicker.md",
+      "summary": "Vercel React guidance for Prevent Hydration Mismatch Without Flickering, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rendering-hydration-no-flicker"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rendering-hydration-suppress-warning.md",
+      "type": "document",
+      "name": "rendering-hydration-suppress-warning.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rendering-hydration-suppress-warning.md",
+      "summary": "Vercel React guidance for Suppress Expected Hydration Mismatches, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rendering-hydration-suppress-warning"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rendering-resource-hints.md",
+      "type": "document",
+      "name": "rendering-resource-hints.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rendering-resource-hints.md",
+      "summary": "Vercel React guidance for Use React DOM Resource Hints, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rendering-resource-hints"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rendering-script-defer-async.md",
+      "type": "document",
+      "name": "rendering-script-defer-async.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rendering-script-defer-async.md",
+      "summary": "Vercel React guidance for Use defer or async on Script Tags, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rendering-script-defer-async"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rendering-svg-precision.md",
+      "type": "document",
+      "name": "rendering-svg-precision.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rendering-svg-precision.md",
+      "summary": "Vercel React guidance for Optimize SVG Precision, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rendering-svg-precision"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rendering-usetransition-loading.md",
+      "type": "document",
+      "name": "rendering-usetransition-loading.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rendering-usetransition-loading.md",
+      "summary": "Vercel React guidance for Use useTransition Over Manual Loading States, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rendering-usetransition-loading"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rerender-defer-reads.md",
+      "type": "document",
+      "name": "rerender-defer-reads.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rerender-defer-reads.md",
+      "summary": "Vercel React guidance for Defer State Reads to Usage Point, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rerender-defer-reads"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rerender-dependencies.md",
+      "type": "document",
+      "name": "rerender-dependencies.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rerender-dependencies.md",
+      "summary": "Vercel React guidance for Narrow Effect Dependencies, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rerender-dependencies"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rerender-derived-state-no-effect.md",
+      "type": "document",
+      "name": "rerender-derived-state-no-effect.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rerender-derived-state-no-effect.md",
+      "summary": "Vercel React guidance for Calculate Derived State During Rendering, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rerender-derived-state-no-effect"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rerender-derived-state.md",
+      "type": "document",
+      "name": "rerender-derived-state.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rerender-derived-state.md",
+      "summary": "Vercel React guidance for Subscribe to Derived State, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rerender-derived-state"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rerender-functional-setstate.md",
+      "type": "document",
+      "name": "rerender-functional-setstate.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rerender-functional-setstate.md",
+      "summary": "Vercel React guidance for Use Functional setState Updates, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rerender-functional-setstate"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rerender-lazy-state-init.md",
+      "type": "document",
+      "name": "rerender-lazy-state-init.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rerender-lazy-state-init.md",
+      "summary": "Vercel React guidance for Use Lazy State Initialization, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rerender-lazy-state-init"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rerender-memo-with-default-value.md",
+      "type": "document",
+      "name": "rerender-memo-with-default-value.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rerender-memo-with-default-value.md",
+      "summary": "Vercel React guidance for Extract Default Non-primitive Parameter Value from Memoized Component to Constant, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rerender-memo-with-default-value"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rerender-memo.md",
+      "type": "document",
+      "name": "rerender-memo.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rerender-memo.md",
+      "summary": "Vercel React guidance for Extract to Memoized Components, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rerender-memo"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rerender-move-effect-to-event.md",
+      "type": "document",
+      "name": "rerender-move-effect-to-event.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rerender-move-effect-to-event.md",
+      "summary": "Vercel React guidance for Put Interaction Logic in Event Handlers, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rerender-move-effect-to-event"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rerender-no-inline-components.md",
+      "type": "document",
+      "name": "rerender-no-inline-components.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rerender-no-inline-components.md",
+      "summary": "Vercel React guidance for Don't Define Components Inside Components, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rerender-no-inline-components"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rerender-simple-expression-in-memo.md",
+      "type": "document",
+      "name": "rerender-simple-expression-in-memo.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rerender-simple-expression-in-memo.md",
+      "summary": "Vercel React guidance for Do not wrap a simple expression with a primitive result type in useMemo, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rerender-simple-expression-in-memo"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rerender-split-combined-hooks.md",
+      "type": "document",
+      "name": "rerender-split-combined-hooks.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rerender-split-combined-hooks.md",
+      "summary": "Vercel React guidance for Split Combined Hook Computations, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rerender-split-combined-hooks"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rerender-transitions.md",
+      "type": "document",
+      "name": "rerender-transitions.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rerender-transitions.md",
+      "summary": "Vercel React guidance for Use Transitions for Non-Urgent Updates, with incorrect and corrected examples plus implementation notes for frontend rendering and performance.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rerender-transitions"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": []
+}

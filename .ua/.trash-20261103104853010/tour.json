@@ -1,0 +1,105 @@
+[
+  {
+    "order": 1,
+    "title": "Project Overview",
+    "description": "Start with the README to learn that Housekeeping is a standalone Next.js application and to see its local setup path. It gives the project context for the workflows and architecture explored in the following steps.",
+    "nodeIds": [
+      "document:README.md"
+    ]
+  },
+  {
+    "order": 2,
+    "title": "Business Model",
+    "description": "The project specification explains the operational concepts and rules that shape the application. The Prisma schema turns those concepts into persistent records for inventory, guest stays, borrowings, returns, audit history, and loss settlement.",
+    "nodeIds": [
+      "document:PROJECT.md",
+      "schema:prisma/schema.prisma"
+    ]
+  },
+  {
+    "order": 3,
+    "title": "Local Runtime Setup",
+    "description": "The package manifest lists the commands and dependencies used to run the Next.js application. Docker Compose provides separate development and test PostgreSQL services, connecting the local setup described in the README to the data layer.",
+    "nodeIds": [
+      "config:package.json",
+      "service:compose.yaml"
+    ]
+  },
+  {
+    "order": 4,
+    "title": "App Entry And Dashboard",
+    "description": "The root layout wraps the application routes, while the root page redirects visitors into the operational dashboard. The dashboard route loads a summary for an authorized workspace user, showing how the UI & Route Pages layer begins serving day-to-day work.",
+    "nodeIds": [
+      "file:src/app/layout.tsx",
+      "file:src/app/page.tsx",
+      "file:src/app/(workspace)/dashboard/page.tsx"
+    ]
+  },
+  {
+    "order": 5,
+    "title": "Inventory And Stock",
+    "description": "Building on the schema from Step 2, the inventory screen presents the physical stock workflows. The stock-batches API delegates creation to the server-side Add Stock service, which keeps the HTTP API and Domain Services & Shared Logic layers connected.",
+    "nodeIds": [
+      "file:src/app/(workspace)/inventory/page.tsx",
+      "file:src/app/api/stock-batches/route.ts",
+      "file:src/server/add-stock.ts"
+    ]
+  },
+  {
+    "order": 6,
+    "title": "Identity And Permissions",
+    "description": "The authentication module provides the server-side identity boundary, and the API authorization and permission helpers enforce access before protected operations proceed. This layer explains how workspace and inventory actions are gated before tracing a guest workflow.",
+    "nodeIds": [
+      "file:src/server/auth.ts",
+      "file:src/server/authorize-api.ts",
+      "file:src/server/require-permission.ts"
+    ]
+  },
+  {
+    "order": 7,
+    "title": "Registering Guest Visits",
+    "description": "The guest-visits API exposes the registration boundary for a stay. Its server service checks overlapping room stays under a transaction lock, so guest records provide a consistent basis for later borrowing actions.",
+    "nodeIds": [
+      "file:src/app/api/guest-visits/route.ts",
+      "file:src/server/guest-visits.ts"
+    ]
+  },
+  {
+    "order": 8,
+    "title": "Issuing Borrowings",
+    "description": "After a visit is registered and authorized, the borrowing service handles the server-side issue workflow and its data operations. Following this service shows how the application connects a guest stay to tracked physical units.",
+    "nodeIds": [
+      "file:src/server/issue-borrowing.ts",
+      "file:src/app/api/guest-visits/[visitId]/borrowings/route.ts"
+    ]
+  },
+  {
+    "order": 9,
+    "title": "Receiving Returns",
+    "description": "The returns API hands physical return requests to the receive-return service, which owns the corresponding server-side workflow. The unit-history service adds a way to inspect operational changes over time, keeping transaction events understandable after the return is recorded.",
+    "nodeIds": [
+      "file:src/app/api/returns/route.ts",
+      "file:src/server/receive-return.ts",
+      "file:src/server/item-unit-history.ts"
+    ]
+  },
+  {
+    "order": 10,
+    "title": "Missing Stock Events",
+    "description": "The stock-missing service records a missing-unit report, while the confirmation service handles its later operational resolution. These services extend inventory history beyond ordinary checkout and return events.",
+    "nodeIds": [
+      "file:src/server/report-stock-missing.ts",
+      "file:src/server/confirm-stock-loss.ts"
+    ]
+  },
+  {
+    "order": 11,
+    "title": "Integration Coverage",
+    "description": "The integration tests exercise representative request, validation, and state-transition behavior for borrowing and stock addition. They provide a final path through the Tests & Verification layer and show how API workflows are checked as a whole.",
+    "nodeIds": [
+      "file:tests/integration/issue-borrowing-api.test.ts",
+      "file:tests/integration/add-stock-api.test.ts",
+      "config:vitest.config.mts"
+    ]
+  }
+]

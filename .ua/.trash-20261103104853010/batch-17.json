@@ -1,0 +1,167 @@
+{
+  "nodes": [
+    {
+      "id": "document:.agents/skills/systematic-debugging/CREATION-LOG.md",
+      "type": "document",
+      "name": "CREATION-LOG.md",
+      "filePath": ".agents/skills/systematic-debugging/CREATION-LOG.md",
+      "summary": "Records the source material, structure, safeguards, and evaluation approach used to assemble the systematic-debugging skill.",
+      "tags": [
+        "documentation",
+        "debugging",
+        "skill-design"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/systematic-debugging/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": ".agents/skills/systematic-debugging/SKILL.md",
+      "summary": "Defines a root-cause-first debugging process with investigation, pattern analysis, hypothesis testing, and implementation phases.",
+      "tags": [
+        "documentation",
+        "debugging",
+        "workflow"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:.agents/skills/systematic-debugging/condition-based-waiting.md",
+      "type": "document",
+      "name": "condition-based-waiting.md",
+      "filePath": ".agents/skills/systematic-debugging/condition-based-waiting.md",
+      "summary": "Explains replacing arbitrary sleeps with polling for explicit conditions, including implementation patterns and common mistakes.",
+      "tags": [
+        "documentation",
+        "debugging",
+        "async-waiting"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/systematic-debugging/defense-in-depth.md",
+      "type": "document",
+      "name": "defense-in-depth.md",
+      "filePath": ".agents/skills/systematic-debugging/defense-in-depth.md",
+      "summary": "Describes validating assumptions at multiple layers, from entry points through business logic and environment guards.",
+      "tags": [
+        "documentation",
+        "debugging",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:.agents/skills/systematic-debugging/find-polluter.sh",
+      "type": "file",
+      "name": "find-polluter.sh",
+      "filePath": ".agents/skills/systematic-debugging/find-polluter.sh",
+      "summary": "Bisects a test-file set to identify which test creates an unwanted file or state.",
+      "tags": [
+        "test",
+        "shell-script",
+        "debugging"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/systematic-debugging/root-cause-tracing.md",
+      "type": "document",
+      "name": "root-cause-tracing.md",
+      "filePath": ".agents/skills/systematic-debugging/root-cause-tracing.md",
+      "summary": "Shows how to trace a symptom backward through its callers to the original trigger, with stack-trace and test-pollution techniques.",
+      "tags": [
+        "documentation",
+        "debugging",
+        "root-cause"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/systematic-debugging/test-academic.md",
+      "type": "document",
+      "name": "test-academic.md",
+      "filePath": ".agents/skills/systematic-debugging/test-academic.md",
+      "summary": "Presents an academic-context evaluation scenario for checking whether the systematic-debugging guidance is applied appropriately.",
+      "tags": [
+        "documentation",
+        "debugging",
+        "evaluation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/systematic-debugging/test-pressure-1.md",
+      "type": "document",
+      "name": "test-pressure-1.md",
+      "filePath": ".agents/skills/systematic-debugging/test-pressure-1.md",
+      "summary": "Tests debugging behavior under an emergency production-fix scenario with time pressure and a tempting quick fix.",
+      "tags": [
+        "documentation",
+        "debugging",
+        "evaluation",
+        "time-pressure"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/systematic-debugging/test-pressure-2.md",
+      "type": "document",
+      "name": "test-pressure-2.md",
+      "filePath": ".agents/skills/systematic-debugging/test-pressure-2.md",
+      "summary": "Tests debugging behavior under sunk-cost pressure and exhaustion, asking the reader to choose a response.",
+      "tags": [
+        "documentation",
+        "debugging",
+        "evaluation",
+        "decision-making"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/systematic-debugging/test-pressure-3.md",
+      "type": "document",
+      "name": "test-pressure-3.md",
+      "filePath": ".agents/skills/systematic-debugging/test-pressure-3.md",
+      "summary": "Tests debugging behavior when authority and social pressure encourage skipping a disciplined investigation.",
+      "tags": [
+        "documentation",
+        "debugging",
+        "evaluation",
+        "decision-making"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:.agents/skills/systematic-debugging/SKILL.md",
+      "target": "document:.agents/skills/systematic-debugging/root-cause-tracing.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.agents/skills/systematic-debugging/SKILL.md",
+      "target": "document:.agents/skills/systematic-debugging/defense-in-depth.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.agents/skills/systematic-debugging/SKILL.md",
+      "target": "document:.agents/skills/systematic-debugging/condition-based-waiting.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.agents/skills/systematic-debugging/root-cause-tracing.md",
+      "target": "file:.agents/skills/systematic-debugging/find-polluter.sh",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

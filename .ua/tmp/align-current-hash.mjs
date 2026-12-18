@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
+const hash = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+const graphPath = '.ua/knowledge-graph.json';
+const metaPath = '.ua/meta.json';
+const fingerprintPath = '.ua/fingerprints.json';
+const graph = JSON.parse(fs.readFileSync(graphPath, 'utf8'));
+const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
+const fingerprints = JSON.parse(fs.readFileSync(fingerprintPath, 'utf8'));
+graph.project.gitCommitHash = hash;
+meta.gitCommitHash = hash;
+fingerprints.gitCommitHash = hash;
+fs.writeFileSync(graphPath, JSON.stringify(graph, null, 2));
+fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2));
+fs.writeFileSync(fingerprintPath, JSON.stringify(fingerprints, null, 2));
+console.log(`Aligned graph, meta, fingerprints to ${hash}.`);

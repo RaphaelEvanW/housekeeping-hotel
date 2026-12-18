@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { PendingLink } from "@/components/pending-link";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
-import { hasPermission } from "@/lib/permissions";
+import { getAccessibleDepartments, hasPermission } from "@/lib/permissions";
 import { listItemDeactivationsInputSchema } from "@/server/item-deactivation-input";
 import { listItemDeactivationRequests } from "@/server/list-item-deactivation";
 import { requireActiveUser } from "@/server/require-active-user";
@@ -12,9 +13,9 @@ import { getItemUnits } from "@/server/item-units";
 import { ItemFilter } from "./item-filter";
 import { StatusFilter } from "./status-filter";
 import { PaginationChevron } from "@/components/pagination-chevron";
-import { WorkspaceControlIcon } from "@/components/workspace-control-icon";
+import { LiveFilterClear, LiveFilterForm, LiveFilterPending, LiveFilterScope } from "@/components/live-filters";
 
-export const metadata: Metadata = { title: "Pengajuan penonaktifan | Housekeeping" };
+export const metadata: Metadata = { title: "Permintaan nonaktif | Housekeeping" };
 
 const path = "/inventory/deactivation-requests";
 const statusLabels = {
@@ -50,7 +51,7 @@ export default async function DeactivationPage({ searchParams }: {
     return (
       <main className="mx-auto max-w-[1440px] p-4 md:p-6 lg:p-8">
         <WorkspacePageHeading fallbackHref="/inventory">
-          <h1 className="text-2xl font-semibold text-ws-strong">Pengajuan penonaktifan</h1>
+          <h1 className="text-2xl font-semibold text-ws-strong">Permintaan nonaktif</h1>
         </WorkspacePageHeading>
         <p role="alert" className="mt-4 text-sm text-ws-danger">Filter atau halaman pengajuan tidak valid.</p>
         <Link href={path} className="ws-button-secondary mt-4">Reset filter</Link>
@@ -64,7 +65,7 @@ export default async function DeactivationPage({ searchParams }: {
       page: String(page), pageSize: "10", status,
       ...(itemId ? { itemId } : {}),
     }),
-    itemId ? getItemUnits(itemId) : Promise.resolve(null),
+    itemId ? getItemUnits(itemId, undefined, false, getAccessibleDepartments(user.roles)) : Promise.resolve(null),
   ]);
 
   function href(targetPage: number, includeItem = true) {
@@ -84,7 +85,7 @@ export default async function DeactivationPage({ searchParams }: {
       <header className="flex flex-wrap items-start justify-between gap-4">
         <WorkspacePageHeading fallbackHref={itemId ? `/inventory?${new URLSearchParams({ item: itemId })}` : "/inventory"} className="flex-1 basis-80">
           <h1 className="font-heading text-2xl leading-9 font-semibold tracking-normal text-ws-strong sm:text-[28px]">
-            Pengajuan penonaktifan
+            Permintaan nonaktif
           </h1>
           <p className="mt-1 max-w-2xl text-sm leading-6">
             Pantau pengajuan jenis barang, alasan, dan keputusan yang tercatat.
@@ -92,6 +93,7 @@ export default async function DeactivationPage({ searchParams }: {
         </WorkspacePageHeading>
       </header>
 
+<LiveFilterScope>
       <section aria-labelledby="deactivation-list-heading" className="rounded-lg border border-ws-divider bg-ws-surface">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-ws-divider p-4 md:p-5">
           <div className="min-w-0">
@@ -106,21 +108,17 @@ export default async function DeactivationPage({ searchParams }: {
               </p>
             ) : null}
           </div>
-          <form action={path} method="get" className="flex w-full flex-wrap items-end gap-3 lg:w-auto lg:max-w-full">
+          <LiveFilterForm defaults={{ status: "PENDING" }} className="flex w-full flex-wrap items-end gap-3 lg:w-auto lg:max-w-full">
             <ItemFilter
               key={`item-${itemId ?? "ALL"}-${status}-${page}`}
               initialItem={itemId ? { id: itemId, name: selectedItem?.item.name ?? "Jenis barang tidak ditemukan" } : null}
             />
             <StatusFilter key={`status-${itemId ?? "ALL"}-${status}-${page}`} initialValue={status} options={Object.entries(statusLabels).map(([value, label]) => ({ value, label }))} />
-            <button type="submit" className="inline-flex min-h-11 items-center justify-center rounded-md border border-ws-primary bg-ws-primary px-4 text-sm leading-5 font-medium tracking-[0.01em] text-white transition-colors duration-150 hover:border-ws-primary-hover hover:bg-ws-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-primary motion-reduce:transition-none">Terapkan</button>
-            {raw.status !== undefined || itemId ? (
-              <Link href={path} aria-label="Hapus filter" title="Hapus filter" className="ws-button-secondary size-11 shrink-0 p-0">
-                <WorkspaceControlIcon name="close" />
-              </Link>
-            ) : null}
-          </form>
+            {raw.status !== undefined || itemId ? <LiveFilterClear /> : null}
+          </LiveFilterForm>
         </div>
 
+        <LiveFilterPending>
         {result.deactivationRequests.length === 0 ? (
           <div className="px-5 py-12 text-center">
             <h3 className="text-sm font-medium text-ws-strong">Belum ada pengajuan yang sesuai</h3>
@@ -131,7 +129,7 @@ export default async function DeactivationPage({ searchParams }: {
             <div aria-hidden="true" className="hidden grid-cols-[minmax(0,1fr)_minmax(140px,0.65fr)_minmax(160px,0.65fr)] gap-5 border-b border-ws-divider px-5 py-3 text-xs text-ws-text md:grid">
               <span>Jenis barang & alasan</span><span>Pengaju & waktu</span><span>Status & keputusan</span>
             </div>
-            <ul aria-label="Pengajuan penonaktifan jenis barang" className="divide-y divide-ws-divider">
+            <ul aria-label="Permintaan nonaktif jenis barang" className="divide-y divide-ws-divider">
               {result.deactivationRequests.map(request => (
                 <li key={request.id} className="grid min-w-0 gap-4 p-4 md:grid-cols-[minmax(0,1fr)_minmax(140px,0.65fr)_minmax(160px,0.65fr)] md:gap-5 md:p-5">
                   <div className="min-w-0">
@@ -183,16 +181,18 @@ export default async function DeactivationPage({ searchParams }: {
             </ul>
           </>
         )}
+        </LiveFilterPending>
       </section>
 
-      <nav aria-label="Halaman pengajuan penonaktifan" className="flex flex-wrap items-center justify-between gap-3">
+      <nav aria-label="Halaman permintaan nonaktif" className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs leading-5 tabular-nums">Menampilkan {start}–{end} dari {total} pengajuan</p>
         <div className="grid grid-cols-[44px_minmax(48px,auto)_44px] items-center gap-2">
-          {page > 1 ? <Link href={href(page - 1)} aria-label="Pengajuan sebelumnya" title="Sebelumnya" className="ws-button-secondary size-11 p-0"><PaginationChevron direction="previous" /></Link> : <button type="button" aria-label="Pengajuan sebelumnya" title="Sebelumnya" disabled className="ws-button-secondary size-11 p-0"><PaginationChevron direction="previous" /></button>}
+          {page > 1 ? <PendingLink href={href(page - 1)} aria-label="Pengajuan sebelumnya" title="Sebelumnya" className="ws-button-secondary size-11 p-0"><PaginationChevron direction="previous" /></PendingLink> : <button type="button" aria-label="Pengajuan sebelumnya" title="Sebelumnya" disabled className="ws-button-secondary size-11 p-0"><PaginationChevron direction="previous" /></button>}
           <span aria-current="page" className="text-center text-sm tabular-nums">{page} / {Math.max(1, totalPages)}</span>
-          {hasNextPage && page < 1000 ? <Link href={href(page + 1)} aria-label="Pengajuan berikutnya" title="Berikutnya" className="ws-button-secondary size-11 p-0"><PaginationChevron direction="next" /></Link> : <button type="button" aria-label="Pengajuan berikutnya" title="Berikutnya" disabled className="ws-button-secondary size-11 p-0"><PaginationChevron direction="next" /></button>}
+          {hasNextPage && page < 1000 ? <PendingLink href={href(page + 1)} aria-label="Pengajuan berikutnya" title="Berikutnya" className="ws-button-secondary size-11 p-0"><PaginationChevron direction="next" /></PendingLink> : <button type="button" aria-label="Pengajuan berikutnya" title="Berikutnya" disabled className="ws-button-secondary size-11 p-0"><PaginationChevron direction="next" /></button>}
         </div>
       </nav>
+      </LiveFilterScope>
       {page === 1000 && hasNextPage ? <p className="text-xs leading-5">Batas 1000 halaman tercapai. Gunakan filter status atau jenis barang untuk mempersempit daftar.</p> : null}
     </main>
   );

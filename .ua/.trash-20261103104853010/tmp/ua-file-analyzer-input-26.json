@@ -1,0 +1,70 @@
+{
+  "projectRoot": "D:\\Raphael\\Projects\\Housekeeping\\housekeeping",
+  "batchFiles": [
+    {
+      "path": "anti-slop/audit-001-2026-10-22.md",
+      "language": "markdown",
+      "sizeLines": 216,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "anti-slop/follow-up-001-2026-10-22.md",
+      "language": "markdown",
+      "sizeLines": 57,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "anti-slop/follow-up-002-2026-10-22.md",
+      "language": "markdown",
+      "sizeLines": 15,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "anti-slop/follow-up-003-2026-10-22.md",
+      "language": "markdown",
+      "sizeLines": 10,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "anti-slop/follow-up-004-2026-10-22.md",
+      "language": "markdown",
+      "sizeLines": 15,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "anti-slop/follow-up-005-2026-10-22.md",
+      "language": "markdown",
+      "sizeLines": 12,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "anti-slop/follow-up-006-2026-10-22.md",
+      "language": "markdown",
+      "sizeLines": 56,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "anti-slop/follow-up-007-2026-10-23.md",
+      "language": "markdown",
+      "sizeLines": 68,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "anti-slop/follow-up-008-2026-10-23.md",
+      "language": "markdown",
+      "sizeLines": 54,
+      "fileCategory": "docs"
+    }
+  ],
+  "batchImportData": {
+    "anti-slop/audit-001-2026-10-22.md": [],
+    "anti-slop/follow-up-001-2026-10-22.md": [],
+    "anti-slop/follow-up-002-2026-10-22.md": [],
+    "anti-slop/follow-up-003-2026-10-22.md": [],
+    "anti-slop/follow-up-004-2026-10-22.md": [],
+    "anti-slop/follow-up-005-2026-10-22.md": [],
+    "anti-slop/follow-up-006-2026-10-22.md": [],
+    "anti-slop/follow-up-007-2026-10-23.md": [],
+    "anti-slop/follow-up-008-2026-10-23.md": []
+  }
+}

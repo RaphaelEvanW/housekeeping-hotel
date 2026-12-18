@@ -1,0 +1,98 @@
+{
+  "projectRoot": "D:\\Raphael\\Projects\\Housekeeping\\housekeeping",
+  "batchFiles": [
+    {
+      "path": "output/playwright/refinement-visual-check.pw.txt",
+      "language": "txt",
+      "sizeLines": 30,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/rename-action-row-check.pw.txt",
+      "language": "txt",
+      "sizeLines": 31,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/rename-item-check.pw.txt",
+      "language": "txt",
+      "sizeLines": 68,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/rename-session.pw.txt",
+      "language": "txt",
+      "sizeLines": 1,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/sidebar-drawer-check.pw.txt",
+      "language": "txt",
+      "sizeLines": 52,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/sidebar-drawer-interactions.pw.txt",
+      "language": "txt",
+      "sizeLines": 51,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/spinner-diagnosis.pw.txt",
+      "language": "txt",
+      "sizeLines": 25,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/stock-accordion-location-check.pw.txt",
+      "language": "txt",
+      "sizeLines": 63,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/stock-catalog-check.pw.txt",
+      "language": "txt",
+      "sizeLines": 67,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/stock-pending-check.pw.txt",
+      "language": "txt",
+      "sizeLines": 24,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/stock-usability-check.pw.txt",
+      "language": "txt",
+      "sizeLines": 46,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/validate-interactions.pw.txt",
+      "language": "txt",
+      "sizeLines": 55,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/playwright/validate-layout.pw.txt",
+      "language": "txt",
+      "sizeLines": 29,
+      "fileCategory": "docs"
+    }
+  ],
+  "batchImportData": {
+    "output/playwright/refinement-visual-check.pw.txt": [],
+    "output/playwright/rename-action-row-check.pw.txt": [],
+    "output/playwright/rename-item-check.pw.txt": [],
+    "output/playwright/rename-session.pw.txt": [],
+    "output/playwright/sidebar-drawer-check.pw.txt": [],
+    "output/playwright/sidebar-drawer-interactions.pw.txt": [],
+    "output/playwright/spinner-diagnosis.pw.txt": [],
+    "output/playwright/stock-accordion-location-check.pw.txt": [],
+    "output/playwright/stock-catalog-check.pw.txt": [],
+    "output/playwright/stock-pending-check.pw.txt": [],
+    "output/playwright/stock-usability-check.pw.txt": [],
+    "output/playwright/validate-interactions.pw.txt": [],
+    "output/playwright/validate-layout.pw.txt": []
+  }
+}

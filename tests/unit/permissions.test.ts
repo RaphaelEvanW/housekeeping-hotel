@@ -3,6 +3,12 @@ import { describe, expect, it } from "vitest";
 import { hasPermission } from "../../src/lib/permissions";
 
 describe("hasPermission", () => {
+  it("limits guest registration to staff and supervisors", () => {
+    expect(hasPermission(["HK_STAFF"], "guests:create")).toBe(true);
+    expect(hasPermission(["HK_SUPERVISOR"], "guests:create")).toBe(true);
+    expect(hasPermission(["MANAGEMENT"], "guests:create")).toBe(false);
+    expect(hasPermission(["SYSTEM_ADMIN"], "guests:create")).toBe(false);
+  });
   it("allows staff and supervisors to create borrowings", () => {
     expect(
       hasPermission(["HK_STAFF"], "borrowing:create"),
@@ -11,6 +17,27 @@ describe("hasPermission", () => {
     expect(
       hasPermission(["HK_SUPERVISOR"], "borrowing:create"),
     ).toBe(true);
+  });
+
+  it("allows staff and supervisors to process physical returns", () => {
+    expect(hasPermission(["HK_STAFF"], "returns:create")).toBe(true);
+    expect(hasPermission(["HK_SUPERVISOR"], "returns:create")).toBe(true);
+    expect(hasPermission(["MANAGEMENT"], "returns:create")).toBe(false);
+    expect(hasPermission(["SYSTEM_ADMIN"], "returns:create")).toBe(false);
+  });
+
+  it("limits guest checkout to staff and supervisors", () => {
+    expect(hasPermission(["HK_STAFF"], "guests:checkout")).toBe(true);
+    expect(hasPermission(["HK_SUPERVISOR"], "guests:checkout")).toBe(true);
+    expect(hasPermission(["MANAGEMENT"], "guests:checkout")).toBe(false);
+    expect(hasPermission(["SYSTEM_ADMIN"], "guests:checkout")).toBe(false);
+  });
+
+  it("limits guest visit corrections to staff and supervisors", () => {
+    expect(hasPermission(["HK_STAFF"], "guests:update")).toBe(true);
+    expect(hasPermission(["HK_SUPERVISOR"], "guests:update")).toBe(true);
+    expect(hasPermission(["MANAGEMENT"], "guests:update")).toBe(false);
+    expect(hasPermission(["SYSTEM_ADMIN"], "guests:update")).toBe(false);
   });
 
   it("allows staff and supervisors to create master items", () => {

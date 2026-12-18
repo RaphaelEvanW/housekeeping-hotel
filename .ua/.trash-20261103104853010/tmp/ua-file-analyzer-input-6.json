@@ -1,0 +1,250 @@
+{
+  "projectRoot": "D:\\Raphael\\Projects\\Housekeeping\\housekeeping",
+  "batchFiles": [
+    {
+      "path": "src/lib/unit-display-name.ts",
+      "language": "typescript",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/unit-handover.ts",
+      "language": "typescript",
+      "sizeLines": 58,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/unit-maintenance-view.ts",
+      "language": "typescript",
+      "sizeLines": 145,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/unit-state-labels.ts",
+      "language": "typescript",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/unit-verification.ts",
+      "language": "typescript",
+      "sizeLines": 107,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/use-inventory-form.ts",
+      "language": "typescript",
+      "sizeLines": 23,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/use-photo-selection.ts",
+      "language": "typescript",
+      "sizeLines": 97,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/complete-maintenance.ts",
+      "language": "typescript",
+      "sizeLines": 97,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/unit-maintenance-input.ts",
+      "language": "typescript",
+      "sizeLines": 61,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/unit-maintenance.ts",
+      "language": "typescript",
+      "sizeLines": 595,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/borrowable-units.test.ts",
+      "language": "typescript",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/borrowing-loss-report.test.ts",
+      "language": "typescript",
+      "sizeLines": 119,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/borrowing-upload.test.ts",
+      "language": "typescript",
+      "sizeLines": 36,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/guest-checkout.test.ts",
+      "language": "typescript",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/item-deactivation-actions.test.ts",
+      "language": "typescript",
+      "sizeLines": 30,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/item-deactivation-view.test.ts",
+      "language": "typescript",
+      "sizeLines": 67,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/item-filter-options.test.ts",
+      "language": "typescript",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/item-name-disclosure.test.ts",
+      "language": "typescript",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/item-unit-history-view.test.ts",
+      "language": "typescript",
+      "sizeLines": 566,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/loss-workflow.test.ts",
+      "language": "typescript",
+      "sizeLines": 95,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/maintenance-workflow.test.ts",
+      "language": "typescript",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/return-upload.test.ts",
+      "language": "typescript",
+      "sizeLines": 78,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/stock-upload.test.ts",
+      "language": "typescript",
+      "sizeLines": 34,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/unit-display-name.test.ts",
+      "language": "typescript",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/unit-handover.test.ts",
+      "language": "typescript",
+      "sizeLines": 110,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/unit-maintenance-view.test.ts",
+      "language": "typescript",
+      "sizeLines": 139,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/unit-verification.test.ts",
+      "language": "typescript",
+      "sizeLines": 124,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/lib/unit-display-name.ts": [],
+    "src/lib/unit-handover.ts": [
+      "src/server/unit-maintenance-input.ts"
+    ],
+    "src/lib/unit-maintenance-view.ts": [
+      "src/lib/unit-handover.ts",
+      "src/server/unit-maintenance-input.ts"
+    ],
+    "src/lib/unit-state-labels.ts": [],
+    "src/lib/unit-verification.ts": [
+      "src/server/verify-units-input.ts"
+    ],
+    "src/lib/use-inventory-form.ts": [
+      "src/lib/inventory-form-validation.ts"
+    ],
+    "src/lib/use-photo-selection.ts": [
+      "src/lib/stock-upload.ts"
+    ],
+    "src/server/complete-maintenance.ts": [
+      "src/server/db.ts",
+      "src/server/unit-maintenance-input.ts",
+      "src/server/unit-maintenance.ts"
+    ],
+    "src/server/unit-maintenance-input.ts": [],
+    "src/server/unit-maintenance.ts": [
+      "src/server/db.ts",
+      "src/server/unit-maintenance-input.ts",
+      "src/server/unit-photo.ts"
+    ],
+    "tests/unit/borrowable-units.test.ts": [
+      "src/lib/borrowable-units.ts"
+    ],
+    "tests/unit/borrowing-loss-report.test.ts": [
+      "src/lib/borrowing-loss-report.ts"
+    ],
+    "tests/unit/borrowing-upload.test.ts": [
+      "src/lib/borrowing-upload.ts"
+    ],
+    "tests/unit/guest-checkout.test.ts": [
+      "src/lib/guest-checkout.ts"
+    ],
+    "tests/unit/item-deactivation-actions.test.ts": [
+      "src/lib/item-deactivation-actions.ts"
+    ],
+    "tests/unit/item-deactivation-view.test.ts": [
+      "src/lib/item-deactivation-view.ts"
+    ],
+    "tests/unit/item-filter-options.test.ts": [
+      "src/lib/item-filter-options.ts"
+    ],
+    "tests/unit/item-name-disclosure.test.ts": [
+      "src/components/item-name-disclosure.tsx"
+    ],
+    "tests/unit/item-unit-history-view.test.ts": [
+      "src/lib/item-unit-history-view.ts"
+    ],
+    "tests/unit/loss-workflow.test.ts": [
+      "src/lib/loss-workflow.ts"
+    ],
+    "tests/unit/maintenance-workflow.test.ts": [
+      "src/lib/maintenance-workflow.ts"
+    ],
+    "tests/unit/return-upload.test.ts": [
+      "src/lib/return-upload.ts",
+      "src/lib/stock-upload.ts"
+    ],
+    "tests/unit/stock-upload.test.ts": [
+      "src/lib/stock-upload.ts"
+    ],
+    "tests/unit/unit-display-name.test.ts": [
+      "src/lib/unit-display-name.ts"
+    ],
+    "tests/unit/unit-handover.test.ts": [
+      "src/lib/unit-handover.ts"
+    ],
+    "tests/unit/unit-maintenance-view.test.ts": [
+      "src/lib/unit-maintenance-view.ts"
+    ],
+    "tests/unit/unit-verification.test.ts": [
+      "src/lib/unit-verification.ts"
+    ]
+  }
+}

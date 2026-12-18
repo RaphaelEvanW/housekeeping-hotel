@@ -1,0 +1,65 @@
+{
+  "projectRoot": "D:\\Raphael\\Projects\\Housekeeping\\housekeeping",
+  "batchFiles": [
+    {
+      "path": "src/app/(workspace)/inventory/stock-loss/page.tsx",
+      "language": "typescript",
+      "sizeLines": 247,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/list-stock-missing-reports-input.ts",
+      "language": "typescript",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/list-stock-missing-reports.ts",
+      "language": "typescript",
+      "sizeLines": 186,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/stock-locations.ts",
+      "language": "typescript",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/inventory-page.test.ts",
+      "language": "typescript",
+      "sizeLines": 200,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/app/(workspace)/inventory/stock-loss/page.tsx": [
+      "src/app/(workspace)/inventory/inventory-action.tsx",
+      "src/components/workspace-page-heading.tsx",
+      "src/lib/permissions.ts",
+      "src/lib/unit-display-name.ts",
+      "src/server/list-stock-missing-reports-input.ts",
+      "src/server/list-stock-missing-reports.ts",
+      "src/server/require-active-user.ts",
+      "src/server/stock-locations.ts"
+    ],
+    "src/server/list-stock-missing-reports-input.ts": [
+      "src/server/list-guest-visits-input.ts"
+    ],
+    "src/server/list-stock-missing-reports.ts": [
+      "src/server/db.ts",
+      "src/server/list-stock-missing-reports-input.ts",
+      "src/server/report-stock-missing.ts"
+    ],
+    "src/server/stock-locations.ts": [
+      "src/server/db.ts"
+    ],
+    "tests/unit/inventory-page.test.ts": [
+      "src/app/(workspace)/inventory/page.tsx",
+      "src/server/item-units.ts",
+      "src/server/list-items.ts",
+      "src/server/require-active-user.ts",
+      "src/server/stock-locations.ts"
+    ]
+  }
+}

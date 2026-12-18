@@ -1,6 +1,9 @@
 import { z, ZodError } from "zod";
 
 import { authorizeApi } from "@/server/authorize-api";
+import { getAccessibleDepartments, getOperableDepartments } from "@/lib/permissions";
+import { departmentForbidden, isUnitOutsideDepartments } from "@/server/department-scope";
+import { getItemUnitDetail } from "@/server/item-unit-detail";
 import {
   ItemUnitNotFoundError,
   updateItemUnitDetails,
@@ -16,6 +19,51 @@ const unitIdSchema = z.string().uuid();
 const responseHeaders = {
   "Cache-Control": "no-store",
 };
+
+export async function GET(
+  _request: Request,
+  context: { params: Promise<{ unitId: string }> },
+) {
+  const authorization = await authorizeApi("inventory:view");
+
+  if (!authorization.authorized) {
+    return authorization.response;
+  }
+
+  const { unitId } = await context.params;
+  const parsedId = unitIdSchema.safeParse(unitId);
+
+  if (!parsedId.success) {
+    return Response.json(
+      {
+        error: "INVALID_INPUT",
+        message: "ID unit barang tidak valid.",
+      },
+      { status: 400, headers: responseHeaders },
+    );
+  }
+
+  if (await isUnitOutsideDepartments(parsedId.data, getAccessibleDepartments(authorization.user.roles))) {
+    return Response.json({ error: "ITEM_UNIT_NOT_FOUND", message: "Unit barang tidak ditemukan." }, { status: 404, headers: responseHeaders });
+  }
+
+  const unit = await getItemUnitDetail(parsedId.data);
+
+  if (!unit) {
+    return Response.json(
+      {
+        error: "ITEM_UNIT_NOT_FOUND",
+        message: "Unit barang tidak ditemukan.",
+      },
+      { status: 404, headers: responseHeaders },
+    );
+  }
+
+  return Response.json(
+    { unit },
+    { headers: responseHeaders },
+  );
+}
 
 export async function PATCH(
   request: Request,
@@ -47,6 +95,10 @@ export async function PATCH(
         headers: responseHeaders,
       },
     );
+  }
+
+  if (await isUnitOutsideDepartments(parsedId.data, getOperableDepartments(authorization.user.roles))) {
+    return departmentForbidden();
   }
 
   let body: unknown;

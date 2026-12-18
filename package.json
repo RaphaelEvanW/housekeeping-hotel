@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:users": "node --conditions=react-server --import tsx scripts/create-dev-user.ts --all-roles",
+    "photos:audit": "node --conditions=react-server --import tsx scripts/audit-photo-storage.ts",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -15,16 +17,17 @@
     "db:migrate": "prisma migrate deploy",
     "db:migrate:test": "node --import tsx scripts/migrate-test.ts",
     "db:seed": "prisma db seed",
+    "db:backfill-legacy-stock": "node --conditions=react-server --import tsx scripts/backfill-legacy-stock.ts",
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration"
   },
   "dependencies": {
-    "@next/env": "16.4.0",
+    "@next/env": "16.4.3",
     "@prisma/adapter-pg": "7.10.0",
     "@prisma/client": "7.10.0",
     "better-auth": "1.7.7",
-    "next": "16.4.0",
+    "next": "16.4.3",
     "pg": "8.23.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
@@ -39,11 +42,17 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.0",
+    "eslint-config-next": "16.4.3",
     "prisma": "7.10.0",
     "tailwindcss": "^4",
     "tsx": "4.23.15",
     "typescript": "^5",
     "vitest": "4.1.11"
+  },
+  "allowScripts": {
+    "prisma@7.10.0": true,
+    "@prisma/engines@7.10.0": true,
+    "esbuild@0.28.2": true,
+    "unrs-resolver@1.12.2": true
   }
 }

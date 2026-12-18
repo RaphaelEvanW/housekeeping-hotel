@@ -1,0 +1,338 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 9,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 9,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 9
+    }
+  },
+  "results": [
+    {
+      "path": "anti-slop/audit-001-2026-10-22.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 216,
+      "nonEmptyLines": 149,
+      "sections": [
+        {
+          "heading": "Audit antislop: Dashboard dan Inventaris & Aset",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Acuan dan batas penilaian",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Design Read audit",
+          "level": 2,
+          "line": 15
+        },
+        {
+          "heading": "Temuan bernomor",
+          "level": 2,
+          "line": 32
+        },
+        {
+          "heading": "1. HIGH: nama barang panjang membobol lebar halaman setelah dipilih",
+          "level": 3,
+          "line": 34
+        },
+        {
+          "heading": "2. LOW: hasil utama Lihat unit berada jauh di bawah konteks tindakan",
+          "level": 3,
+          "line": 48
+        },
+        {
+          "heading": "3. LOW: menu mobile tetap terbuka setelah navigasi berhasil",
+          "level": 3,
+          "line": 60
+        },
+        {
+          "heading": "4. LOW: fallback foto mendominasi kartu yang datanya masih sedikit",
+          "level": 3,
+          "line": 74
+        },
+        {
+          "heading": "5. LOW: sebagian Dashboard mengulang informasi yang sama dalam panel tambahan",
+          "level": 3,
+          "line": 86
+        },
+        {
+          "heading": "6. LOW: judul tab Dashboard masih identitas starter",
+          "level": 3,
+          "line": 98
+        },
+        {
+          "heading": "Bukti pemeriksaan langsung",
+          "level": 2,
+          "line": 110
+        },
+        {
+          "heading": "Layout dan kontras",
+          "level": 3,
+          "line": 112
+        },
+        {
+          "heading": "Click-through dan keyboard",
+          "level": 3,
+          "line": 120
+        },
+        {
+          "heading": "Delivery Gate audit",
+          "level": 2,
+          "line": 144
+        },
+        {
+          "heading": "1. Hard Gate",
+          "level": 3,
+          "line": 148
+        },
+        {
+          "heading": "2. Purpose-Gate",
+          "level": 3,
+          "line": 168
+        },
+        {
+          "heading": "3. Liveliness",
+          "level": 3,
+          "line": 183
+        },
+        {
+          "heading": "4. Craftsmanship dan Quality Locks",
+          "level": 3,
+          "line": 193
+        },
+        {
+          "heading": "Keputusan yang ditunggu",
+          "level": 2,
+          "line": 210
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 19
+      }
+    },
+    {
+      "path": "anti-slop/follow-up-001-2026-10-22.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 57,
+      "nonEmptyLines": 45,
+      "sections": [
+        {
+          "heading": "Follow-up audit 001: panel unit dan sidebar",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Hasil",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Delivery Gate untuk perubahan yang disetujui",
+          "level": 2,
+          "line": 19
+        },
+        {
+          "heading": "Usulan yang belum diterapkan",
+          "level": 2,
+          "line": 46
+        },
+        {
+          "heading": "Verifikasi dan batas",
+          "level": 2,
+          "line": 51
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "anti-slop/follow-up-002-2026-10-22.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 15,
+      "nonEmptyLines": 10,
+      "sections": [
+        {
+          "heading": "Follow-up 002 — Revisi sidebar dan katalog",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "anti-slop/follow-up-003-2026-10-22.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 10,
+      "nonEmptyLines": 7,
+      "sections": [
+        {
+          "heading": "Follow-up 003 — Tambah jenis barang",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "anti-slop/follow-up-004-2026-10-22.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 15,
+      "nonEmptyLines": 10,
+      "sections": [
+        {
+          "heading": "Follow-up 004 — Katalog lengkap dan Add Stock",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "anti-slop/follow-up-005-2026-10-22.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 12,
+      "nonEmptyLines": 8,
+      "sections": [
+        {
+          "heading": "Follow-up005 — Form unit dan panel detail lebih jelas",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "anti-slop/follow-up-006-2026-10-22.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 56,
+      "nonEmptyLines": 51,
+      "sections": [
+        {
+          "heading": "Follow-up 006: accordion stok dan lokasi awal",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Delivery Gate untuk scope yang berubah",
+          "level": 2,
+          "line": 7
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": "anti-slop/follow-up-007-2026-10-23.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 68,
+      "nonEmptyLines": 60,
+      "sections": [
+        {
+          "heading": "Follow-up 007: ubah nama jenis barang",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Delivery Gate, scope dialog rename",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Owner refinement: side-by-side pencil action",
+          "level": 2,
+          "line": 56
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 3
+      }
+    },
+    {
+      "path": "anti-slop/follow-up-008-2026-10-23.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 54,
+      "nonEmptyLines": 50,
+      "sections": [
+        {
+          "heading": "Follow-up 008: repair owner EditItemDialog preparation",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Delivery Gate: changed FE only",
+          "level": 2,
+          "line": 5
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    }
+  ]
+}

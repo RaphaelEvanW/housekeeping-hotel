@@ -1,0 +1,360 @@
+{
+  "projectRoot": "D:\\Raphael\\Projects\\Housekeeping\\housekeeping",
+  "batchFiles": [
+    {
+      "path": "src/app/(workspace)/guests/[visitId]/page.tsx",
+      "language": "typescript",
+      "sizeLines": 133,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/guests/borrowable-unit-picker.tsx",
+      "language": "typescript",
+      "sizeLines": 67,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/guests/checkout-guest-dialog.tsx",
+      "language": "typescript",
+      "sizeLines": 129,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/guests/edit-guest-dialog.tsx",
+      "language": "typescript",
+      "sizeLines": 468,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/guests/issue-borrowing-dialog.tsx",
+      "language": "typescript",
+      "sizeLines": 198,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/guests/outstanding-borrowing-picker.tsx",
+      "language": "typescript",
+      "sizeLines": 67,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/guests/receive-return-dialog.tsx",
+      "language": "typescript",
+      "sizeLines": 211,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/guests/register-guest-dialog.tsx",
+      "language": "typescript",
+      "sizeLines": 252,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/guests/report-borrowing-loss-dialog.tsx",
+      "language": "typescript",
+      "sizeLines": 447,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/guests/report-unit-damage-dialog.tsx",
+      "language": "typescript",
+      "sizeLines": 746,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/add-stock-dialog.tsx",
+      "language": "typescript",
+      "sizeLines": 671,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/create-item-dialog.tsx",
+      "language": "typescript",
+      "sizeLines": 361,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/deactivation-requests/item-filter.tsx",
+      "language": "typescript",
+      "sizeLines": 109,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/deactivation-requests/request-actions.tsx",
+      "language": "typescript",
+      "sizeLines": 188,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/edit-item-dialog.tsx",
+      "language": "typescript",
+      "sizeLines": 304,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/inventory-action.tsx",
+      "language": "typescript",
+      "sizeLines": 289,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/inventory-drawer.tsx",
+      "language": "typescript",
+      "sizeLines": 130,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/inventory-view.tsx",
+      "language": "typescript",
+      "sizeLines": 45,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/page.tsx",
+      "language": "typescript",
+      "sizeLines": 705,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/request-item-deactivation-dialog.tsx",
+      "language": "typescript",
+      "sizeLines": 367,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/unit-details-dialog.tsx",
+      "language": "typescript",
+      "sizeLines": 558,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/unit-history-photo.tsx",
+      "language": "typescript",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/unit-history.tsx",
+      "language": "typescript",
+      "sizeLines": 450,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/unit-link-label.tsx",
+      "language": "typescript",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/unit-maintenance-dialog.tsx",
+      "language": "typescript",
+      "sizeLines": 503,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/unit-photo-field.tsx",
+      "language": "typescript",
+      "sizeLines": 121,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/unit-registration-photos.tsx",
+      "language": "typescript",
+      "sizeLines": 92,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/app/(workspace)/guests/[visitId]/page.tsx": [
+      "src/app/(workspace)/guests/checkout-guest-dialog.tsx",
+      "src/app/(workspace)/guests/edit-guest-dialog.tsx",
+      "src/app/(workspace)/guests/issue-borrowing-dialog.tsx",
+      "src/app/(workspace)/guests/receive-return-dialog.tsx",
+      "src/app/(workspace)/guests/report-borrowing-loss-dialog.tsx",
+      "src/app/(workspace)/guests/report-unit-damage-dialog.tsx",
+      "src/app/(workspace)/guests/status-filter.tsx",
+      "src/app/(workspace)/inventory/unit-history-photo.tsx",
+      "src/components/pagination-chevron.tsx",
+      "src/components/workspace-control-icon.tsx",
+      "src/components/workspace-page-heading.tsx",
+      "src/lib/permissions.ts",
+      "src/lib/unit-display-name.ts",
+      "src/server/guest-visit-input.ts",
+      "src/server/list-guest-borrowings-input.ts",
+      "src/server/list-guest-borrowings.ts",
+      "src/server/require-active-user.ts",
+      "src/server/stock-locations.ts"
+    ],
+    "src/app/(workspace)/guests/borrowable-unit-picker.tsx": [
+      "src/components/pagination-chevron.tsx",
+      "src/lib/borrowable-units.ts",
+      "src/lib/unit-display-name.ts"
+    ],
+    "src/app/(workspace)/guests/checkout-guest-dialog.tsx": [
+      "src/components/workspace-control-icon.tsx",
+      "src/lib/guest-checkout.ts"
+    ],
+    "src/app/(workspace)/guests/edit-guest-dialog.tsx": [
+      "src/components/field-error.tsx",
+      "src/components/workspace-control-icon.tsx",
+      "src/lib/use-inventory-form.ts",
+      "src/server/guest-visit-input.ts"
+    ],
+    "src/app/(workspace)/guests/issue-borrowing-dialog.tsx": [
+      "src/app/(workspace)/guests/borrowable-unit-picker.tsx",
+      "src/app/(workspace)/inventory/deactivation-requests/item-filter.tsx",
+      "src/app/(workspace)/inventory/unit-photo-field.tsx",
+      "src/components/workspace-control-icon.tsx",
+      "src/lib/borrowable-units.ts",
+      "src/lib/borrowing-upload.ts",
+      "src/lib/unit-display-name.ts",
+      "src/lib/use-inventory-form.ts"
+    ],
+    "src/app/(workspace)/guests/outstanding-borrowing-picker.tsx": [
+      "src/components/pagination-chevron.tsx",
+      "src/lib/return-upload.ts",
+      "src/lib/unit-display-name.ts"
+    ],
+    "src/app/(workspace)/guests/receive-return-dialog.tsx": [
+      "src/app/(workspace)/guests/outstanding-borrowing-picker.tsx",
+      "src/app/(workspace)/inventory/unit-photo-field.tsx",
+      "src/components/field-error.tsx",
+      "src/components/workspace-control-icon.tsx",
+      "src/lib/return-upload.ts",
+      "src/lib/unit-display-name.ts",
+      "src/lib/unit-state-labels.ts",
+      "src/lib/use-inventory-form.ts"
+    ],
+    "src/app/(workspace)/guests/register-guest-dialog.tsx": [
+      "src/components/field-error.tsx",
+      "src/components/workspace-control-icon.tsx",
+      "src/server/guest-visit-input.ts"
+    ],
+    "src/app/(workspace)/guests/report-borrowing-loss-dialog.tsx": [
+      "src/components/field-error.tsx",
+      "src/lib/borrowing-loss-report.ts",
+      "src/lib/use-inventory-form.ts"
+    ],
+    "src/app/(workspace)/guests/report-unit-damage-dialog.tsx": [
+      "src/app/(workspace)/inventory/unit-photo-field.tsx",
+      "src/components/field-error.tsx",
+      "src/components/workspace-control-icon.tsx",
+      "src/lib/stock-upload.ts",
+      "src/lib/unit-damage-report.ts",
+      "src/lib/unit-handover.ts",
+      "src/lib/unit-state-labels.ts",
+      "src/lib/use-inventory-form.ts",
+      "src/server/report-unit-damage-input.ts",
+      "src/server/unit-condition-update-input.ts",
+      "src/server/unit-maintenance-input.ts"
+    ],
+    "src/app/(workspace)/inventory/add-stock-dialog.tsx": [
+      "src/app/(workspace)/inventory/unit-photo-field.tsx",
+      "src/components/field-error.tsx",
+      "src/components/item-name-disclosure.tsx",
+      "src/components/workspace-control-icon.tsx",
+      "src/lib/stock-upload.ts",
+      "src/lib/unit-display-name.ts",
+      "src/lib/use-inventory-form.ts"
+    ],
+    "src/app/(workspace)/inventory/create-item-dialog.tsx": [
+      "src/components/field-error.tsx",
+      "src/components/workspace-control-icon.tsx",
+      "src/lib/stock-upload.ts",
+      "src/lib/use-inventory-form.ts",
+      "src/lib/use-photo-selection.ts"
+    ],
+    "src/app/(workspace)/inventory/deactivation-requests/item-filter.tsx": [
+      "src/components/pagination-chevron.tsx",
+      "src/components/workspace-filter-dropdown.tsx",
+      "src/lib/item-filter-options.ts"
+    ],
+    "src/app/(workspace)/inventory/deactivation-requests/request-actions.tsx": [
+      "src/components/item-name-disclosure.tsx",
+      "src/components/workspace-control-icon.tsx",
+      "src/lib/item-deactivation-actions.ts"
+    ],
+    "src/app/(workspace)/inventory/edit-item-dialog.tsx": [
+      "src/components/field-error.tsx",
+      "src/components/workspace-control-icon.tsx",
+      "src/lib/use-inventory-form.ts"
+    ],
+    "src/app/(workspace)/inventory/inventory-action.tsx": [
+      "src/lib/loss-workflow.ts",
+      "src/lib/stock-upload.ts",
+      "src/lib/unit-state-labels.ts"
+    ],
+    "src/app/(workspace)/inventory/inventory-drawer.tsx": [
+      "src/components/workspace-control-icon.tsx",
+      "src/lib/panel-motion.ts"
+    ],
+    "src/app/(workspace)/inventory/inventory-view.tsx": [],
+    "src/app/(workspace)/inventory/page.tsx": [
+      "src/app/(workspace)/inventory/add-stock-dialog.tsx",
+      "src/app/(workspace)/inventory/create-item-dialog.tsx",
+      "src/app/(workspace)/inventory/edit-item-dialog.tsx",
+      "src/app/(workspace)/inventory/inventory-action.tsx",
+      "src/app/(workspace)/inventory/inventory-drawer.tsx",
+      "src/app/(workspace)/inventory/inventory-view.tsx",
+      "src/app/(workspace)/inventory/request-item-deactivation-dialog.tsx",
+      "src/app/(workspace)/inventory/unit-details-dialog.tsx",
+      "src/app/(workspace)/inventory/unit-history-photo.tsx",
+      "src/app/(workspace)/inventory/unit-link-label.tsx",
+      "src/app/(workspace)/inventory/verify-units-dialog.tsx",
+      "src/components/item-name-disclosure.tsx",
+      "src/components/workspace-control-icon.tsx",
+      "src/components/workspace-page-heading.tsx",
+      "src/lib/permissions.ts",
+      "src/lib/unit-state-labels.ts",
+      "src/server/item-units.ts",
+      "src/server/list-items-input.ts",
+      "src/server/list-items.ts",
+      "src/server/require-active-user.ts",
+      "src/server/stock-locations.ts"
+    ],
+    "src/app/(workspace)/inventory/request-item-deactivation-dialog.tsx": [
+      "src/components/field-error.tsx",
+      "src/components/item-name-disclosure.tsx",
+      "src/components/workspace-control-icon.tsx",
+      "src/lib/item-deactivation-view.ts",
+      "src/lib/use-inventory-form.ts"
+    ],
+    "src/app/(workspace)/inventory/unit-details-dialog.tsx": [
+      "src/app/(workspace)/guests/report-unit-damage-dialog.tsx",
+      "src/app/(workspace)/inventory/unit-history.tsx",
+      "src/app/(workspace)/inventory/unit-maintenance-dialog.tsx",
+      "src/components/field-error.tsx",
+      "src/components/workspace-control-icon.tsx",
+      "src/lib/unit-display-name.ts",
+      "src/lib/unit-maintenance-view.ts",
+      "src/lib/use-inventory-form.ts"
+    ],
+    "src/app/(workspace)/inventory/unit-history-photo.tsx": [],
+    "src/app/(workspace)/inventory/unit-history.tsx": [
+      "src/app/(workspace)/inventory/unit-history-photo.tsx",
+      "src/app/(workspace)/inventory/unit-registration-photos.tsx",
+      "src/components/workspace-control-icon.tsx",
+      "src/lib/item-unit-history-view.ts"
+    ],
+    "src/app/(workspace)/inventory/unit-link-label.tsx": [],
+    "src/app/(workspace)/inventory/unit-maintenance-dialog.tsx": [
+      "src/app/(workspace)/inventory/unit-history-photo.tsx",
+      "src/app/(workspace)/inventory/unit-photo-field.tsx",
+      "src/components/field-error.tsx",
+      "src/components/workspace-control-icon.tsx",
+      "src/lib/stock-upload.ts",
+      "src/lib/unit-maintenance-view.ts",
+      "src/lib/unit-state-labels.ts",
+      "src/lib/use-inventory-form.ts",
+      "src/server/unit-maintenance-input.ts"
+    ],
+    "src/app/(workspace)/inventory/unit-photo-field.tsx": [
+      "src/components/field-error.tsx",
+      "src/lib/use-photo-selection.ts"
+    ],
+    "src/app/(workspace)/inventory/unit-registration-photos.tsx": [
+      "src/app/(workspace)/inventory/unit-history-photo.tsx",
+      "src/lib/item-unit-history-view.ts"
+    ]
+  }
+}

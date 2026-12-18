@@ -5,12 +5,17 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
 import { FieldError } from "@/components/field-error";
+import { WorkspaceControlIcon } from "@/components/workspace-control-icon";
 import { useInventoryForm } from "@/lib/use-inventory-form";
+import { usePhotoSelection } from "@/lib/use-photo-selection";
+import { MAX_UPLOAD_BYTES, stockPhotoError } from "@/lib/stock-upload";
+
+const MAX_CATALOG_PHOTOS = 10;
 
 const primaryClass =
   "inline-flex min-h-11 items-center justify-center rounded-md bg-ws-primary px-4 text-sm leading-5 font-medium tracking-[0.01em] text-white hover:bg-ws-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-primary disabled:cursor-wait disabled:opacity-60";
 
-export function CreateItemDialog() {
+export function CreateItemDialog({ departments = [] }: { departments?: readonly ("HK" | "FB")[] }) {
   const router = useRouter();
   const validation = useInventoryForm();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -22,14 +27,18 @@ export function CreateItemDialog() {
   const [invalidName, setInvalidName] = useState(false);
   const [sessionExpired, setSessionExpired] = useState(false);
   const [notice, setNotice] = useState("");
-  const [preview, setPreview] = useState("");
-  const [photoName, setPhotoName] = useState("");
-  const previewUrl = useRef("");
+  const {
+    input: photoInput,
+    previews: photoPreviews,
+    error: photoSelectionError,
+    append: appendPhotos,
+    remove: removePhoto,
+    reset: resetPhotos,
+  } = usePhotoSelection(MAX_CATALOG_PHOTOS);
 
   useEffect(() => {
     const element = dialog.current;
     return () => {
-      if (previewUrl.current) URL.revokeObjectURL(previewUrl.current);
       if (element?.open) {
         element.close();
         document.body.style.overflow = previousOverflow.current;
@@ -39,10 +48,7 @@ export function CreateItemDialog() {
 
   function open() {
     validation.reset();
-    if (previewUrl.current) URL.revokeObjectURL(previewUrl.current);
-    previewUrl.current = "";
-    setPreview("");
-    setPhotoName("");
+    resetPhotos();
     setError("");
     setInvalidName(false);
     setSessionExpired(false);
@@ -69,11 +75,23 @@ export function CreateItemDialog() {
       nameInput.current?.focus();
       return;
     }
-    const photo = form.get("photo");
-    if (photo instanceof File && photo.size > 2 * 1024 * 1024) {
-      setError("Foto maksimal 2 MiB.");
+    const photos = form
+      .getAll("photo")
+      .filter(
+        (entry): entry is File =>
+          entry instanceof File && (entry.size > 0 || entry.name !== ""),
+      );
+    const photoError = photos.length ? stockPhotoError(photos) : "";
+    if (photoError || photos.length > MAX_CATALOG_PHOTOS) {
+      setError(photoError || `Maksimal ${MAX_CATALOG_PHOTOS} foto katalog.`);
       return;
     }
+    if (photos.reduce((total, photo) => total + photo.size, 0) >= MAX_UPLOAD_BYTES) {
+      setError("Total unggahan maksimal 16 MiB. Kurangi ukuran atau jumlah foto.");
+      return;
+    }
+    form.delete("photo");
+    photos.forEach((photo) => form.append("photo", photo));
     form.set("name", name);
     submitting.current = true;
     setPending(true);
@@ -107,7 +125,7 @@ export function CreateItemDialog() {
                 : response.status === 403
                   ? "Akun Anda tidak memiliki izin untuk menambah jenis barang."
                   : response.status === 413
-                    ? "Foto maksimal 2 MiB. Pilih file yang lebih kecil."
+                    ? "Total unggahan maksimal 16 MiB termasuk data form. Kurangi ukuran atau jumlah foto."
                     : "Penyimpanan belum dapat dipastikan. Periksa katalog sebelum mencoba kembali.",
         );
         return;
@@ -134,14 +152,14 @@ export function CreateItemDialog() {
         type="button"
         onClick={open}
         aria-haspopup="dialog"
-        className={`${primaryClass} w-full sm:w-auto`}
+        className={`${primaryClass} w-full sm:min-h-9! sm:w-auto sm:px-3! sm:text-xs!`}
       >
         Tambah jenis barang
       </button>
       <p
         role="status"
         className={
-          notice ? "mt-3 max-w-md text-sm leading-5 text-ws-success" : "sr-only"
+          notice ? "mt-2 max-w-md text-xs leading-5 text-ws-success" : "sr-only"
         }
       >
         {notice}
@@ -159,19 +177,25 @@ export function CreateItemDialog() {
         onClose={() => {
           document.body.style.overflow = previousOverflow.current;
         }}
-        className="fixed inset-0 m-auto max-h-[calc(100svh-32px)] w-[calc(100%-32px)] max-w-lg overflow-y-auto overscroll-contain rounded-lg border-0 bg-ws-surface p-6 font-workspace text-ws-text shadow-xl backdrop:bg-black/35 [color-scheme:light] sm:p-8"
+        className="fixed inset-0 m-auto max-h-[calc(100svh-32px)] w-[calc(100%-32px)] max-w-lg flex-col overflow-hidden rounded-lg border-0 bg-ws-surface p-0 font-workspace text-ws-text shadow-xl backdrop:bg-black/35 open:flex [color-scheme:light]"
       >
+        <header className="shrink-0 border-b border-ws-divider px-6 py-4">
+        <div className="flex items-center justify-between gap-3">
         <h2
           id="create-item-heading"
           className="font-heading text-xl leading-7 font-semibold text-ws-strong"
         >
           Tambah jenis barang
         </h2>
+        <button type="button" disabled={pending} onClick={() => dialog.current?.close()} aria-label="Tutup tambah jenis barang" className="inline-flex size-11 shrink-0 items-center justify-center rounded-md hover:bg-ws-inset focus-visible:outline-2 focus-visible:outline-ws-primary"><WorkspaceControlIcon name="close" /></button>
+        </div>
         <p id="create-item-description" className="mt-2 text-sm leading-6">
           Daftarkan nama jenis barang terlebih dahulu. Langkah ini belum
           menambahkan stok atau unit fisik.
         </p>
-        <form onSubmit={submit} noValidate onInput={validation.onInput} aria-busy={pending} className="mt-6">
+        </header>
+        <form onSubmit={submit} noValidate onInput={validation.onInput} aria-busy={pending} className="flex min-h-0 flex-col">
+          <div className="min-h-0 overflow-y-auto overscroll-contain p-6">
           <p className="mb-4 text-xs">* Wajib diisi</p>
           <label
             htmlFor="create-item-name"
@@ -194,6 +218,20 @@ export function CreateItemDialog() {
             className="mt-2 min-h-11 w-full min-w-0 rounded-md border border-ws-control bg-ws-inset px-3 text-sm text-ws-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-primary disabled:cursor-wait"
           />
           <FieldError id="create-item-name-error" message={validation.errors["create-item-name"]} />
+          {departments.length > 1 ? (
+            <div className="mt-4">
+              <label htmlFor="create-item-department" className="block text-sm font-medium text-ws-strong">Department</label>
+              <select
+                id="create-item-department"
+                name="department"
+                defaultValue={departments[0]}
+                disabled={pending}
+                className="mt-2 min-h-11 w-full min-w-0 rounded-md border border-ws-control bg-ws-inset px-3 text-sm text-ws-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-primary disabled:cursor-wait"
+              >
+                {departments.map((value) => <option key={value} value={value}>{value === "HK" ? "Housekeeping (HK)" : "Food & Beverage (FB)"}</option>)}
+              </select>
+            </div>
+          ) : null}
           <p id="create-item-help" className="mt-2 text-xs leading-5">
             Maksimal 100 karakter. Contoh: Hair dryer. Hindari membuat jenis
             yang sudah terdaftar.
@@ -228,26 +266,17 @@ export function CreateItemDialog() {
           </label>
           <div className="mt-2 flex flex-wrap items-center gap-3 rounded-md border border-ws-control p-2">
             <input
+              ref={photoInput}
               id="create-item-photo"
               name="photo"
               type="file"
               accept="image/jpeg,image/png,image/webp"
+              multiple
               disabled={pending}
-              aria-describedby="create-item-photo-help"
-              onChange={(event) => {
-                if (previewUrl.current) URL.revokeObjectURL(previewUrl.current);
-                const file = event.currentTarget.files?.[0];
-                setPhotoName(file?.name ?? "");
-                previewUrl.current =
-                  file &&
-                  ["image/jpeg", "image/png", "image/webp"].includes(
-                    file.type,
-                  ) &&
-                  file.size <= 2 * 1024 * 1024
-                    ? URL.createObjectURL(file)
-                    : "";
-                setPreview(previewUrl.current);
-              }}
+              aria-describedby="create-item-photo-help create-item-photo-error"
+              onChange={(event) =>
+                appendPhotos(Array.from(event.currentTarget.files ?? []))
+              }
               className="peer sr-only"
             />
             <label
@@ -255,25 +284,58 @@ export function CreateItemDialog() {
               aria-disabled={pending}
               className="ws-button-secondary shrink-0 cursor-pointer peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ws-primary peer-disabled:cursor-wait"
             >
-              Pilih foto
+              {photoPreviews.length ? "Tambah foto" : "Pilih foto"}
             </label>
-            <span className="min-w-0 break-all text-xs">
-              {photoName || "Belum ada foto dipilih"}
+            <span className="min-w-0 break-all text-xs" aria-live="polite">
+              {photoPreviews.length
+                ? `${photoPreviews.length}/${MAX_CATALOG_PHOTOS} foto dipilih`
+                : "Belum ada foto dipilih"}
             </span>
+            {photoPreviews.length ? (
+              <button
+                type="button"
+                disabled={pending}
+                className="ws-button-secondary ml-auto"
+                onClick={resetPhotos}
+              >
+                Hapus semua
+              </button>
+            ) : null}
           </div>
+          <FieldError
+            id="create-item-photo-error"
+            message={photoSelectionError}
+          />
           <p id="create-item-photo-help" className="mt-2 text-xs leading-5">
-            JPEG, PNG, atau WebP statis. Maksimal 2 MiB; foto mewakili jenis
-            barang.
+            JPEG, PNG, atau WebP statis. Maksimal {MAX_CATALOG_PHOTOS} foto, 2 MiB per foto, dan 16 MiB per unggahan. Foto pertama menjadi foto utama.
           </p>
-          {preview ? (
-            <Image
-              src={preview}
-              alt="Pratinjau foto katalog"
-              width={160}
-              height={120}
-              unoptimized
-              className="mt-3 h-28 w-full rounded-md bg-ws-inset object-contain"
-            />
+          {photoPreviews.length ? (
+            <ul className="mt-3 flex flex-wrap gap-3">
+              {photoPreviews.map((photo, index) => (
+                <li key={photo.url} className="w-24 min-w-0">
+                  <Image
+                    src={photo.url}
+                    alt={`Pratinjau foto katalog ${index + 1}`}
+                    width={96}
+                    height={80}
+                    unoptimized
+                    className="h-20 w-24 rounded-md border border-ws-divider object-cover"
+                  />
+                  <p className="mt-1 truncate text-xs" title={photo.name}>
+                    {index === 0 ? `Foto utama · ${photo.name}` : photo.name}
+                  </p>
+                  <button
+                    type="button"
+                    disabled={pending}
+                    className="ws-button-secondary mt-2 min-h-11 w-full px-2 text-xs"
+                    aria-label={`Hapus foto katalog ${index + 1}: ${photo.name}`}
+                    onClick={() => removePhoto(index)}
+                  >
+                    Hapus
+                  </button>
+                </li>
+              ))}
+            </ul>
           ) : null}
           <p
             id="create-item-error"
@@ -292,7 +354,8 @@ export function CreateItemDialog() {
               Ke halaman masuk
             </Link>
           ) : null}
-          <div className="mt-6 flex flex-wrap justify-end gap-3">
+          </div>
+          <div className="flex shrink-0 flex-wrap justify-end gap-3 border-t border-ws-divider px-6 py-4">
             <button
               type="button"
               disabled={pending}

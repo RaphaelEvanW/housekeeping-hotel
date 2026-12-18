@@ -1,0 +1,238 @@
+{
+  "projectRoot": "D:\\Raphael\\Projects\\Housekeeping\\housekeeping",
+  "batchFiles": [
+    {
+      "path": "src/server/borrowing-loss-post.ts",
+      "language": "typescript",
+      "sizeLines": 76,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/borrowing-loss-replacement.ts",
+      "language": "typescript",
+      "sizeLines": 160,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/borrowing-loss-settlement-input.ts",
+      "language": "typescript",
+      "sizeLines": 62,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/borrowing-loss-settlement.ts",
+      "language": "typescript",
+      "sizeLines": 457,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/borrowing-loss.ts",
+      "language": "typescript",
+      "sizeLines": 596,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/list-borrowing-loss-reports.ts",
+      "language": "typescript",
+      "sizeLines": 79,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/recover-borrowed-unit.ts",
+      "language": "typescript",
+      "sizeLines": 480,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/recover-stock-unit-input.ts",
+      "language": "typescript",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/report-unit-damage-input.ts",
+      "language": "typescript",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/report-unit-damage.ts",
+      "language": "typescript",
+      "sizeLines": 412,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/unit-condition-post.ts",
+      "language": "typescript",
+      "sizeLines": 125,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/unit-condition-update-input.ts",
+      "language": "typescript",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/server/unit-maintenance-post.ts",
+      "language": "typescript",
+      "sizeLines": 46,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/integration/issue-borrowing-api.test.ts",
+      "language": "typescript",
+      "sizeLines": 4885,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/permissions.test.ts",
+      "language": "typescript",
+      "sizeLines": 178,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/recover-stock-unit-input.test.ts",
+      "language": "typescript",
+      "sizeLines": 76,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/report-unit-damage-input.test.ts",
+      "language": "typescript",
+      "sizeLines": 39,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/unit-condition-update-input.test.ts",
+      "language": "typescript",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/unit/unit-damage-report.test.ts",
+      "language": "typescript",
+      "sizeLines": 76,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/server/borrowing-loss-post.ts": [
+      "src/lib/permissions.ts",
+      "src/server/authorize-api.ts",
+      "src/server/borrowing-loss.ts",
+      "src/server/read-json-body.ts",
+      "src/server/validate-mutation-request.ts"
+    ],
+    "src/server/borrowing-loss-replacement.ts": [
+      "src/server/borrowing-loss-input.ts",
+      "src/server/borrowing-loss-settlement-input.ts",
+      "src/server/borrowing-loss-settlement.ts",
+      "src/server/borrowing-loss.ts",
+      "src/server/db.ts",
+      "src/server/unit-photo.ts"
+    ],
+    "src/server/borrowing-loss-settlement-input.ts": [
+      "src/server/item-unit-input.ts"
+    ],
+    "src/server/borrowing-loss-settlement.ts": [
+      "src/server/borrowing-loss-input.ts",
+      "src/server/borrowing-loss-settlement-input.ts",
+      "src/server/borrowing-loss.ts",
+      "src/server/db.ts"
+    ],
+    "src/server/borrowing-loss.ts": [
+      "src/server/borrowing-loss-input.ts",
+      "src/server/db.ts"
+    ],
+    "src/server/list-borrowing-loss-reports.ts": [
+      "src/server/borrowing-loss-input.ts",
+      "src/server/borrowing-loss.ts",
+      "src/server/db.ts"
+    ],
+    "src/server/recover-borrowed-unit.ts": [
+      "src/server/borrowing-loss-input.ts",
+      "src/server/borrowing-loss.ts",
+      "src/server/db.ts",
+      "src/server/unit-photo.ts"
+    ],
+    "src/server/recover-stock-unit-input.ts": [
+      "src/server/borrowing-loss-input.ts"
+    ],
+    "src/server/report-unit-damage-input.ts": [],
+    "src/server/report-unit-damage.ts": [
+      "src/server/db.ts",
+      "src/server/report-unit-damage-input.ts",
+      "src/server/unit-condition-update-input.ts",
+      "src/server/unit-photo.ts"
+    ],
+    "src/server/unit-condition-post.ts": [
+      "src/lib/permissions.ts",
+      "src/server/authorize-api.ts",
+      "src/server/read-json-body.ts",
+      "src/server/read-unit-photo-form.ts",
+      "src/server/report-unit-damage.ts",
+      "src/server/unit-photo.ts",
+      "src/server/validate-mutation-request.ts"
+    ],
+    "src/server/unit-condition-update-input.ts": [
+      "src/server/report-unit-damage-input.ts"
+    ],
+    "src/server/unit-maintenance-post.ts": [
+      "src/lib/permissions.ts",
+      "src/server/unit-condition-post.ts",
+      "src/server/unit-maintenance-input.ts",
+      "src/server/unit-maintenance.ts"
+    ],
+    "tests/integration/issue-borrowing-api.test.ts": [
+      "src/app/api/borrowing-loss-reports/[reportId]/compensations/[settlementId]/decision/route.ts",
+      "src/app/api/borrowing-loss-reports/[reportId]/compensations/route.ts",
+      "src/app/api/borrowing-loss-reports/[reportId]/decision/route.ts",
+      "src/app/api/borrowing-loss-reports/[reportId]/recovery/route.ts",
+      "src/app/api/borrowing-loss-reports/[reportId]/replacements/[settlementId]/decision/route.ts",
+      "src/app/api/borrowing-loss-reports/[reportId]/replacements/route.ts",
+      "src/app/api/borrowing-loss-reports/[reportId]/route.ts",
+      "src/app/api/borrowing-loss-reports/[reportId]/settlements/[settlementId]/photos/[photoId]/route.ts",
+      "src/app/api/borrowing-loss-reports/[reportId]/write-offs/[settlementId]/decision/route.ts",
+      "src/app/api/borrowing-loss-reports/[reportId]/write-offs/route.ts",
+      "src/app/api/borrowing-loss-reports/route.ts",
+      "src/app/api/borrowings/[borrowingId]/route.ts",
+      "src/app/api/borrowings/route.ts",
+      "src/app/api/guest-visits/[visitId]/borrowings/route.ts",
+      "src/app/api/guest-visits/[visitId]/checkout/route.ts",
+      "src/app/api/guest-visits/[visitId]/route.ts",
+      "src/app/api/item-unit-condition-updates/route.ts",
+      "src/app/api/item-unit-damage-reports/route.ts",
+      "src/app/api/item-units/[unitId]/history/route.ts",
+      "src/app/api/item-units/[unitId]/route.ts",
+      "src/app/api/items/[itemId]/reactivations/route.ts",
+      "src/app/api/returns/route.ts",
+      "src/app/api/unit-maintenance/[handoverId]/route.ts",
+      "src/app/api/unit-maintenance/complete/route.ts",
+      "src/app/api/unit-maintenance/handover/route.ts",
+      "src/app/api/unit-maintenance/receive/route.ts",
+      "src/app/api/unit-verifications/route.ts",
+      "src/server/db.ts",
+      "src/server/get-active-user.ts",
+      "src/server/item-units.ts",
+      "src/server/maintenance-log.ts",
+      "src/server/report-unit-damage.ts",
+      "src/server/unit-photo.ts"
+    ],
+    "tests/unit/permissions.test.ts": [
+      "src/lib/permissions.ts"
+    ],
+    "tests/unit/recover-stock-unit-input.test.ts": [
+      "src/server/recover-stock-unit-input.ts"
+    ],
+    "tests/unit/report-unit-damage-input.test.ts": [
+      "src/server/report-unit-damage-input.ts"
+    ],
+    "tests/unit/unit-condition-update-input.test.ts": [
+      "src/server/unit-condition-update-input.ts"
+    ],
+    "tests/unit/unit-damage-report.test.ts": [
+      "src/lib/unit-damage-report.ts"
+    ]
+  }
+}

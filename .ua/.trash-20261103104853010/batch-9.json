@@ -1,0 +1,1478 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/access-denied/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/access-denied/page.tsx",
+      "summary": "Explains that the current user lacks permission to view the requested workspace page.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/access-denied/page.tsx:AccessDeniedPage",
+      "type": "function",
+      "name": "AccessDeniedPage",
+      "filePath": "src/app/access-denied/page.tsx",
+      "lineRange": [
+        8,
+        53
+      ],
+      "summary": "Loads and renders the access denied page, applying the route's active-user and permission checks.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/dashboard/summary/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/dashboard/summary/route.ts",
+      "summary": "Serves the authenticated dashboard summary from the inventory aggregation service.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/dashboard/summary/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/dashboard/summary/route.ts",
+      "lineRange": [
+        4,
+        11
+      ],
+      "summary": "GET route handler for inventory dashboard; passes the request through server-side validation and authorization, then returns the operation result.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/login/login-form.tsx",
+      "type": "file",
+      "name": "login-form.tsx",
+      "filePath": "src/app/login/login-form.tsx",
+      "summary": "Collects account credentials, submits sign-in, and presents authentication validation and error feedback.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "nextjs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/login/login-form.tsx:LoginForm",
+      "type": "function",
+      "name": "LoginForm",
+      "filePath": "src/app/login/login-form.tsx",
+      "lineRange": [
+        7,
+        137
+      ],
+      "summary": "Renders the user sign-in interface and its user actions.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "react"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/login/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/login/page.tsx",
+      "summary": "Provides the Housekeeping sign-in page and redirects users according to their authenticated state.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "nextjs"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/login/page.tsx:LoginPage",
+      "type": "function",
+      "name": "LoginPage",
+      "filePath": "src/app/login/page.tsx",
+      "lineRange": [
+        14,
+        111
+      ],
+      "summary": "Loads and renders the user sign-in page, applying the route's active-user and permission checks.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "react"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/start/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/start/page.tsx",
+      "summary": "Routes a visitor from the start URL to the appropriate application entry page.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/start/page.tsx:StartPage",
+      "type": "function",
+      "name": "StartPage",
+      "filePath": "src/app/start/page.tsx",
+      "lineRange": [
+        6,
+        14
+      ],
+      "summary": "Loads and renders the start page, applying the route's active-user and permission checks.",
+      "tags": [
+        "component",
+        "workspace-ui",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/logout-button.tsx",
+      "type": "file",
+      "name": "logout-button.tsx",
+      "filePath": "src/components/logout-button.tsx",
+      "summary": "Reusable interface component for components.",
+      "tags": [
+        "component",
+        "reusable-ui",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/logout-button.tsx:LogoutButton",
+      "type": "function",
+      "name": "LogoutButton",
+      "filePath": "src/components/logout-button.tsx",
+      "lineRange": [
+        8,
+        52
+      ],
+      "summary": "Implements logout button for components.",
+      "tags": [
+        "utility",
+        "application-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/workspace-back-button.tsx",
+      "type": "file",
+      "name": "workspace-back-button.tsx",
+      "filePath": "src/components/workspace-back-button.tsx",
+      "summary": "Reusable interface component for components.",
+      "tags": [
+        "component",
+        "reusable-ui",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/workspace-back-button.tsx:WorkspaceBackButton",
+      "type": "function",
+      "name": "WorkspaceBackButton",
+      "filePath": "src/components/workspace-back-button.tsx",
+      "lineRange": [
+        6,
+        23
+      ],
+      "summary": "Implements workspace back button for components.",
+      "tags": [
+        "utility",
+        "application-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/workspace-breadcrumbs.tsx",
+      "type": "file",
+      "name": "workspace-breadcrumbs.tsx",
+      "filePath": "src/components/workspace-breadcrumbs.tsx",
+      "summary": "Reusable interface component for components.",
+      "tags": [
+        "component",
+        "reusable-ui",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/workspace-breadcrumbs.tsx:WorkspaceBreadcrumbs",
+      "type": "function",
+      "name": "WorkspaceBreadcrumbs",
+      "filePath": "src/components/workspace-breadcrumbs.tsx",
+      "lineRange": [
+        7,
+        27
+      ],
+      "summary": "Implements workspace breadcrumbs for components.",
+      "tags": [
+        "utility",
+        "application-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/workspace-icon.tsx",
+      "type": "file",
+      "name": "workspace-icon.tsx",
+      "filePath": "src/components/workspace-icon.tsx",
+      "summary": "Reusable interface component for components.",
+      "tags": [
+        "component",
+        "reusable-ui",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/workspace-icon.tsx:WorkspaceIcon",
+      "type": "function",
+      "name": "WorkspaceIcon",
+      "filePath": "src/components/workspace-icon.tsx",
+      "lineRange": [
+        11,
+        20
+      ],
+      "summary": "Implements workspace icon for components.",
+      "tags": [
+        "utility",
+        "application-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/workspace-page-heading.tsx",
+      "type": "file",
+      "name": "workspace-page-heading.tsx",
+      "filePath": "src/components/workspace-page-heading.tsx",
+      "summary": "Reusable interface component for components.",
+      "tags": [
+        "component",
+        "reusable-ui",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/workspace-page-heading.tsx:WorkspacePageHeading",
+      "type": "function",
+      "name": "WorkspacePageHeading",
+      "filePath": "src/components/workspace-page-heading.tsx",
+      "lineRange": [
+        4,
+        15
+      ],
+      "summary": "Implements workspace page heading for components.",
+      "tags": [
+        "utility",
+        "application-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/auth-client.ts",
+      "type": "file",
+      "name": "auth-client.ts",
+      "filePath": "src/lib/auth-client.ts",
+      "summary": "Shared authentication and access control helpers and display or validation rules used across the application.",
+      "tags": [
+        "utility",
+        "shared-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/navigation.ts",
+      "type": "file",
+      "name": "navigation.ts",
+      "filePath": "src/lib/navigation.ts",
+      "summary": "Shared lib helpers and display or validation rules used across the application.",
+      "tags": [
+        "utility",
+        "shared-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/navigation.ts:getNavigationItems",
+      "type": "function",
+      "name": "getNavigationItems",
+      "filePath": "src/lib/navigation.ts",
+      "lineRange": [
+        58,
+        65
+      ],
+      "summary": "Retrieves and maps lib data for an authorized server or page consumer.",
+      "tags": [
+        "utility",
+        "application-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/panel-motion.ts",
+      "type": "file",
+      "name": "panel-motion.ts",
+      "filePath": "src/lib/panel-motion.ts",
+      "summary": "Shared lib helpers and display or validation rules used across the application.",
+      "tags": [
+        "utility",
+        "shared-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/panel-motion.ts:slidePanel",
+      "type": "function",
+      "name": "slidePanel",
+      "filePath": "src/lib/panel-motion.ts",
+      "lineRange": [
+        1,
+        17
+      ],
+      "summary": "Implements slide panel for lib.",
+      "tags": [
+        "utility",
+        "application-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/workspace-breadcrumbs.ts",
+      "type": "file",
+      "name": "workspace-breadcrumbs.ts",
+      "filePath": "src/lib/workspace-breadcrumbs.ts",
+      "summary": "Shared lib helpers and display or validation rules used across the application.",
+      "tags": [
+        "utility",
+        "shared-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/workspace-breadcrumbs.ts:workspaceBreadcrumbs",
+      "type": "function",
+      "name": "workspaceBreadcrumbs",
+      "filePath": "src/lib/workspace-breadcrumbs.ts",
+      "lineRange": [
+        12,
+        32
+      ],
+      "summary": "Implements workspace breadcrumbs for lib.",
+      "tags": [
+        "utility",
+        "application-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/dashboard-summary.ts",
+      "type": "file",
+      "name": "dashboard-summary.ts",
+      "filePath": "src/server/dashboard-summary.ts",
+      "summary": "Derives inventory totals and availability counts from physical unit state, active item types, and outstanding borrowing obligations.",
+      "tags": [
+        "service",
+        "server-side",
+        "domain-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/dashboard-summary.ts:getDashboardSummary",
+      "type": "function",
+      "name": "getDashboardSummary",
+      "filePath": "src/server/dashboard-summary.ts",
+      "lineRange": [
+        17,
+        61
+      ],
+      "summary": "Retrieves and maps inventory dashboard data for an authorized server or page consumer.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/item-reactivation-input.ts",
+      "type": "file",
+      "name": "item-reactivation-input.ts",
+      "filePath": "src/server/item-reactivation-input.ts",
+      "summary": "Server-side item reactivation logic for item reactivation input, with database and domain-rule handling kept off the client.",
+      "tags": [
+        "service",
+        "server-side",
+        "domain-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/item-reactivation.ts",
+      "type": "file",
+      "name": "item-reactivation.ts",
+      "filePath": "src/server/item-reactivation.ts",
+      "summary": "Reactivates an inactive item type transactionally, with required reason, stale-state checks, idempotency, and audit history; also lists reactivation events.",
+      "tags": [
+        "service",
+        "server-side",
+        "domain-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/server/item-reactivation.ts:reactivationView",
+      "type": "function",
+      "name": "reactivationView",
+      "filePath": "src/server/item-reactivation.ts",
+      "lineRange": [
+        44,
+        64
+      ],
+      "summary": "Maps persisted item reactivation events into the list or detail representation used by the UI.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/item-reactivation.ts:reactivateItem",
+      "type": "function",
+      "name": "reactivateItem",
+      "filePath": "src/server/item-reactivation.ts",
+      "lineRange": [
+        66,
+        192
+      ],
+      "summary": "Implements reactivate item for item reactivation.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/item-reactivation.ts:listItemReactivations",
+      "type": "function",
+      "name": "listItemReactivations",
+      "filePath": "src/server/item-reactivation.ts",
+      "lineRange": [
+        194,
+        238
+      ],
+      "summary": "Validates filters and retrieves paginated item reactivation records for the calling workflow.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/server/item-reactivation.ts:ItemReactivationError",
+      "type": "class",
+      "name": "ItemReactivationError",
+      "filePath": "src/server/item-reactivation.ts",
+      "lineRange": [
+        21,
+        26
+      ],
+      "summary": "ItemReactivationError defines the typed error or domain object used by item reactivation.",
+      "tags": [
+        "class",
+        "domain-model",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/require-active-user.ts",
+      "type": "file",
+      "name": "require-active-user.ts",
+      "filePath": "src/server/require-active-user.ts",
+      "summary": "Requires an authenticated, active application user for protected server operations.",
+      "tags": [
+        "service",
+        "server-side",
+        "domain-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/require-active-user.ts:requireActiveUser",
+      "type": "function",
+      "name": "requireActiveUser",
+      "filePath": "src/server/require-active-user.ts",
+      "lineRange": [
+        7,
+        15
+      ],
+      "summary": "Implements require active user for authentication and access control.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/require-permission.ts",
+      "type": "file",
+      "name": "require-permission.ts",
+      "filePath": "src/server/require-permission.ts",
+      "summary": "Enforces a named application permission for an active user and raises a typed denial error.",
+      "tags": [
+        "service",
+        "server-side",
+        "domain-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/require-permission.ts:requirePermission",
+      "type": "function",
+      "name": "requirePermission",
+      "filePath": "src/server/require-permission.ts",
+      "lineRange": [
+        13,
+        21
+      ],
+      "summary": "Implements require permission for authentication and access control.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/server/require-permission.ts:PermissionDeniedError",
+      "type": "class",
+      "name": "PermissionDeniedError",
+      "filePath": "src/server/require-permission.ts",
+      "lineRange": [
+        6,
+        11
+      ],
+      "summary": "PermissionDeniedError defines the typed error or domain object used by authentication and access control.",
+      "tags": [
+        "class",
+        "domain-model",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/integration/dashboard-summary-api.test.ts",
+      "type": "file",
+      "name": "dashboard-summary-api.test.ts",
+      "filePath": "tests/integration/dashboard-summary-api.test.ts",
+      "summary": "Automated integration coverage for inventory dashboard, including representative request, validation, and state-transition behavior.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/integration/require-active-user.test.ts",
+      "type": "file",
+      "name": "require-active-user.test.ts",
+      "filePath": "tests/integration/require-active-user.test.ts",
+      "summary": "Automated integration coverage for authentication and access control, including representative request, validation, and state-transition behavior.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/unit/dashboard-page.test.ts",
+      "type": "file",
+      "name": "dashboard-page.test.ts",
+      "filePath": "tests/unit/dashboard-page.test.ts",
+      "summary": "Automated unit coverage for inventory dashboard, including representative request, validation, and state-transition behavior.",
+      "tags": [
+        "test",
+        "unit-test",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/unit/loss-navigation.test.ts",
+      "type": "file",
+      "name": "loss-navigation.test.ts",
+      "filePath": "tests/unit/loss-navigation.test.ts",
+      "summary": "Automated unit coverage for unit, including representative request, validation, and state-transition behavior.",
+      "tags": [
+        "test",
+        "unit-test",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/maintenance-navigation.test.ts",
+      "type": "file",
+      "name": "maintenance-navigation.test.ts",
+      "filePath": "tests/unit/maintenance-navigation.test.ts",
+      "summary": "Automated unit coverage for unit maintenance and verification, including representative request, validation, and state-transition behavior.",
+      "tags": [
+        "test",
+        "unit-test",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/require-permission.test.ts",
+      "type": "file",
+      "name": "require-permission.test.ts",
+      "filePath": "tests/unit/require-permission.test.ts",
+      "summary": "Automated unit coverage for authentication and access control, including representative request, validation, and state-transition behavior.",
+      "tags": [
+        "test",
+        "unit-test",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/unit/workspace-page-navigation.test.ts",
+      "type": "file",
+      "name": "workspace-page-navigation.test.ts",
+      "filePath": "tests/unit/workspace-page-navigation.test.ts",
+      "summary": "Automated unit coverage for unit, including representative request, validation, and state-transition behavior.",
+      "tags": [
+        "test",
+        "unit-test",
+        "validation"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/access-denied/page.tsx",
+      "target": "function:src/app/access-denied/page.tsx:AccessDeniedPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/access-denied/page.tsx",
+      "target": "function:src/app/access-denied/page.tsx:AccessDeniedPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/dashboard/summary/route.ts",
+      "target": "function:src/app/api/dashboard/summary/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/dashboard/summary/route.ts",
+      "target": "function:src/app/api/dashboard/summary/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/login/login-form.tsx",
+      "target": "function:src/app/login/login-form.tsx:LoginForm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/login/login-form.tsx",
+      "target": "function:src/app/login/login-form.tsx:LoginForm",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/login/page.tsx",
+      "target": "function:src/app/login/page.tsx:LoginPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/login/page.tsx",
+      "target": "function:src/app/login/page.tsx:LoginPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/start/page.tsx",
+      "target": "function:src/app/start/page.tsx:StartPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/start/page.tsx",
+      "target": "function:src/app/start/page.tsx:StartPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/logout-button.tsx",
+      "target": "function:src/components/logout-button.tsx:LogoutButton",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/logout-button.tsx",
+      "target": "function:src/components/logout-button.tsx:LogoutButton",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/workspace-back-button.tsx",
+      "target": "function:src/components/workspace-back-button.tsx:WorkspaceBackButton",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/workspace-back-button.tsx",
+      "target": "function:src/components/workspace-back-button.tsx:WorkspaceBackButton",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/workspace-breadcrumbs.tsx",
+      "target": "function:src/components/workspace-breadcrumbs.tsx:WorkspaceBreadcrumbs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/workspace-breadcrumbs.tsx",
+      "target": "function:src/components/workspace-breadcrumbs.tsx:WorkspaceBreadcrumbs",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/workspace-icon.tsx",
+      "target": "function:src/components/workspace-icon.tsx:WorkspaceIcon",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/workspace-icon.tsx",
+      "target": "function:src/components/workspace-icon.tsx:WorkspaceIcon",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/workspace-page-heading.tsx",
+      "target": "function:src/components/workspace-page-heading.tsx:WorkspacePageHeading",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/workspace-page-heading.tsx",
+      "target": "function:src/components/workspace-page-heading.tsx:WorkspacePageHeading",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/navigation.ts",
+      "target": "function:src/lib/navigation.ts:getNavigationItems",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/navigation.ts",
+      "target": "function:src/lib/navigation.ts:getNavigationItems",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/panel-motion.ts",
+      "target": "function:src/lib/panel-motion.ts:slidePanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/panel-motion.ts",
+      "target": "function:src/lib/panel-motion.ts:slidePanel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/workspace-breadcrumbs.ts",
+      "target": "function:src/lib/workspace-breadcrumbs.ts:workspaceBreadcrumbs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/workspace-breadcrumbs.ts",
+      "target": "function:src/lib/workspace-breadcrumbs.ts:workspaceBreadcrumbs",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/dashboard-summary.ts",
+      "target": "function:src/server/dashboard-summary.ts:getDashboardSummary",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/dashboard-summary.ts",
+      "target": "function:src/server/dashboard-summary.ts:getDashboardSummary",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/item-reactivation.ts",
+      "target": "function:src/server/item-reactivation.ts:reactivationView",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/item-reactivation.ts",
+      "target": "function:src/server/item-reactivation.ts:reactivateItem",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/item-reactivation.ts",
+      "target": "function:src/server/item-reactivation.ts:reactivateItem",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/item-reactivation.ts",
+      "target": "function:src/server/item-reactivation.ts:listItemReactivations",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/item-reactivation.ts",
+      "target": "function:src/server/item-reactivation.ts:listItemReactivations",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/item-reactivation.ts",
+      "target": "class:src/server/item-reactivation.ts:ItemReactivationError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/item-reactivation.ts",
+      "target": "class:src/server/item-reactivation.ts:ItemReactivationError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/require-active-user.ts",
+      "target": "function:src/server/require-active-user.ts:requireActiveUser",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/require-active-user.ts",
+      "target": "function:src/server/require-active-user.ts:requireActiveUser",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/require-permission.ts",
+      "target": "function:src/server/require-permission.ts:requirePermission",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/require-permission.ts",
+      "target": "function:src/server/require-permission.ts:requirePermission",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/require-permission.ts",
+      "target": "class:src/server/require-permission.ts:PermissionDeniedError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/require-permission.ts",
+      "target": "class:src/server/require-permission.ts:PermissionDeniedError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/access-denied/page.tsx",
+      "target": "file:src/components/logout-button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/access-denied/page.tsx",
+      "target": "file:src/lib/navigation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/access-denied/page.tsx",
+      "target": "file:src/server/require-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/dashboard/summary/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/dashboard/summary/route.ts",
+      "target": "file:src/server/dashboard-summary.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/login/login-form.tsx",
+      "target": "file:src/lib/auth-client.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/login/page.tsx",
+      "target": "file:src/app/login/login-form.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/start/page.tsx",
+      "target": "file:src/lib/navigation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/start/page.tsx",
+      "target": "file:src/server/require-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/logout-button.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/logout-button.tsx",
+      "target": "file:src/lib/auth-client.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/workspace-back-button.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/workspace-breadcrumbs.tsx",
+      "target": "file:src/lib/workspace-breadcrumbs.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/workspace-page-heading.tsx",
+      "target": "file:src/components/workspace-back-button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/navigation.ts",
+      "target": "file:src/lib/permissions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/dashboard-summary.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/item-reactivation-input.ts",
+      "target": "file:src/server/list-items-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/item-reactivation.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/item-reactivation.ts",
+      "target": "file:src/server/item-reactivation-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/require-active-user.ts",
+      "target": "file:src/server/get-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/require-permission.ts",
+      "target": "file:src/lib/permissions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/require-permission.ts",
+      "target": "file:src/server/require-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/dashboard-summary-api.test.ts",
+      "target": "file:src/app/api/dashboard/summary/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/dashboard-summary-api.test.ts",
+      "target": "file:src/server/dashboard-summary.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/dashboard-summary-api.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/dashboard-summary-api.test.ts",
+      "target": "file:src/server/get-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/dashboard/summary/route.ts",
+      "target": "file:tests/integration/dashboard-summary-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/server/dashboard-summary.ts",
+      "target": "file:tests/integration/dashboard-summary-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/server/db.ts",
+      "target": "file:tests/integration/dashboard-summary-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/server/get-active-user.ts",
+      "target": "file:tests/integration/dashboard-summary-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/integration/require-active-user.test.ts",
+      "target": "file:src/server/auth.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/require-active-user.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/require-active-user.test.ts",
+      "target": "file:src/server/require-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/require-active-user.test.ts",
+      "target": "file:src/server/require-permission.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/auth.ts",
+      "target": "file:tests/integration/require-active-user.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/server/db.ts",
+      "target": "file:tests/integration/require-active-user.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/server/require-active-user.ts",
+      "target": "file:tests/integration/require-active-user.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/server/require-permission.ts",
+      "target": "file:tests/integration/require-active-user.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/dashboard-page.test.ts",
+      "target": "file:src/app/(workspace)/dashboard/error.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/dashboard-page.test.ts",
+      "target": "file:src/app/(workspace)/dashboard/loading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/dashboard-page.test.ts",
+      "target": "file:src/app/(workspace)/dashboard/page.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/dashboard-page.test.ts",
+      "target": "file:src/server/dashboard-summary.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/dashboard-page.test.ts",
+      "target": "file:src/server/require-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/dashboard/error.tsx",
+      "target": "file:tests/unit/dashboard-page.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/(workspace)/dashboard/loading.tsx",
+      "target": "file:tests/unit/dashboard-page.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/(workspace)/dashboard/page.tsx",
+      "target": "file:tests/unit/dashboard-page.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/server/dashboard-summary.ts",
+      "target": "file:tests/unit/dashboard-page.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/server/require-active-user.ts",
+      "target": "file:tests/unit/dashboard-page.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/loss-navigation.test.ts",
+      "target": "file:src/lib/navigation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/loss-navigation.test.ts",
+      "target": "file:src/lib/workspace-breadcrumbs.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/navigation.ts",
+      "target": "file:tests/unit/loss-navigation.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/workspace-breadcrumbs.ts",
+      "target": "file:tests/unit/loss-navigation.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/maintenance-navigation.test.ts",
+      "target": "file:src/lib/navigation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/maintenance-navigation.test.ts",
+      "target": "file:src/lib/workspace-breadcrumbs.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/navigation.ts",
+      "target": "file:tests/unit/maintenance-navigation.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/workspace-breadcrumbs.ts",
+      "target": "file:tests/unit/maintenance-navigation.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/require-permission.test.ts",
+      "target": "file:src/server/require-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/require-permission.test.ts",
+      "target": "file:src/server/require-permission.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/require-active-user.ts",
+      "target": "file:tests/unit/require-permission.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/server/require-permission.ts",
+      "target": "file:tests/unit/require-permission.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/workspace-page-navigation.test.ts",
+      "target": "file:src/components/workspace-back-button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/workspace-page-navigation.test.ts",
+      "target": "file:src/components/workspace-breadcrumbs.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/workspace-page-navigation.test.ts",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/workspace-page-navigation.test.ts",
+      "target": "file:src/lib/navigation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/workspace-page-navigation.test.ts",
+      "target": "file:src/lib/workspace-breadcrumbs.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/workspace-back-button.tsx",
+      "target": "file:tests/unit/workspace-page-navigation.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/components/workspace-breadcrumbs.tsx",
+      "target": "file:tests/unit/workspace-page-navigation.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/components/workspace-page-heading.tsx",
+      "target": "file:tests/unit/workspace-page-navigation.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/navigation.ts",
+      "target": "file:tests/unit/workspace-page-navigation.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/workspace-breadcrumbs.ts",
+      "target": "file:tests/unit/workspace-page-navigation.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

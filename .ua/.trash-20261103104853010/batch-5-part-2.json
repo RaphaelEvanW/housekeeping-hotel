@@ -1,0 +1,1361 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/lib/borrowable-units.ts",
+      "type": "file",
+      "name": "borrowable-units.ts",
+      "filePath": "src/lib/borrowable-units.ts",
+      "summary": "Parses the server response containing eligible units that can be borrowed.",
+      "tags": [
+        "utility",
+        "borrowing",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/borrowable-units.ts:parseBorrowableUnits",
+      "type": "function",
+      "name": "parseBorrowableUnits",
+      "filePath": "src/lib/borrowable-units.ts",
+      "lineRange": [
+        17,
+        25
+      ],
+      "summary": "Parses and validates the borrowable-unit list and pagination metadata.",
+      "tags": [
+        "borrowing",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/borrowing-loss-report.ts",
+      "type": "file",
+      "name": "borrowing-loss-report.ts",
+      "filePath": "src/lib/borrowing-loss-report.ts",
+      "summary": "Validates and normalizes borrowing-loss report and decision responses.",
+      "tags": [
+        "utility",
+        "lost-assets",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/borrowing-loss-report.ts:confirmedLossReport",
+      "type": "function",
+      "name": "confirmedLossReport",
+      "filePath": "src/lib/borrowing-loss-report.ts",
+      "lineRange": [
+        25,
+        39
+      ],
+      "summary": "Extracts a confirmed loss-report payload from the server response.",
+      "tags": [
+        "lost-assets",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/borrowing-loss-report.ts:confirmedLossDecision",
+      "type": "function",
+      "name": "confirmedLossDecision",
+      "filePath": "src/lib/borrowing-loss-report.ts",
+      "lineRange": [
+        55,
+        79
+      ],
+      "summary": "Extracts the outcome of a loss-report decision response.",
+      "tags": [
+        "lost-assets",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/borrowing-upload.ts",
+      "type": "file",
+      "name": "borrowing-upload.ts",
+      "filePath": "src/lib/borrowing-upload.ts",
+      "summary": "Builds and confirms the client request used to issue borrowed units and photo evidence.",
+      "tags": [
+        "utility",
+        "borrowing",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/borrowing-upload.ts:prepareBorrowingUpload",
+      "type": "function",
+      "name": "prepareBorrowingUpload",
+      "filePath": "src/lib/borrowing-upload.ts",
+      "lineRange": [
+        7,
+        11
+      ],
+      "summary": "Combines a borrowing request with attached evidence for submission.",
+      "tags": [
+        "borrowing",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/borrowing-upload.ts:confirmedBorrowing",
+      "type": "function",
+      "name": "confirmedBorrowing",
+      "filePath": "src/lib/borrowing-upload.ts",
+      "lineRange": [
+        21,
+        29
+      ],
+      "summary": "Parses a successful borrowing response and its issued-unit details.",
+      "tags": [
+        "borrowing",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/guest-checkout.ts",
+      "type": "file",
+      "name": "guest-checkout.ts",
+      "filePath": "src/lib/guest-checkout.ts",
+      "summary": "Parses and confirms a guest checkout response.",
+      "tags": [
+        "utility",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/guest-checkout.ts:confirmedGuestCheckout",
+      "type": "function",
+      "name": "confirmedGuestCheckout",
+      "filePath": "src/lib/guest-checkout.ts",
+      "lineRange": [
+        9,
+        12
+      ],
+      "summary": "Parses a successful guest checkout response.",
+      "tags": [
+        "workspace",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/inventory-form-validation.ts",
+      "type": "file",
+      "name": "inventory-form-validation.ts",
+      "filePath": "src/lib/inventory-form-validation.ts",
+      "summary": "Normalizes inventory form errors and validates common inventory form values.",
+      "tags": [
+        "utility",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/inventory-form-validation.ts:inventoryFieldError",
+      "type": "function",
+      "name": "inventoryFieldError",
+      "filePath": "src/lib/inventory-form-validation.ts",
+      "lineRange": [
+        3,
+        10
+      ],
+      "summary": "Maps a field name to its displayed inventory form error.",
+      "tags": [
+        "workspace",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/inventory-form-validation.ts:validateInventoryForm",
+      "type": "function",
+      "name": "validateInventoryForm",
+      "filePath": "src/lib/inventory-form-validation.ts",
+      "lineRange": [
+        12,
+        30
+      ],
+      "summary": "Validates common inventory form fields and returns field-level errors.",
+      "tags": [
+        "workspace",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/item-deactivation-actions.ts",
+      "type": "file",
+      "name": "item-deactivation-actions.ts",
+      "filePath": "src/lib/item-deactivation-actions.ts",
+      "summary": "Builds and parses requests for item deactivation actions.",
+      "tags": [
+        "utility",
+        "items",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/item-deactivation-actions.ts:deactivationMutation",
+      "type": "function",
+      "name": "deactivationMutation",
+      "filePath": "src/lib/item-deactivation-actions.ts",
+      "lineRange": [
+        23,
+        27
+      ],
+      "summary": "Selects the request or decision mutation for an item deactivation action.",
+      "tags": [
+        "items",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/item-deactivation-actions.ts:confirmedDeactivationAction",
+      "type": "function",
+      "name": "confirmedDeactivationAction",
+      "filePath": "src/lib/item-deactivation-actions.ts",
+      "lineRange": [
+        37,
+        46
+      ],
+      "summary": "Parses the successful item deactivation action response.",
+      "tags": [
+        "items",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/item-deactivation-view.ts",
+      "type": "file",
+      "name": "item-deactivation-view.ts",
+      "filePath": "src/lib/item-deactivation-view.ts",
+      "summary": "Parses the item deactivation request view returned by the server.",
+      "tags": [
+        "utility",
+        "items",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/item-deactivation-view.ts:confirmedDeactivationRequest",
+      "type": "function",
+      "name": "confirmedDeactivationRequest",
+      "filePath": "src/lib/item-deactivation-view.ts",
+      "lineRange": [
+        13,
+        30
+      ],
+      "summary": "Parses the item deactivation request and its actor and reason.",
+      "tags": [
+        "items",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/item-filter-options.ts",
+      "type": "file",
+      "name": "item-filter-options.ts",
+      "filePath": "src/lib/item-filter-options.ts",
+      "summary": "Parses item-list filters and pagination options.",
+      "tags": [
+        "utility",
+        "items",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/item-filter-options.ts:parseItemFilterOptions",
+      "type": "function",
+      "name": "parseItemFilterOptions",
+      "filePath": "src/lib/item-filter-options.ts",
+      "lineRange": [
+        14,
+        23
+      ],
+      "summary": "Parses item filters and clamps requested pagination to supported values.",
+      "tags": [
+        "items",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/item-unit-history-view.ts",
+      "type": "file",
+      "name": "item-unit-history-view.ts",
+      "filePath": "src/lib/item-unit-history-view.ts",
+      "summary": "Parses physical-unit history and formats event titles, values, details, and changes for display.",
+      "tags": [
+        "utility",
+        "items",
+        "typescript"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/lib/item-unit-history-view.ts:parseUnitRegistrationPhotos",
+      "type": "function",
+      "name": "parseUnitRegistrationPhotos",
+      "filePath": "src/lib/item-unit-history-view.ts",
+      "lineRange": [
+        51,
+        68
+      ],
+      "summary": "Parses initial registration photo evidence for a unit.",
+      "tags": [
+        "items",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/item-unit-history-view.ts:parseUnitHistory",
+      "type": "function",
+      "name": "parseUnitHistory",
+      "filePath": "src/lib/item-unit-history-view.ts",
+      "lineRange": [
+        70,
+        102
+      ],
+      "summary": "Parses paginated unit history entries and their unit identity.",
+      "tags": [
+        "items",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/item-unit-history-view.ts:historyEventTitle",
+      "type": "function",
+      "name": "historyEventTitle",
+      "filePath": "src/lib/item-unit-history-view.ts",
+      "lineRange": [
+        104,
+        129
+      ],
+      "summary": "Maps an audit action to the title shown in unit history.",
+      "tags": [
+        "items",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/item-unit-history-view.ts:formattedHistoryValue",
+      "type": "function",
+      "name": "formattedHistoryValue",
+      "filePath": "src/lib/item-unit-history-view.ts",
+      "lineRange": [
+        180,
+        190
+      ],
+      "summary": "Formats an audit detail value for readable unit history.",
+      "tags": [
+        "items",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/item-unit-history-view.ts:historyEventDetails",
+      "type": "function",
+      "name": "historyEventDetails",
+      "filePath": "src/lib/item-unit-history-view.ts",
+      "lineRange": [
+        192,
+        295
+      ],
+      "summary": "Builds display details for a physical-unit history event.",
+      "tags": [
+        "items",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/item-unit-history-view.ts:historyChanges",
+      "type": "function",
+      "name": "historyChanges",
+      "filePath": "src/lib/item-unit-history-view.ts",
+      "lineRange": [
+        297,
+        333
+      ],
+      "summary": "Builds field-by-field before and after values for an audit event.",
+      "tags": [
+        "items",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/loss-workflow.ts",
+      "type": "file",
+      "name": "loss-workflow.ts",
+      "filePath": "src/lib/loss-workflow.ts",
+      "summary": "Prepares lost-item workflow requests, money and time values, confirmations, and failure messages.",
+      "tags": [
+        "utility",
+        "lost-assets",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/loss-workflow.ts:normalizeMoney",
+      "type": "function",
+      "name": "normalizeMoney",
+      "filePath": "src/lib/loss-workflow.ts",
+      "lineRange": [
+        36,
+        39
+      ],
+      "summary": "Normalizes a submitted compensation amount.",
+      "tags": [
+        "lost-assets",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/loss-workflow.ts:wibInput",
+      "type": "function",
+      "name": "wibInput",
+      "filePath": "src/lib/loss-workflow.ts",
+      "lineRange": [
+        40,
+        42
+      ],
+      "summary": "Converts a local WIB date-time value to the form representation.",
+      "tags": [
+        "lost-assets",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/loss-workflow.ts:wibToIso",
+      "type": "function",
+      "name": "wibToIso",
+      "filePath": "src/lib/loss-workflow.ts",
+      "lineRange": [
+        43,
+        45
+      ],
+      "summary": "Converts a WIB time value into an ISO timestamp.",
+      "tags": [
+        "lost-assets",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/loss-workflow.ts:prepareLossAttempt",
+      "type": "function",
+      "name": "prepareLossAttempt",
+      "filePath": "src/lib/loss-workflow.ts",
+      "lineRange": [
+        46,
+        58
+      ],
+      "summary": "Prepares a loss-operation payload with selected photo evidence.",
+      "tags": [
+        "lost-assets",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/loss-workflow.ts:confirmedLossSave",
+      "type": "function",
+      "name": "confirmedLossSave",
+      "filePath": "src/lib/loss-workflow.ts",
+      "lineRange": [
+        83,
+        122
+      ],
+      "summary": "Parses a successful loss operation response and its updated report.",
+      "tags": [
+        "lost-assets",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/loss-workflow.ts:lossFailure",
+      "type": "function",
+      "name": "lossFailure",
+      "filePath": "src/lib/loss-workflow.ts",
+      "lineRange": [
+        133,
+        136
+      ],
+      "summary": "Builds a displayable loss workflow failure from an API response.",
+      "tags": [
+        "lost-assets",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/maintenance-workflow.ts",
+      "type": "file",
+      "name": "maintenance-workflow.ts",
+      "filePath": "src/lib/maintenance-workflow.ts",
+      "summary": "Prepares maintenance completion requests and maps maintenance status and time values.",
+      "tags": [
+        "utility",
+        "maintenance",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/maintenance-workflow.ts:maintenanceStatus",
+      "type": "function",
+      "name": "maintenanceStatus",
+      "filePath": "src/lib/maintenance-workflow.ts",
+      "lineRange": [
+        13,
+        16
+      ],
+      "summary": "Maps maintenance completion and inspection results to the displayed status.",
+      "tags": [
+        "maintenance",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/maintenance-workflow.ts:confirmedMaintenanceCompletion",
+      "type": "function",
+      "name": "confirmedMaintenanceCompletion",
+      "filePath": "src/lib/maintenance-workflow.ts",
+      "lineRange": [
+        27,
+        36
+      ],
+      "summary": "Parses a successful maintenance completion response.",
+      "tags": [
+        "maintenance",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/maintenance-workflow.ts:prepareMaintenanceAttempt",
+      "type": "function",
+      "name": "prepareMaintenanceAttempt",
+      "filePath": "src/lib/maintenance-workflow.ts",
+      "lineRange": [
+        45,
+        55
+      ],
+      "summary": "Prepares a maintenance operation with its attached photos.",
+      "tags": [
+        "maintenance",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/maintenance-workflow.ts:maintenanceFailure",
+      "type": "function",
+      "name": "maintenanceFailure",
+      "filePath": "src/lib/maintenance-workflow.ts",
+      "lineRange": [
+        65,
+        68
+      ],
+      "summary": "Builds a displayable maintenance failure from an API response.",
+      "tags": [
+        "maintenance",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/maintenance-workflow.ts:maintenanceLocalInput",
+      "type": "function",
+      "name": "maintenanceLocalInput",
+      "filePath": "src/lib/maintenance-workflow.ts",
+      "lineRange": [
+        70,
+        72
+      ],
+      "summary": "Formats a date for local maintenance form input.",
+      "tags": [
+        "maintenance",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/maintenance-workflow.ts:maintenanceIsoTime",
+      "type": "function",
+      "name": "maintenanceIsoTime",
+      "filePath": "src/lib/maintenance-workflow.ts",
+      "lineRange": [
+        73,
+        75
+      ],
+      "summary": "Converts a local maintenance time value to ISO format.",
+      "tags": [
+        "maintenance",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/return-upload.ts",
+      "type": "file",
+      "name": "return-upload.ts",
+      "filePath": "src/lib/return-upload.ts",
+      "summary": "Builds return requests, confirms returned units, and parses outstanding borrowing data.",
+      "tags": [
+        "utility",
+        "returns",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/return-upload.ts:prepareReturnUpload",
+      "type": "function",
+      "name": "prepareReturnUpload",
+      "filePath": "src/lib/return-upload.ts",
+      "lineRange": [
+        7,
+        14
+      ],
+      "summary": "Combines a return request with the return photo evidence.",
+      "tags": [
+        "returns",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/return-upload.ts:confirmedReturn",
+      "type": "function",
+      "name": "confirmedReturn",
+      "filePath": "src/lib/return-upload.ts",
+      "lineRange": [
+        29,
+        40
+      ],
+      "summary": "Parses a successful return response and the returned-unit summary.",
+      "tags": [
+        "returns",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/return-upload.ts:parseOutstandingBorrowings",
+      "type": "function",
+      "name": "parseOutstandingBorrowings",
+      "filePath": "src/lib/return-upload.ts",
+      "lineRange": [
+        64,
+        69
+      ],
+      "summary": "Parses paginated open borrowing obligations for a guest visit.",
+      "tags": [
+        "returns",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/stock-upload.ts",
+      "type": "file",
+      "name": "stock-upload.ts",
+      "filePath": "src/lib/stock-upload.ts",
+      "summary": "Validates uploaded stock photos and prepares item-unit photo upload requests.",
+      "tags": [
+        "utility",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/stock-upload.ts:stockPhotoError",
+      "type": "function",
+      "name": "stockPhotoError",
+      "filePath": "src/lib/stock-upload.ts",
+      "lineRange": [
+        5,
+        14
+      ],
+      "summary": "Finds invalid or missing photos in a stock registration selection.",
+      "tags": [
+        "workspace",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/stock-upload.ts:prepareStockUpload",
+      "type": "function",
+      "name": "prepareStockUpload",
+      "filePath": "src/lib/stock-upload.ts",
+      "lineRange": [
+        16,
+        22
+      ],
+      "summary": "Prepares a stock creation payload for request submission.",
+      "tags": [
+        "workspace",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/stock-upload.ts:prepareUnitPhotoUpload",
+      "type": "function",
+      "name": "prepareUnitPhotoUpload",
+      "filePath": "src/lib/stock-upload.ts",
+      "lineRange": [
+        24,
+        50
+      ],
+      "summary": "Validates and prepares selected photos for a physical unit.",
+      "tags": [
+        "workspace",
+        "domain-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/lib/borrowable-units.ts",
+      "target": "function:src/lib/borrowable-units.ts:parseBorrowableUnits",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/borrowable-units.ts",
+      "target": "function:src/lib/borrowable-units.ts:parseBorrowableUnits",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/borrowing-loss-report.ts",
+      "target": "function:src/lib/borrowing-loss-report.ts:confirmedLossReport",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/borrowing-loss-report.ts",
+      "target": "function:src/lib/borrowing-loss-report.ts:confirmedLossReport",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/borrowing-loss-report.ts",
+      "target": "function:src/lib/borrowing-loss-report.ts:confirmedLossDecision",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/borrowing-loss-report.ts",
+      "target": "function:src/lib/borrowing-loss-report.ts:confirmedLossDecision",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/borrowing-upload.ts",
+      "target": "function:src/lib/borrowing-upload.ts:prepareBorrowingUpload",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/borrowing-upload.ts",
+      "target": "function:src/lib/borrowing-upload.ts:prepareBorrowingUpload",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/borrowing-upload.ts",
+      "target": "function:src/lib/borrowing-upload.ts:confirmedBorrowing",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/borrowing-upload.ts",
+      "target": "function:src/lib/borrowing-upload.ts:confirmedBorrowing",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/borrowing-upload.ts",
+      "target": "file:src/lib/stock-upload.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/borrowing-upload.ts",
+      "target": "file:src/server/issue-borrowing-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/guest-checkout.ts",
+      "target": "function:src/lib/guest-checkout.ts:confirmedGuestCheckout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/guest-checkout.ts",
+      "target": "function:src/lib/guest-checkout.ts:confirmedGuestCheckout",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/inventory-form-validation.ts",
+      "target": "function:src/lib/inventory-form-validation.ts:inventoryFieldError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/inventory-form-validation.ts",
+      "target": "function:src/lib/inventory-form-validation.ts:inventoryFieldError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/inventory-form-validation.ts",
+      "target": "function:src/lib/inventory-form-validation.ts:validateInventoryForm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/inventory-form-validation.ts",
+      "target": "function:src/lib/inventory-form-validation.ts:validateInventoryForm",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/item-deactivation-actions.ts",
+      "target": "function:src/lib/item-deactivation-actions.ts:deactivationMutation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/item-deactivation-actions.ts",
+      "target": "function:src/lib/item-deactivation-actions.ts:deactivationMutation",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/item-deactivation-actions.ts",
+      "target": "function:src/lib/item-deactivation-actions.ts:confirmedDeactivationAction",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/item-deactivation-actions.ts",
+      "target": "function:src/lib/item-deactivation-actions.ts:confirmedDeactivationAction",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/item-deactivation-view.ts",
+      "target": "function:src/lib/item-deactivation-view.ts:confirmedDeactivationRequest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/item-deactivation-view.ts",
+      "target": "function:src/lib/item-deactivation-view.ts:confirmedDeactivationRequest",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/item-filter-options.ts",
+      "target": "function:src/lib/item-filter-options.ts:parseItemFilterOptions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/item-filter-options.ts",
+      "target": "function:src/lib/item-filter-options.ts:parseItemFilterOptions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/item-unit-history-view.ts",
+      "target": "function:src/lib/item-unit-history-view.ts:parseUnitRegistrationPhotos",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/item-unit-history-view.ts",
+      "target": "function:src/lib/item-unit-history-view.ts:parseUnitRegistrationPhotos",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/item-unit-history-view.ts",
+      "target": "function:src/lib/item-unit-history-view.ts:parseUnitHistory",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/item-unit-history-view.ts",
+      "target": "function:src/lib/item-unit-history-view.ts:parseUnitHistory",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/item-unit-history-view.ts",
+      "target": "function:src/lib/item-unit-history-view.ts:historyEventTitle",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/item-unit-history-view.ts",
+      "target": "function:src/lib/item-unit-history-view.ts:historyEventTitle",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/item-unit-history-view.ts",
+      "target": "function:src/lib/item-unit-history-view.ts:formattedHistoryValue",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/item-unit-history-view.ts",
+      "target": "function:src/lib/item-unit-history-view.ts:historyEventDetails",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/item-unit-history-view.ts",
+      "target": "function:src/lib/item-unit-history-view.ts:historyEventDetails",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/item-unit-history-view.ts",
+      "target": "function:src/lib/item-unit-history-view.ts:historyChanges",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/item-unit-history-view.ts",
+      "target": "function:src/lib/item-unit-history-view.ts:historyChanges",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/item-unit-history-view.ts",
+      "target": "file:src/lib/unit-state-labels.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/loss-workflow.ts",
+      "target": "function:src/lib/loss-workflow.ts:normalizeMoney",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/loss-workflow.ts",
+      "target": "function:src/lib/loss-workflow.ts:normalizeMoney",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/loss-workflow.ts",
+      "target": "function:src/lib/loss-workflow.ts:wibInput",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/loss-workflow.ts",
+      "target": "function:src/lib/loss-workflow.ts:wibInput",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/loss-workflow.ts",
+      "target": "function:src/lib/loss-workflow.ts:wibToIso",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/loss-workflow.ts",
+      "target": "function:src/lib/loss-workflow.ts:wibToIso",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/loss-workflow.ts",
+      "target": "function:src/lib/loss-workflow.ts:prepareLossAttempt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/loss-workflow.ts",
+      "target": "function:src/lib/loss-workflow.ts:prepareLossAttempt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/loss-workflow.ts",
+      "target": "function:src/lib/loss-workflow.ts:confirmedLossSave",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/loss-workflow.ts",
+      "target": "function:src/lib/loss-workflow.ts:confirmedLossSave",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/loss-workflow.ts",
+      "target": "function:src/lib/loss-workflow.ts:lossFailure",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/loss-workflow.ts",
+      "target": "function:src/lib/loss-workflow.ts:lossFailure",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/loss-workflow.ts",
+      "target": "file:src/lib/stock-upload.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/maintenance-workflow.ts",
+      "target": "function:src/lib/maintenance-workflow.ts:maintenanceStatus",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/maintenance-workflow.ts",
+      "target": "function:src/lib/maintenance-workflow.ts:maintenanceStatus",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/maintenance-workflow.ts",
+      "target": "function:src/lib/maintenance-workflow.ts:confirmedMaintenanceCompletion",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/maintenance-workflow.ts",
+      "target": "function:src/lib/maintenance-workflow.ts:confirmedMaintenanceCompletion",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/maintenance-workflow.ts",
+      "target": "function:src/lib/maintenance-workflow.ts:prepareMaintenanceAttempt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/maintenance-workflow.ts",
+      "target": "function:src/lib/maintenance-workflow.ts:prepareMaintenanceAttempt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/maintenance-workflow.ts",
+      "target": "function:src/lib/maintenance-workflow.ts:maintenanceFailure",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/maintenance-workflow.ts",
+      "target": "function:src/lib/maintenance-workflow.ts:maintenanceFailure",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/maintenance-workflow.ts",
+      "target": "function:src/lib/maintenance-workflow.ts:maintenanceLocalInput",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/maintenance-workflow.ts",
+      "target": "function:src/lib/maintenance-workflow.ts:maintenanceLocalInput",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/maintenance-workflow.ts",
+      "target": "function:src/lib/maintenance-workflow.ts:maintenanceIsoTime",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/maintenance-workflow.ts",
+      "target": "function:src/lib/maintenance-workflow.ts:maintenanceIsoTime",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/maintenance-workflow.ts",
+      "target": "file:src/lib/stock-upload.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/maintenance-workflow.ts",
+      "target": "file:src/lib/unit-handover.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/maintenance-workflow.ts",
+      "target": "file:src/lib/unit-maintenance-view.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/maintenance-workflow.ts",
+      "target": "file:src/lib/unit-verification.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/maintenance-workflow.ts",
+      "target": "file:src/server/unit-maintenance-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/return-upload.ts",
+      "target": "function:src/lib/return-upload.ts:prepareReturnUpload",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/return-upload.ts",
+      "target": "function:src/lib/return-upload.ts:prepareReturnUpload",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/return-upload.ts",
+      "target": "function:src/lib/return-upload.ts:confirmedReturn",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/return-upload.ts",
+      "target": "function:src/lib/return-upload.ts:confirmedReturn",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/return-upload.ts",
+      "target": "function:src/lib/return-upload.ts:parseOutstandingBorrowings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/return-upload.ts",
+      "target": "function:src/lib/return-upload.ts:parseOutstandingBorrowings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/return-upload.ts",
+      "target": "file:src/lib/stock-upload.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/return-upload.ts",
+      "target": "file:src/server/receive-return-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/stock-upload.ts",
+      "target": "function:src/lib/stock-upload.ts:stockPhotoError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/stock-upload.ts",
+      "target": "function:src/lib/stock-upload.ts:stockPhotoError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/stock-upload.ts",
+      "target": "function:src/lib/stock-upload.ts:prepareStockUpload",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/stock-upload.ts",
+      "target": "function:src/lib/stock-upload.ts:prepareStockUpload",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/stock-upload.ts",
+      "target": "function:src/lib/stock-upload.ts:prepareUnitPhotoUpload",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/stock-upload.ts",
+      "target": "function:src/lib/stock-upload.ts:prepareUnitPhotoUpload",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

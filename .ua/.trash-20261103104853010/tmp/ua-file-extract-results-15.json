@@ -1,0 +1,108 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 1,
+  "filesSkipped": [
+    ".agents/skills/playwright/LICENSE.txt",
+    ".agents/skills/playwright/NOTICE.txt"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 1,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "results": [
+    {
+      "path": ".agents/skills/playwright/SKILL.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 155,
+      "nonEmptyLines": 109,
+      "sections": [
+        {
+          "heading": "Playwright CLI Skill",
+          "level": 1,
+          "line": 7
+        },
+        {
+          "heading": "Prerequisite check (required)",
+          "level": 2,
+          "line": 12
+        },
+        {
+          "heading": "Skill path (set once)",
+          "level": 2,
+          "line": 34
+        },
+        {
+          "heading": "Quick start",
+          "level": 2,
+          "line": 43
+        },
+        {
+          "heading": "Core workflow",
+          "level": 2,
+          "line": 63
+        },
+        {
+          "heading": "When to snapshot again",
+          "level": 2,
+          "line": 80
+        },
+        {
+          "heading": "Recommended patterns",
+          "level": 2,
+          "line": 91
+        },
+        {
+          "heading": "Form fill and submit",
+          "level": 3,
+          "line": 93
+        },
+        {
+          "heading": "Debug a UI flow with traces",
+          "level": 3,
+          "line": 104
+        },
+        {
+          "heading": "Multi-tab work",
+          "level": 3,
+          "line": 113
+        },
+        {
+          "heading": "Wrapper script",
+          "level": 2,
+          "line": 122
+        },
+        {
+          "heading": "References",
+          "level": 2,
+          "line": 132
+        },
+        {
+          "heading": "Guardrails",
+          "level": 2,
+          "line": 139
+        },
+        {
+          "heading": "Housekeeping on Windows (local installation note)",
+          "level": 2,
+          "line": 149
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 14
+      }
+    }
+  ]
+}

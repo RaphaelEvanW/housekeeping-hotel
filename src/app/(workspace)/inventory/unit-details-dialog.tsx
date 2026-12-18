@@ -7,7 +7,11 @@ import { WorkspaceControlIcon } from "@/components/workspace-control-icon";
 import { normalizeUnitName, unitDisplayName } from "@/lib/unit-display-name";
 import { FieldError } from "@/components/field-error";
 import { useInventoryForm } from "@/lib/use-inventory-form";
+import type { UnitCondition } from "@/generated/prisma/enums";
 import { UnitHistory } from "./unit-history";
+import { ReportUnitDamageDialog } from "../guests/report-unit-damage-dialog";
+import { maintenanceHandoverId } from "@/lib/unit-maintenance-view";
+import { UnitMaintenanceDialog } from "./unit-maintenance-dialog";
 
 type UnitDetails = {
   id: string;
@@ -18,6 +22,8 @@ type UnitDetails = {
   notes: string | null;
   createdAt: string;
   updatedAt: string;
+  condition: UnitCondition;
+  statusLabel: string;
   facts: { label: string; value: string }[];
 };
 
@@ -35,10 +41,18 @@ export function UnitDetailsDialog({
   unit,
   itemName,
   canEdit,
+  canUpdateCondition,
+  canHandoverToEngineering = false,
+  canReceiveFromEngineering = false,
+  locations = [],
 }: {
   unit: UnitDetails;
   itemName: string;
   canEdit: boolean;
+  canUpdateCondition: boolean;
+  canHandoverToEngineering?: boolean;
+  canReceiveFromEngineering?: boolean;
+  locations?: { id: string; name: string }[];
 }) {
   const router = useRouter();
   const validation = useInventoryForm();
@@ -222,8 +236,9 @@ export function UnitDetailsDialog({
                 if (inFlight.current) event.preventDefault();
                 else setOpen(false);
               }}
-              className="fixed inset-0 m-auto max-h-[calc(100svh-24px)] w-[calc(100%-24px)] max-w-xl overflow-y-auto overscroll-contain rounded-lg border-0 bg-ws-surface p-5 font-workspace text-ws-text shadow-xl backdrop:bg-black/35 [color-scheme:light] sm:p-6"
+              className="fixed inset-0 m-auto max-h-[calc(100svh-24px)] w-[calc(100%-24px)] max-w-xl flex-col overflow-hidden rounded-lg border-0 bg-ws-surface p-0 font-workspace text-ws-text shadow-xl backdrop:bg-black/35 open:flex [color-scheme:light]"
             >
+              <header className="shrink-0 border-b border-ws-divider px-5 pt-3 pb-4 sm:px-6">
               <div className="mb-4 flex items-center justify-between gap-3 border-b border-ws-divider pb-3">
                 <p className="text-xs font-medium">
                   {editing ? "Edit unit" : "Detail unit"}
@@ -252,6 +267,10 @@ export function UnitDetailsDialog({
                   >
                     {itemName}
                   </p>
+                    <p className="mt-2 flex items-start gap-2 text-xs leading-5">
+                      <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-full bg-ws-sidebar" />
+                      <span className="[overflow-wrap:anywhere]">Status saat ini: <span className="font-medium text-ws-strong">{unit.statusLabel}</span></span>
+                    </p>
                 </div>
                 {canEdit && !editing ? (
                   <button
@@ -277,14 +296,16 @@ export function UnitDetailsDialog({
               >
                 {success ? "Unit berhasil diperbarui." : ""}
               </p>
+              </header>
               {editing ? (
                 <form
                   onSubmit={submit}
                   noValidate
                   onInput={validation.onInput}
                   aria-busy={pending}
-                  className="mt-5"
+                  className="flex min-h-0 flex-col"
                 >
+                  <div className="min-h-0 overflow-y-auto overscroll-contain p-5 sm:p-6">
                   <fieldset
                     disabled={pending || unconfirmed}
                     className="min-w-0 space-y-4 border-0 p-0"
@@ -371,7 +392,8 @@ export function UnitDetailsDialog({
                       Ke halaman masuk
                     </a>
                   ) : null}
-                  <div className="mt-6 flex flex-wrap justify-end gap-3">
+                  </div>
+                  <div className="flex shrink-0 flex-wrap justify-end gap-3 border-t border-ws-divider px-5 py-4 sm:px-6">
                     <button
                       type="button"
                       disabled={pending}
@@ -406,15 +428,41 @@ export function UnitDetailsDialog({
                   </div>
                 </form>
               ) : (
-                <>
-                  <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-4 border-y border-ws-divider py-5 text-sm sm:gap-x-6">
+                <div className="min-h-0 overflow-y-auto overscroll-contain p-5 sm:p-6">
+                  <UnitHistory
+                    key={`${unit.id}-${current.updatedAt}`}
+                    unitId={unit.id}
+                    unitCode={unit.unitCode}
+                    renderEventActions={(event) => {
+                      const handoverId = maintenanceHandoverId(event);
+                      if (!handoverId) return null;
+
+                      return (
+                        <UnitMaintenanceDialog
+                          handoverId={handoverId}
+                          unit={{
+                            id: current.id,
+                            displayName: unitDisplayName(current),
+                            unitCode: current.unitCode,
+                            itemName,
+                            condition: current.condition,
+                            updatedAt: current.updatedAt,
+                          }}
+                          canReceive={canReceiveFromEngineering}
+                          locations={locations}
+                          onDone={() => setOpen(false)}
+                        />
+                      );
+                    }}
+                  >
+                  <dl className="grid grid-cols-2 gap-x-4 gap-y-4 border-b border-ws-divider pb-5 text-sm sm:gap-x-6">
                     {[
                       { label: "Kode aset", value: unit.unitCode },
                       {
                         label: "Nomor seri",
                         value: current.serialNumber || "—",
                       },
-                      ...unit.facts,
+                      ...unit.facts.filter((fact) => fact.label !== "Pemegang unit"),
                       {
                         label: "Ditambahkan",
                         value: dateFormat.format(new Date(unit.createdAt)),
@@ -432,6 +480,63 @@ export function UnitDetailsDialog({
                       </div>
                     ))}
                   </dl>
+                  {canUpdateCondition ? (
+                    <section
+                      aria-label="Pemeriksaan kondisi unit"
+                      className="mt-5 grid items-center gap-3 border-b border-ws-divider pb-5 sm:grid-cols-[minmax(0,1fr)_auto]"
+                    >
+                      <div className="min-w-0">
+                        <h3 className="text-sm font-bold text-ws-strong">
+                          Pemeriksaan kondisi
+                        </h3>
+                        <p className="mt-1 text-xs leading-5 text-ws-text">
+                          Menemukan kendala atau perubahan kondisi? Perbarui kondisi
+                          unit dengan hasil pemeriksaan dan foto terbaru.
+                        </p>
+                      </div>
+                      <ReportUnitDamageDialog
+                        unit={{
+                          id: current.id,
+                          displayName: unitDisplayName(current),
+                          itemName,
+                          unitCode: current.unitCode,
+                        }}
+                        general={{
+                          condition: current.condition,
+                          expectedUpdatedAt: current.updatedAt,
+                        }}
+                        onDone={() => setOpen(false)}
+                      />
+                    </section>
+                  ) : null}
+                  {canHandoverToEngineering ? (
+                    <section
+                      aria-label="Penyerahan unit ke Engineering"
+                      className="mt-5 grid items-center gap-3 border-b border-ws-divider pb-5 sm:grid-cols-[minmax(0,1fr)_auto]"
+                    >
+                      <div className="min-w-0">
+                        <h3 className="text-sm font-bold text-ws-strong">
+                          Perbaikan
+                        </h3>
+                        <p className="mt-1 text-xs leading-5">
+                          Catat penyerahan unit beserta bukti kerusakannya.
+                        </p>
+                      </div>
+                      <ReportUnitDamageDialog
+                        unit={{
+                          id: current.id,
+                          displayName: unitDisplayName(current),
+                          itemName,
+                          unitCode: current.unitCode,
+                        }}
+                        handover={{
+                          condition: current.condition,
+                          expectedUpdatedAt: current.updatedAt,
+                        }}
+                        onDone={() => setOpen(false)}
+                      />
+                    </section>
+                  ) : null}
                   <section className="mt-5">
                     <h3 className="text-sm font-medium text-ws-strong">
                       Deskripsi
@@ -440,16 +545,9 @@ export function UnitDetailsDialog({
                       {current.notes || "Belum ada deskripsi."}
                     </p>
                   </section>
-                  <p className="mt-5 text-xs leading-5">
-                    Foto awal unit belum tersedia.
-                  </p>
 
-                  <UnitHistory
-                    key={`${unit.id}-${current.updatedAt}`}
-                    unitId={unit.id}
-                    unitCode={unit.unitCode}
-                  />
-                </>
+                  </UnitHistory>
+                </div>
               )}
             </dialog>,
             document.body,

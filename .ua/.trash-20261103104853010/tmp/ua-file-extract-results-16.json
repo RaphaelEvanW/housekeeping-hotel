@@ -1,0 +1,2084 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 10,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 10,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 10
+    }
+  },
+  "results": [
+    {
+      "path": ".agents/skills/security-best-practices/references/golang-general-backend-security.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 826,
+      "nonEmptyLines": 621,
+      "sections": [
+        {
+          "heading": "Go (Golang) Security Spec (Go 1.25.x, Standard Library, net/http)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "0) Safety, boundaries, and anti-abuse constraints (MUST FOLLOW)",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "1) Operating modes",
+          "level": 2,
+          "line": 21
+        },
+        {
+          "heading": "1.1 Generation mode (default)",
+          "level": 3,
+          "line": 23
+        },
+        {
+          "heading": "1.2 Passive review mode (always on while editing)",
+          "level": 3,
+          "line": 30
+        },
+        {
+          "heading": "1.3 Active audit mode (explicit scan request)",
+          "level": 3,
+          "line": 35
+        },
+        {
+          "heading": "2) Definitions and review guidance",
+          "level": 2,
+          "line": 57
+        },
+        {
+          "heading": "2.1 Untrusted input (treat as attacker-controlled unless proven otherwise)",
+          "level": 3,
+          "line": 59
+        },
+        {
+          "heading": "2.2 State-changing request",
+          "level": 3,
+          "line": 68
+        },
+        {
+          "heading": "2.3 Required audit finding format",
+          "level": 3,
+          "line": 71
+        },
+        {
+          "heading": "3) Secure baseline: minimum production configuration (MUST in production)",
+          "level": 2,
+          "line": 85
+        },
+        {
+          "heading": "3.1 Toolchain, patching, and dependency hygiene (MUST)",
+          "level": 3,
+          "line": 89
+        },
+        {
+          "heading": "3.2 HTTP server baseline (MUST for network-facing services)",
+          "level": 3,
+          "line": 96
+        },
+        {
+          "heading": "4) Rules (generation + audit)",
+          "level": 2,
+          "line": 111
+        },
+        {
+          "heading": "GO-DEPLOY-001: Keep the Go toolchain and standard library updated (security releases)",
+          "level": 3,
+          "line": 115
+        },
+        {
+          "heading": "GO-SUPPLY-001: Go module authenticity MUST NOT be disabled for public dependencies",
+          "level": 3,
+          "line": 143
+        },
+        {
+          "heading": "GO-CONFIG-001: Secrets must be externalized and never logged or committed",
+          "level": 3,
+          "line": 173
+        },
+        {
+          "heading": "GO-HTTP-001: HTTP servers MUST set timeouts and MaxHeaderBytes",
+          "level": 3,
+          "line": 199
+        },
+        {
+          "heading": "GO-HTTP-002: Request body and multipart parsing MUST be size-bounded",
+          "level": 3,
+          "line": 225
+        },
+        {
+          "heading": "GO-DEPLOY-002: Diagnostic endpoints (pprof/expvar/metrics) MUST NOT be publicly exposed",
+          "level": 3,
+          "line": 254
+        },
+        {
+          "heading": "GO-HTTP-003: Reverse proxy and forwarded header trust MUST be explicit",
+          "level": 3,
+          "line": 283
+        },
+        {
+          "heading": "GO-HTTP-004: Security headers SHOULD be set (in app or at the edge)",
+          "level": 3,
+          "line": 308
+        },
+        {
+          "heading": "GO-HTTP-005: Cookies MUST use secure attributes in production",
+          "level": 3,
+          "line": 336
+        },
+        {
+          "heading": "GO-HTTP-006: Cookie-authenticated state-changing endpoints MUST be CSRF-protected",
+          "level": 3,
+          "line": 362
+        },
+        {
+          "heading": "GO-HTTP-007: CORS must be explicit and least-privilege",
+          "level": 3,
+          "line": 389
+        },
+        {
+          "heading": "GO-XSS-001: Use html/template and avoid bypassing auto-escaping with untrusted data",
+          "level": 3,
+          "line": 413
+        },
+        {
+          "heading": "GO-SSTI-001: Never parse/execute templates from untrusted input (SSTI)",
+          "level": 3,
+          "line": 437
+        },
+        {
+          "heading": "GO-PATH-001: Prevent path traversal and unsafe file serving",
+          "level": 3,
+          "line": 460
+        },
+        {
+          "heading": "GO-UPLOAD-001: File uploads must be validated, stored safely, and served safely",
+          "level": 3,
+          "line": 485
+        },
+        {
+          "heading": "GO-INJECT-001: Prevent SQL injection (parameterized queries / ORM)",
+          "level": 3,
+          "line": 510
+        },
+        {
+          "heading": "GO-INJECT-002: Prevent OS command injection; avoid shelling out with untrusted input",
+          "level": 3,
+          "line": 531
+        },
+        {
+          "heading": "GO-SSRF-001: Prevent SSRF in outbound HTTP requests",
+          "level": 3,
+          "line": 561
+        },
+        {
+          "heading": "GO-HTTPCLIENT-001: Outbound HTTP clients MUST set timeouts and close bodies",
+          "level": 3,
+          "line": 588
+        },
+        {
+          "heading": "GO-REDIRECT-001: Prevent open redirects",
+          "level": 3,
+          "line": 616
+        },
+        {
+          "heading": "GO-CRYPTO-001: Cryptographic randomness MUST come from crypto/rand",
+          "level": 3,
+          "line": 636
+        },
+        {
+          "heading": "GO-AUTH-001: Password storage MUST use adaptive hashing (bcrypt/argon2id) and safe comparisons",
+          "level": 3,
+          "line": 663
+        },
+        {
+          "heading": "GO-CONC-001: Data races and concurrency hazards MUST be treated as security-relevant",
+          "level": 3,
+          "line": 691
+        },
+        {
+          "heading": "GO-UNSAFE-001: Use of unsafe/cgo MUST be minimized and audited like memory-unsafe code",
+          "level": 3,
+          "line": 718
+        },
+        {
+          "heading": "5) Practical scanning heuristics (how to “hunt”)",
+          "level": 2,
+          "line": 743
+        },
+        {
+          "heading": "6) Sources (accessed 2026-01-28)",
+          "level": 2,
+          "line": 800
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 40
+      }
+    },
+    {
+      "path": ".agents/skills/security-best-practices/references/javascript-express-web-server-security.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 1158,
+      "nonEmptyLines": 715,
+      "sections": [
+        {
+          "heading": "Express (Node.js) Web Security Spec (Express 5.x / 4.19.2+, Node.js LTS)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "0) Safety, boundaries, and anti-abuse constraints (MUST FOLLOW)",
+          "level": 2,
+          "line": 12
+        },
+        {
+          "heading": "1) Operating modes",
+          "level": 2,
+          "line": 22
+        },
+        {
+          "heading": "1.1 Generation mode (default)",
+          "level": 3,
+          "line": 24
+        },
+        {
+          "heading": "1.2 Passive review mode (always on while editing)",
+          "level": 3,
+          "line": 33
+        },
+        {
+          "heading": "1.3 Active audit mode (explicit scan request)",
+          "level": 3,
+          "line": 40
+        },
+        {
+          "heading": "2) Definitions and review guidance",
+          "level": 2,
+          "line": 63
+        },
+        {
+          "heading": "2.1 Untrusted input (treat as attacker-controlled unless proven otherwise)",
+          "level": 3,
+          "line": 65
+        },
+        {
+          "heading": "2.2 State-changing request",
+          "level": 3,
+          "line": 82
+        },
+        {
+          "heading": "2.3 Required audit finding format",
+          "level": 3,
+          "line": 86
+        },
+        {
+          "heading": "3) Secure baseline: minimum production configuration (MUST in production)",
+          "level": 2,
+          "line": 101
+        },
+        {
+          "heading": "4) Rules (generation + audit)",
+          "level": 2,
+          "line": 122
+        },
+        {
+          "heading": "EXPRESS-INPUT-001: Treat all user input as untrusted and validate it",
+          "level": 3,
+          "line": 126
+        },
+        {
+          "heading": "EXPRESS-REDIRECT-001: Prevent open redirects; validate redirect targets",
+          "level": 3,
+          "line": 157
+        },
+        {
+          "heading": "EXPRESS-HEADERS-001: Use Helmet (or equivalent) to set essential security headers",
+          "level": 3,
+          "line": 189
+        },
+        {
+          "heading": "EXPRESS-FINGERPRINT-001: Reduce fingerprinting by disabling `x-powered-by` and customizing error/404 responses",
+          "level": 3,
+          "line": 228
+        },
+        {
+          "heading": "EXPRESS-COOKIE-001: Cookies must use secure attributes and minimal scope",
+          "level": 3,
+          "line": 262
+        },
+        {
+          "heading": "EXPRESS-SESS-001: Do not use the default session cookie name; avoid session fingerprinting",
+          "level": 3,
+          "line": 299
+        },
+        {
+          "heading": "EXPRESS-SESS-002: Session storage and lifecycle must be production-safe",
+          "level": 3,
+          "line": 327
+        },
+        {
+          "heading": "EXPRESS-CSRF-001: Cookie-authenticated state-changing requests MUST be CSRF-protected",
+          "level": 3,
+          "line": 364
+        },
+        {
+          "heading": "EXPRESS-CORS-001: CORS must be explicit and least-privilege",
+          "level": 3,
+          "line": 404
+        },
+        {
+          "heading": "EXPRESS-PROXY-001: Reverse proxy trust (`trust proxy`) must be configured correctly",
+          "level": 3,
+          "line": 439
+        },
+        {
+          "heading": "EXPRESS-BODY-001: Request body size and parsing limits MUST be set appropriately",
+          "level": 3,
+          "line": 472
+        },
+        {
+          "heading": "EXPRESS-INPUT-002: Prevent HTTP Parameter Pollution and type confusion in `req.query`",
+          "level": 3,
+          "line": 509
+        },
+        {
+          "heading": "EXPRESS-XSS-001: Prevent reflected/stored XSS in HTML responses and templating",
+          "level": 3,
+          "line": 540
+        },
+        {
+          "heading": "EXPRESS-TEMPLATE-001: Never render untrusted templates or template paths (SSTI / LFI risk)",
+          "level": 3,
+          "line": 577
+        },
+        {
+          "heading": "EXPRESS-FILES-001: Prevent path traversal and unsafe file serving (sendFile/download)",
+          "level": 3,
+          "line": 609
+        },
+        {
+          "heading": "EXPRESS-STATIC-001: Harden `express.static` / serve-static and never serve untrusted uploads as active content",
+          "level": 3,
+          "line": 642
+        },
+        {
+          "heading": "EXPRESS-UPLOAD-001: File uploads must be validated, stored safely, and served safely",
+          "level": 3,
+          "line": 677
+        },
+        {
+          "heading": "EXPRESS-INJECT-001: Prevent SQL injection (use parameterized queries / ORM)",
+          "level": 3,
+          "line": 711
+        },
+        {
+          "heading": "EXPRESS-INJECT-002: Prevent NoSQL injection / operator injection (Mongo-style)",
+          "level": 3,
+          "line": 741
+        },
+        {
+          "heading": "EXPRESS-CMD-001: Prevent OS command injection (child_process)",
+          "level": 3,
+          "line": 771
+        },
+        {
+          "heading": "EXPRESS-SSRF-001: Prevent server-side request forgery (SSRF) in outbound HTTP",
+          "level": 3,
+          "line": 808
+        },
+        {
+          "heading": "EXPRESS-ERROR-001: Error handling MUST not leak sensitive details in production",
+          "level": 3,
+          "line": 846
+        },
+        {
+          "heading": "EXPRESS-AUTH-001: Prevent brute-force attacks against authorization endpoints",
+          "level": 3,
+          "line": 882
+        },
+        {
+          "heading": "EXPRESS-DEPS-001: Dependency and patch hygiene (Express + Node + critical middleware)",
+          "level": 3,
+          "line": 915
+        },
+        {
+          "heading": "EXPRESS-DOS-001: Configure DoS protections (timeouts, limits, reverse proxy)",
+          "level": 3,
+          "line": 952
+        },
+        {
+          "heading": "EXPRESS-NODE-INSPECT-001: Do not expose the Node inspector in production",
+          "level": 3,
+          "line": 986
+        },
+        {
+          "heading": "EXPRESS-NODE-HTTP-001: Do not enable insecure HTTP parsing in production",
+          "level": 3,
+          "line": 1018
+        },
+        {
+          "heading": "5) Practical scanning heuristics (how to “hunt”)",
+          "level": 2,
+          "line": 1047
+        },
+        {
+          "heading": "6) Sources (accessed 2026-01-27)",
+          "level": 2,
+          "line": 1105
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 41
+      }
+    },
+    {
+      "path": ".agents/skills/security-best-practices/references/javascript-general-web-frontend-security.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 747,
+      "nonEmptyLines": 465,
+      "sections": [
+        {
+          "heading": "Frontend JavaScript/TypeScript Web Security Spec (Vanilla Browser JS/TS, Modern Browsers)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "0) Safety, boundaries, and anti-abuse constraints (MUST FOLLOW)",
+          "level": 2,
+          "line": 12
+        },
+        {
+          "heading": "1) Operating modes",
+          "level": 2,
+          "line": 30
+        },
+        {
+          "heading": "1.1 Generation mode (default)",
+          "level": 3,
+          "line": 32
+        },
+        {
+          "heading": "1.2 Passive review mode (always on while editing)",
+          "level": 3,
+          "line": 41
+        },
+        {
+          "heading": "1.3 Active audit mode (explicit scan request)",
+          "level": 3,
+          "line": 48
+        },
+        {
+          "heading": "2) Definitions and review guidance",
+          "level": 2,
+          "line": 67
+        },
+        {
+          "heading": "2.1 Untrusted input (treat as attacker-controlled unless proven otherwise)",
+          "level": 3,
+          "line": 69
+        },
+        {
+          "heading": "2.2 Dangerous sink (DOM XSS / code execution sink)",
+          "level": 3,
+          "line": 79
+        },
+        {
+          "heading": "2.3 Required audit finding format",
+          "level": 3,
+          "line": 88
+        },
+        {
+          "heading": "3) Secure baseline: minimum production configuration (MUST in production)",
+          "level": 2,
+          "line": 103
+        },
+        {
+          "heading": "3.1 Content Security Policy (CSP) baseline (SHOULD; MUST for high-risk apps)",
+          "level": 3,
+          "line": 107
+        },
+        {
+          "heading": "3.2 Third-party scripts baseline (SHOULD)",
+          "level": 3,
+          "line": 123
+        },
+        {
+          "heading": "3.3 Cross-window communication baseline (SHOULD)",
+          "level": 3,
+          "line": 128
+        },
+        {
+          "heading": "4) Rules (generation + audit)",
+          "level": 2,
+          "line": 134
+        },
+        {
+          "heading": "JS-XSS-001: Do not inject untrusted HTML into the DOM (avoid `innerHTML` and friends)",
+          "level": 3,
+          "line": 138
+        },
+        {
+          "heading": "JS-XSS-002: Avoid `document.write` / `document.writeln` (XSS + document clobbering hazards)",
+          "level": 3,
+          "line": 183
+        },
+        {
+          "heading": "JS-XSS-003: Do not use string-to-code execution (`eval`, `new Function`, string timeouts)",
+          "level": 3,
+          "line": 211
+        },
+        {
+          "heading": "JS-XSS-004: Do not set event handler attributes from strings (e.g., `setAttribute(\"onclick\", \"...\")`)",
+          "level": 3,
+          "line": 250
+        },
+        {
+          "heading": "JS-URL-001: Sanitize and allowlist URLs before navigation (especially `window.location` / `location.replace`)",
+          "level": 3,
+          "line": 276
+        },
+        {
+          "heading": "JS-URL-002: Sanitize URLs before inserting into DOM URL contexts (`href`, `src`, etc.)",
+          "level": 3,
+          "line": 331
+        },
+        {
+          "heading": "JS-CSP-001: Use CSP; meta delivery is allowed",
+          "level": 3,
+          "line": 367
+        },
+        {
+          "heading": "JS-CSP-002: Prefer strict CSP (nonces/hashes); avoid inline/eval patterns in code",
+          "level": 3,
+          "line": 403
+        },
+        {
+          "heading": "JS-TT-001: Use Trusted Types to reduce DOM XSS attack surface (where supported)",
+          "level": 3,
+          "line": 434
+        },
+        {
+          "heading": "JS-MSG-001: `postMessage` must use strict origin validation and explicit targetOrigin",
+          "level": 3,
+          "line": 463
+        },
+        {
+          "heading": "JS-STORAGE-001: Web Storage is not a safe place for secrets (and is attacker-influencable)",
+          "level": 3,
+          "line": 508
+        },
+        {
+          "heading": "JS-SUPPLY-001: Third-party JavaScript is a major supply-chain risk; minimize and control it",
+          "level": 3,
+          "line": 537
+        },
+        {
+          "heading": "JS-SRI-001: Use Subresource Integrity (SRI) for third-party scripts/styles",
+          "level": 3,
+          "line": 572
+        },
+        {
+          "heading": "FS-DOMC-001: Prevent DOM clobbering (avoid relying on `window`/`document` named properties)",
+          "level": 3,
+          "line": 598
+        },
+        {
+          "heading": "5) Practical scanning heuristics (how to “hunt”)",
+          "level": 2,
+          "line": 629
+        },
+        {
+          "heading": "6) Sources (accessed 2026-01-27)",
+          "level": 2,
+          "line": 687
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 31
+      }
+    },
+    {
+      "path": ".agents/skills/security-best-practices/references/javascript-jquery-web-frontend-security.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 678,
+      "nonEmptyLines": 437,
+      "sections": [
+        {
+          "heading": "jQuery Frontend Security Spec (jQuery 4.0.x, modern browsers)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "0) Safety, boundaries, and anti-abuse constraints (MUST FOLLOW)",
+          "level": 2,
+          "line": 12
+        },
+        {
+          "heading": "1) Operating modes",
+          "level": 2,
+          "line": 25
+        },
+        {
+          "heading": "1.1 Generation mode (default)",
+          "level": 3,
+          "line": 27
+        },
+        {
+          "heading": "1.2 Passive review mode (always on while editing)",
+          "level": 3,
+          "line": 36
+        },
+        {
+          "heading": "1.3 Active audit mode (explicit scan request)",
+          "level": 3,
+          "line": 43
+        },
+        {
+          "heading": "2) Definitions and review guidance",
+          "level": 2,
+          "line": 63
+        },
+        {
+          "heading": "2.1 Untrusted input (treat as attacker-controlled unless proven otherwise)",
+          "level": 3,
+          "line": 65
+        },
+        {
+          "heading": "2.2 High-risk “sinks” in jQuery contexts",
+          "level": 3,
+          "line": 80
+        },
+        {
+          "heading": "2.3 Required audit finding format",
+          "level": 3,
+          "line": 102
+        },
+        {
+          "heading": "3) Secure baseline: minimum production configuration (MUST in production)",
+          "level": 2,
+          "line": 117
+        },
+        {
+          "heading": "3.1 Use a supported, patched jQuery version (MUST)",
+          "level": 3,
+          "line": 121
+        },
+        {
+          "heading": "3.2 Load jQuery safely (MUST)",
+          "level": 3,
+          "line": 127
+        },
+        {
+          "heading": "3.3 CSP + Trusted Types (SHOULD, and MUST where available/required by policy)",
+          "level": 3,
+          "line": 135
+        },
+        {
+          "heading": "3.4 Security headers and cookie posture (defense in depth; SHOULD)",
+          "level": 3,
+          "line": 142
+        },
+        {
+          "heading": "4) Rules (generation + audit)",
+          "level": 2,
+          "line": 151
+        },
+        {
+          "heading": "JQ-SUPPLY-001: jQuery MUST be patched; do not run known vulnerable versions",
+          "level": 3,
+          "line": 155
+        },
+        {
+          "heading": "JQ-SUPPLY-002: Third-party script loading SHOULD use integrity and trusted origins",
+          "level": 3,
+          "line": 191
+        },
+        {
+          "heading": "JQ-XSS-001: Untrusted data MUST NOT be inserted as HTML via jQuery DOM-manipulation methods",
+          "level": 3,
+          "line": 219
+        },
+        {
+          "heading": "JQ-XSS-002: If rendering user-controlled HTML is required, it MUST be sanitized with a proven HTML sanitizer",
+          "level": 3,
+          "line": 257
+        },
+        {
+          "heading": "JQ-XSS-003: `$(untrustedString)` and `jQuery.parseHTML` MUST NOT process attacker-controlled markup",
+          "level": 3,
+          "line": 293
+        },
+        {
+          "heading": "JQ-XSS-004: `.load()` MUST be treated as an HTML+script injection surface",
+          "level": 3,
+          "line": 319
+        },
+        {
+          "heading": "JQ-EXEC-001: Dynamic script execution and script fetching MUST NOT be reachable from untrusted input",
+          "level": 3,
+          "line": 352
+        },
+        {
+          "heading": "JQ-AJAX-001: JSONP MUST be disabled unless the endpoint is fully trusted (and even then, avoid)",
+          "level": 3,
+          "line": 383
+        },
+        {
+          "heading": "JQ-AJAX-002: State-changing AJAX requests using cookie auth MUST be CSRF-protected",
+          "level": 3,
+          "line": 414
+        },
+        {
+          "heading": "JQ-ATTR-001: Untrusted values MUST NOT be written into dangerous attributes without validation/allowlisting",
+          "level": 3,
+          "line": 447
+        },
+        {
+          "heading": "JQ-SELECTOR-001: User-controlled selector fragments MUST be escaped with `jQuery.escapeSelector`",
+          "level": 3,
+          "line": 478
+        },
+        {
+          "heading": "JQ-PROTOTYPE-001: Do not deep-merge untrusted objects; prevent prototype pollution",
+          "level": 3,
+          "line": 508
+        },
+        {
+          "heading": "JQ-CSP-001: CSP and Trusted Types SHOULD be used to make DOM XSS harder to introduce and exploit",
+          "level": 3,
+          "line": 537
+        },
+        {
+          "heading": "5) Practical scanning heuristics (how to “hunt”)",
+          "level": 2,
+          "line": 564
+        },
+        {
+          "heading": "6) Sources (accessed 2026-01-27)",
+          "level": 2,
+          "line": 609
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 31
+      }
+    },
+    {
+      "path": ".agents/skills/security-best-practices/references/javascript-typescript-nextjs-web-server-security.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 1144,
+      "nonEmptyLines": 709,
+      "sections": [
+        {
+          "heading": "Next.js (TypeScript/JavaScript) Web Security Spec (Next.js 16.1.x, Node.js 20.9+)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "0) Safety, boundaries, and anti-abuse constraints (MUST FOLLOW)",
+          "level": 2,
+          "line": 14
+        },
+        {
+          "heading": "1) Operating modes",
+          "level": 2,
+          "line": 25
+        },
+        {
+          "heading": "1.1 Generation mode (default)",
+          "level": 3,
+          "line": 27
+        },
+        {
+          "heading": "1.2 Passive review mode (always on while editing)",
+          "level": 3,
+          "line": 36
+        },
+        {
+          "heading": "1.3 Active audit mode (explicit scan request)",
+          "level": 3,
+          "line": 43
+        },
+        {
+          "heading": "2) Definitions and review guidance",
+          "level": 2,
+          "line": 66
+        },
+        {
+          "heading": "2.1 Untrusted input (treat as attacker-controlled unless proven otherwise)",
+          "level": 3,
+          "line": 68
+        },
+        {
+          "heading": "2.2 State-changing request",
+          "level": 3,
+          "line": 92
+        },
+        {
+          "heading": "2.3 Required audit finding format",
+          "level": 3,
+          "line": 100
+        },
+        {
+          "heading": "3) Secure baseline: minimum production configuration (MUST in production)",
+          "level": 2,
+          "line": 115
+        },
+        {
+          "heading": "3.1 Run Next.js in production mode (MUST)",
+          "level": 3,
+          "line": 119
+        },
+        {
+          "heading": "3.2 Put a reverse proxy / edge layer in front when self-hosting (MUST for public internet)",
+          "level": 3,
+          "line": 124
+        },
+        {
+          "heading": "3.3 Baseline header/cookie posture (SHOULD)",
+          "level": 3,
+          "line": 128
+        },
+        {
+          "heading": "3.4 Clear separation between server-only and client code (MUST)",
+          "level": 3,
+          "line": 134
+        },
+        {
+          "heading": "4) Rules (generation + audit)",
+          "level": 2,
+          "line": 141
+        },
+        {
+          "heading": "NEXT-DEPLOY-001: Do not run `next dev` in production; ensure production mode behavior",
+          "level": 3,
+          "line": 145
+        },
+        {
+          "heading": "NEXT-SUPPLY-001: Stay on supported Next.js releases; patch quickly for security advisories",
+          "level": 3,
+          "line": 179
+        },
+        {
+          "heading": "NEXT-SECRETS-001: Secrets MUST NOT be committed or exposed to the browser",
+          "level": 3,
+          "line": 215
+        },
+        {
+          "heading": "NEXT-SECRETS-002: Avoid server-only → client bundling mistakes (server/client boundary is a security boundary)",
+          "level": 3,
+          "line": 245
+        },
+        {
+          "heading": "NEXT-AUTH-001: Authentication/authorization MUST be enforced server-side for every protected action",
+          "level": 3,
+          "line": 272
+        },
+        {
+          "heading": "NEXT-AUTH-002: Proxy/Middleware-based auth MUST NOT create route coverage gaps",
+          "level": 3,
+          "line": 304
+        },
+        {
+          "heading": "NEXT-CSRF-001: Cookie-authenticated state-changing endpoints MUST be CSRF-protected",
+          "level": 3,
+          "line": 336
+        },
+        {
+          "heading": "NEXT-SESS-001: Session cookies MUST use secure attributes in production",
+          "level": 3,
+          "line": 373
+        },
+        {
+          "heading": "NEXT-SESS-002: Sessions MUST be bounded and resistant to fixation/replay",
+          "level": 3,
+          "line": 404
+        },
+        {
+          "heading": "NEXT-INPUT-001: Runtime input validation is mandatory (TypeScript is not validation)",
+          "level": 3,
+          "line": 432
+        },
+        {
+          "heading": "NEXT-HEADERS-001: Essential security headers MUST be set (in app or at the edge)",
+          "level": 3,
+          "line": 460
+        },
+        {
+          "heading": "NEXT-CSP-001: Use a CSP to reduce XSS impact; prefer nonces for scripts",
+          "level": 3,
+          "line": 492
+        },
+        {
+          "heading": "NEXT-XSS-001: Prevent reflected/stored XSS in React/Next rendering",
+          "level": 3,
+          "line": 525
+        },
+        {
+          "heading": "NEXT-ACTION-001: Server Actions MUST be treated like public endpoints",
+          "level": 3,
+          "line": 558
+        },
+        {
+          "heading": "NEXT-ACTION-002: Do not accidentally leak secrets through Server Action closure/binding patterns",
+          "level": 3,
+          "line": 592
+        },
+        {
+          "heading": "NEXT-CACHE-001: Prevent data leaks via static rendering and shared caching",
+          "level": 3,
+          "line": 619
+        },
+        {
+          "heading": "NEXT-FILES-001: User uploads MUST be validated, stored safely, and served safely",
+          "level": 3,
+          "line": 649
+        },
+        {
+          "heading": "NEXT-PATH-001: Prevent path traversal and unsafe file access",
+          "level": 3,
+          "line": 679
+        },
+        {
+          "heading": "NEXT-SSRF-001: Outbound requests using user-influenced URLs MUST be restricted",
+          "level": 3,
+          "line": 707
+        },
+        {
+          "heading": "NEXT-REDIRECT-001: Prevent open redirects (including auth flows)",
+          "level": 3,
+          "line": 741
+        },
+        {
+          "heading": "NEXT-CORS-001: CORS must be explicit and least-privilege",
+          "level": 3,
+          "line": 769
+        },
+        {
+          "heading": "NEXT-WEBHOOK-001: Webhook endpoints MUST verify authenticity using the raw body",
+          "level": 3,
+          "line": 800
+        },
+        {
+          "heading": "NEXT-INJECT-001: Prevent SQL injection (use parameterized queries / ORM)",
+          "level": 3,
+          "line": 825
+        },
+        {
+          "heading": "NEXT-INJECT-002: Prevent OS command injection and unsafe subprocess use",
+          "level": 3,
+          "line": 851
+        },
+        {
+          "heading": "NEXT-INJECT-003: Avoid dynamic code execution and unsafe deserialization",
+          "level": 3,
+          "line": 881
+        },
+        {
+          "heading": "NEXT-LOG-001: Logging MUST NOT leak secrets or sensitive headers",
+          "level": 3,
+          "line": 907
+        },
+        {
+          "heading": "NEXT-ERROR-001: Error handling MUST avoid leaking implementation details in production",
+          "level": 3,
+          "line": 938
+        },
+        {
+          "heading": "NEXT-PROXY-001: Proxy/Middleware must not introduce header smuggling or unsafe header forwarding",
+          "level": 3,
+          "line": 963
+        },
+        {
+          "heading": "NEXT-HOST-001: Host/Origin-derived URL construction MUST be allowlisted",
+          "level": 3,
+          "line": 992
+        },
+        {
+          "heading": "NEXT-DOS-001: Rate limiting and resource controls MUST exist for abuse-prone endpoints",
+          "level": 3,
+          "line": 1018
+        },
+        {
+          "heading": "5) Practical scanning heuristics (how to “hunt”)",
+          "level": 2,
+          "line": 1049
+        },
+        {
+          "heading": "6) Sources (accessed 2026-01-27)",
+          "level": 2,
+          "line": 1106
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 48
+      }
+    },
+    {
+      "path": ".agents/skills/security-best-practices/references/javascript-typescript-react-web-frontend-security.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 990,
+      "nonEmptyLines": 614,
+      "sections": [
+        {
+          "heading": "React (JavaScript/TypeScript) Web Security Spec (React 19.x, TypeScript 5.x)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "0) Safety, boundaries, and anti-abuse constraints (MUST FOLLOW)",
+          "level": 2,
+          "line": 12
+        },
+        {
+          "heading": "1) Operating modes",
+          "level": 2,
+          "line": 24
+        },
+        {
+          "heading": "1.1 Generation mode (default)",
+          "level": 3,
+          "line": 26
+        },
+        {
+          "heading": "1.2 Passive review mode (always on while editing)",
+          "level": 3,
+          "line": 35
+        },
+        {
+          "heading": "1.3 Active audit mode (explicit scan request)",
+          "level": 3,
+          "line": 42
+        },
+        {
+          "heading": "2) Definitions and review guidance",
+          "level": 2,
+          "line": 64
+        },
+        {
+          "heading": "2.1 Untrusted input (treat as attacker-controlled unless proven otherwise)",
+          "level": 3,
+          "line": 66
+        },
+        {
+          "heading": "2.2 State-changing request (frontend perspective)",
+          "level": 3,
+          "line": 77
+        },
+        {
+          "heading": "2.3 Required audit finding format",
+          "level": 3,
+          "line": 85
+        },
+        {
+          "heading": "3) Secure baseline: minimum production configuration (MUST in production)",
+          "level": 2,
+          "line": 100
+        },
+        {
+          "heading": "3.1 Production build and configuration hygiene (MUST)",
+          "level": 3,
+          "line": 104
+        },
+        {
+          "heading": "3.2 Browser-enforced protections (SHOULD, but baseline expectation for modern apps)",
+          "level": 3,
+          "line": 112
+        },
+        {
+          "heading": "3.3 High-risk features baseline (MUST if used)",
+          "level": 3,
+          "line": 118
+        },
+        {
+          "heading": "4) Rules (generation + audit)",
+          "level": 2,
+          "line": 129
+        },
+        {
+          "heading": "REACT-CONFIG-001: Never embed secrets in the client bundle (env vars are public)",
+          "level": 3,
+          "line": 133
+        },
+        {
+          "heading": "REACT-XSS-001: Do not use `dangerouslySetInnerHTML` with untrusted content (sanitize or avoid)",
+          "level": 3,
+          "line": 170
+        },
+        {
+          "heading": "REACT-XSS-002: Rely on React’s escaping-by-default behavior; do not bypass it",
+          "level": 3,
+          "line": 209
+        },
+        {
+          "heading": "REACT-DOM-001: Avoid DOM XSS injection sinks in React code (use safe alternatives)",
+          "level": 3,
+          "line": 242
+        },
+        {
+          "heading": "REACT-URL-001: Validate and constrain untrusted URLs used in `href`, `src`, navigation, and redirects",
+          "level": 3,
+          "line": 279
+        },
+        {
+          "heading": "REACT-MARKUP-001: Markdown / rich text rendering must be configured safely",
+          "level": 3,
+          "line": 321
+        },
+        {
+          "heading": "REACT-TT-001: Use Trusted Types (with CSP) to harden DOM XSS sinks where feasible",
+          "level": 3,
+          "line": 358
+        },
+        {
+          "heading": "REACT-CSP-001: Deploy and maintain a CSP as defense-in-depth (especially when rendering untrusted content)",
+          "level": 3,
+          "line": 396
+        },
+        {
+          "heading": "REACT-SRI-001: Use Subresource Integrity (SRI) for third-party scripts and styles (or self-host)",
+          "level": 3,
+          "line": 431
+        },
+        {
+          "heading": "REACT-3P-001: Third-party JavaScript and tag managers must be minimized and governed",
+          "level": 3,
+          "line": 469
+        },
+        {
+          "heading": "REACT-AUTH-001: Token and session handling must be resilient to XSS (avoid sensitive storage in Web Storage)",
+          "level": 3,
+          "line": 512
+        },
+        {
+          "heading": "REACT-CSRF-001: Cookie-authenticated, state-changing requests MUST be CSRF-protected",
+          "level": 3,
+          "line": 548
+        },
+        {
+          "heading": "REACT-AUTHZ-001: Do not rely on frontend-only authorization",
+          "level": 3,
+          "line": 589
+        },
+        {
+          "heading": "REACT-NET-001: Prevent data exfiltration and credential leakage via dynamic outbound requests",
+          "level": 3,
+          "line": 619
+        },
+        {
+          "heading": "REACT-REDIRECT-001: Prevent open redirects and untrusted navigation",
+          "level": 3,
+          "line": 657
+        },
+        {
+          "heading": "REACT-SW-001: Service workers are high-privilege; require HTTPS and safe caching/update rules",
+          "level": 3,
+          "line": 687
+        },
+        {
+          "heading": "REACT-HEADERS-001: Ensure essential security headers are set for the React app shell (app or edge)",
+          "level": 3,
+          "line": 723
+        },
+        {
+          "heading": "REACT-POSTMSG-001: `postMessage` must validate origin and treat payload as untrusted data",
+          "level": 3,
+          "line": 760
+        },
+        {
+          "heading": "REACT-FILE-001: File uploads and previews must not create client-side active content vulnerabilities",
+          "level": 3,
+          "line": 794
+        },
+        {
+          "heading": "REACT-SUPPLY-001: Dependency and supply-chain hygiene (frontend + build tooling)",
+          "level": 3,
+          "line": 827
+        },
+        {
+          "heading": "5) Practical scanning heuristics (how to “hunt”)",
+          "level": 2,
+          "line": 871
+        },
+        {
+          "heading": "6) Sources (accessed 2026-01-26)",
+          "level": 2,
+          "line": 918
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 37
+      }
+    },
+    {
+      "path": ".agents/skills/security-best-practices/references/javascript-typescript-vue-web-frontend-security.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 791,
+      "nonEmptyLines": 482,
+      "sections": [
+        {
+          "heading": "Vue.js Web Security Spec (Vue 3.x, TypeScript/JavaScript, common tooling: Vite)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "0) Safety, boundaries, and anti-abuse constraints (MUST FOLLOW)",
+          "level": 2,
+          "line": 12
+        },
+        {
+          "heading": "1) Operating modes",
+          "level": 2,
+          "line": 22
+        },
+        {
+          "heading": "1.1 Generation mode (default)",
+          "level": 3,
+          "line": 24
+        },
+        {
+          "heading": "1.2 Passive review mode (always on while editing)",
+          "level": 3,
+          "line": 33
+        },
+        {
+          "heading": "1.3 Active audit mode (explicit scan request)",
+          "level": 3,
+          "line": 40
+        },
+        {
+          "heading": "2) Definitions and review guidance",
+          "level": 2,
+          "line": 60
+        },
+        {
+          "heading": "2.1 Untrusted input (treat as attacker-controlled unless proven otherwise)",
+          "level": 3,
+          "line": 62
+        },
+        {
+          "heading": "2.2 State-changing action (frontend perspective)",
+          "level": 3,
+          "line": 73
+        },
+        {
+          "heading": "2.3 Required audit finding format",
+          "level": 3,
+          "line": 82
+        },
+        {
+          "heading": "3) Secure baseline: minimum production configuration (MUST in production)",
+          "level": 2,
+          "line": 97
+        },
+        {
+          "heading": "4) Rules (generation + audit)",
+          "level": 2,
+          "line": 110
+        },
+        {
+          "heading": "VUE-DEPLOY-001: Do not run dev/preview servers in production",
+          "level": 3,
+          "line": 114
+        },
+        {
+          "heading": "VUE-DEPLOY-002: Use Vue production builds and keep devtools off in production",
+          "level": 3,
+          "line": 145
+        },
+        {
+          "heading": "VUE-SECRETS-001: Never ship secrets in frontend code or env variables",
+          "level": 3,
+          "line": 170
+        },
+        {
+          "heading": "VUE-SECRETS-002: Do not broaden Vite env exposure",
+          "level": 3,
+          "line": 205
+        },
+        {
+          "heading": "VUE-XSS-001: Prefer Vue’s default escaping; avoid raw HTML injection",
+          "level": 3,
+          "line": 235
+        },
+        {
+          "heading": "VUE-XSS-002: Never use non-trusted templates (client-side template/code injection)",
+          "level": 3,
+          "line": 271
+        },
+        {
+          "heading": "VUE-XSS-003: Do not mount Vue onto DOM that may contain user-provided server-rendered HTML",
+          "level": 3,
+          "line": 300
+        },
+        {
+          "heading": "VUE-XSS-004: Prevent URL injection in bindings and navigations",
+          "level": 3,
+          "line": 325
+        },
+        {
+          "heading": "VUE-XSS-005: Prevent style/CSS injection and UI redress",
+          "level": 3,
+          "line": 354
+        },
+        {
+          "heading": "VUE-XSS-006: Never bind user-provided JavaScript into event handler attributes",
+          "level": 3,
+          "line": 381
+        },
+        {
+          "heading": "VUE-ROUTER-001: Do not treat client-side route guards as authorization",
+          "level": 3,
+          "line": 407
+        },
+        {
+          "heading": "VUE-ROUTER-002: Prevent open redirects and unsafe “return_to/next” handling",
+          "level": 3,
+          "line": 432
+        },
+        {
+          "heading": "VUE-AUTH-001: Token storage must assume XSS is possible",
+          "level": 3,
+          "line": 463
+        },
+        {
+          "heading": "VUE-CSRF-001: Coordinate with the backend for CSRF when using cookies",
+          "level": 3,
+          "line": 490
+        },
+        {
+          "heading": "VUE-HTTP-001: Do not put secrets in URLs; avoid leaking sensitive data in navigation/logs",
+          "level": 3,
+          "line": 522
+        },
+        {
+          "heading": "VUE-HEADERS-001: Require security headers at the deployment layer",
+          "level": 3,
+          "line": 548
+        },
+        {
+          "heading": "VUE-CSP-001: Use Trusted Types and DOM XSS hardening when feasible",
+          "level": 3,
+          "line": 574
+        },
+        {
+          "heading": "VUE-THIRDPARTY-001: Avoid dynamic third-party script injection; prefer static, vetted loading",
+          "level": 3,
+          "line": 598
+        },
+        {
+          "heading": "VUE-SRI-001: Use Subresource Integrity for CDN-hosted scripts/styles",
+          "level": 3,
+          "line": 624
+        },
+        {
+          "heading": "VUE-SUPPLY-001: Dependency and patch hygiene is mandatory",
+          "level": 3,
+          "line": 649
+        },
+        {
+          "heading": "VUE-SSR-001: SSR adds additional trust boundaries; treat state injection as XSS-sensitive",
+          "level": 3,
+          "line": 677
+        },
+        {
+          "heading": "5) Practical scanning heuristics (how to “hunt”)",
+          "level": 2,
+          "line": 704
+        },
+        {
+          "heading": "6) Sources (accessed 2026-01-27)",
+          "level": 2,
+          "line": 749
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 35
+      }
+    },
+    {
+      "path": ".agents/skills/security-best-practices/references/python-django-web-server-security.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 882,
+      "nonEmptyLines": 550,
+      "sections": [
+        {
+          "heading": "Django (Python) Web Security Spec (Django 6.0.x, Python 3.x)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "0) Safety, boundaries, and anti-abuse constraints (MUST FOLLOW)",
+          "level": 2,
+          "line": 12
+        },
+        {
+          "heading": "1) Operating modes",
+          "level": 2,
+          "line": 22
+        },
+        {
+          "heading": "1.1 Generation mode (default)",
+          "level": 3,
+          "line": 24
+        },
+        {
+          "heading": "1.2 Passive review mode (always on while editing)",
+          "level": 3,
+          "line": 33
+        },
+        {
+          "heading": "1.3 Active audit mode (explicit scan request)",
+          "level": 3,
+          "line": 40
+        },
+        {
+          "heading": "2) Definitions and review guidance",
+          "level": 2,
+          "line": 63
+        },
+        {
+          "heading": "2.1 Untrusted input (treat as attacker-controlled unless proven otherwise)",
+          "level": 3,
+          "line": 65
+        },
+        {
+          "heading": "2.2 State-changing request",
+          "level": 3,
+          "line": 79
+        },
+        {
+          "heading": "2.3 Required audit finding format",
+          "level": 3,
+          "line": 83
+        },
+        {
+          "heading": "3) Secure baseline: minimum production configuration (MUST in production)",
+          "level": 2,
+          "line": 98
+        },
+        {
+          "heading": "3.1 Settings management pattern (SHOULD)",
+          "level": 3,
+          "line": 102
+        },
+        {
+          "heading": "3.2 Minimum baseline targets (production)",
+          "level": 3,
+          "line": 108
+        },
+        {
+          "heading": "4) Rules (generation + audit)",
+          "level": 2,
+          "line": 120
+        },
+        {
+          "heading": "DJANGO-DEPLOY-001: Do not use Django’s development server in production",
+          "level": 3,
+          "line": 124
+        },
+        {
+          "heading": "DJANGO-DEPLOY-002: `DEBUG` MUST be disabled in production",
+          "level": 3,
+          "line": 154
+        },
+        {
+          "heading": "DJANGO-CONFIG-001: `SECRET_KEY` must be strong, secret, and rotated safely",
+          "level": 3,
+          "line": 180
+        },
+        {
+          "heading": "DJANGO-HOST-001: Host header must be validated (`ALLOWED_HOSTS` must be strict)",
+          "level": 3,
+          "line": 212
+        },
+        {
+          "heading": "DJANGO-HTTPS-001: If TLS is used cookie transport must be secured",
+          "level": 3,
+          "line": 243
+        },
+        {
+          "heading": "DJANGO-PROXY-001: Reverse proxy trust must be configured correctly (`SECURE_PROXY_SSL_HEADER`)",
+          "level": 3,
+          "line": 277
+        },
+        {
+          "heading": "DJANGO-SESS-001: Session cookies must use secure attributes in production",
+          "level": 3,
+          "line": 302
+        },
+        {
+          "heading": "DJANGO-SESS-002: CSRF cookie settings must be deliberate (HttpOnly has tradeoffs)",
+          "level": 3,
+          "line": 333
+        },
+        {
+          "heading": "DJANGO-CSRF-001: Cookie-authenticated state-changing requests MUST be CSRF-protected",
+          "level": 3,
+          "line": 360
+        },
+        {
+          "heading": "DJANGO-XSS-001: Prevent reflected/stored XSS in templates and HTML generation",
+          "level": 3,
+          "line": 396
+        },
+        {
+          "heading": "DJANGO-TEMPLATE-001: Never render untrusted template source strings",
+          "level": 3,
+          "line": 432
+        },
+        {
+          "heading": "DJANGO-SQL-001: Prevent SQL injection (use ORM or parameterized raw SQL)",
+          "level": 3,
+          "line": 458
+        },
+        {
+          "heading": "DJANGO-CMD-001: Prevent OS command injection",
+          "level": 3,
+          "line": 489
+        },
+        {
+          "heading": "DJANGO-UPLOAD-001: File uploads must be validated, stored safely, and served safely",
+          "level": 3,
+          "line": 519
+        },
+        {
+          "heading": "DJANGO-PATH-001: Prevent path traversal and unsafe file serving (static/media separation)",
+          "level": 3,
+          "line": 552
+        },
+        {
+          "heading": "DJANGO-REDIRECT-001: Prevent open redirects (`next`, `return_to`, `redirect`)",
+          "level": 3,
+          "line": 580
+        },
+        {
+          "heading": "DJANGO-HEADERS-001: Enable essential security headers (SecurityMiddleware + clickjacking protection)",
+          "level": 3,
+          "line": 607
+        },
+        {
+          "heading": "DJANGO-CSP-001: Deploy a Content Security Policy (CSP) as defense-in-depth",
+          "level": 3,
+          "line": 642
+        },
+        {
+          "heading": "DJANGO-AUTH-001: Password storage must use Django’s secure hashers; password policy must be configured",
+          "level": 3,
+          "line": 673
+        },
+        {
+          "heading": "DJANGO-AUTHZ-001: Authorization must be explicit and consistent",
+          "level": 3,
+          "line": 701
+        },
+        {
+          "heading": "DJANGO-ADMIN-001: Django admin must be treated as a high-value target",
+          "level": 3,
+          "line": 727
+        },
+        {
+          "heading": "DJANGO-LOG-001: Logging and error reporting must not leak secrets",
+          "level": 3,
+          "line": 753
+        },
+        {
+          "heading": "DJANGO-SUPPLY-001: Dependency and patch hygiene (Django + security-critical deps)",
+          "level": 3,
+          "line": 781
+        },
+        {
+          "heading": "5) Practical scanning heuristics (how to “hunt”)",
+          "level": 2,
+          "line": 801
+        },
+        {
+          "heading": "6) Sources (accessed 2026-01-27)",
+          "level": 2,
+          "line": 850
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 39
+      }
+    },
+    {
+      "path": ".agents/skills/security-best-practices/references/python-fastapi-web-server-security.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 1036,
+      "nonEmptyLines": 635,
+      "sections": [
+        {
+          "heading": "FastAPI (Python) Web Security Spec (FastAPI 0.128.x, Python 3.x) ([PyPI][1])",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "0) Safety, boundaries, and anti-abuse constraints (MUST FOLLOW)",
+          "level": 2,
+          "line": 14
+        },
+        {
+          "heading": "1) Operating modes",
+          "level": 2,
+          "line": 27
+        },
+        {
+          "heading": "1.1 Generation mode (default)",
+          "level": 3,
+          "line": 29
+        },
+        {
+          "heading": "1.2 Passive review mode (always on while editing)",
+          "level": 3,
+          "line": 38
+        },
+        {
+          "heading": "1.3 Active audit mode (explicit scan request)",
+          "level": 3,
+          "line": 45
+        },
+        {
+          "heading": "2) Definitions and review guidance",
+          "level": 2,
+          "line": 67
+        },
+        {
+          "heading": "2.1 Untrusted input (treat as attacker-controlled unless proven otherwise)",
+          "level": 3,
+          "line": 69
+        },
+        {
+          "heading": "2.2 State-changing request",
+          "level": 3,
+          "line": 82
+        },
+        {
+          "heading": "2.3 Required audit finding format",
+          "level": 3,
+          "line": 86
+        },
+        {
+          "heading": "3) Secure baseline: minimum production configuration (MUST in production)",
+          "level": 2,
+          "line": 101
+        },
+        {
+          "heading": "4) Rules (generation + audit)",
+          "level": 2,
+          "line": 118
+        },
+        {
+          "heading": "FASTAPI-DEPLOY-001: Do not use auto-reload / dev-only server modes in production",
+          "level": 3,
+          "line": 122
+        },
+        {
+          "heading": "FASTAPI-DEPLOY-002: Debug mode MUST be disabled in production",
+          "level": 3,
+          "line": 151
+        },
+        {
+          "heading": "FASTAPI-OPENAPI-001: OpenAPI and interactive docs MUST be disabled or protected in production",
+          "level": 3,
+          "line": 177
+        },
+        {
+          "heading": "FASTAPI-AUTH-001: Authentication MUST be explicit and consistently enforced via dependencies",
+          "level": 3,
+          "line": 203
+        },
+        {
+          "heading": "FASTAPI-AUTH-002: Use standard auth transports; avoid secrets in URLs",
+          "level": 3,
+          "line": 229
+        },
+        {
+          "heading": "FASTAPI-AUTH-003: Password storage MUST be strongly hashed; never store plaintext passwords",
+          "level": 3,
+          "line": 254
+        },
+        {
+          "heading": "FASTAPI-AUTH-004: JWT validation MUST be strict; JWTs MUST NOT carry secrets",
+          "level": 3,
+          "line": 281
+        },
+        {
+          "heading": "FASTAPI-AUTHZ-001: Authorization MUST be enforced per-object and per-property",
+          "level": 3,
+          "line": 309
+        },
+        {
+          "heading": "FASTAPI-SESS-001: If using cookie-based sessions and TLS, cookie attributes MUST be secure in production",
+          "level": 3,
+          "line": 335
+        },
+        {
+          "heading": "FASTAPI-SESS-002: Do not store sensitive secrets in signed session cookies",
+          "level": 3,
+          "line": 362
+        },
+        {
+          "heading": "FASTAPI-CSRF-001: Cookie-authenticated state-changing requests MUST be CSRF-protected",
+          "level": 3,
+          "line": 387
+        },
+        {
+          "heading": "FASTAPI-VALID-001: Request parsing and validation MUST be schema-driven; prevent mass assignment",
+          "level": 3,
+          "line": 416
+        },
+        {
+          "heading": "FASTAPI-RESP-001: Prevent excessive data exposure via response models and explicit serialization",
+          "level": 3,
+          "line": 442
+        },
+        {
+          "heading": "FASTAPI-XSS-001: Prevent reflected/stored XSS in HTML responses and templates",
+          "level": 3,
+          "line": 467
+        },
+        {
+          "heading": "FASTAPI-SSTI-001: Never render untrusted templates (Server-Side Template Injection)",
+          "level": 3,
+          "line": 497
+        },
+        {
+          "heading": "FASTAPI-HEADERS-001: Set essential security headers (in app or at the edge)",
+          "level": 3,
+          "line": 527
+        },
+        {
+          "heading": "FASTAPI-CORS-001: CORS MUST be explicit and least-privilege",
+          "level": 3,
+          "line": 557
+        },
+        {
+          "heading": "FASTAPI-HOST-001: Host header MUST be validated in production",
+          "level": 3,
+          "line": 587
+        },
+        {
+          "heading": "FASTAPI-PROXY-001: Reverse proxy trust MUST be configured correctly",
+          "level": 3,
+          "line": 612
+        },
+        {
+          "heading": "FASTAPI-LIMITS-001: Request and multipart limits MUST be enforced to prevent DoS",
+          "level": 3,
+          "line": 639
+        },
+        {
+          "heading": "FASTAPI-FILES-001: Prevent path traversal and unsafe static file exposure",
+          "level": 3,
+          "line": 665
+        },
+        {
+          "heading": "FASTAPI-FILES-002: Mitigate Range-header DoS on file-serving endpoints",
+          "level": 3,
+          "line": 692
+        },
+        {
+          "heading": "FASTAPI-UPLOAD-001: File uploads MUST be validated, stored safely, and served safely",
+          "level": 3,
+          "line": 718
+        },
+        {
+          "heading": "FASTAPI-INJECT-001: Prevent SQL injection (use parameterized queries / ORM)",
+          "level": 3,
+          "line": 745
+        },
+        {
+          "heading": "FASTAPI-INJECT-002: Prevent OS command injection",
+          "level": 3,
+          "line": 770
+        },
+        {
+          "heading": "FASTAPI-SSRF-001: Prevent server-side request forgery (SSRF) in outbound HTTP",
+          "level": 3,
+          "line": 801
+        },
+        {
+          "heading": "FASTAPI-REDIRECT-001: Prevent open redirects",
+          "level": 3,
+          "line": 831
+        },
+        {
+          "heading": "FASTAPI-WS-001: WebSocket endpoints MUST be authenticated and protected against cross-site abuse",
+          "level": 3,
+          "line": 854
+        },
+        {
+          "heading": "FASTAPI-SUPPLY-001: Dependency and patch hygiene (focus on security-relevant deps)",
+          "level": 3,
+          "line": 881
+        },
+        {
+          "heading": "5) Practical scanning heuristics (how to “hunt”)",
+          "level": 2,
+          "line": 908
+        },
+        {
+          "heading": "6) Sources (accessed 2026-01-27)",
+          "level": 2,
+          "line": 964
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 43
+      }
+    },
+    {
+      "path": ".agents/skills/security-best-practices/references/python-flask-web-server-security.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 705,
+      "nonEmptyLines": 531,
+      "sections": [
+        {
+          "heading": "Flask (Python) Web Security Spec (Flask 3.1.x, Python 3.x)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "0) Safety, boundaries, and anti-abuse constraints (MUST FOLLOW)",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "1) Operating modes",
+          "level": 2,
+          "line": 20
+        },
+        {
+          "heading": "1.1 Generation mode (default)",
+          "level": 3,
+          "line": 22
+        },
+        {
+          "heading": "1.2 Passive review mode (always on while editing)",
+          "level": 3,
+          "line": 29
+        },
+        {
+          "heading": "1.3 Active audit mode (explicit scan request)",
+          "level": 3,
+          "line": 34
+        },
+        {
+          "heading": "2) Definitions and review guidance",
+          "level": 2,
+          "line": 53
+        },
+        {
+          "heading": "2.1 Untrusted input (treat as attacker-controlled unless proven otherwise)",
+          "level": 3,
+          "line": 55
+        },
+        {
+          "heading": "2.2 State-changing request",
+          "level": 3,
+          "line": 64
+        },
+        {
+          "heading": "2.3 Required audit finding format",
+          "level": 3,
+          "line": 67
+        },
+        {
+          "heading": "3) Secure baseline: minimum production configuration (MUST in production)",
+          "level": 2,
+          "line": 81
+        },
+        {
+          "heading": "3.1 App initialization pattern (SHOULD)",
+          "level": 3,
+          "line": 85
+        },
+        {
+          "heading": "4) Rules (generation + audit)",
+          "level": 2,
+          "line": 102
+        },
+        {
+          "heading": "FLASK-DEPLOY-001: Do not use Flask’s development server in production",
+          "level": 3,
+          "line": 106
+        },
+        {
+          "heading": "FLASK-DEPLOY-002: Debug mode MUST be disabled in production",
+          "level": 3,
+          "line": 130
+        },
+        {
+          "heading": "FLASK-CONFIG-001: SECRET_KEY must be strong, secret, and rotated safely",
+          "level": 3,
+          "line": 155
+        },
+        {
+          "heading": "FLASK-SESS-001: Session cookies must use secure attributes in production",
+          "level": 3,
+          "line": 185
+        },
+        {
+          "heading": "FLASK-SESS-002: Sessions must be bounded and resistant to fixation/replay",
+          "level": 3,
+          "line": 212
+        },
+        {
+          "heading": "FLASK-CSRF-001: State-changing requests using cookie auth MUST be CSRF-protected",
+          "level": 3,
+          "line": 237
+        },
+        {
+          "heading": "FLASK-XSS-001: Prevent reflected/stored XSS in templates and HTML generation",
+          "level": 3,
+          "line": 267
+        },
+        {
+          "heading": "FLASK-SSTI-001: Never render untrusted templates (Server-Side Template Injection)",
+          "level": 3,
+          "line": 297
+        },
+        {
+          "heading": "FLASK-HEADERS-001: Set essential security headers (in app or at the edge)",
+          "level": 3,
+          "line": 323
+        },
+        {
+          "heading": "FLASK-LIMITS-001: Request size and form parsing limits MUST be set appropriately",
+          "level": 3,
+          "line": 350
+        },
+        {
+          "heading": "FLASK-HOST-001: Host header must be validated in production",
+          "level": 3,
+          "line": 374
+        },
+        {
+          "heading": "FLASK-PROXY-001: Reverse proxy trust must be configured correctly",
+          "level": 3,
+          "line": 395
+        },
+        {
+          "heading": "FLASK-PATH-001: Prevent path traversal and unsafe file serving",
+          "level": 3,
+          "line": 416
+        },
+        {
+          "heading": "FLASK-UPLOAD-001: File uploads must be validated, stored safely, and served safely",
+          "level": 3,
+          "line": 446
+        },
+        {
+          "heading": "FLASK-INJECT-001: Prevent SQL injection (use parameterized queries / ORM)",
+          "level": 3,
+          "line": 472
+        },
+        {
+          "heading": "FLASK-INJECT-002: Prevent OS command injection",
+          "level": 3,
+          "line": 493
+        },
+        {
+          "heading": "FLASK-SSRF-001: Prevent server-side request forgery (SSRF) in outbound HTTP",
+          "level": 3,
+          "line": 520
+        },
+        {
+          "heading": "FLASK-REDIRECT-001: Prevent open redirects",
+          "level": 3,
+          "line": 551
+        },
+        {
+          "heading": "FLASK-HTTP-001: Use HTTP methods safely; do not change state via GET; avoid secrets in URLs",
+          "level": 3,
+          "line": 571
+        },
+        {
+          "heading": "FLASK-CORS-001: CORS must be explicit and least-privilege",
+          "level": 3,
+          "line": 593
+        },
+        {
+          "heading": "FLASK-SUPPLY-001: Dependency and patch hygiene (focus on security-relevant deps)",
+          "level": 3,
+          "line": 618
+        },
+        {
+          "heading": "5) Practical scanning heuristics (how to “hunt”)",
+          "level": 2,
+          "line": 637
+        },
+        {
+          "heading": "6) Sources (accessed 2026-01-26)",
+          "level": 2,
+          "line": 672
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 36
+      }
+    }
+  ]
+}

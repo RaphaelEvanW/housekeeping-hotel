@@ -1,0 +1,1074 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/page.tsx",
+      "summary": "Loads and renders a protected borrowing detail page, including issued units, obligation state, return history, and evidence.",
+      "tags": [
+        "typescript",
+        "housekeeping",
+        "server-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/(workspace)/guests/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/(workspace)/guests/page.tsx",
+      "summary": "Provides the guest visit workspace with status filtering, search, pagination, and access to registration and visit details.",
+      "tags": [
+        "typescript",
+        "housekeeping",
+        "server-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/api/borrowings/[borrowingId]/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/borrowings/[borrowingId]/route.ts",
+      "summary": "Implements the authorized GET endpoint for a borrowing detail and its paginated lines, with strict query validation and no-store responses.",
+      "tags": [
+        "typescript",
+        "housekeeping",
+        "server-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/guest-visits/[visitId]/borrowings/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/guest-visits/[visitId]/borrowings/route.ts",
+      "summary": "Implements the authorized GET endpoint for listing borrowings for one stay with status and pagination filters.",
+      "tags": [
+        "typescript",
+        "housekeeping",
+        "server-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/guest-visits/[visitId]/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/guest-visits/[visitId]/route.ts",
+      "summary": "Serves guest visit reads and validated updates, enforcing view/update permissions and mapping domain errors to HTTP responses.",
+      "tags": [
+        "typescript",
+        "housekeeping",
+        "server-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/account-administration-input.ts",
+      "type": "file",
+      "name": "account-administration-input.ts",
+      "filePath": "src/server/account-administration-input.ts",
+      "summary": "Defines Zod schemas for account creation, access changes, password reset, listing, and detail query inputs.",
+      "tags": [
+        "typescript",
+        "housekeeping",
+        "server-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/checkout-guest-visit.ts",
+      "type": "file",
+      "name": "checkout-guest-visit.ts",
+      "filePath": "src/server/checkout-guest-visit.ts",
+      "summary": "Checks out a guest visit transactionally, locks it against concurrent borrowing activity, and rejects checkout while lines remain outstanding.",
+      "tags": [
+        "typescript",
+        "housekeeping",
+        "server-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/guest-visit-input.ts",
+      "type": "file",
+      "name": "guest-visit-input.ts",
+      "filePath": "src/server/guest-visit-input.ts",
+      "summary": "Defines validation schemas for guest visit IDs, registration, edits, and checkout requests.",
+      "tags": [
+        "typescript",
+        "housekeeping",
+        "server-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/guest-visits.ts",
+      "type": "file",
+      "name": "guest-visits.ts",
+      "filePath": "src/server/guest-visits.ts",
+      "summary": "Provides guest visit selection, room-level locking, overlap detection, and transactional registration with conflict handling.",
+      "tags": [
+        "typescript",
+        "housekeeping",
+        "server-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/list-guest-borrowings-input.ts",
+      "type": "file",
+      "name": "list-guest-borrowings-input.ts",
+      "filePath": "src/server/list-guest-borrowings-input.ts",
+      "summary": "Validates guest borrowing list filters and borrowing detail query inputs.",
+      "tags": [
+        "typescript",
+        "housekeeping",
+        "server-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/list-guest-borrowings.ts",
+      "type": "file",
+      "name": "list-guest-borrowings.ts",
+      "filePath": "src/server/list-guest-borrowings.ts",
+      "summary": "Queries borrowing headers and unit-level obligation, return, and loss information for a visit or one borrowing, with stable pagination.",
+      "tags": [
+        "typescript",
+        "housekeeping",
+        "server-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/list-guest-visits-input.ts",
+      "type": "file",
+      "name": "list-guest-visits-input.ts",
+      "filePath": "src/server/list-guest-visits-input.ts",
+      "summary": "Validates guest visit list status, search, page, and page-size parameters.",
+      "tags": [
+        "typescript",
+        "housekeeping",
+        "server-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/list-guest-visits.ts",
+      "type": "file",
+      "name": "list-guest-visits.ts",
+      "filePath": "src/server/list-guest-visits.ts",
+      "summary": "Lists guest visits using status and guest-name, room, or booking-number search with repeatable pagination.",
+      "tags": [
+        "typescript",
+        "housekeeping",
+        "server-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/update-guest-visit.ts",
+      "type": "file",
+      "name": "update-guest-visit.ts",
+      "filePath": "src/server/update-guest-visit.ts",
+      "summary": "Updates a visit room or responsible guest transactionally, rechecks overlap, and records audited changes while preserving borrowing snapshots.",
+      "tags": [
+        "typescript",
+        "housekeeping",
+        "server-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/unit/guest-visit-input.test.ts",
+      "type": "file",
+      "name": "guest-visit-input.test.ts",
+      "filePath": "tests/unit/guest-visit-input.test.ts",
+      "summary": "Unit tests for guest visit request schemas, including normalization and validation of registration, update, and checkout inputs.",
+      "tags": [
+        "test",
+        "unit-test",
+        "project-behavior"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/unit/list-guest-visits-input.test.ts",
+      "type": "file",
+      "name": "list-guest-visits-input.test.ts",
+      "filePath": "tests/unit/list-guest-visits-input.test.ts",
+      "summary": "Unit tests for guest visit list query parsing and pagination/filter constraints.",
+      "tags": [
+        "test",
+        "unit-test",
+        "project-behavior"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/page.tsx:BorrowingDetailPage",
+      "type": "function",
+      "name": "BorrowingDetailPage",
+      "filePath": "src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/page.tsx",
+      "lineRange": [
+        31,
+        273
+      ],
+      "summary": "Loads a borrowing by visit and transaction identifiers, checks view permission, and renders item-level obligation, return, loss, and evidence history.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "business-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/(workspace)/guests/page.tsx:GuestsPage",
+      "type": "function",
+      "name": "GuestsPage",
+      "filePath": "src/app/(workspace)/guests/page.tsx",
+      "lineRange": [
+        31,
+        299
+      ],
+      "summary": "Loads the active user and filtered guest visit data, then renders search, status, pagination, and registration controls.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "business-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/api/borrowings/[borrowingId]/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/borrowings/[borrowingId]/route.ts",
+      "lineRange": [
+        9,
+        63
+      ],
+      "summary": "Authorizes borrowing view, rejects unknown or repeated query keys, validates paging/status input, and returns the requested borrowing detail.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "business-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/guest-visits/[visitId]/borrowings/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/guest-visits/[visitId]/borrowings/route.ts",
+      "lineRange": [
+        8,
+        47
+      ],
+      "summary": "Authorizes borrowing view and returns validated, paginated borrowing rows for a guest visit, mapping missing visits and invalid input to HTTP errors.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "business-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/guest-visits/[visitId]/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/guest-visits/[visitId]/route.ts",
+      "lineRange": [
+        13,
+        21
+      ],
+      "summary": "Authorizes guest visit viewing, validates the visit ID, and returns the selected visit or a not-found response.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "business-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/guest-visits/[visitId]/route.ts:PATCH",
+      "type": "function",
+      "name": "PATCH",
+      "filePath": "src/app/api/guest-visits/[visitId]/route.ts",
+      "lineRange": [
+        23,
+        83
+      ],
+      "summary": "Authorizes a guest visit update, validates the mutation and JSON, applies the audited domain update, and maps domain failures to HTTP responses.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "business-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/checkout-guest-visit.ts:checkoutGuestVisit",
+      "type": "function",
+      "name": "checkoutGuestVisit",
+      "filePath": "src/server/checkout-guest-visit.ts",
+      "lineRange": [
+        22,
+        95
+      ],
+      "summary": "Validates the visit and request, serializes checkout against issue/return activity, and rejects completion while units remain outstanding.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "business-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/server/checkout-guest-visit.ts:GuestVisitCheckoutError",
+      "type": "class",
+      "name": "GuestVisitCheckoutError",
+      "filePath": "src/server/checkout-guest-visit.ts",
+      "lineRange": [
+        11,
+        20
+      ],
+      "summary": "Represents checkout failures for a missing visit or unresolved borrowing lines and carries the outstanding line count when available.",
+      "tags": [
+        "class",
+        "domain-error",
+        "guest-visits"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/guest-visits.ts:lockGuestVisitRoom",
+      "type": "function",
+      "name": "lockGuestVisitRoom",
+      "filePath": "src/server/guest-visits.ts",
+      "lineRange": [
+        32,
+        38
+      ],
+      "summary": "Acquires the room-level transaction lock used to serialize overlapping guest visit checks.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "business-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/guest-visits.ts:findOverlappingGuestVisit",
+      "type": "function",
+      "name": "findOverlappingGuestVisit",
+      "filePath": "src/server/guest-visits.ts",
+      "lineRange": [
+        40,
+        66
+      ],
+      "summary": "Finds an active visit whose checkout-exclusive date interval overlaps the candidate stay for the same room.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "business-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/guest-visits.ts:registerGuestVisit",
+      "type": "function",
+      "name": "registerGuestVisit",
+      "filePath": "src/server/guest-visits.ts",
+      "lineRange": [
+        68,
+        177
+      ],
+      "summary": "Validates and creates a guest visit transactionally, checking room/date conflicts and likely duplicates before recording audit data.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "business-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/server/guest-visits.ts:GuestVisitRegistrationError",
+      "type": "class",
+      "name": "GuestVisitRegistrationError",
+      "filePath": "src/server/guest-visits.ts",
+      "lineRange": [
+        8,
+        16
+      ],
+      "summary": "Represents registration conflicts and possible duplicate matches, optionally carrying the matching visit identifier.",
+      "tags": [
+        "class",
+        "domain-error",
+        "guest-visits"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/list-guest-borrowings.ts:listGuestBorrowings",
+      "type": "function",
+      "name": "listGuestBorrowings",
+      "filePath": "src/server/list-guest-borrowings.ts",
+      "lineRange": [
+        12,
+        190
+      ],
+      "summary": "Loads borrowing headers and per-unit return, loss, and settlement state for either a visit list or a single borrowing detail.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "business-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/list-guest-visits.ts:listGuestVisits",
+      "type": "function",
+      "name": "listGuestVisits",
+      "filePath": "src/server/list-guest-visits.ts",
+      "lineRange": [
+        8,
+        43
+      ],
+      "summary": "Validates visit search filters and returns a stable paginated result set using repeatable-read transaction semantics.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "business-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/update-guest-visit.ts:updateGuestVisit",
+      "type": "function",
+      "name": "updateGuestVisit",
+      "filePath": "src/server/update-guest-visit.ts",
+      "lineRange": [
+        29,
+        145
+      ],
+      "summary": "Applies primary guest or room changes under a transaction with locking, overlap rechecks, and old/new audit records.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "business-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/server/update-guest-visit.ts:GuestVisitUpdateError",
+      "type": "class",
+      "name": "GuestVisitUpdateError",
+      "filePath": "src/server/update-guest-visit.ts",
+      "lineRange": [
+        15,
+        27
+      ],
+      "summary": "Represents update failures caused by a missing or concurrently changed visit, or a possible room/date duplicate.",
+      "tags": [
+        "class",
+        "domain-error",
+        "guest-visits"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/page.tsx",
+      "target": "file:src/app/(workspace)/inventory/unit-history-photo.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/page.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/page.tsx",
+      "target": "file:src/lib/loss-workflow.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/page.tsx",
+      "target": "file:src/lib/permissions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/page.tsx",
+      "target": "file:src/lib/unit-display-name.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/page.tsx",
+      "target": "file:src/lib/unit-state-labels.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/page.tsx",
+      "target": "file:src/server/guest-visit-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/page.tsx",
+      "target": "file:src/server/list-guest-borrowings-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/page.tsx",
+      "target": "file:src/server/list-guest-borrowings.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/page.tsx",
+      "target": "file:src/server/require-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/page.tsx",
+      "target": "file:src/app/(workspace)/guests/register-guest-dialog.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/page.tsx",
+      "target": "file:src/app/(workspace)/guests/status-filter.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/page.tsx",
+      "target": "file:src/components/pagination-chevron.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/page.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/page.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/page.tsx",
+      "target": "file:src/lib/permissions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/page.tsx",
+      "target": "file:src/server/list-guest-visits-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/page.tsx",
+      "target": "file:src/server/list-guest-visits.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/page.tsx",
+      "target": "file:src/server/require-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowings/[borrowingId]/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowings/[borrowingId]/route.ts",
+      "target": "file:src/server/list-guest-borrowings.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/guest-visits/[visitId]/borrowings/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/guest-visits/[visitId]/borrowings/route.ts",
+      "target": "file:src/server/list-guest-borrowings.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/guest-visits/[visitId]/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/guest-visits/[visitId]/route.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/guest-visits/[visitId]/route.ts",
+      "target": "file:src/server/guest-visit-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/guest-visits/[visitId]/route.ts",
+      "target": "file:src/server/guest-visits.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/guest-visits/[visitId]/route.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/guest-visits/[visitId]/route.ts",
+      "target": "file:src/server/update-guest-visit.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/guest-visits/[visitId]/route.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/account-administration-input.ts",
+      "target": "file:src/server/list-guest-visits-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/checkout-guest-visit.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/checkout-guest-visit.ts",
+      "target": "file:src/server/guest-visit-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/checkout-guest-visit.ts",
+      "target": "file:src/server/guest-visits.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/guest-visits.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/guest-visits.ts",
+      "target": "file:src/server/guest-visit-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/list-guest-borrowings-input.ts",
+      "target": "file:src/server/guest-visit-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/list-guest-borrowings-input.ts",
+      "target": "file:src/server/list-guest-visits-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/list-guest-borrowings.ts",
+      "target": "file:src/server/borrowing-loss.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/list-guest-borrowings.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/list-guest-borrowings.ts",
+      "target": "file:src/server/guest-visits.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/list-guest-borrowings.ts",
+      "target": "file:src/server/list-guest-borrowings-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/list-guest-visits.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/list-guest-visits.ts",
+      "target": "file:src/server/guest-visits.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/list-guest-visits.ts",
+      "target": "file:src/server/list-guest-visits-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/update-guest-visit.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/update-guest-visit.ts",
+      "target": "file:src/server/guest-visit-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/update-guest-visit.ts",
+      "target": "file:src/server/guest-visits.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/guest-visit-input.test.ts",
+      "target": "file:src/server/guest-visit-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/list-guest-visits-input.test.ts",
+      "target": "file:src/server/list-guest-visits-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/page.tsx",
+      "target": "function:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/page.tsx:BorrowingDetailPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/page.tsx",
+      "target": "function:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/page.tsx:BorrowingDetailPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/page.tsx",
+      "target": "function:src/app/(workspace)/guests/page.tsx:GuestsPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/page.tsx",
+      "target": "function:src/app/(workspace)/guests/page.tsx:GuestsPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/borrowings/[borrowingId]/route.ts",
+      "target": "function:src/app/api/borrowings/[borrowingId]/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/api/borrowings/[borrowingId]/route.ts",
+      "target": "function:src/app/api/borrowings/[borrowingId]/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/guest-visits/[visitId]/borrowings/route.ts",
+      "target": "function:src/app/api/guest-visits/[visitId]/borrowings/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/api/guest-visits/[visitId]/borrowings/route.ts",
+      "target": "function:src/app/api/guest-visits/[visitId]/borrowings/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/guest-visits/[visitId]/route.ts",
+      "target": "function:src/app/api/guest-visits/[visitId]/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/api/guest-visits/[visitId]/route.ts",
+      "target": "function:src/app/api/guest-visits/[visitId]/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/guest-visits/[visitId]/route.ts",
+      "target": "function:src/app/api/guest-visits/[visitId]/route.ts:PATCH",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/api/guest-visits/[visitId]/route.ts",
+      "target": "function:src/app/api/guest-visits/[visitId]/route.ts:PATCH",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/checkout-guest-visit.ts",
+      "target": "function:src/server/checkout-guest-visit.ts:checkoutGuestVisit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/server/checkout-guest-visit.ts",
+      "target": "function:src/server/checkout-guest-visit.ts:checkoutGuestVisit",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/checkout-guest-visit.ts",
+      "target": "class:src/server/checkout-guest-visit.ts:GuestVisitCheckoutError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/server/checkout-guest-visit.ts",
+      "target": "class:src/server/checkout-guest-visit.ts:GuestVisitCheckoutError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/guest-visits.ts",
+      "target": "function:src/server/guest-visits.ts:lockGuestVisitRoom",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/server/guest-visits.ts",
+      "target": "function:src/server/guest-visits.ts:lockGuestVisitRoom",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/guest-visits.ts",
+      "target": "function:src/server/guest-visits.ts:findOverlappingGuestVisit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/server/guest-visits.ts",
+      "target": "function:src/server/guest-visits.ts:findOverlappingGuestVisit",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/guest-visits.ts",
+      "target": "function:src/server/guest-visits.ts:registerGuestVisit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/server/guest-visits.ts",
+      "target": "function:src/server/guest-visits.ts:registerGuestVisit",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/guest-visits.ts",
+      "target": "class:src/server/guest-visits.ts:GuestVisitRegistrationError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/server/guest-visits.ts",
+      "target": "class:src/server/guest-visits.ts:GuestVisitRegistrationError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/list-guest-borrowings.ts",
+      "target": "function:src/server/list-guest-borrowings.ts:listGuestBorrowings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/server/list-guest-borrowings.ts",
+      "target": "function:src/server/list-guest-borrowings.ts:listGuestBorrowings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/list-guest-visits.ts",
+      "target": "function:src/server/list-guest-visits.ts:listGuestVisits",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/server/list-guest-visits.ts",
+      "target": "function:src/server/list-guest-visits.ts:listGuestVisits",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/update-guest-visit.ts",
+      "target": "function:src/server/update-guest-visit.ts:updateGuestVisit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/server/update-guest-visit.ts",
+      "target": "function:src/server/update-guest-visit.ts:updateGuestVisit",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/update-guest-visit.ts",
+      "target": "class:src/server/update-guest-visit.ts:GuestVisitUpdateError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/server/update-guest-visit.ts",
+      "target": "class:src/server/update-guest-visit.ts:GuestVisitUpdateError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/guest-visit-input.ts",
+      "target": "file:tests/unit/guest-visit-input.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/server/list-guest-visits-input.ts",
+      "target": "file:tests/unit/list-guest-visits-input.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

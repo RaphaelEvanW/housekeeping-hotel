@@ -1,0 +1,4166 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 35,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 35,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 35,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/app/api/administration/users/[userId]/password-reset/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 35,
+      "nonEmptyLines": 31,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 10,
+          "endLine": 35,
+          "params": [
+            "request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POST",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "authorizeApi",
+          "lineNumber": 14
+        },
+        {
+          "caller": "POST",
+          "callee": "validateMutationRequest",
+          "lineNumber": 17
+        },
+        {
+          "caller": "POST",
+          "callee": "resetAccountPassword",
+          "lineNumber": 22
+        },
+        {
+          "caller": "POST",
+          "callee": "readJsonBody",
+          "lineNumber": 23
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 28
+        },
+        {
+          "caller": "POST",
+          "callee": "accountErrorResponse",
+          "lineNumber": 33
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/administration/users/[userId]/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 55,
+      "nonEmptyLines": 50,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 13,
+          "endLine": 33,
+          "params": [
+            "request",
+            "context"
+          ]
+        },
+        {
+          "name": "PATCH",
+          "startLine": 35,
+          "endLine": 55,
+          "params": [
+            "request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GET",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "PATCH",
+          "line": 35,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 14
+        },
+        {
+          "caller": "GET",
+          "callee": "getAccount",
+          "lineNumber": 19
+        },
+        {
+          "caller": "GET",
+          "callee": "accountQuery",
+          "lineNumber": 20
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 24
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 29
+        },
+        {
+          "caller": "GET",
+          "callee": "accountErrorResponse",
+          "lineNumber": 31
+        },
+        {
+          "caller": "PATCH",
+          "callee": "authorizeApi",
+          "lineNumber": 36
+        },
+        {
+          "caller": "PATCH",
+          "callee": "validateMutationRequest",
+          "lineNumber": 38
+        },
+        {
+          "caller": "PATCH",
+          "callee": "saveAccount",
+          "lineNumber": 43
+        },
+        {
+          "caller": "PATCH",
+          "callee": "readJsonBody",
+          "lineNumber": 44
+        },
+        {
+          "caller": "PATCH",
+          "callee": "Response.json",
+          "lineNumber": 48
+        },
+        {
+          "caller": "PATCH",
+          "callee": "accountErrorResponse",
+          "lineNumber": 53
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/administration/users/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 43,
+      "nonEmptyLines": 39,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 11,
+          "endLine": 23,
+          "params": [
+            "request"
+          ]
+        },
+        {
+          "name": "POST",
+          "startLine": 25,
+          "endLine": 43,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GET",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "POST",
+          "line": 25,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 12
+        },
+        {
+          "caller": "GET",
+          "callee": "listAccounts",
+          "lineNumber": 16
+        },
+        {
+          "caller": "GET",
+          "callee": "accountQuery",
+          "lineNumber": 16
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 19
+        },
+        {
+          "caller": "GET",
+          "callee": "accountErrorResponse",
+          "lineNumber": 21
+        },
+        {
+          "caller": "POST",
+          "callee": "authorizeApi",
+          "lineNumber": 26
+        },
+        {
+          "caller": "POST",
+          "callee": "validateMutationRequest",
+          "lineNumber": 28
+        },
+        {
+          "caller": "POST",
+          "callee": "saveAccount",
+          "lineNumber": 32
+        },
+        {
+          "caller": "POST",
+          "callee": "readJsonBody",
+          "lineNumber": 33
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 36
+        },
+        {
+          "caller": "POST",
+          "callee": "accountErrorResponse",
+          "lineNumber": 41
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/borrowing-loss-reports/[reportId]/settlements/[settlementId]/photos/[photoId]/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 42,
+      "nonEmptyLines": 40,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 13,
+          "endLine": 42,
+          "params": [
+            "_request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GET",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 17
+        },
+        {
+          "caller": "GET",
+          "callee": "paramsSchema.safeParse",
+          "lineNumber": 19
+        },
+        {
+          "caller": "GET",
+          "callee": "db.borrowingLossSettlementPhoto.findFirst",
+          "lineNumber": 22
+        },
+        {
+          "caller": "GET",
+          "callee": "readUnitPhoto",
+          "lineNumber": 28
+        },
+        {
+          "caller": "GET",
+          "callee": "String",
+          "lineNumber": 32
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/borrowings/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 103,
+      "nonEmptyLines": 89,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 16,
+          "endLine": 103,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POST",
+          "line": 16,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "authorizeApi",
+          "lineNumber": 17
+        },
+        {
+          "caller": "POST",
+          "callee": "validateMutationRequest",
+          "lineNumber": 20
+        },
+        {
+          "caller": "POST",
+          "callee": "readUnitPhotoForm",
+          "lineNumber": 27
+        },
+        {
+          "caller": "POST",
+          "callee": "issueBorrowingInputSchema.parse",
+          "lineNumber": 29
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 47
+        },
+        {
+          "caller": "POST",
+          "callee": "error.issues.map",
+          "lineNumber": 53
+        },
+        {
+          "caller": "POST",
+          "callee": "issue.path.join",
+          "lineNumber": 54
+        },
+        {
+          "caller": "POST",
+          "callee": "issueBorrowing",
+          "lineNumber": 65
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 71
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 77
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 95
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/guest-visits/[visitId]/checkout/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 54,
+      "nonEmptyLines": 49,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 10,
+          "endLine": 54,
+          "params": [
+            "request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POST",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "authorizeApi",
+          "lineNumber": 14
+        },
+        {
+          "caller": "POST",
+          "callee": "validateMutationRequest",
+          "lineNumber": 16
+        },
+        {
+          "caller": "POST",
+          "callee": "readJsonBody",
+          "lineNumber": 21
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 25
+        },
+        {
+          "caller": "POST",
+          "callee": "checkoutGuestVisit",
+          "lineNumber": 33
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 34
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 37
+        },
+        {
+          "caller": "POST",
+          "callee": "error.issues.map",
+          "lineNumber": 40
+        },
+        {
+          "caller": "POST",
+          "callee": "issue.path.join",
+          "lineNumber": 41
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 46
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/guest-visits/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 93,
+      "nonEmptyLines": 89,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 13,
+          "endLine": 35,
+          "params": [
+            "request"
+          ]
+        },
+        {
+          "name": "POST",
+          "startLine": 37,
+          "endLine": 93,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GET",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "POST",
+          "line": 37,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 14
+        },
+        {
+          "caller": "GET",
+          "callee": "listGuestVisits",
+          "lineNumber": 19
+        },
+        {
+          "caller": "GET",
+          "callee": "query.get",
+          "lineNumber": 20
+        },
+        {
+          "caller": "GET",
+          "callee": "query.get",
+          "lineNumber": 21
+        },
+        {
+          "caller": "GET",
+          "callee": "query.get",
+          "lineNumber": 22
+        },
+        {
+          "caller": "GET",
+          "callee": "query.get",
+          "lineNumber": 23
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 25
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 28
+        },
+        {
+          "caller": "POST",
+          "callee": "authorizeApi",
+          "lineNumber": 38
+        },
+        {
+          "caller": "POST",
+          "callee": "validateMutationRequest",
+          "lineNumber": 40
+        },
+        {
+          "caller": "POST",
+          "callee": "readJsonBody",
+          "lineNumber": 44
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 47
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 56
+        },
+        {
+          "caller": "POST",
+          "callee": "registerGuestVisit",
+          "lineNumber": 62
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 63
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 69
+        },
+        {
+          "caller": "POST",
+          "callee": "error.issues.map",
+          "lineNumber": 73
+        },
+        {
+          "caller": "POST",
+          "callee": "issue.path.join",
+          "lineNumber": 74
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 82
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/history/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 39,
+      "nonEmptyLines": 33,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 8,
+          "endLine": 39,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GET",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 9
+        },
+        {
+          "caller": "GET",
+          "callee": "[...searchParams.keys()].some",
+          "lineNumber": 13
+        },
+        {
+          "caller": "GET",
+          "callee": "searchParams.keys",
+          "lineNumber": 13
+        },
+        {
+          "caller": "GET",
+          "callee": "searchParams.getAll",
+          "lineNumber": 13
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 14
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 21
+        },
+        {
+          "caller": "GET",
+          "callee": "listGlobalHistory",
+          "lineNumber": 22
+        },
+        {
+          "caller": "GET",
+          "callee": "Object.fromEntries",
+          "lineNumber": 22
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 27
+        },
+        {
+          "caller": "GET",
+          "callee": "error.issues.map",
+          "lineNumber": 31
+        },
+        {
+          "caller": "GET",
+          "callee": "issue.path.join",
+          "lineNumber": 31
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/item-deactivation-requests/[requestId]/cancel/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 118,
+      "nonEmptyLines": 101,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 18,
+          "endLine": 118,
+          "params": [
+            "request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POST",
+          "line": 18,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "authorizeApi",
+          "lineNumber": 22
+        },
+        {
+          "caller": "POST",
+          "callee": "validateMutationRequest",
+          "lineNumber": 30
+        },
+        {
+          "caller": "POST",
+          "callee": "requestIdSchema.safeParse",
+          "lineNumber": 37
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 40
+        },
+        {
+          "caller": "POST",
+          "callee": "readJsonBody",
+          "lineNumber": 55
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 59
+        },
+        {
+          "caller": "POST",
+          "callee": "cancelBodySchema.safeParse",
+          "lineNumber": 73
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 74
+        },
+        {
+          "caller": "POST",
+          "callee": "cancelItemDeactivation",
+          "lineNumber": 87
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 92
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 104
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/item-deactivation-requests/[requestId]/decision/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 118,
+      "nonEmptyLines": 101,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 17,
+          "endLine": 118,
+          "params": [
+            "request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POST",
+          "line": 17,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "authorizeApi",
+          "lineNumber": 21
+        },
+        {
+          "caller": "POST",
+          "callee": "validateMutationRequest",
+          "lineNumber": 29
+        },
+        {
+          "caller": "POST",
+          "callee": "requestIdSchema.safeParse",
+          "lineNumber": 36
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 39
+        },
+        {
+          "caller": "POST",
+          "callee": "readJsonBody",
+          "lineNumber": 54
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 58
+        },
+        {
+          "caller": "POST",
+          "callee": "decideItemDeactivation",
+          "lineNumber": 73
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 79
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 82
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 104
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/item-deactivation-requests/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 46,
+      "nonEmptyLines": 38,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 10,
+          "endLine": 46,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GET",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 11
+        },
+        {
+          "caller": "GET",
+          "callee": "listItemDeactivationRequests",
+          "lineNumber": 20
+        },
+        {
+          "caller": "GET",
+          "callee": "searchParams.get",
+          "lineNumber": 21
+        },
+        {
+          "caller": "GET",
+          "callee": "searchParams.get",
+          "lineNumber": 22
+        },
+        {
+          "caller": "GET",
+          "callee": "searchParams.get",
+          "lineNumber": 23
+        },
+        {
+          "caller": "GET",
+          "callee": "searchParams.get",
+          "lineNumber": 24
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 27
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 32
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/item-unit-loss-confirmations/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 41,
+      "nonEmptyLines": 37,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 11,
+          "endLine": 41,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POST",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "authorizeApi",
+          "lineNumber": 12
+        },
+        {
+          "caller": "POST",
+          "callee": "validateMutationRequest",
+          "lineNumber": 14
+        },
+        {
+          "caller": "POST",
+          "callee": "confirmStockLoss",
+          "lineNumber": 18
+        },
+        {
+          "caller": "POST",
+          "callee": "readJsonBody",
+          "lineNumber": 18
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 19
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 22
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 25
+        },
+        {
+          "caller": "POST",
+          "callee": "error.issues.map",
+          "lineNumber": 29
+        },
+        {
+          "caller": "POST",
+          "callee": "issue.path.join",
+          "lineNumber": 29
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 34
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/item-unit-missing-recoveries/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 66,
+      "nonEmptyLines": 57,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 13,
+          "endLine": 66,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POST",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "authorizeApi",
+          "lineNumber": 14
+        },
+        {
+          "caller": "POST",
+          "callee": "validateMutationRequest",
+          "lineNumber": 17
+        },
+        {
+          "caller": "POST",
+          "callee": "recoverStockUnit",
+          "lineNumber": 21
+        },
+        {
+          "caller": "POST",
+          "callee": "readJsonBody",
+          "lineNumber": 22
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 27
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 33
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 40
+        },
+        {
+          "caller": "POST",
+          "callee": "error.issues.map",
+          "lineNumber": 44
+        },
+        {
+          "caller": "POST",
+          "callee": "issue.path.join",
+          "lineNumber": 45
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 53
+        },
+        {
+          "caller": "POST",
+          "callee": "notFoundCodes.includes",
+          "lineNumber": 56
+        },
+        {
+          "caller": "POST",
+          "callee": "badRequestCodes.includes",
+          "lineNumber": 58
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/item-unit-missing-reports/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 80,
+      "nonEmptyLines": 72,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 11,
+          "endLine": 48,
+          "params": [
+            "request"
+          ]
+        },
+        {
+          "name": "POST",
+          "startLine": 50,
+          "endLine": 80,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GET",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "POST",
+          "line": 50,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 12
+        },
+        {
+          "caller": "GET",
+          "callee": "[...query.keys()].some",
+          "lineNumber": 16
+        },
+        {
+          "caller": "GET",
+          "callee": "query.keys",
+          "lineNumber": 16
+        },
+        {
+          "caller": "GET",
+          "callee": "query.getAll",
+          "lineNumber": 16
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 17
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 27
+        },
+        {
+          "caller": "GET",
+          "callee": "listStockMissingReports",
+          "lineNumber": 28
+        },
+        {
+          "caller": "GET",
+          "callee": "Object.fromEntries",
+          "lineNumber": 28
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 33
+        },
+        {
+          "caller": "GET",
+          "callee": "error.issues.map",
+          "lineNumber": 37
+        },
+        {
+          "caller": "GET",
+          "callee": "issue.path.join",
+          "lineNumber": 38
+        },
+        {
+          "caller": "POST",
+          "callee": "authorizeApi",
+          "lineNumber": 51
+        },
+        {
+          "caller": "POST",
+          "callee": "validateMutationRequest",
+          "lineNumber": 53
+        },
+        {
+          "caller": "POST",
+          "callee": "reportStockMissing",
+          "lineNumber": 57
+        },
+        {
+          "caller": "POST",
+          "callee": "readJsonBody",
+          "lineNumber": 57
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 58
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 61
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 64
+        },
+        {
+          "caller": "POST",
+          "callee": "error.issues.map",
+          "lineNumber": 68
+        },
+        {
+          "caller": "POST",
+          "callee": "issue.path.join",
+          "lineNumber": 68
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 73
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/item-unit-reactivations/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 102,
+      "nonEmptyLines": 88,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 16,
+          "endLine": 102,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POST",
+          "line": 16,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "authorizeApi",
+          "lineNumber": 17
+        },
+        {
+          "caller": "POST",
+          "callee": "validateMutationRequest",
+          "lineNumber": 20
+        },
+        {
+          "caller": "POST",
+          "callee": "readUnitPhotoForm",
+          "lineNumber": 27
+        },
+        {
+          "caller": "POST",
+          "callee": "verifyUnitsInputSchema.parse",
+          "lineNumber": 29
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 47
+        },
+        {
+          "caller": "POST",
+          "callee": "error.issues.map",
+          "lineNumber": 55
+        },
+        {
+          "caller": "POST",
+          "callee": "issue.path.join",
+          "lineNumber": 56
+        },
+        {
+          "caller": "POST",
+          "callee": "verifyUnits",
+          "lineNumber": 67
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 74
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 80
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 94
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/item-unit-recoveries/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 43,
+      "nonEmptyLines": 39,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 13,
+          "endLine": 43,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POST",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "authorizeApi",
+          "lineNumber": 14
+        },
+        {
+          "caller": "POST",
+          "callee": "validateMutationRequest",
+          "lineNumber": 16
+        },
+        {
+          "caller": "POST",
+          "callee": "recoverStockUnit",
+          "lineNumber": 20
+        },
+        {
+          "caller": "POST",
+          "callee": "readJsonBody",
+          "lineNumber": 20
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 21
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 24
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 27
+        },
+        {
+          "caller": "POST",
+          "callee": "error.issues.map",
+          "lineNumber": 31
+        },
+        {
+          "caller": "POST",
+          "callee": "issue.path.join",
+          "lineNumber": 31
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 36
+        },
+        {
+          "caller": "POST",
+          "callee": "notFoundCodes.includes",
+          "lineNumber": 37
+        },
+        {
+          "caller": "POST",
+          "callee": "badRequestCodes.includes",
+          "lineNumber": 37
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/item-unit-retirements/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 40,
+      "nonEmptyLines": 36,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 10,
+          "endLine": 40,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POST",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "authorizeApi",
+          "lineNumber": 11
+        },
+        {
+          "caller": "POST",
+          "callee": "validateMutationRequest",
+          "lineNumber": 13
+        },
+        {
+          "caller": "POST",
+          "callee": "retireUnit",
+          "lineNumber": 17
+        },
+        {
+          "caller": "POST",
+          "callee": "readJsonBody",
+          "lineNumber": 17
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 18
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 21
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 24
+        },
+        {
+          "caller": "POST",
+          "callee": "error.issues.map",
+          "lineNumber": 28
+        },
+        {
+          "caller": "POST",
+          "callee": "issue.path.join",
+          "lineNumber": 28
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 33
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/item-units/[unitId]/history/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 62,
+      "nonEmptyLines": 53,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 10,
+          "endLine": 62,
+          "params": [
+            "request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GET",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 14
+        },
+        {
+          "caller": "GET",
+          "callee": "getItemUnitHistory",
+          "lineNumber": 24
+        },
+        {
+          "caller": "GET",
+          "callee": "searchParams.get",
+          "lineNumber": 26
+        },
+        {
+          "caller": "GET",
+          "callee": "searchParams.get",
+          "lineNumber": 27
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 31
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 43
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 48
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/item-units/[unitId]/photos/[photoId]/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 68,
+      "nonEmptyLines": 56,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 16,
+          "endLine": 68,
+          "params": [
+            "_request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GET",
+          "line": 16,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 22
+        },
+        {
+          "caller": "GET",
+          "callee": "paramsSchema.safeParse",
+          "lineNumber": 25
+        },
+        {
+          "caller": "GET",
+          "callee": "db.itemUnitPhoto.findFirst",
+          "lineNumber": 33
+        },
+        {
+          "caller": "GET",
+          "callee": "readUnitPhoto",
+          "lineNumber": 50
+        },
+        {
+          "caller": "GET",
+          "callee": "String",
+          "lineNumber": 56
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/item-units/[unitId]/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 171,
+      "nonEmptyLines": 147,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 21,
+          "endLine": 60,
+          "params": [
+            "_request",
+            "context"
+          ]
+        },
+        {
+          "name": "PATCH",
+          "startLine": 62,
+          "endLine": 171,
+          "params": [
+            "request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GET",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "PATCH",
+          "line": 62,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 25
+        },
+        {
+          "caller": "GET",
+          "callee": "unitIdSchema.safeParse",
+          "lineNumber": 32
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 35
+        },
+        {
+          "caller": "GET",
+          "callee": "getItemUnitDetail",
+          "lineNumber": 44
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 47
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 56
+        },
+        {
+          "caller": "PATCH",
+          "callee": "authorizeApi",
+          "lineNumber": 66
+        },
+        {
+          "caller": "PATCH",
+          "callee": "validateMutationRequest",
+          "lineNumber": 72
+        },
+        {
+          "caller": "PATCH",
+          "callee": "unitIdSchema.safeParse",
+          "lineNumber": 79
+        },
+        {
+          "caller": "PATCH",
+          "callee": "Response.json",
+          "lineNumber": 82
+        },
+        {
+          "caller": "PATCH",
+          "callee": "readJsonBody",
+          "lineNumber": 97
+        },
+        {
+          "caller": "PATCH",
+          "callee": "Response.json",
+          "lineNumber": 105
+        },
+        {
+          "caller": "PATCH",
+          "callee": "updateItemUnitDetails",
+          "lineNumber": 120
+        },
+        {
+          "caller": "PATCH",
+          "callee": "Response.json",
+          "lineNumber": 126
+        },
+        {
+          "caller": "PATCH",
+          "callee": "String(unit.unitNumber).padStart",
+          "lineNumber": 131
+        },
+        {
+          "caller": "PATCH",
+          "callee": "String",
+          "lineNumber": 131
+        },
+        {
+          "caller": "PATCH",
+          "callee": "Response.json",
+          "lineNumber": 144
+        },
+        {
+          "caller": "PATCH",
+          "callee": "Response.json",
+          "lineNumber": 157
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/items/[itemId]/deactivation-requests/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 124,
+      "nonEmptyLines": 107,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 17,
+          "endLine": 124,
+          "params": [
+            "request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POST",
+          "line": 17,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "authorizeApi",
+          "lineNumber": 21
+        },
+        {
+          "caller": "POST",
+          "callee": "validateMutationRequest",
+          "lineNumber": 29
+        },
+        {
+          "caller": "POST",
+          "callee": "itemIdSchema.safeParse",
+          "lineNumber": 36
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 39
+        },
+        {
+          "caller": "POST",
+          "callee": "readJsonBody",
+          "lineNumber": 54
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 58
+        },
+        {
+          "caller": "POST",
+          "callee": "requestItemDeactivation",
+          "lineNumber": 73
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 79
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 88
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 110
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/items/[itemId]/reactivations/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 112,
+      "nonEmptyLines": 97,
+      "functions": [
+        {
+          "name": "errorResponse",
+          "startLine": 19,
+          "endLine": 51,
+          "params": [
+            "error"
+          ]
+        },
+        {
+          "name": "POST",
+          "startLine": 53,
+          "endLine": 75,
+          "params": [
+            "request",
+            "context"
+          ]
+        },
+        {
+          "name": "GET",
+          "startLine": 77,
+          "endLine": 112,
+          "params": [
+            "request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POST",
+          "line": 53,
+          "isDefault": false
+        },
+        {
+          "name": "GET",
+          "line": 77,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "errorResponse",
+          "callee": "Response.json",
+          "lineNumber": 21
+        },
+        {
+          "caller": "errorResponse",
+          "callee": "Response.json",
+          "lineNumber": 28
+        },
+        {
+          "caller": "errorResponse",
+          "callee": "error.issues.map",
+          "lineNumber": 32
+        },
+        {
+          "caller": "errorResponse",
+          "callee": "issue.path.join",
+          "lineNumber": 33
+        },
+        {
+          "caller": "errorResponse",
+          "callee": "Response.json",
+          "lineNumber": 41
+        },
+        {
+          "caller": "POST",
+          "callee": "authorizeApi",
+          "lineNumber": 54
+        },
+        {
+          "caller": "POST",
+          "callee": "validateMutationRequest",
+          "lineNumber": 57
+        },
+        {
+          "caller": "POST",
+          "callee": "reactivateItem",
+          "lineNumber": 62
+        },
+        {
+          "caller": "POST",
+          "callee": "readJsonBody",
+          "lineNumber": 64
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 68
+        },
+        {
+          "caller": "POST",
+          "callee": "errorResponse",
+          "lineNumber": 73
+        },
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 78
+        },
+        {
+          "caller": "GET",
+          "callee": "[...query.keys()].some",
+          "lineNumber": 84
+        },
+        {
+          "caller": "GET",
+          "callee": "query.keys",
+          "lineNumber": 84
+        },
+        {
+          "caller": "GET",
+          "callee": "[\"page\", \"pageSize\"].includes",
+          "lineNumber": 85
+        },
+        {
+          "caller": "GET",
+          "callee": "query.getAll",
+          "lineNumber": 85
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 87
+        },
+        {
+          "caller": "GET",
+          "callee": "listItemReactivations",
+          "lineNumber": 96
+        },
+        {
+          "caller": "GET",
+          "callee": "query.get",
+          "lineNumber": 98
+        },
+        {
+          "caller": "GET",
+          "callee": "query.get",
+          "lineNumber": 99
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 102
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 108
+        },
+        {
+          "caller": "GET",
+          "callee": "errorResponse",
+          "lineNumber": 110
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 2,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/returns/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 93,
+      "nonEmptyLines": 84,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 13,
+          "endLine": 93,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POST",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "authorizeApi",
+          "lineNumber": 14
+        },
+        {
+          "caller": "POST",
+          "callee": "validateMutationRequest",
+          "lineNumber": 17
+        },
+        {
+          "caller": "POST",
+          "callee": "readUnitPhotoForm",
+          "lineNumber": 23
+        },
+        {
+          "caller": "POST",
+          "callee": "receiveReturnInputSchema.parse",
+          "lineNumber": 25
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 41
+        },
+        {
+          "caller": "POST",
+          "callee": "error.issues.map",
+          "lineNumber": 49
+        },
+        {
+          "caller": "POST",
+          "callee": "issue.path.join",
+          "lineNumber": 50
+        },
+        {
+          "caller": "POST",
+          "callee": "receiveReturn",
+          "lineNumber": 61
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 62
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 68
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 85
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/stock-batches/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 113,
+      "nonEmptyLines": 98,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 15,
+          "endLine": 113,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POST",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "authorizeApi",
+          "lineNumber": 16
+        },
+        {
+          "caller": "POST",
+          "callee": "validateMutationRequest",
+          "lineNumber": 21
+        },
+        {
+          "caller": "POST",
+          "callee": "readStockRequest",
+          "lineNumber": 34
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 43
+        },
+        {
+          "caller": "POST",
+          "callee": "addStock",
+          "lineNumber": 58
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 60
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 66
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 73
+        },
+        {
+          "caller": "POST",
+          "callee": "error.issues.map",
+          "lineNumber": 77
+        },
+        {
+          "caller": "POST",
+          "callee": "issue.path.join",
+          "lineNumber": 78
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 99
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/unit-verifications/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 97,
+      "nonEmptyLines": 83,
+      "functions": [
+        {
+          "name": "POST",
+          "startLine": 16,
+          "endLine": 97,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "POST",
+          "line": 16,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "POST",
+          "callee": "authorizeApi",
+          "lineNumber": 17
+        },
+        {
+          "caller": "POST",
+          "callee": "validateMutationRequest",
+          "lineNumber": 20
+        },
+        {
+          "caller": "POST",
+          "callee": "readUnitPhotoForm",
+          "lineNumber": 27
+        },
+        {
+          "caller": "POST",
+          "callee": "verifyUnitsInputSchema.parse",
+          "lineNumber": 29
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 47
+        },
+        {
+          "caller": "POST",
+          "callee": "error.issues.map",
+          "lineNumber": 55
+        },
+        {
+          "caller": "POST",
+          "callee": "issue.path.join",
+          "lineNumber": 56
+        },
+        {
+          "caller": "POST",
+          "callee": "verifyUnits",
+          "lineNumber": 67
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 69
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 75
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 89
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/account-administration-http.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 51,
+      "nonEmptyLines": 46,
+      "functions": [
+        {
+          "name": "accountQuery",
+          "startLine": 10,
+          "endLine": 18,
+          "params": [
+            "request",
+            "allowed"
+          ]
+        },
+        {
+          "name": "accountErrorResponse",
+          "startLine": 20,
+          "endLine": 51,
+          "params": [
+            "error"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "administrationHeaders",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "accountQuery",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "accountErrorResponse",
+          "line": 20,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "accountQuery",
+          "callee": "[...query.keys()].some",
+          "lineNumber": 12
+        },
+        {
+          "caller": "accountQuery",
+          "callee": "query.keys",
+          "lineNumber": 12
+        },
+        {
+          "caller": "accountQuery",
+          "callee": "allowed.includes",
+          "lineNumber": 13
+        },
+        {
+          "caller": "accountQuery",
+          "callee": "query.getAll",
+          "lineNumber": 13
+        },
+        {
+          "caller": "accountQuery",
+          "callee": "Object.fromEntries",
+          "lineNumber": 17
+        },
+        {
+          "caller": "accountErrorResponse",
+          "callee": "Response.json",
+          "lineNumber": 22
+        },
+        {
+          "caller": "accountErrorResponse",
+          "callee": "Response.json",
+          "lineNumber": 28
+        },
+        {
+          "caller": "accountErrorResponse",
+          "callee": "error.issues.map",
+          "lineNumber": 32
+        },
+        {
+          "caller": "accountErrorResponse",
+          "callee": "issue.path.join",
+          "lineNumber": 33
+        },
+        {
+          "caller": "accountErrorResponse",
+          "callee": "Response.json",
+          "lineNumber": 45
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 3,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/account-administration.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 546,
+      "nonEmptyLines": 493,
+      "functions": [
+        {
+          "name": "userView",
+          "startLine": 51,
+          "endLine": 56,
+          "params": [
+            "user"
+          ]
+        },
+        {
+          "name": "snapshot",
+          "startLine": 58,
+          "endLine": 64,
+          "params": [
+            "user"
+          ]
+        },
+        {
+          "name": "visibleAccess",
+          "startLine": 83,
+          "endLine": 92,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "eventView",
+          "startLine": 94,
+          "endLine": 105,
+          "params": [
+            "event"
+          ]
+        },
+        {
+          "name": "fingerprint",
+          "startLine": 107,
+          "endLine": 115,
+          "params": [
+            "action",
+            "userId",
+            "input"
+          ]
+        },
+        {
+          "name": "lockAdministration",
+          "startLine": 117,
+          "endLine": 146,
+          "params": [
+            "tx",
+            "actorId",
+            "targetId"
+          ]
+        },
+        {
+          "name": "roleIds",
+          "startLine": 148,
+          "endLine": 160,
+          "params": [
+            "tx",
+            "codes"
+          ]
+        },
+        {
+          "name": "saveAccount",
+          "startLine": 162,
+          "endLine": 350,
+          "params": [
+            "rawInput",
+            "actorId",
+            "rawUserId"
+          ]
+        },
+        {
+          "name": "resetAccountPassword",
+          "startLine": 352,
+          "endLine": 466,
+          "params": [
+            "rawInput",
+            "actorId",
+            "rawUserId"
+          ]
+        },
+        {
+          "name": "listAccounts",
+          "startLine": 468,
+          "endLine": 506,
+          "params": [
+            "rawInput"
+          ]
+        },
+        {
+          "name": "getAccount",
+          "startLine": 508,
+          "endLine": 546,
+          "params": [
+            "rawInput"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "AccountAdministrationError",
+          "startLine": 32,
+          "endLine": 37,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AccountAdministrationError",
+          "line": 32,
+          "isDefault": false
+        },
+        {
+          "name": "saveAccount",
+          "line": 162,
+          "isDefault": false
+        },
+        {
+          "name": "resetAccountPassword",
+          "line": 352,
+          "isDefault": false
+        },
+        {
+          "name": "listAccounts",
+          "line": 468,
+          "isDefault": false
+        },
+        {
+          "name": "getAccount",
+          "line": 508,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 34
+        },
+        {
+          "caller": "userView",
+          "callee": "user.roles.map(entry => entry.role.code).sort",
+          "lineNumber": 54
+        },
+        {
+          "caller": "userView",
+          "callee": "user.roles.map",
+          "lineNumber": 54
+        },
+        {
+          "caller": "snapshot",
+          "callee": "user.updatedAt.toISOString",
+          "lineNumber": 62
+        },
+        {
+          "caller": "visibleAccess",
+          "callee": "Array.isArray",
+          "lineNumber": 84
+        },
+        {
+          "caller": "visibleAccess",
+          "callee": "Array.isArray",
+          "lineNumber": 87
+        },
+        {
+          "caller": "visibleAccess",
+          "callee": "value.roles.filter",
+          "lineNumber": 88
+        },
+        {
+          "caller": "eventView",
+          "callee": "visibleAccess",
+          "lineNumber": 102
+        },
+        {
+          "caller": "eventView",
+          "callee": "visibleAccess",
+          "lineNumber": 103
+        },
+        {
+          "caller": "fingerprint",
+          "callee": "createHmac(\"sha256\", secret)\r\n    .update(JSON.stringify({ action, userId, input }))\r\n    .digest",
+          "lineNumber": 112
+        },
+        {
+          "caller": "fingerprint",
+          "callee": "createHmac(\"sha256\", secret)\r\n    .update",
+          "lineNumber": 112
+        },
+        {
+          "caller": "fingerprint",
+          "callee": "createHmac",
+          "lineNumber": 112
+        },
+        {
+          "caller": "fingerprint",
+          "callee": "JSON.stringify",
+          "lineNumber": 113
+        },
+        {
+          "caller": "lockAdministration",
+          "callee": "tx.$queryRaw",
+          "lineNumber": 122
+        },
+        {
+          "caller": "lockAdministration",
+          "callee": "[...new Set([actorId, ...(targetId ? [targetId] : [])])].sort",
+          "lineNumber": 128
+        },
+        {
+          "caller": "lockAdministration",
+          "callee": "tx.$queryRaw",
+          "lineNumber": 129
+        },
+        {
+          "caller": "lockAdministration",
+          "callee": "Prisma.join",
+          "lineNumber": 131
+        },
+        {
+          "caller": "lockAdministration",
+          "callee": "tx.user.findUnique",
+          "lineNumber": 136
+        },
+        {
+          "caller": "lockAdministration",
+          "callee": "actor.roles.some",
+          "lineNumber": 142
+        },
+        {
+          "caller": "roleIds",
+          "callee": "tx.role.findMany",
+          "lineNumber": 152
+        },
+        {
+          "caller": "roleIds",
+          "callee": "roles.map",
+          "lineNumber": 159
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "accountIdSchema.parse",
+          "lineNumber": 169
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "createAccountInputSchema.parse",
+          "lineNumber": 171
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "updateAccountAccessInputSchema.parse",
+          "lineNumber": 172
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "fingerprint",
+          "lineNumber": 174
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "hashPassword",
+          "lineNumber": 176
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "db.$transaction",
+          "lineNumber": 180
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "lockAdministration",
+          "lineNumber": 181
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "tx.auditEvent.findUnique",
+          "lineNumber": 183
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "Array.isArray",
+          "lineNumber": 196
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "eventView",
+          "lineNumber": 201
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "randomUUID",
+          "lineNumber": 204
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "tx.user.findFirst",
+          "lineNumber": 209
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "codes.push",
+          "lineNumber": 216
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "roleIds",
+          "lineNumber": 217
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "tx.user.create",
+          "lineNumber": 218
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "ids.map",
+          "lineNumber": 232
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "tx.user.findUnique",
+          "lineNumber": 238
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "userView",
+          "lineNumber": 243
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "before.updatedAt.toISOString",
+          "lineNumber": 245
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "nextRoleSet.delete",
+          "lineNumber": 253
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "nextRoleSet.delete",
+          "lineNumber": 254
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "nextRoleSet.add",
+          "lineNumber": 255
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "nextRoleSet.add",
+          "lineNumber": 259
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "nextRoleSet.delete",
+          "lineNumber": 261
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "[...nextRoleSet].sort",
+          "lineNumber": 264
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "JSON.stringify",
+          "lineNumber": 265
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "JSON.stringify",
+          "lineNumber": 265
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "before.roles.includes",
+          "lineNumber": 273
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "tx.user.count",
+          "lineNumber": 275
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "nextRoles.filter",
+          "lineNumber": 288
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "previousRoles.includes",
+          "lineNumber": 288
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "previousRoles.filter",
+          "lineNumber": 289
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "nextRoleSet.has",
+          "lineNumber": 289
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "roleIds",
+          "lineNumber": 290
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "tx.userRole.deleteMany",
+          "lineNumber": 293
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "tx.userRole.createMany",
+          "lineNumber": 301
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "ids.map",
+          "lineNumber": 302
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "tx.user.update",
+          "lineNumber": 307
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "Math.max",
+          "lineNumber": 312
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "Date.now",
+          "lineNumber": 312
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "before.updatedAt.getTime",
+          "lineNumber": 312
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "tx.session.deleteMany",
+          "lineNumber": 317
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "userView",
+          "lineNumber": 320
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "tx.auditEvent.create",
+          "lineNumber": 321
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "snapshot",
+          "lineNumber": 329
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "snapshot",
+          "lineNumber": 330
+        },
+        {
+          "caller": "saveAccount",
+          "callee": "eventView",
+          "lineNumber": 334
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "accountIdSchema.parse",
+          "lineNumber": 357
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "resetAccountPasswordInputSchema.parse",
+          "lineNumber": 358
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "fingerprint",
+          "lineNumber": 360
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "hashPassword",
+          "lineNumber": 361
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "db.$transaction",
+          "lineNumber": 364
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "lockAdministration",
+          "lineNumber": 365
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "tx.auditEvent.findUnique",
+          "lineNumber": 367
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "Array.isArray",
+          "lineNumber": 381
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "eventView",
+          "lineNumber": 386
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "tx.user.findUnique",
+          "lineNumber": 389
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "userView",
+          "lineNumber": 395
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "before.updatedAt.toISOString",
+          "lineNumber": 396
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "tx.$queryRaw",
+          "lineNumber": 400
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "tx.account.findMany",
+          "lineNumber": 407
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "tx.account.update",
+          "lineNumber": 415
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "tx.user.update",
+          "lineNumber": 420
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "Math.max",
+          "lineNumber": 423
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "Date.now",
+          "lineNumber": 424
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "before.updatedAt.getTime",
+          "lineNumber": 425
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "tx.session.deleteMany",
+          "lineNumber": 431
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "tx.auditEvent.create",
+          "lineNumber": 433
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "snapshot",
+          "lineNumber": 441
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "snapshot",
+          "lineNumber": 443
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "userView",
+          "lineNumber": 443
+        },
+        {
+          "caller": "resetAccountPassword",
+          "callee": "eventView",
+          "lineNumber": 450
+        },
+        {
+          "caller": "listAccounts",
+          "callee": "listAccountsInputSchema.parse",
+          "lineNumber": 469
+        },
+        {
+          "caller": "listAccounts",
+          "callee": "input.q.replace",
+          "lineNumber": 470
+        },
+        {
+          "caller": "listAccounts",
+          "callee": "db.$transaction",
+          "lineNumber": 486
+        },
+        {
+          "caller": "listAccounts",
+          "callee": "tx.user.findMany",
+          "lineNumber": 487
+        },
+        {
+          "caller": "listAccounts",
+          "callee": "tx.user.count",
+          "lineNumber": 494
+        },
+        {
+          "caller": "listAccounts",
+          "callee": "users.map",
+          "lineNumber": 496
+        },
+        {
+          "caller": "listAccounts",
+          "callee": "Math.ceil",
+          "lineNumber": 501
+        },
+        {
+          "caller": "getAccount",
+          "callee": "accountDetailInputSchema.parse",
+          "lineNumber": 509
+        },
+        {
+          "caller": "getAccount",
+          "callee": "db.$transaction",
+          "lineNumber": 511
+        },
+        {
+          "caller": "getAccount",
+          "callee": "tx.user.findUnique",
+          "lineNumber": 512
+        },
+        {
+          "caller": "getAccount",
+          "callee": "tx.auditEvent.findMany",
+          "lineNumber": 525
+        },
+        {
+          "caller": "getAccount",
+          "callee": "tx.auditEvent.count",
+          "lineNumber": 532
+        },
+        {
+          "caller": "getAccount",
+          "callee": "userView",
+          "lineNumber": 535
+        },
+        {
+          "caller": "getAccount",
+          "callee": "events.map",
+          "lineNumber": 536
+        },
+        {
+          "caller": "getAccount",
+          "callee": "Math.ceil",
+          "lineNumber": 541
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 5,
+        "functionCount": 11,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/server/authorize-api.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 55,
+      "nonEmptyLines": 48,
+      "functions": [
+        {
+          "name": "authorizeApi",
+          "startLine": 14,
+          "endLine": 55,
+          "params": [
+            "permission"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "authorizeApi",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "authorizeApi",
+          "callee": "getActiveUser",
+          "lineNumber": 17
+        },
+        {
+          "caller": "authorizeApi",
+          "callee": "Response.json",
+          "lineNumber": 22
+        },
+        {
+          "caller": "authorizeApi",
+          "callee": "hasPermission",
+          "lineNumber": 35
+        },
+        {
+          "caller": "authorizeApi",
+          "callee": "Response.json",
+          "lineNumber": 38
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/confirm-stock-loss-input.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 8,
+      "nonEmptyLines": 6,
+      "exports": [
+        {
+          "name": "confirmStockLossInputSchema",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/confirm-stock-loss.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 149,
+      "nonEmptyLines": 138,
+      "functions": [
+        {
+          "name": "confirmationView",
+          "startLine": 18,
+          "endLine": 26,
+          "params": [
+            "event"
+          ]
+        },
+        {
+          "name": "confirmStockLoss",
+          "startLine": 28,
+          "endLine": 149,
+          "params": [
+            "rawInput",
+            "actorId"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "confirmStockLoss",
+          "line": 28,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "confirmStockLoss",
+          "callee": "confirmStockLossInputSchema.parse",
+          "lineNumber": 29
+        },
+        {
+          "caller": "confirmStockLoss",
+          "callee": "createHash(\"sha256\").update(JSON.stringify(input)).digest",
+          "lineNumber": 30
+        },
+        {
+          "caller": "confirmStockLoss",
+          "callee": "createHash(\"sha256\").update",
+          "lineNumber": 30
+        },
+        {
+          "caller": "confirmStockLoss",
+          "callee": "createHash",
+          "lineNumber": 30
+        },
+        {
+          "caller": "confirmStockLoss",
+          "callee": "JSON.stringify",
+          "lineNumber": 30
+        },
+        {
+          "caller": "confirmStockLoss",
+          "callee": "db.$transaction",
+          "lineNumber": 33
+        },
+        {
+          "caller": "confirmStockLoss",
+          "callee": "tx.$queryRaw",
+          "lineNumber": 35
+        },
+        {
+          "caller": "confirmStockLoss",
+          "callee": "tx.auditEvent.findUnique",
+          "lineNumber": 38
+        },
+        {
+          "caller": "confirmStockLoss",
+          "callee": "Array.isArray",
+          "lineNumber": 50
+        },
+        {
+          "caller": "confirmStockLoss",
+          "callee": "confirmationView",
+          "lineNumber": 56
+        },
+        {
+          "caller": "confirmStockLoss",
+          "callee": "tx.auditEvent.findUnique",
+          "lineNumber": 59
+        },
+        {
+          "caller": "confirmStockLoss",
+          "callee": "tx.$queryRaw",
+          "lineNumber": 67
+        },
+        {
+          "caller": "confirmStockLoss",
+          "callee": "tx.itemUnit.findUnique",
+          "lineNumber": 70
+        },
+        {
+          "caller": "confirmStockLoss",
+          "callee": "unit.updatedAt.toISOString",
+          "lineNumber": 82
+        },
+        {
+          "caller": "confirmStockLoss",
+          "callee": "tx.auditEvent.findFirst",
+          "lineNumber": 86
+        },
+        {
+          "caller": "confirmStockLoss",
+          "callee": "tx.borrowingLine.findFirst",
+          "lineNumber": 99
+        },
+        {
+          "caller": "confirmStockLoss",
+          "callee": "tx.itemUnit.update",
+          "lineNumber": 107
+        },
+        {
+          "caller": "confirmStockLoss",
+          "callee": "Math.max",
+          "lineNumber": 112
+        },
+        {
+          "caller": "confirmStockLoss",
+          "callee": "Date.now",
+          "lineNumber": 112
+        },
+        {
+          "caller": "confirmStockLoss",
+          "callee": "unit.updatedAt.getTime",
+          "lineNumber": 112
+        },
+        {
+          "caller": "confirmStockLoss",
+          "callee": "tx.auditEvent.create",
+          "lineNumber": 115
+        },
+        {
+          "caller": "confirmStockLoss",
+          "callee": "confirmationView",
+          "lineNumber": 133
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/get-active-user.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 45,
+      "nonEmptyLines": 38,
+      "functions": [
+        {
+          "name": "getActiveUser",
+          "startLine": 8,
+          "endLine": 45,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "getActiveUser",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getActiveUser",
+          "callee": "auth.api.getSession",
+          "lineNumber": 9
+        },
+        {
+          "caller": "getActiveUser",
+          "callee": "headers",
+          "lineNumber": 10
+        },
+        {
+          "caller": "getActiveUser",
+          "callee": "db.user.findUnique",
+          "lineNumber": 17
+        },
+        {
+          "caller": "getActiveUser",
+          "callee": "user.roles.map",
+          "lineNumber": 43
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/issue-borrowing-input.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 17,
+      "exports": [
+        {
+          "name": "issueBorrowingInputSchema",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/issue-borrowing.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 443,
+      "nonEmptyLines": 384,
+      "functions": [
+        {
+          "name": "findReplay",
+          "startLine": 59,
+          "endLine": 86,
+          "params": [
+            "client",
+            "requestId",
+            "actorId",
+            "hash"
+          ]
+        },
+        {
+          "name": "issueBorrowing",
+          "startLine": 88,
+          "endLine": 443,
+          "params": [
+            "rawInput",
+            "actorId",
+            "photos"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "IssueBorrowingError",
+          "startLine": 25,
+          "endLine": 33,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "IssueBorrowingError",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "issueBorrowing",
+          "line": 88,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 30
+        },
+        {
+          "caller": "findReplay",
+          "callee": "client.borrowing.findUnique",
+          "lineNumber": 65
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "issueBorrowingInputSchema.parse",
+          "lineNumber": 93
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "photos.some",
+          "lineNumber": 97
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "Array.isArray",
+          "lineNumber": 97
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "hashes.push",
+          "lineNumber": 121
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "createHash(\"sha256\")\r\n          .update(Buffer.from(await file.arrayBuffer()))\r\n          .digest",
+          "lineNumber": 122
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "createHash(\"sha256\")\r\n          .update",
+          "lineNumber": 122
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "createHash",
+          "lineNumber": 122
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "Buffer.from",
+          "lineNumber": 123
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "file.arrayBuffer",
+          "lineNumber": 123
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "photoHashes.push",
+          "lineNumber": 128
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "createHash(\"sha256\")\r\n    .update(\r\n      JSON.stringify({\r\n        guestVisitId: input.guestVisitId,\r\n        unitIds: input.unitIds,\r\n        photoHashes,\r\n      }),\r\n    )\r\n    .digest",
+          "lineNumber": 131
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "createHash(\"sha256\")\r\n    .update",
+          "lineNumber": 131
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "createHash",
+          "lineNumber": 131
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "JSON.stringify",
+          "lineNumber": 133
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "findReplay",
+          "lineNumber": 141
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "photos.entries",
+          "lineNumber": 150
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "storeUnitPhoto",
+          "lineNumber": 154
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "prepareUnitPhoto",
+          "lineNumber": 154
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "storedKeys.push",
+          "lineNumber": 155
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "keys.push",
+          "lineNumber": 156
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "keysByUnit.set",
+          "lineNumber": 159
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "db.$transaction",
+          "lineNumber": 164
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "tx.$queryRaw",
+          "lineNumber": 168
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "findReplay",
+          "lineNumber": 173
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "await tx.$queryRaw<\r\n          {\r\n            id: string;\r\n            primaryGuestName: string;\r\n            roomNumber: string;\r\n            status: string;\r\n          }[]\r\n        >",
+          "lineNumber": 182
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "await tx.$queryRaw<LockedUnit[]>",
+          "lineNumber": 210
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "Prisma.join",
+          "lineNumber": 215
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "units.some",
+          "lineNumber": 222
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "units.map",
+          "lineNumber": 236
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "await tx.$queryRaw<\r\n          {\r\n            id: string;\r\n            isActive: boolean;\r\n          }[]\r\n        >",
+          "lineNumber": 238
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "Prisma.join",
+          "lineNumber": 246
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "items.some",
+          "lineNumber": 253
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "tx.borrowingLine.findFirst",
+          "lineNumber": 261
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "await tx.$queryRaw<{ id: string }[]>",
+          "lineNumber": 276
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "tx.borrowing.create",
+          "lineNumber": 290
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "units.map",
+          "lineNumber": 299
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "tx.itemUnit.updateMany",
+          "lineNumber": 308
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "borrowing.lines.map",
+          "lineNumber": 318
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "tx.auditEvent.createManyAndReturn",
+          "lineNumber": 321
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "units.map",
+          "lineNumber": 322
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "lineByUnit.get",
+          "lineNumber": 336
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "tx.itemUnitPhoto.createMany",
+          "lineNumber": 345
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "events.flatMap",
+          "lineNumber": 346
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "lineByUnit.get",
+          "lineNumber": 347
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "keysByUnit.get",
+          "lineNumber": 348
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "keys.map",
+          "lineNumber": 357
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "tx.auditEvent.create",
+          "lineNumber": 366
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "Promise.allSettled",
+          "lineNumber": 390
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "storedKeys.map",
+          "lineNumber": 390
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "removeUnitPhoto",
+          "lineNumber": 390
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "[\"P2002\", \"P2003\", \"P2034\"].includes",
+          "lineNumber": 398
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "Promise.allSettled",
+          "lineNumber": 402
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "storedKeys.map",
+          "lineNumber": 402
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "removeUnitPhoto",
+          "lineNumber": 402
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "findReplay",
+          "lineNumber": 407
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "Array.isArray",
+          "lineNumber": 417
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "names.some",
+          "lineNumber": 420
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "String",
+          "lineNumber": 422
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "String(name).includes",
+          "lineNumber": 423
+        },
+        {
+          "caller": "issueBorrowing",
+          "callee": "String",
+          "lineNumber": 423
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/server/item-deactivation.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 303,
+      "nonEmptyLines": 268,
+      "functions": [
+        {
+          "name": "requestItemDeactivation",
+          "startLine": 29,
+          "endLine": 114,
+          "params": [
+            "itemId",
+            "rawInput",
+            "actorId"
+          ]
+        },
+        {
+          "name": "decideItemDeactivation",
+          "startLine": 116,
+          "endLine": 224,
+          "params": [
+            "requestId",
+            "rawInput",
+            "actorId"
+          ]
+        },
+        {
+          "name": "cancelItemDeactivation",
+          "startLine": 226,
+          "endLine": 303,
+          "params": [
+            "requestId",
+            "actorId"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ItemDeactivationError",
+          "startLine": 19,
+          "endLine": 27,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ItemDeactivationError",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "requestItemDeactivation",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "decideItemDeactivation",
+          "line": 116,
+          "isDefault": false
+        },
+        {
+          "name": "cancelItemDeactivation",
+          "line": 226,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 24
+        },
+        {
+          "caller": "requestItemDeactivation",
+          "callee": "requestItemDeactivationSchema.parse",
+          "lineNumber": 34
+        },
+        {
+          "caller": "requestItemDeactivation",
+          "callee": "db.$transaction",
+          "lineNumber": 37
+        },
+        {
+          "caller": "requestItemDeactivation",
+          "callee": "await tx.$queryRaw<\r\n        { id: string; isActive: boolean }[]\r\n      >",
+          "lineNumber": 38
+        },
+        {
+          "caller": "requestItemDeactivation",
+          "callee": "tx.itemDeactivationRequest.findFirst",
+          "lineNumber": 61
+        },
+        {
+          "caller": "requestItemDeactivation",
+          "callee": "tx.itemDeactivationRequest.create",
+          "lineNumber": 76
+        },
+        {
+          "caller": "requestItemDeactivation",
+          "callee": "tx.auditEvent.create",
+          "lineNumber": 84
+        },
+        {
+          "caller": "decideItemDeactivation",
+          "callee": "decideItemDeactivationSchema.parse",
+          "lineNumber": 121
+        },
+        {
+          "caller": "decideItemDeactivation",
+          "callee": "db.$transaction",
+          "lineNumber": 125
+        },
+        {
+          "caller": "decideItemDeactivation",
+          "callee": "tx.itemDeactivationRequest.findUnique",
+          "lineNumber": 126
+        },
+        {
+          "caller": "decideItemDeactivation",
+          "callee": "await tx.$queryRaw<\r\n      { id: string; isActive: boolean }[]\r\n    >",
+          "lineNumber": 137
+        },
+        {
+          "caller": "decideItemDeactivation",
+          "callee": "tx.itemDeactivationRequest.updateMany",
+          "lineNumber": 160
+        },
+        {
+          "caller": "decideItemDeactivation",
+          "callee": "tx.item.update",
+          "lineNumber": 180
+        },
+        {
+          "caller": "decideItemDeactivation",
+          "callee": "tx.auditEvent.create",
+          "lineNumber": 188
+        },
+        {
+          "caller": "decideItemDeactivation",
+          "callee": "tx.auditEvent.create",
+          "lineNumber": 204
+        },
+        {
+          "caller": "decideItemDeactivation",
+          "callee": "tx.itemDeactivationRequest.findUniqueOrThrow",
+          "lineNumber": 220
+        },
+        {
+          "caller": "cancelItemDeactivation",
+          "callee": "db.$transaction",
+          "lineNumber": 230
+        },
+        {
+          "caller": "cancelItemDeactivation",
+          "callee": "tx.itemDeactivationRequest.findUnique",
+          "lineNumber": 231
+        },
+        {
+          "caller": "cancelItemDeactivation",
+          "callee": "await tx.$queryRaw<{ id: string }[]>",
+          "lineNumber": 249
+        },
+        {
+          "caller": "cancelItemDeactivation",
+          "callee": "tx.itemDeactivationRequest.updateMany",
+          "lineNumber": 263
+        },
+        {
+          "caller": "cancelItemDeactivation",
+          "callee": "tx.auditEvent.create",
+          "lineNumber": 283
+        },
+        {
+          "caller": "cancelItemDeactivation",
+          "callee": "tx.itemDeactivationRequest.findUniqueOrThrow",
+          "lineNumber": 299
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 4,
+        "functionCount": 3,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/server/item-unit-history.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 157,
+      "nonEmptyLines": 147,
+      "functions": [
+        {
+          "name": "visibleNewValues",
+          "startLine": 8,
+          "endLine": 46,
+          "params": [
+            "action",
+            "values"
+          ]
+        },
+        {
+          "name": "getItemUnitHistory",
+          "startLine": 48,
+          "endLine": 157,
+          "params": [
+            "rawInput"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "getItemUnitHistory",
+          "line": 48,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "visibleNewValues",
+          "callee": "[\r\n      \"ITEM_UNIT_DAMAGE_REPORTED\",\r\n      \"ITEM_UNIT_MISSING_REPORTED\",\r\n      \"ITEM_UNIT_LOST_CONFIRMED\",\r\n      \"ITEM_UNIT_PHYSICALLY_RECOVERED\",\r\n      \"ITEM_UNIT_RETIRED\",\r\n      \"ITEM_UNIT_CONDITION_UPDATED\",\r\n      \"ITEM_UNIT_SENT_TO_ENGINEERING\",\r\n      \"ITEM_UNIT_MAINTENANCE_COMPLETED\",\r\n      \"ITEM_UNIT_RECEIVED_FROM_ENGINEERING\",\r\n      \"BORROWING_LOSS_APPROVED\",\r\n      \"BORROWING_LOSS_REJECTED\",\r\n      \"BORROWING_PHYSICALLY_RECOVERED\",\r\n      \"BORROWING_COMPENSATION_PROPOSED\",\r\n      \"BORROWING_COMPENSATION_APPROVED\",\r\n      \"BORROWING_COMPENSATION_REJECTED\",\r\n      \"BORROWING_REPLACEMENT_PROPOSED\",\r\n      \"BORROWING_REPLACEMENT_APPROVED\",\r\n      \"BORROWING_REPLACEMENT_REJECTED\",\r\n      \"BORROWING_WRITE_OFF_PROPOSED\",\r\n      \"BORROWING_WRITE_OFF_APPROVED\",\r\n      \"BORROWING_WRITE_OFF_REJECTED\",\r\n    ].includes",
+          "lineNumber": 13
+        },
+        {
+          "caller": "visibleNewValues",
+          "callee": "Array.isArray",
+          "lineNumber": 38
+        },
+        {
+          "caller": "visibleNewValues",
+          "callee": "Object.fromEntries",
+          "lineNumber": 43
+        },
+        {
+          "caller": "visibleNewValues",
+          "callee": "Object.entries(values).filter",
+          "lineNumber": 44
+        },
+        {
+          "caller": "visibleNewValues",
+          "callee": "Object.entries",
+          "lineNumber": 44
+        },
+        {
+          "caller": "getItemUnitHistory",
+          "callee": "itemUnitHistoryInputSchema.parse",
+          "lineNumber": 49
+        },
+        {
+          "caller": "getItemUnitHistory",
+          "callee": "db.$transaction",
+          "lineNumber": 51
+        },
+        {
+          "caller": "getItemUnitHistory",
+          "callee": "tx.itemUnit.findUnique",
+          "lineNumber": 53
+        },
+        {
+          "caller": "getItemUnitHistory",
+          "callee": "Promise.all",
+          "lineNumber": 78
+        },
+        {
+          "caller": "getItemUnitHistory",
+          "callee": "tx.auditEvent.findMany",
+          "lineNumber": 79
+        },
+        {
+          "caller": "getItemUnitHistory",
+          "callee": "tx.auditEvent.count",
+          "lineNumber": 104
+        },
+        {
+          "caller": "getItemUnitHistory",
+          "callee": "events\r\n          .filter((event) => event.action === \"ITEM_UNIT_RETIRED\")\r\n          .flatMap",
+          "lineNumber": 108
+        },
+        {
+          "caller": "getItemUnitHistory",
+          "callee": "events\r\n          .filter",
+          "lineNumber": 108
+        },
+        {
+          "caller": "getItemUnitHistory",
+          "callee": "retirementPhotoIds",
+          "lineNumber": 110
+        },
+        {
+          "caller": "getItemUnitHistory",
+          "callee": "tx.itemUnitPhoto.findMany",
+          "lineNumber": 114
+        },
+        {
+          "caller": "getItemUnitHistory",
+          "callee": "referencedPhotos.map",
+          "lineNumber": 122
+        },
+        {
+          "caller": "getItemUnitHistory",
+          "callee": "String(unit.unitNumber).padStart",
+          "lineNumber": 128
+        },
+        {
+          "caller": "getItemUnitHistory",
+          "callee": "String",
+          "lineNumber": 128
+        },
+        {
+          "caller": "getItemUnitHistory",
+          "callee": "events.map",
+          "lineNumber": 131
+        },
+        {
+          "caller": "getItemUnitHistory",
+          "callee": "visibleNewValues",
+          "lineNumber": 133
+        },
+        {
+          "caller": "getItemUnitHistory",
+          "callee": "[...new Set([\r\n            ...event.photos.map((photo) => photo.id),\r\n            ...(event.action === \"ITEM_UNIT_RETIRED\"\r\n              ? retirementPhotoIds(event.newValues).filter((id) => availableReferences.has(id))\r\n              : []),\r\n          ])].map",
+          "lineNumber": 134
+        },
+        {
+          "caller": "getItemUnitHistory",
+          "callee": "event.photos.map",
+          "lineNumber": 135
+        },
+        {
+          "caller": "getItemUnitHistory",
+          "callee": "retirementPhotoIds(event.newValues).filter",
+          "lineNumber": 137
+        },
+        {
+          "caller": "getItemUnitHistory",
+          "callee": "retirementPhotoIds",
+          "lineNumber": 137
+        },
+        {
+          "caller": "getItemUnitHistory",
+          "callee": "availableReferences.has",
+          "lineNumber": 137
+        },
+        {
+          "caller": "getItemUnitHistory",
+          "callee": "Math.ceil",
+          "lineNumber": 148
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    }
+  ]
+}

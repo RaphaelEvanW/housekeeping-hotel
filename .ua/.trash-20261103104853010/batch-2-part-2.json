@@ -1,0 +1,1475 @@
+{
+  "nodes": [
+    {
+      "id": "file:tests/integration/item-deactivation-api.test.ts",
+      "type": "file",
+      "name": "item-deactivation-api.test.ts",
+      "filePath": "tests/integration/item-deactivation-api.test.ts",
+      "summary": "Integration tests exercise Item Deactivation Api behavior and verify the expected request, validation, and state outcomes.",
+      "tags": [
+        "test",
+        "integration",
+        "housekeeping",
+        "behavior"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:tests/integration/item-reactivation-api.test.ts",
+      "type": "file",
+      "name": "item-reactivation-api.test.ts",
+      "filePath": "tests/integration/item-reactivation-api.test.ts",
+      "summary": "Integration tests exercise Item Reactivation Api behavior and verify the expected request, validation, and state outcomes.",
+      "tags": [
+        "test",
+        "integration",
+        "housekeeping",
+        "behavior"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:tests/integration/stock-loss-confirmation-api.test.ts",
+      "type": "file",
+      "name": "stock-loss-confirmation-api.test.ts",
+      "filePath": "tests/integration/stock-loss-confirmation-api.test.ts",
+      "summary": "Integration tests exercise Stock Loss Confirmation Api behavior and verify the expected request, validation, and state outcomes.",
+      "tags": [
+        "test",
+        "integration",
+        "housekeeping",
+        "behavior"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/integration/stock-missing-recovery-api.test.ts",
+      "type": "file",
+      "name": "stock-missing-recovery-api.test.ts",
+      "filePath": "tests/integration/stock-missing-recovery-api.test.ts",
+      "summary": "Integration tests exercise Stock Missing Recovery Api behavior and verify the expected request, validation, and state outcomes.",
+      "tags": [
+        "test",
+        "integration",
+        "housekeeping",
+        "behavior"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:tests/integration/stock-missing-reports-api.test.ts",
+      "type": "file",
+      "name": "stock-missing-reports-api.test.ts",
+      "filePath": "tests/integration/stock-missing-reports-api.test.ts",
+      "summary": "Integration tests exercise Stock Missing Reports Api behavior and verify the expected request, validation, and state outcomes.",
+      "tags": [
+        "test",
+        "integration",
+        "housekeeping",
+        "behavior"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:tests/integration/unit-photo-api.test.ts",
+      "type": "file",
+      "name": "unit-photo-api.test.ts",
+      "filePath": "tests/integration/unit-photo-api.test.ts",
+      "summary": "Integration tests exercise Unit Photo Api behavior and verify the expected request, validation, and state outcomes.",
+      "tags": [
+        "test",
+        "integration",
+        "housekeeping",
+        "behavior"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:tests/integration/unit-reactivation-api.test.ts",
+      "type": "file",
+      "name": "unit-reactivation-api.test.ts",
+      "filePath": "tests/integration/unit-reactivation-api.test.ts",
+      "summary": "Integration tests exercise Unit Reactivation Api behavior and verify the expected request, validation, and state outcomes.",
+      "tags": [
+        "test",
+        "integration",
+        "housekeeping",
+        "behavior"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:tests/integration/unit-retirement-api.test.ts",
+      "type": "file",
+      "name": "unit-retirement-api.test.ts",
+      "filePath": "tests/integration/unit-retirement-api.test.ts",
+      "summary": "Integration tests exercise Unit Retirement Api behavior and verify the expected request, validation, and state outcomes.",
+      "tags": [
+        "test",
+        "integration",
+        "housekeeping",
+        "behavior"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:tests/integration/update-item-unit.test.ts",
+      "type": "file",
+      "name": "update-item-unit.test.ts",
+      "filePath": "tests/integration/update-item-unit.test.ts",
+      "summary": "Integration tests exercise Update Item Unit behavior and verify the expected request, validation, and state outcomes.",
+      "tags": [
+        "test",
+        "integration",
+        "housekeeping",
+        "behavior"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:tests/unit/authorize-api.test.ts",
+      "type": "file",
+      "name": "authorize-api.test.ts",
+      "filePath": "tests/unit/authorize-api.test.ts",
+      "summary": "Unit tests exercise Authorize Api behavior and verify the expected request, validation, and state outcomes.",
+      "tags": [
+        "test",
+        "unit-test",
+        "housekeeping",
+        "behavior"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/unit/issue-borrowing-input.test.ts",
+      "type": "file",
+      "name": "issue-borrowing-input.test.ts",
+      "filePath": "tests/unit/issue-borrowing-input.test.ts",
+      "summary": "Unit tests exercise Issue Borrowing Input behavior and verify the expected request, validation, and state outcomes.",
+      "tags": [
+        "test",
+        "unit-test",
+        "housekeeping",
+        "behavior"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/read-item-form.test.ts",
+      "type": "file",
+      "name": "read-item-form.test.ts",
+      "filePath": "tests/unit/read-item-form.test.ts",
+      "summary": "Unit tests exercise Read Item Form behavior and verify the expected request, validation, and state outcomes.",
+      "tags": [
+        "test",
+        "unit-test",
+        "housekeeping",
+        "behavior"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/read-json-body.test.ts",
+      "type": "file",
+      "name": "read-json-body.test.ts",
+      "filePath": "tests/unit/read-json-body.test.ts",
+      "summary": "Unit tests exercise Read Json Body behavior and verify the expected request, validation, and state outcomes.",
+      "tags": [
+        "test",
+        "unit-test",
+        "housekeeping",
+        "behavior"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/unit/read-stock-request.test.ts",
+      "type": "file",
+      "name": "read-stock-request.test.ts",
+      "filePath": "tests/unit/read-stock-request.test.ts",
+      "summary": "Unit tests exercise Read Stock Request behavior and verify the expected request, validation, and state outcomes.",
+      "tags": [
+        "test",
+        "unit-test",
+        "housekeeping",
+        "behavior"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/unit/receive-return-input.test.ts",
+      "type": "file",
+      "name": "receive-return-input.test.ts",
+      "filePath": "tests/unit/receive-return-input.test.ts",
+      "summary": "Unit tests exercise Receive Return Input behavior and verify the expected request, validation, and state outcomes.",
+      "tags": [
+        "test",
+        "unit-test",
+        "housekeeping",
+        "behavior"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/unit/report-stock-missing-input.test.ts",
+      "type": "file",
+      "name": "report-stock-missing-input.test.ts",
+      "filePath": "tests/unit/report-stock-missing-input.test.ts",
+      "summary": "Unit tests exercise Report Stock Missing Input behavior and verify the expected request, validation, and state outcomes.",
+      "tags": [
+        "test",
+        "unit-test",
+        "housekeeping",
+        "behavior"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/verify-units-input.test.ts",
+      "type": "file",
+      "name": "verify-units-input.test.ts",
+      "filePath": "tests/unit/verify-units-input.test.ts",
+      "summary": "Unit tests exercise Verify Units Input behavior and verify the expected request, validation, and state outcomes.",
+      "tags": [
+        "test",
+        "unit-test",
+        "housekeeping",
+        "behavior"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/integration/item-deactivation-api.test.ts:submit",
+      "type": "function",
+      "name": "submit",
+      "filePath": "tests/integration/item-deactivation-api.test.ts",
+      "lineRange": [
+        23,
+        58
+      ],
+      "summary": "Exercises the submit scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/item-deactivation-api.test.ts:expectCounts",
+      "type": "function",
+      "name": "expectCounts",
+      "filePath": "tests/integration/item-deactivation-api.test.ts",
+      "lineRange": [
+        60,
+        72
+      ],
+      "summary": "Exercises the expect counts scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/item-deactivation-api.test.ts:createPendingRequest",
+      "type": "function",
+      "name": "createPendingRequest",
+      "filePath": "tests/integration/item-deactivation-api.test.ts",
+      "lineRange": [
+        74,
+        84
+      ],
+      "summary": "Exercises the create pending request scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/item-deactivation-api.test.ts:decide",
+      "type": "function",
+      "name": "decide",
+      "filePath": "tests/integration/item-deactivation-api.test.ts",
+      "lineRange": [
+        86,
+        103
+      ],
+      "summary": "Exercises the decide scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/item-deactivation-api.test.ts:cancel",
+      "type": "function",
+      "name": "cancel",
+      "filePath": "tests/integration/item-deactivation-api.test.ts",
+      "lineRange": [
+        105,
+        122
+      ],
+      "summary": "Exercises the cancel scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/item-deactivation-api.test.ts:seedRequestHistory",
+      "type": "function",
+      "name": "seedRequestHistory",
+      "filePath": "tests/integration/item-deactivation-api.test.ts",
+      "lineRange": [
+        134,
+        164
+      ],
+      "summary": "Exercises the seed request history scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/item-reactivation-api.test.ts:post",
+      "type": "function",
+      "name": "post",
+      "filePath": "tests/integration/item-reactivation-api.test.ts",
+      "lineRange": [
+        25,
+        42
+      ],
+      "summary": "Exercises the post scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/item-reactivation-api.test.ts:deactivate",
+      "type": "function",
+      "name": "deactivate",
+      "filePath": "tests/integration/item-reactivation-api.test.ts",
+      "lineRange": [
+        60,
+        71
+      ],
+      "summary": "Exercises the deactivate scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/stock-missing-recovery-api.test.ts:post",
+      "type": "function",
+      "name": "post",
+      "filePath": "tests/integration/stock-missing-recovery-api.test.ts",
+      "lineRange": [
+        28,
+        37
+      ],
+      "summary": "Exercises the post scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/stock-missing-recovery-api.test.ts:createMissing",
+      "type": "function",
+      "name": "createMissing",
+      "filePath": "tests/integration/stock-missing-recovery-api.test.ts",
+      "lineRange": [
+        39,
+        61
+      ],
+      "summary": "Exercises the create missing scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/stock-missing-recovery-api.test.ts:recoveryInput",
+      "type": "function",
+      "name": "recoveryInput",
+      "filePath": "tests/integration/stock-missing-recovery-api.test.ts",
+      "lineRange": [
+        63,
+        74
+      ],
+      "summary": "Exercises the recovery input scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/stock-missing-recovery-api.test.ts:lostRecoveryInput",
+      "type": "function",
+      "name": "lostRecoveryInput",
+      "filePath": "tests/integration/stock-missing-recovery-api.test.ts",
+      "lineRange": [
+        86,
+        100
+      ],
+      "summary": "Exercises the lost recovery input scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/stock-missing-reports-api.test.ts:post",
+      "type": "function",
+      "name": "post",
+      "filePath": "tests/integration/stock-missing-reports-api.test.ts",
+      "lineRange": [
+        30,
+        39
+      ],
+      "summary": "Exercises the post scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/stock-missing-reports-api.test.ts:reportInput",
+      "type": "function",
+      "name": "reportInput",
+      "filePath": "tests/integration/stock-missing-reports-api.test.ts",
+      "lineRange": [
+        51,
+        61
+      ],
+      "summary": "Exercises the report input scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/stock-missing-reports-api.test.ts:confirm",
+      "type": "function",
+      "name": "confirm",
+      "filePath": "tests/integration/stock-missing-reports-api.test.ts",
+      "lineRange": [
+        69,
+        81
+      ],
+      "summary": "Exercises the confirm scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/stock-missing-reports-api.test.ts:recover",
+      "type": "function",
+      "name": "recover",
+      "filePath": "tests/integration/stock-missing-reports-api.test.ts",
+      "lineRange": [
+        83,
+        107
+      ],
+      "summary": "Exercises the recover scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/stock-missing-reports-api.test.ts:createUnit",
+      "type": "function",
+      "name": "createUnit",
+      "filePath": "tests/integration/stock-missing-reports-api.test.ts",
+      "lineRange": [
+        109,
+        118
+      ],
+      "summary": "Exercises the create unit scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/unit-photo-api.test.ts:getPhoto",
+      "type": "function",
+      "name": "getPhoto",
+      "filePath": "tests/integration/unit-photo-api.test.ts",
+      "lineRange": [
+        29,
+        41
+      ],
+      "summary": "Exercises the get photo scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/unit-photo-api.test.ts:additionalPhoto",
+      "type": "function",
+      "name": "additionalPhoto",
+      "filePath": "tests/integration/unit-photo-api.test.ts",
+      "lineRange": [
+        50,
+        76
+      ],
+      "summary": "Exercises the additional photo scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/unit-reactivation-api.test.ts:input",
+      "type": "function",
+      "name": "input",
+      "filePath": "tests/integration/unit-reactivation-api.test.ts",
+      "lineRange": [
+        36,
+        47
+      ],
+      "summary": "Exercises the input scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/unit-reactivation-api.test.ts:post",
+      "type": "function",
+      "name": "post",
+      "filePath": "tests/integration/unit-reactivation-api.test.ts",
+      "lineRange": [
+        49,
+        65
+      ],
+      "summary": "Exercises the post scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/unit-reactivation-api.test.ts:expectNoSave",
+      "type": "function",
+      "name": "expectNoSave",
+      "filePath": "tests/integration/unit-reactivation-api.test.ts",
+      "lineRange": [
+        67,
+        82
+      ],
+      "summary": "Exercises the expect no save scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/unit-retirement-api.test.ts:post",
+      "type": "function",
+      "name": "post",
+      "filePath": "tests/integration/unit-retirement-api.test.ts",
+      "lineRange": [
+        25,
+        34
+      ],
+      "summary": "Exercises the post scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/unit-retirement-api.test.ts:input",
+      "type": "function",
+      "name": "input",
+      "filePath": "tests/integration/unit-retirement-api.test.ts",
+      "lineRange": [
+        36,
+        46
+      ],
+      "summary": "Exercises the input scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/unit-retirement-api.test.ts:savedEvidence",
+      "type": "function",
+      "name": "savedEvidence",
+      "filePath": "tests/integration/unit-retirement-api.test.ts",
+      "lineRange": [
+        48,
+        64
+      ],
+      "summary": "Exercises the saved evidence scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/update-item-unit.test.ts:patchUnit",
+      "type": "function",
+      "name": "patchUnit",
+      "filePath": "tests/integration/update-item-unit.test.ts",
+      "lineRange": [
+        24,
+        52
+      ],
+      "summary": "Exercises the patch unit scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/update-item-unit.test.ts:expectNoApiMutation",
+      "type": "function",
+      "name": "expectNoApiMutation",
+      "filePath": "tests/integration/update-item-unit.test.ts",
+      "lineRange": [
+        54,
+        74
+      ],
+      "summary": "Exercises the expect no api mutation scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/update-item-unit.test.ts:getUnitHistory",
+      "type": "function",
+      "name": "getUnitHistory",
+      "filePath": "tests/integration/update-item-unit.test.ts",
+      "lineRange": [
+        76,
+        90
+      ],
+      "summary": "Exercises the get unit history scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/unit/read-json-body.test.ts:streamedRequest",
+      "type": "function",
+      "name": "streamedRequest",
+      "filePath": "tests/unit/read-json-body.test.ts",
+      "lineRange": [
+        16,
+        39
+      ],
+      "summary": "Exercises the streamed request scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/unit/verify-units-input.test.ts:input",
+      "type": "function",
+      "name": "input",
+      "filePath": "tests/unit/verify-units-input.test.ts",
+      "lineRange": [
+        6,
+        18
+      ],
+      "summary": "Exercises the input scenario in this test module.",
+      "tags": [
+        "test-helper",
+        "scenario",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:tests/integration/item-deactivation-api.test.ts",
+      "target": "function:tests/integration/item-deactivation-api.test.ts:submit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/item-deactivation-api.test.ts",
+      "target": "function:tests/integration/item-deactivation-api.test.ts:expectCounts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/item-deactivation-api.test.ts",
+      "target": "function:tests/integration/item-deactivation-api.test.ts:createPendingRequest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/item-deactivation-api.test.ts",
+      "target": "function:tests/integration/item-deactivation-api.test.ts:decide",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/item-deactivation-api.test.ts",
+      "target": "function:tests/integration/item-deactivation-api.test.ts:cancel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/item-deactivation-api.test.ts",
+      "target": "function:tests/integration/item-deactivation-api.test.ts:seedRequestHistory",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:tests/integration/item-deactivation-api.test.ts:createPendingRequest",
+      "target": "function:tests/integration/item-deactivation-api.test.ts:submit",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/integration/item-deactivation-api.test.ts",
+      "target": "file:src/app/api/item-deactivation-requests/[requestId]/cancel/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/item-deactivation-api.test.ts",
+      "target": "file:src/app/api/item-deactivation-requests/[requestId]/decision/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/item-deactivation-api.test.ts",
+      "target": "file:src/app/api/item-deactivation-requests/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/item-deactivation-api.test.ts",
+      "target": "file:src/app/api/items/[itemId]/deactivation-requests/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/item-deactivation-api.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/item-deactivation-api.test.ts",
+      "target": "file:src/server/get-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/item-reactivation-api.test.ts",
+      "target": "function:tests/integration/item-reactivation-api.test.ts:post",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/item-reactivation-api.test.ts",
+      "target": "function:tests/integration/item-reactivation-api.test.ts:deactivate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/item-reactivation-api.test.ts",
+      "target": "file:src/app/api/items/[itemId]/reactivations/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/item-reactivation-api.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/item-reactivation-api.test.ts",
+      "target": "file:src/server/get-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/item-reactivation-api.test.ts",
+      "target": "file:src/server/item-deactivation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/stock-loss-confirmation-api.test.ts",
+      "target": "file:src/app/api/item-unit-loss-confirmations/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/stock-loss-confirmation-api.test.ts",
+      "target": "file:src/app/api/item-unit-missing-reports/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/stock-loss-confirmation-api.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/stock-loss-confirmation-api.test.ts",
+      "target": "file:src/server/get-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/stock-loss-confirmation-api.test.ts",
+      "target": "file:src/server/item-unit-history.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/stock-missing-recovery-api.test.ts",
+      "target": "function:tests/integration/stock-missing-recovery-api.test.ts:post",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/stock-missing-recovery-api.test.ts",
+      "target": "function:tests/integration/stock-missing-recovery-api.test.ts:createMissing",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/stock-missing-recovery-api.test.ts",
+      "target": "function:tests/integration/stock-missing-recovery-api.test.ts:recoveryInput",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/stock-missing-recovery-api.test.ts",
+      "target": "function:tests/integration/stock-missing-recovery-api.test.ts:lostRecoveryInput",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:tests/integration/stock-missing-recovery-api.test.ts:createMissing",
+      "target": "function:tests/integration/stock-missing-recovery-api.test.ts:post",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/integration/stock-missing-recovery-api.test.ts:lostRecoveryInput",
+      "target": "function:tests/integration/stock-missing-recovery-api.test.ts:post",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/integration/stock-missing-recovery-api.test.ts:lostRecoveryInput",
+      "target": "function:tests/integration/stock-missing-recovery-api.test.ts:recoveryInput",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/integration/stock-missing-recovery-api.test.ts",
+      "target": "file:src/app/api/history/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/stock-missing-recovery-api.test.ts",
+      "target": "file:src/app/api/item-unit-loss-confirmations/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/stock-missing-recovery-api.test.ts",
+      "target": "file:src/app/api/item-unit-missing-recoveries/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/stock-missing-recovery-api.test.ts",
+      "target": "file:src/app/api/item-unit-missing-reports/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/stock-missing-recovery-api.test.ts",
+      "target": "file:src/app/api/item-unit-recoveries/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/stock-missing-recovery-api.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/stock-missing-recovery-api.test.ts",
+      "target": "file:src/server/get-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/stock-missing-recovery-api.test.ts",
+      "target": "file:src/server/item-unit-history.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/stock-missing-reports-api.test.ts",
+      "target": "function:tests/integration/stock-missing-reports-api.test.ts:post",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/stock-missing-reports-api.test.ts",
+      "target": "function:tests/integration/stock-missing-reports-api.test.ts:reportInput",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/stock-missing-reports-api.test.ts",
+      "target": "function:tests/integration/stock-missing-reports-api.test.ts:confirm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/stock-missing-reports-api.test.ts",
+      "target": "function:tests/integration/stock-missing-reports-api.test.ts:recover",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/stock-missing-reports-api.test.ts",
+      "target": "function:tests/integration/stock-missing-reports-api.test.ts:createUnit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:tests/integration/stock-missing-reports-api.test.ts:confirm",
+      "target": "function:tests/integration/stock-missing-reports-api.test.ts:post",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tests/integration/stock-missing-reports-api.test.ts:recover",
+      "target": "function:tests/integration/stock-missing-reports-api.test.ts:post",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/integration/stock-missing-reports-api.test.ts",
+      "target": "file:src/app/api/item-unit-loss-confirmations/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/stock-missing-reports-api.test.ts",
+      "target": "file:src/app/api/item-unit-missing-recoveries/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/stock-missing-reports-api.test.ts",
+      "target": "file:src/app/api/item-unit-missing-reports/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/stock-missing-reports-api.test.ts",
+      "target": "file:src/app/api/item-unit-recoveries/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/stock-missing-reports-api.test.ts",
+      "target": "file:src/app/api/item-unit-retirements/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/stock-missing-reports-api.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/stock-missing-reports-api.test.ts",
+      "target": "file:src/server/get-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/stock-missing-reports-api.test.ts",
+      "target": "file:src/server/item-unit-history.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/unit-photo-api.test.ts",
+      "target": "function:tests/integration/unit-photo-api.test.ts:getPhoto",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/unit-photo-api.test.ts",
+      "target": "function:tests/integration/unit-photo-api.test.ts:additionalPhoto",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/unit-photo-api.test.ts",
+      "target": "file:src/app/api/item-units/[unitId]/photos/[photoId]/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/unit-photo-api.test.ts",
+      "target": "file:src/app/api/item-units/[unitId]/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/unit-photo-api.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/unit-photo-api.test.ts",
+      "target": "file:src/server/get-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/unit-photo-api.test.ts",
+      "target": "file:src/server/item-unit-history.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/unit-photo-api.test.ts",
+      "target": "file:src/server/unit-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/unit-reactivation-api.test.ts",
+      "target": "function:tests/integration/unit-reactivation-api.test.ts:input",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/unit-reactivation-api.test.ts",
+      "target": "function:tests/integration/unit-reactivation-api.test.ts:post",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/unit-reactivation-api.test.ts",
+      "target": "function:tests/integration/unit-reactivation-api.test.ts:expectNoSave",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/unit-reactivation-api.test.ts",
+      "target": "file:src/app/api/item-unit-reactivations/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/unit-reactivation-api.test.ts",
+      "target": "file:src/app/api/unit-verifications/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/unit-reactivation-api.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/unit-reactivation-api.test.ts",
+      "target": "file:src/server/get-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/unit-reactivation-api.test.ts",
+      "target": "file:src/server/item-unit-history.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/unit-reactivation-api.test.ts",
+      "target": "file:src/server/item-units.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/unit-reactivation-api.test.ts",
+      "target": "file:src/server/unit-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/unit-reactivation-api.test.ts",
+      "target": "file:src/server/verify-units-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/unit-retirement-api.test.ts",
+      "target": "function:tests/integration/unit-retirement-api.test.ts:post",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/unit-retirement-api.test.ts",
+      "target": "function:tests/integration/unit-retirement-api.test.ts:input",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/unit-retirement-api.test.ts",
+      "target": "function:tests/integration/unit-retirement-api.test.ts:savedEvidence",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/unit-retirement-api.test.ts",
+      "target": "file:src/app/api/history/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/unit-retirement-api.test.ts",
+      "target": "file:src/app/api/item-unit-retirements/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/unit-retirement-api.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/unit-retirement-api.test.ts",
+      "target": "file:src/server/get-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/unit-retirement-api.test.ts",
+      "target": "file:src/server/item-unit-history.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/update-item-unit.test.ts",
+      "target": "function:tests/integration/update-item-unit.test.ts:patchUnit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/update-item-unit.test.ts",
+      "target": "function:tests/integration/update-item-unit.test.ts:expectNoApiMutation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/update-item-unit.test.ts",
+      "target": "function:tests/integration/update-item-unit.test.ts:getUnitHistory",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/update-item-unit.test.ts",
+      "target": "file:src/app/api/item-units/[unitId]/history/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/update-item-unit.test.ts",
+      "target": "file:src/app/api/item-units/[unitId]/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/update-item-unit.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/update-item-unit.test.ts",
+      "target": "file:src/server/get-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/update-item-unit.test.ts",
+      "target": "file:src/server/item-units.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/authorize-api.test.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/authorize-api.test.ts",
+      "target": "file:src/server/get-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/issue-borrowing-input.test.ts",
+      "target": "file:src/server/issue-borrowing-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/read-item-form.test.ts",
+      "target": "file:src/server/read-item-form.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/read-item-form.test.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/read-json-body.test.ts",
+      "target": "function:tests/unit/read-json-body.test.ts:streamedRequest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/unit/read-json-body.test.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/read-stock-request.test.ts",
+      "target": "file:src/server/read-item-form.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/read-stock-request.test.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/read-stock-request.test.ts",
+      "target": "file:src/server/read-stock-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/receive-return-input.test.ts",
+      "target": "file:src/server/receive-return-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/report-stock-missing-input.test.ts",
+      "target": "file:src/server/report-stock-missing-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/verify-units-input.test.ts",
+      "target": "function:tests/unit/verify-units-input.test.ts:input",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/unit/verify-units-input.test.ts",
+      "target": "file:src/server/verify-units-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

@@ -1,0 +1,1572 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/(workspace)/administration/account-form.tsx",
+      "type": "file",
+      "name": "account-form.tsx",
+      "filePath": "src/app/(workspace)/administration/account-form.tsx",
+      "summary": "Creates and edits user accounts, assigns operational roles, and resets credentials through the administration form.",
+      "tags": [
+        "component",
+        "account-administration",
+        "typescript"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/(workspace)/administration/account-form.tsx:AccountForm",
+      "type": "function",
+      "name": "AccountForm",
+      "filePath": "src/app/(workspace)/administration/account-form.tsx",
+      "lineRange": [
+        33,
+        248
+      ],
+      "summary": "Renders account creation and access-management controls with form validation and result feedback.",
+      "tags": [
+        "account-administration",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/(workspace)/administration/error.tsx",
+      "type": "file",
+      "name": "error.tsx",
+      "filePath": "src/app/(workspace)/administration/error.tsx",
+      "summary": "Renders the route-specific error state with a recovery action and workspace heading.",
+      "tags": [
+        "component",
+        "account-administration",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/administration/error.tsx:AdministrationError",
+      "type": "function",
+      "name": "AdministrationError",
+      "filePath": "src/app/(workspace)/administration/error.tsx",
+      "lineRange": [
+        5,
+        17
+      ],
+      "summary": "Shows the account administration route error and a retry action.",
+      "tags": [
+        "account-administration",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/administration/loading.tsx",
+      "type": "file",
+      "name": "loading.tsx",
+      "filePath": "src/app/(workspace)/administration/loading.tsx",
+      "summary": "Renders a route-specific loading state while workspace data is prepared.",
+      "tags": [
+        "component",
+        "account-administration",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/administration/loading.tsx:AdministrationLoading",
+      "type": "function",
+      "name": "AdministrationLoading",
+      "filePath": "src/app/(workspace)/administration/loading.tsx",
+      "lineRange": [
+        3,
+        12
+      ],
+      "summary": "Shows a loading placeholder for account administration data.",
+      "tags": [
+        "account-administration",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/administration/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/(workspace)/administration/page.tsx",
+      "summary": "Loads user accounts and renders account creation, access management, password reset, and audit context for authorized administrators.",
+      "tags": [
+        "component",
+        "account-administration",
+        "typescript"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/(workspace)/administration/page.tsx:Pagination",
+      "type": "function",
+      "name": "Pagination",
+      "filePath": "src/app/(workspace)/administration/page.tsx",
+      "lineRange": [
+        52,
+        69
+      ],
+      "summary": "Renders previous/next controls for the accounts list.",
+      "tags": [
+        "account-administration",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/administration/page.tsx:AdministrationPage",
+      "type": "function",
+      "name": "AdministrationPage",
+      "filePath": "src/app/(workspace)/administration/page.tsx",
+      "lineRange": [
+        71,
+        236
+      ],
+      "summary": "Loads account records and renders role administration for an authorized operator.",
+      "tags": [
+        "account-administration",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/(workspace)/dashboard/dashboard-overview.tsx",
+      "type": "file",
+      "name": "dashboard-overview.tsx",
+      "filePath": "src/app/(workspace)/dashboard/dashboard-overview.tsx",
+      "summary": "Presents operational inventory and borrowing summaries on the Housekeeping dashboard.",
+      "tags": [
+        "component",
+        "dashboard",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/dashboard/dashboard-overview.tsx:Count",
+      "type": "function",
+      "name": "Count",
+      "filePath": "src/app/(workspace)/dashboard/dashboard-overview.tsx",
+      "lineRange": [
+        13,
+        22
+      ],
+      "summary": "Renders one dashboard count with its accessible label.",
+      "tags": [
+        "dashboard",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/dashboard/dashboard-overview.tsx:StatusGroup",
+      "type": "function",
+      "name": "StatusGroup",
+      "filePath": "src/app/(workspace)/dashboard/dashboard-overview.tsx",
+      "lineRange": [
+        24,
+        53
+      ],
+      "summary": "Groups dashboard totals by operational status.",
+      "tags": [
+        "dashboard",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/dashboard/dashboard-overview.tsx:DashboardOverview",
+      "type": "function",
+      "name": "DashboardOverview",
+      "filePath": "src/app/(workspace)/dashboard/dashboard-overview.tsx",
+      "lineRange": [
+        55,
+        170
+      ],
+      "summary": "Renders inventory, borrowing, maintenance, and loss summaries for the dashboard.",
+      "tags": [
+        "dashboard",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/(workspace)/dashboard/error.tsx",
+      "type": "file",
+      "name": "error.tsx",
+      "filePath": "src/app/(workspace)/dashboard/error.tsx",
+      "summary": "Renders the route-specific error state with a recovery action and workspace heading.",
+      "tags": [
+        "component",
+        "dashboard",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/dashboard/error.tsx:DashboardError",
+      "type": "function",
+      "name": "DashboardError",
+      "filePath": "src/app/(workspace)/dashboard/error.tsx",
+      "lineRange": [
+        5,
+        29
+      ],
+      "summary": "Shows a dashboard error message and retry action.",
+      "tags": [
+        "dashboard",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/dashboard/loading.tsx",
+      "type": "file",
+      "name": "loading.tsx",
+      "filePath": "src/app/(workspace)/dashboard/loading.tsx",
+      "summary": "Renders a route-specific loading state while workspace data is prepared.",
+      "tags": [
+        "component",
+        "dashboard",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/dashboard/loading.tsx:DashboardLoading",
+      "type": "function",
+      "name": "DashboardLoading",
+      "filePath": "src/app/(workspace)/dashboard/loading.tsx",
+      "lineRange": [
+        3,
+        5
+      ],
+      "summary": "Shows a dashboard loading placeholder.",
+      "tags": [
+        "dashboard",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/dashboard/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/(workspace)/dashboard/page.tsx",
+      "summary": "Loads the operational dashboard summary for the current authorized workspace user.",
+      "tags": [
+        "component",
+        "dashboard",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/dashboard/page.tsx:DashboardPage",
+      "type": "function",
+      "name": "DashboardPage",
+      "filePath": "src/app/(workspace)/dashboard/page.tsx",
+      "lineRange": [
+        11,
+        30
+      ],
+      "summary": "Loads the authorized user’s dashboard summary.",
+      "tags": [
+        "dashboard",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/error.tsx",
+      "type": "file",
+      "name": "error.tsx",
+      "filePath": "src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/error.tsx",
+      "summary": "Renders the route-specific error state with a recovery action and workspace heading.",
+      "tags": [
+        "component",
+        "borrowing",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/error.tsx:BorrowingDetailError",
+      "type": "function",
+      "name": "BorrowingDetailError",
+      "filePath": "src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/error.tsx",
+      "lineRange": [
+        5,
+        26
+      ],
+      "summary": "Shows an error state for an individual borrowing record.",
+      "tags": [
+        "borrowing",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/loading.tsx",
+      "type": "file",
+      "name": "loading.tsx",
+      "filePath": "src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/loading.tsx",
+      "summary": "Renders a route-specific loading state while workspace data is prepared.",
+      "tags": [
+        "component",
+        "borrowing",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/loading.tsx:BorrowingDetailLoading",
+      "type": "function",
+      "name": "BorrowingDetailLoading",
+      "filePath": "src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/loading.tsx",
+      "lineRange": [
+        3,
+        16
+      ],
+      "summary": "Shows a loading state for borrowing details.",
+      "tags": [
+        "borrowing",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/guests/[visitId]/error.tsx",
+      "type": "file",
+      "name": "error.tsx",
+      "filePath": "src/app/(workspace)/guests/[visitId]/error.tsx",
+      "summary": "Renders the route-specific error state with a recovery action and workspace heading.",
+      "tags": [
+        "component",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/guests/[visitId]/error.tsx:GuestDetailError",
+      "type": "function",
+      "name": "GuestDetailError",
+      "filePath": "src/app/(workspace)/guests/[visitId]/error.tsx",
+      "lineRange": [
+        5,
+        7
+      ],
+      "summary": "Shows a guest visit detail error state.",
+      "tags": [
+        "workspace",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/guests/[visitId]/loading.tsx",
+      "type": "file",
+      "name": "loading.tsx",
+      "filePath": "src/app/(workspace)/guests/[visitId]/loading.tsx",
+      "summary": "Renders a route-specific loading state while workspace data is prepared.",
+      "tags": [
+        "component",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/guests/[visitId]/loading.tsx:GuestDetailLoading",
+      "type": "function",
+      "name": "GuestDetailLoading",
+      "filePath": "src/app/(workspace)/guests/[visitId]/loading.tsx",
+      "lineRange": [
+        3,
+        5
+      ],
+      "summary": "Shows a guest visit detail loading state.",
+      "tags": [
+        "workspace",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/guests/[visitId]/not-found.tsx",
+      "type": "file",
+      "name": "not-found.tsx",
+      "filePath": "src/app/(workspace)/guests/[visitId]/not-found.tsx",
+      "summary": "Renders the route not-found feedback using server-loaded data and shared workspace controls.",
+      "tags": [
+        "component",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/guests/[visitId]/not-found.tsx:GuestNotFound",
+      "type": "function",
+      "name": "GuestNotFound",
+      "filePath": "src/app/(workspace)/guests/[visitId]/not-found.tsx",
+      "lineRange": [
+        4,
+        6
+      ],
+      "summary": "Shows the not-found state for a guest visit.",
+      "tags": [
+        "workspace",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/[itemId]/reactivations/error.tsx",
+      "type": "file",
+      "name": "error.tsx",
+      "filePath": "src/app/(workspace)/inventory/[itemId]/reactivations/error.tsx",
+      "summary": "Renders the route-specific error state with a recovery action and workspace heading.",
+      "tags": [
+        "component",
+        "items",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/[itemId]/reactivations/error.tsx:RouteError",
+      "type": "function",
+      "name": "RouteError",
+      "filePath": "src/app/(workspace)/inventory/[itemId]/reactivations/error.tsx",
+      "lineRange": [
+        5,
+        21
+      ],
+      "summary": "Shows a route error state with a recovery action.",
+      "tags": [
+        "items",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/[itemId]/reactivations/loading.tsx",
+      "type": "file",
+      "name": "loading.tsx",
+      "filePath": "src/app/(workspace)/inventory/[itemId]/reactivations/loading.tsx",
+      "summary": "Renders a route-specific loading state while workspace data is prepared.",
+      "tags": [
+        "component",
+        "items",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/[itemId]/reactivations/loading.tsx:Loading",
+      "type": "function",
+      "name": "Loading",
+      "filePath": "src/app/(workspace)/inventory/[itemId]/reactivations/loading.tsx",
+      "lineRange": [
+        3,
+        16
+      ],
+      "summary": "Shows the route loading state while data is prepared.",
+      "tags": [
+        "items",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/[itemId]/reactivations/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/(workspace)/inventory/[itemId]/reactivations/page.tsx",
+      "summary": "Loads and displays the reactivation history for an inactive item type.",
+      "tags": [
+        "component",
+        "items",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/[itemId]/reactivations/page.tsx:ItemReactivationsPage",
+      "type": "function",
+      "name": "ItemReactivationsPage",
+      "filePath": "src/app/(workspace)/inventory/[itemId]/reactivations/page.tsx",
+      "lineRange": [
+        20,
+        133
+      ],
+      "summary": "Loads item reactivation history and renders the item’s reactivation records.",
+      "tags": [
+        "items",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/deactivation-requests/error.tsx",
+      "type": "file",
+      "name": "error.tsx",
+      "filePath": "src/app/(workspace)/inventory/deactivation-requests/error.tsx",
+      "summary": "Renders the route-specific error state with a recovery action and workspace heading.",
+      "tags": [
+        "component",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/deactivation-requests/error.tsx:DeactivationError",
+      "type": "function",
+      "name": "DeactivationError",
+      "filePath": "src/app/(workspace)/inventory/deactivation-requests/error.tsx",
+      "lineRange": [
+        5,
+        20
+      ],
+      "summary": "Shows an error state for item deactivation requests.",
+      "tags": [
+        "workspace",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/deactivation-requests/loading.tsx",
+      "type": "file",
+      "name": "loading.tsx",
+      "filePath": "src/app/(workspace)/inventory/deactivation-requests/loading.tsx",
+      "summary": "Renders a route-specific loading state while workspace data is prepared.",
+      "tags": [
+        "component",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/deactivation-requests/loading.tsx:DeactivationLoading",
+      "type": "function",
+      "name": "DeactivationLoading",
+      "filePath": "src/app/(workspace)/inventory/deactivation-requests/loading.tsx",
+      "lineRange": [
+        3,
+        15
+      ],
+      "summary": "Shows a loading state for item deactivation requests.",
+      "tags": [
+        "workspace",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/error.tsx",
+      "type": "file",
+      "name": "error.tsx",
+      "filePath": "src/app/(workspace)/inventory/error.tsx",
+      "summary": "Renders the route-specific error state with a recovery action and workspace heading.",
+      "tags": [
+        "component",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/error.tsx:InventoryError",
+      "type": "function",
+      "name": "InventoryError",
+      "filePath": "src/app/(workspace)/inventory/error.tsx",
+      "lineRange": [
+        5,
+        30
+      ],
+      "summary": "Shows an inventory route error with a retry action.",
+      "tags": [
+        "workspace",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/loading.tsx",
+      "type": "file",
+      "name": "loading.tsx",
+      "filePath": "src/app/(workspace)/inventory/loading.tsx",
+      "summary": "Renders a route-specific loading state while workspace data is prepared.",
+      "tags": [
+        "component",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/loading.tsx:InventoryLoading",
+      "type": "function",
+      "name": "InventoryLoading",
+      "filePath": "src/app/(workspace)/inventory/loading.tsx",
+      "lineRange": [
+        3,
+        31
+      ],
+      "summary": "Shows inventory loading feedback while data is fetched.",
+      "tags": [
+        "workspace",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/stock-loss/error.tsx",
+      "type": "file",
+      "name": "error.tsx",
+      "filePath": "src/app/(workspace)/inventory/stock-loss/error.tsx",
+      "summary": "Renders the route-specific error state with a recovery action and workspace heading.",
+      "tags": [
+        "component",
+        "lost-assets",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/stock-loss/error.tsx:RouteError",
+      "type": "function",
+      "name": "RouteError",
+      "filePath": "src/app/(workspace)/inventory/stock-loss/error.tsx",
+      "lineRange": [
+        5,
+        21
+      ],
+      "summary": "Shows a route error state with a recovery action.",
+      "tags": [
+        "lost-assets",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/inventory/stock-loss/loading.tsx",
+      "type": "file",
+      "name": "loading.tsx",
+      "filePath": "src/app/(workspace)/inventory/stock-loss/loading.tsx",
+      "summary": "Renders a route-specific loading state while workspace data is prepared.",
+      "tags": [
+        "component",
+        "lost-assets",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/inventory/stock-loss/loading.tsx:Loading",
+      "type": "function",
+      "name": "Loading",
+      "filePath": "src/app/(workspace)/inventory/stock-loss/loading.tsx",
+      "lineRange": [
+        3,
+        16
+      ],
+      "summary": "Shows the route loading state while data is prepared.",
+      "tags": [
+        "lost-assets",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/layout.tsx",
+      "type": "file",
+      "name": "layout.tsx",
+      "filePath": "src/app/(workspace)/layout.tsx",
+      "summary": "Renders the layout workspace page and interaction using server-loaded data and shared workspace controls.",
+      "tags": [
+        "component",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/layout.tsx:WorkspaceLayout",
+      "type": "function",
+      "name": "WorkspaceLayout",
+      "filePath": "src/app/(workspace)/layout.tsx",
+      "lineRange": [
+        13,
+        26
+      ],
+      "summary": "Requires an active user before rendering the authenticated workspace layout.",
+      "tags": [
+        "workspace",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/maintenance/new/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/(workspace)/maintenance/new/page.tsx",
+      "summary": "Loads eligible units and renders the form for starting a maintenance handover.",
+      "tags": [
+        "component",
+        "maintenance",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/(workspace)/maintenance/new/page.tsx:NewMaintenancePage",
+      "type": "function",
+      "name": "NewMaintenancePage",
+      "filePath": "src/app/(workspace)/maintenance/new/page.tsx",
+      "lineRange": [
+        8,
+        18
+      ],
+      "summary": "Loads eligible physical units and renders the new maintenance handover flow.",
+      "tags": [
+        "maintenance",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/(workspace)/workspace-navigation.tsx",
+      "type": "file",
+      "name": "workspace-navigation.tsx",
+      "filePath": "src/app/(workspace)/workspace-navigation.tsx",
+      "summary": "Builds the workspace navigation from the user’s authorized destinations.",
+      "tags": [
+        "component",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/workspace-navigation.tsx:WorkspaceNavigation",
+      "type": "function",
+      "name": "WorkspaceNavigation",
+      "filePath": "src/app/(workspace)/workspace-navigation.tsx",
+      "lineRange": [
+        16,
+        65
+      ],
+      "summary": "Renders navigation links available to the current workspace user.",
+      "tags": [
+        "workspace",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/(workspace)/workspace-shell.tsx",
+      "type": "file",
+      "name": "workspace-shell.tsx",
+      "filePath": "src/app/(workspace)/workspace-shell.tsx",
+      "summary": "Provides the shared authenticated workspace frame, navigation, and page content region.",
+      "tags": [
+        "component",
+        "workspace",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/(workspace)/workspace-shell.tsx:WorkspaceShell",
+      "type": "function",
+      "name": "WorkspaceShell",
+      "filePath": "src/app/(workspace)/workspace-shell.tsx",
+      "lineRange": [
+        15,
+        97
+      ],
+      "summary": "Renders the authenticated workspace navigation and content shell.",
+      "tags": [
+        "workspace",
+        "ui-logic",
+        "typescript"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/(workspace)/administration/account-form.tsx",
+      "target": "function:src/app/(workspace)/administration/account-form.tsx:AccountForm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/administration/account-form.tsx",
+      "target": "function:src/app/(workspace)/administration/account-form.tsx:AccountForm",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/administration/error.tsx",
+      "target": "function:src/app/(workspace)/administration/error.tsx:AdministrationError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/administration/error.tsx",
+      "target": "function:src/app/(workspace)/administration/error.tsx:AdministrationError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/administration/error.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/administration/loading.tsx",
+      "target": "function:src/app/(workspace)/administration/loading.tsx:AdministrationLoading",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/administration/loading.tsx",
+      "target": "function:src/app/(workspace)/administration/loading.tsx:AdministrationLoading",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/administration/loading.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/administration/page.tsx",
+      "target": "function:src/app/(workspace)/administration/page.tsx:Pagination",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/administration/page.tsx",
+      "target": "function:src/app/(workspace)/administration/page.tsx:AdministrationPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/administration/page.tsx",
+      "target": "function:src/app/(workspace)/administration/page.tsx:AdministrationPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/administration/page.tsx",
+      "target": "file:src/app/(workspace)/administration/account-form.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/administration/page.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/administration/page.tsx",
+      "target": "file:src/lib/permissions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/administration/page.tsx",
+      "target": "file:src/server/account-administration-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/administration/page.tsx",
+      "target": "file:src/server/account-administration.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/administration/page.tsx",
+      "target": "file:src/server/require-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/dashboard/dashboard-overview.tsx",
+      "target": "function:src/app/(workspace)/dashboard/dashboard-overview.tsx:Count",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/dashboard/dashboard-overview.tsx",
+      "target": "function:src/app/(workspace)/dashboard/dashboard-overview.tsx:StatusGroup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/dashboard/dashboard-overview.tsx",
+      "target": "function:src/app/(workspace)/dashboard/dashboard-overview.tsx:DashboardOverview",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/dashboard/dashboard-overview.tsx",
+      "target": "function:src/app/(workspace)/dashboard/dashboard-overview.tsx:DashboardOverview",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/dashboard/dashboard-overview.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/dashboard/dashboard-overview.tsx",
+      "target": "file:src/server/dashboard-summary.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/dashboard/error.tsx",
+      "target": "function:src/app/(workspace)/dashboard/error.tsx:DashboardError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/dashboard/error.tsx",
+      "target": "function:src/app/(workspace)/dashboard/error.tsx:DashboardError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/dashboard/error.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/dashboard/loading.tsx",
+      "target": "function:src/app/(workspace)/dashboard/loading.tsx:DashboardLoading",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/dashboard/loading.tsx",
+      "target": "function:src/app/(workspace)/dashboard/loading.tsx:DashboardLoading",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/dashboard/loading.tsx",
+      "target": "file:src/app/(workspace)/dashboard/dashboard-overview.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/dashboard/page.tsx",
+      "target": "function:src/app/(workspace)/dashboard/page.tsx:DashboardPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/dashboard/page.tsx",
+      "target": "function:src/app/(workspace)/dashboard/page.tsx:DashboardPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/dashboard/page.tsx",
+      "target": "file:src/app/(workspace)/dashboard/dashboard-overview.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/dashboard/page.tsx",
+      "target": "file:src/lib/permissions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/dashboard/page.tsx",
+      "target": "file:src/server/dashboard-summary.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/dashboard/page.tsx",
+      "target": "file:src/server/require-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/error.tsx",
+      "target": "function:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/error.tsx:BorrowingDetailError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/error.tsx",
+      "target": "function:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/error.tsx:BorrowingDetailError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/error.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/loading.tsx",
+      "target": "function:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/loading.tsx:BorrowingDetailLoading",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/loading.tsx",
+      "target": "function:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/loading.tsx:BorrowingDetailLoading",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/loading.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/error.tsx",
+      "target": "function:src/app/(workspace)/guests/[visitId]/error.tsx:GuestDetailError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/error.tsx",
+      "target": "function:src/app/(workspace)/guests/[visitId]/error.tsx:GuestDetailError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/error.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/loading.tsx",
+      "target": "function:src/app/(workspace)/guests/[visitId]/loading.tsx:GuestDetailLoading",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/loading.tsx",
+      "target": "function:src/app/(workspace)/guests/[visitId]/loading.tsx:GuestDetailLoading",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/loading.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/not-found.tsx",
+      "target": "function:src/app/(workspace)/guests/[visitId]/not-found.tsx:GuestNotFound",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/not-found.tsx",
+      "target": "function:src/app/(workspace)/guests/[visitId]/not-found.tsx:GuestNotFound",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/guests/[visitId]/not-found.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/[itemId]/reactivations/error.tsx",
+      "target": "function:src/app/(workspace)/inventory/[itemId]/reactivations/error.tsx:RouteError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/[itemId]/reactivations/error.tsx",
+      "target": "function:src/app/(workspace)/inventory/[itemId]/reactivations/error.tsx:RouteError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/[itemId]/reactivations/error.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/[itemId]/reactivations/loading.tsx",
+      "target": "function:src/app/(workspace)/inventory/[itemId]/reactivations/loading.tsx:Loading",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/[itemId]/reactivations/loading.tsx",
+      "target": "function:src/app/(workspace)/inventory/[itemId]/reactivations/loading.tsx:Loading",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/[itemId]/reactivations/loading.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/[itemId]/reactivations/page.tsx",
+      "target": "function:src/app/(workspace)/inventory/[itemId]/reactivations/page.tsx:ItemReactivationsPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/[itemId]/reactivations/page.tsx",
+      "target": "function:src/app/(workspace)/inventory/[itemId]/reactivations/page.tsx:ItemReactivationsPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/[itemId]/reactivations/page.tsx",
+      "target": "file:src/app/(workspace)/inventory/inventory-action.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/[itemId]/reactivations/page.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/[itemId]/reactivations/page.tsx",
+      "target": "file:src/lib/permissions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/[itemId]/reactivations/page.tsx",
+      "target": "file:src/server/item-reactivation-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/[itemId]/reactivations/page.tsx",
+      "target": "file:src/server/item-reactivation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/[itemId]/reactivations/page.tsx",
+      "target": "file:src/server/require-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/error.tsx",
+      "target": "function:src/app/(workspace)/inventory/deactivation-requests/error.tsx:DeactivationError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/error.tsx",
+      "target": "function:src/app/(workspace)/inventory/deactivation-requests/error.tsx:DeactivationError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/error.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/loading.tsx",
+      "target": "function:src/app/(workspace)/inventory/deactivation-requests/loading.tsx:DeactivationLoading",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/loading.tsx",
+      "target": "function:src/app/(workspace)/inventory/deactivation-requests/loading.tsx:DeactivationLoading",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/deactivation-requests/loading.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/error.tsx",
+      "target": "function:src/app/(workspace)/inventory/error.tsx:InventoryError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/error.tsx",
+      "target": "function:src/app/(workspace)/inventory/error.tsx:InventoryError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/error.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/loading.tsx",
+      "target": "function:src/app/(workspace)/inventory/loading.tsx:InventoryLoading",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/loading.tsx",
+      "target": "function:src/app/(workspace)/inventory/loading.tsx:InventoryLoading",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/loading.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/stock-loss/error.tsx",
+      "target": "function:src/app/(workspace)/inventory/stock-loss/error.tsx:RouteError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/stock-loss/error.tsx",
+      "target": "function:src/app/(workspace)/inventory/stock-loss/error.tsx:RouteError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/stock-loss/error.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/stock-loss/loading.tsx",
+      "target": "function:src/app/(workspace)/inventory/stock-loss/loading.tsx:Loading",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/stock-loss/loading.tsx",
+      "target": "function:src/app/(workspace)/inventory/stock-loss/loading.tsx:Loading",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/inventory/stock-loss/loading.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/layout.tsx",
+      "target": "function:src/app/(workspace)/layout.tsx:WorkspaceLayout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/layout.tsx",
+      "target": "function:src/app/(workspace)/layout.tsx:WorkspaceLayout",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/layout.tsx",
+      "target": "file:src/app/(workspace)/workspace-shell.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/layout.tsx",
+      "target": "file:src/lib/navigation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/layout.tsx",
+      "target": "file:src/server/require-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/new/page.tsx",
+      "target": "function:src/app/(workspace)/maintenance/new/page.tsx:NewMaintenancePage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/new/page.tsx",
+      "target": "function:src/app/(workspace)/maintenance/new/page.tsx:NewMaintenancePage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/new/page.tsx",
+      "target": "file:src/app/(workspace)/maintenance/unit-picker.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/new/page.tsx",
+      "target": "file:src/components/workspace-page-heading.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/new/page.tsx",
+      "target": "file:src/lib/permissions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/maintenance/new/page.tsx",
+      "target": "file:src/server/require-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/workspace-navigation.tsx",
+      "target": "function:src/app/(workspace)/workspace-navigation.tsx:WorkspaceNavigation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/workspace-navigation.tsx",
+      "target": "function:src/app/(workspace)/workspace-navigation.tsx:WorkspaceNavigation",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/workspace-navigation.tsx",
+      "target": "file:src/components/workspace-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/workspace-navigation.tsx",
+      "target": "file:src/lib/navigation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/workspace-shell.tsx",
+      "target": "function:src/app/(workspace)/workspace-shell.tsx:WorkspaceShell",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/(workspace)/workspace-shell.tsx",
+      "target": "function:src/app/(workspace)/workspace-shell.tsx:WorkspaceShell",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/(workspace)/workspace-shell.tsx",
+      "target": "file:src/app/(workspace)/workspace-navigation.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/workspace-shell.tsx",
+      "target": "file:src/components/logout-button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/workspace-shell.tsx",
+      "target": "file:src/components/workspace-breadcrumbs.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/workspace-shell.tsx",
+      "target": "file:src/components/workspace-control-icon.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/workspace-shell.tsx",
+      "target": "file:src/lib/navigation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/(workspace)/workspace-shell.tsx",
+      "target": "file:src/lib/panel-motion.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

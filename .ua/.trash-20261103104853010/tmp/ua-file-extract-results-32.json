@@ -1,0 +1,3841 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 24,
+  "filesSkipped": [
+    "prisma/schema.prisma"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 24,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 4,
+      "failed": 0,
+      "skipped": 20
+    }
+  },
+  "results": [
+    {
+      "path": "output/verify-drawer-layout.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 49,
+      "nonEmptyLines": 48,
+      "callGraph": [
+        {
+          "caller": "setup",
+          "callee": "builder.onResolve",
+          "lineNumber": 23
+        },
+        {
+          "caller": "setup",
+          "callee": "builder.onResolve",
+          "lineNumber": 24
+        },
+        {
+          "caller": "setup",
+          "callee": "builder.onResolve",
+          "lineNumber": 25
+        },
+        {
+          "caller": "setup",
+          "callee": "builder.onLoad",
+          "lineNumber": 26
+        },
+        {
+          "caller": "setup",
+          "callee": "process.cwd",
+          "lineNumber": 30
+        },
+        {
+          "caller": "setup",
+          "callee": "process.cwd",
+          "lineNumber": 31
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "output/verify-unit-details.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 131,
+      "nonEmptyLines": 130,
+      "functions": [
+        {
+          "name": "check",
+          "startLine": 24,
+          "endLine": 24,
+          "params": [
+            "actual",
+            "expected"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setup",
+          "callee": "builder.onResolve",
+          "lineNumber": 16
+        },
+        {
+          "caller": "setup",
+          "callee": "builder.onLoad",
+          "lineNumber": 16
+        },
+        {
+          "caller": "check",
+          "callee": "assert.deepEqual",
+          "lineNumber": 24
+        },
+        {
+          "caller": "details",
+          "callee": "page.locator",
+          "lineNumber": 43
+        },
+        {
+          "caller": "open",
+          "callee": "page.getByRole(\"button\", { name: /^Detail unit / }).click",
+          "lineNumber": 45
+        },
+        {
+          "caller": "open",
+          "callee": "page.getByRole",
+          "lineNumber": 45
+        },
+        {
+          "caller": "open",
+          "callee": "details().waitFor",
+          "lineNumber": 46
+        },
+        {
+          "caller": "open",
+          "callee": "details",
+          "lineNumber": 46
+        },
+        {
+          "caller": "open",
+          "callee": "page.getByRole(\"button\", { name: \"Edit unit HK-000125\", exact: true }).click",
+          "lineNumber": 47
+        },
+        {
+          "caller": "open",
+          "callee": "page.getByRole",
+          "lineNumber": 47
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "prisma/migrations/20261014091222_foundation/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 160,
+      "nonEmptyLines": 126,
+      "definitions": [
+        {
+          "name": "user",
+          "kind": "table",
+          "fields": [
+            "id",
+            "name",
+            "email",
+            "emailVerified",
+            "image",
+            "isActive",
+            "createdAt",
+            "updatedAt"
+          ],
+          "startLine": 7,
+          "endLine": 18
+        },
+        {
+          "name": "session",
+          "kind": "table",
+          "fields": [
+            "id",
+            "expiresAt",
+            "token",
+            "createdAt",
+            "updatedAt",
+            "ipAddress",
+            "userAgent",
+            "userId"
+          ],
+          "startLine": 21,
+          "endLine": 32
+        },
+        {
+          "name": "account",
+          "kind": "table",
+          "fields": [
+            "id",
+            "accountId",
+            "providerId",
+            "userId",
+            "accessToken",
+            "refreshToken",
+            "idToken",
+            "accessTokenExpiresAt",
+            "refreshTokenExpiresAt",
+            "scope",
+            "password",
+            "createdAt",
+            "updatedAt"
+          ],
+          "startLine": 35,
+          "endLine": 51
+        },
+        {
+          "name": "verification",
+          "kind": "table",
+          "fields": [
+            "id",
+            "identifier",
+            "value",
+            "expiresAt",
+            "createdAt",
+            "updatedAt"
+          ],
+          "startLine": 54,
+          "endLine": 63
+        },
+        {
+          "name": "role",
+          "kind": "table",
+          "fields": [
+            "id",
+            "code",
+            "name",
+            "createdAt",
+            "updatedAt"
+          ],
+          "startLine": 66,
+          "endLine": 74
+        },
+        {
+          "name": "user_role",
+          "kind": "table",
+          "fields": [
+            "userId",
+            "roleId",
+            "createdAt"
+          ],
+          "startLine": 77,
+          "endLine": 83
+        },
+        {
+          "name": "location",
+          "kind": "table",
+          "fields": [
+            "id",
+            "code",
+            "name",
+            "isActive",
+            "createdAt",
+            "updatedAt"
+          ],
+          "startLine": 86,
+          "endLine": 95
+        },
+        {
+          "name": "audit_event",
+          "kind": "table",
+          "fields": [
+            "id",
+            "actorId",
+            "action",
+            "entityType",
+            "entityId",
+            "reason",
+            "oldValues",
+            "newValues",
+            "createdAt"
+          ],
+          "startLine": 98,
+          "endLine": 110
+        },
+        {
+          "name": "user_email_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 113,
+          "endLine": 113
+        },
+        {
+          "name": "session_token_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 116,
+          "endLine": 116
+        },
+        {
+          "name": "session_userId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 119,
+          "endLine": 119
+        },
+        {
+          "name": "account_userId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 122,
+          "endLine": 122
+        },
+        {
+          "name": "account_providerId_accountId_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 125,
+          "endLine": 125
+        },
+        {
+          "name": "verification_identifier_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 128,
+          "endLine": 128
+        },
+        {
+          "name": "role_code_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 131,
+          "endLine": 131
+        },
+        {
+          "name": "user_role_roleId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 134,
+          "endLine": 134
+        },
+        {
+          "name": "location_code_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 137,
+          "endLine": 137
+        },
+        {
+          "name": "audit_event_actorId_createdAt_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 140,
+          "endLine": 140
+        },
+        {
+          "name": "audit_event_entityType_entityId_createdAt_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 143,
+          "endLine": 143
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 19
+      }
+    },
+    {
+      "path": "prisma/migrations/20261019093821_item_master/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 25,
+      "nonEmptyLines": 20,
+      "definitions": [
+        {
+          "name": "item",
+          "kind": "table",
+          "fields": [
+            "id",
+            "name",
+            "normalizedName",
+            "isActive",
+            "createdById",
+            "updatedById",
+            "createdAt",
+            "updatedAt"
+          ],
+          "startLine": 2,
+          "endLine": 13
+        },
+        {
+          "name": "item_normalizedName_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 16,
+          "endLine": 16
+        },
+        {
+          "name": "item_isActive_name_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 19,
+          "endLine": 19
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 3
+      }
+    },
+    {
+      "path": "prisma/migrations/20261020014500_item_units/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 56,
+      "nonEmptyLines": 43,
+      "definitions": [
+        {
+          "name": "item_unit",
+          "kind": "table",
+          "fields": [
+            "id",
+            "unitNumber",
+            "itemId",
+            "serialNumber",
+            "notes",
+            "lifecycle",
+            "custody",
+            "condition",
+            "readiness",
+            "lossState",
+            "locationId",
+            "createdById",
+            "updatedById",
+            "createdAt",
+            "updatedAt"
+          ],
+          "startLine": 17,
+          "endLine": 35
+        },
+        {
+          "name": "item_unit_unitNumber_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 38,
+          "endLine": 38
+        },
+        {
+          "name": "item_unit_itemId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 41,
+          "endLine": 41
+        },
+        {
+          "name": "item_unit_locationId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 44,
+          "endLine": 44
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 4
+      }
+    },
+    {
+      "path": "prisma/migrations/20261020022919_stock_batches/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 32,
+      "nonEmptyLines": 24,
+      "definitions": [
+        {
+          "name": "stock_batch",
+          "kind": "table",
+          "fields": [
+            "id",
+            "itemId",
+            "quantity",
+            "requestHash",
+            "createdById",
+            "createdAt"
+          ],
+          "startLine": 5,
+          "endLine": 14
+        },
+        {
+          "name": "stock_batch_itemId_createdAt_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 17,
+          "endLine": 17
+        },
+        {
+          "name": "stock_batch_createdById_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 20,
+          "endLine": 20
+        },
+        {
+          "name": "item_unit_stockBatchId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 23,
+          "endLine": 23
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 4
+      }
+    },
+    {
+      "path": "prisma/migrations/20261021090000_item_deactivation_requests/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 79,
+      "nonEmptyLines": 64,
+      "definitions": [
+        {
+          "name": "item_deactivation_request",
+          "kind": "table",
+          "fields": [
+            "id",
+            "itemId",
+            "status",
+            "reason",
+            "requestedById",
+            "decidedById",
+            "decidedAt",
+            "createdAt"
+          ],
+          "startLine": 10,
+          "endLine": 46
+        },
+        {
+          "name": "item_deactivation_request_itemId_createdAt_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 48,
+          "endLine": 48
+        },
+        {
+          "name": "item_deactivation_request_status_createdAt_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 51,
+          "endLine": 51
+        },
+        {
+          "name": "item_deactivation_request_requestedById_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 54,
+          "endLine": 54
+        },
+        {
+          "name": "item_deactivation_request_decidedById_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 57,
+          "endLine": 57
+        },
+        {
+          "name": "item_deactivation_request_one_pending_per_item",
+          "kind": "index",
+          "fields": [],
+          "startLine": 60,
+          "endLine": 60
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 6
+      }
+    },
+    {
+      "path": "prisma/migrations/20261021100000_guest_visits/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 70,
+      "nonEmptyLines": 57,
+      "definitions": [
+        {
+          "name": "guest_visit",
+          "kind": "table",
+          "fields": [
+            "id",
+            "primaryGuestName",
+            "normalizedPrimaryGuestName",
+            "roomNumber",
+            "checkInDate",
+            "plannedCheckoutDate",
+            "status",
+            "checkedOutAt",
+            "isDuplicate",
+            "createdById",
+            "updatedById",
+            "createdAt",
+            "updatedAt"
+          ],
+          "startLine": 8,
+          "endLine": 49
+        },
+        {
+          "name": "guest_visit_status_roomNumber_checkInDate_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 51,
+          "endLine": 51
+        },
+        {
+          "name": "guest_visit_createdById_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 54,
+          "endLine": 54
+        },
+        {
+          "name": "guest_visit_updatedById_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 57,
+          "endLine": 57
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 4
+      }
+    },
+    {
+      "path": "prisma/migrations/20261022090000_item_catalog_details/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 2,
+      "nonEmptyLines": 2,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "prisma/migrations/20261026010000_item_unit_name/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "prisma/migrations/20261026020000_item_unit_photos/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 27,
+      "nonEmptyLines": 21,
+      "definitions": [
+        {
+          "name": "item_unit_photo",
+          "kind": "table",
+          "fields": [
+            "id",
+            "unitId",
+            "auditEventId",
+            "photoKey"
+          ],
+          "startLine": 1,
+          "endLine": 8
+        },
+        {
+          "name": "item_unit_photo_photoKey_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 10,
+          "endLine": 10
+        },
+        {
+          "name": "item_unit_photo_unitId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 13,
+          "endLine": 13
+        },
+        {
+          "name": "item_unit_photo_auditEventId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 16,
+          "endLine": 16
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 4
+      }
+    },
+    {
+      "path": "prisma/migrations/20261026030000_guest_visit_registration/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 16,
+      "nonEmptyLines": 13,
+      "definitions": [
+        {
+          "name": "guest_visit_normalizedPrimaryGuestName_status_checkInDate_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 13,
+          "endLine": 13
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 1
+      }
+    },
+    {
+      "path": "prisma/migrations/20261026040000_borrowing_foundation/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 91,
+      "nonEmptyLines": 76,
+      "definitions": [
+        {
+          "name": "borrowing",
+          "kind": "table",
+          "fields": [
+            "id",
+            "guestVisitId",
+            "requestHash",
+            "primaryGuestNameSnapshot",
+            "roomNumberSnapshot",
+            "issuedById",
+            "issuedAt"
+          ],
+          "startLine": 9,
+          "endLine": 32
+        },
+        {
+          "name": "borrowing_line",
+          "kind": "table",
+          "fields": [
+            "id",
+            "borrowingId",
+            "unitId",
+            "conditionAtIssue",
+            "status",
+            "resolvedAt"
+          ],
+          "startLine": 40,
+          "endLine": 64
+        },
+        {
+          "name": "borrowing_guestVisitId_issuedAt_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 34,
+          "endLine": 34
+        },
+        {
+          "name": "borrowing_issuedById_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 37,
+          "endLine": 37
+        },
+        {
+          "name": "borrowing_line_borrowingId_unitId_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 66,
+          "endLine": 66
+        },
+        {
+          "name": "borrowing_line_id_unitId_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 69,
+          "endLine": 69
+        },
+        {
+          "name": "borrowing_line_unitId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 72,
+          "endLine": 72
+        },
+        {
+          "name": "borrowing_line_one_outstanding_per_unit",
+          "kind": "index",
+          "fields": [],
+          "startLine": 75,
+          "endLine": 75
+        },
+        {
+          "name": "item_unit_photo_borrowingLineId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 82,
+          "endLine": 82
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 9
+      }
+    },
+    {
+      "path": "prisma/migrations/20261026050000_with_guest_location/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 21,
+      "nonEmptyLines": 19,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "prisma/migrations/20261026060000_item_catalog_multiple_photos/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 24,
+      "nonEmptyLines": 20,
+      "definitions": [
+        {
+          "name": "item_photo",
+          "kind": "table",
+          "fields": [
+            "id",
+            "itemId",
+            "photoKey",
+            "position",
+            "createdAt"
+          ],
+          "startLine": 3,
+          "endLine": 13
+        },
+        {
+          "name": "item_photo_photoKey_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 15,
+          "endLine": 15
+        },
+        {
+          "name": "item_photo_itemId_position_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 16,
+          "endLine": 16
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 3
+      }
+    },
+    {
+      "path": "prisma/migrations/20261027010000_return_foundation/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 91,
+      "nonEmptyLines": 68,
+      "definitions": [
+        {
+          "name": "return_batch",
+          "kind": "table",
+          "fields": [
+            "id",
+            "guestVisitId",
+            "requestHash",
+            "defaultLocationId",
+            "receivedById",
+            "receivedAt"
+          ],
+          "startLine": 3,
+          "endLine": 27
+        },
+        {
+          "name": "return_line",
+          "kind": "table",
+          "fields": [
+            "id",
+            "returnBatchId",
+            "borrowingLineId",
+            "condition",
+            "locationId"
+          ],
+          "startLine": 38,
+          "endLine": 58
+        },
+        {
+          "name": "return_batch_guestVisitId_receivedAt_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 29,
+          "endLine": 29
+        },
+        {
+          "name": "return_batch_defaultLocationId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 32,
+          "endLine": 32
+        },
+        {
+          "name": "return_batch_receivedById_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 35,
+          "endLine": 35
+        },
+        {
+          "name": "return_line_borrowingLineId_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 60,
+          "endLine": 60
+        },
+        {
+          "name": "return_line_id_borrowingLineId_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 63,
+          "endLine": 63
+        },
+        {
+          "name": "return_line_returnBatchId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 66,
+          "endLine": 66
+        },
+        {
+          "name": "return_line_locationId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 69,
+          "endLine": 69
+        },
+        {
+          "name": "item_unit_photo_returnLineId_borrowingLineId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 75,
+          "endLine": 75
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 10
+      }
+    },
+    {
+      "path": "prisma/migrations/20261028010000_borrowing_loss_reports/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 60,
+      "nonEmptyLines": 55,
+      "definitions": [
+        {
+          "name": "borrowing_loss_report",
+          "kind": "table",
+          "fields": [
+            "id",
+            "borrowingLineId",
+            "status",
+            "notes",
+            "requestHash",
+            "reportedById",
+            "reportedAt",
+            "closedById",
+            "closedAt",
+            "closureNotes"
+          ],
+          "startLine": 10,
+          "endLine": 46
+        },
+        {
+          "name": "borrowing_loss_report_borrowingLineId_reportedAt_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 48,
+          "endLine": 48
+        },
+        {
+          "name": "borrowing_loss_report_status_reportedAt_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 50,
+          "endLine": 50
+        },
+        {
+          "name": "borrowing_loss_report_reportedById_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 52,
+          "endLine": 52
+        },
+        {
+          "name": "borrowing_loss_report_closedById_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 54,
+          "endLine": 54
+        },
+        {
+          "name": "borrowing_loss_report_one_active_per_line",
+          "kind": "index",
+          "fields": [],
+          "startLine": 56,
+          "endLine": 56
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 6
+      }
+    },
+    {
+      "path": "prisma/migrations/20261028020000_borrowing_physical_recovery/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 22,
+      "nonEmptyLines": 17,
+      "definitions": [
+        {
+          "name": "audit_event_one_borrowing_loss_recovery",
+          "kind": "index",
+          "fields": [],
+          "startLine": 17,
+          "endLine": 17
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 1
+      }
+    },
+    {
+      "path": "prisma/migrations/20261028030000_borrowing_loss_compensation/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 52,
+      "nonEmptyLines": 46,
+      "definitions": [
+        {
+          "name": "borrowing_loss_settlement",
+          "kind": "table",
+          "fields": [
+            "id",
+            "lossReportId",
+            "status",
+            "amount",
+            "currencyCode",
+            "notes",
+            "requestHash",
+            "proposedById",
+            "proposedAt",
+            "decidedById",
+            "decidedAt",
+            "decisionNotes"
+          ],
+          "startLine": 7,
+          "endLine": 39
+        },
+        {
+          "name": "borrowing_loss_settlement_lossReportId_proposedAt_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 41,
+          "endLine": 41
+        },
+        {
+          "name": "borrowing_loss_settlement_status_proposedAt_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 43,
+          "endLine": 43
+        },
+        {
+          "name": "borrowing_loss_settlement_proposedById_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 45,
+          "endLine": 45
+        },
+        {
+          "name": "borrowing_loss_settlement_decidedById_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 46,
+          "endLine": 46
+        },
+        {
+          "name": "borrowing_loss_settlement_one_pending_per_report",
+          "kind": "index",
+          "fields": [],
+          "startLine": 47,
+          "endLine": 47
+        },
+        {
+          "name": "borrowing_loss_settlement_one_approved_per_report",
+          "kind": "index",
+          "fields": [],
+          "startLine": 49,
+          "endLine": 49
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 7
+      }
+    },
+    {
+      "path": "prisma/migrations/20261028040000_borrowing_loss_replacement/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 49,
+      "nonEmptyLines": 43,
+      "definitions": [
+        {
+          "name": "borrowing_loss_settlement_photo",
+          "kind": "table",
+          "fields": [
+            "id",
+            "settlementId",
+            "photoKey"
+          ],
+          "startLine": 38,
+          "endLine": 45
+        },
+        {
+          "name": "borrowing_loss_settlement_replacementUnitId_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 35,
+          "endLine": 35
+        },
+        {
+          "name": "borrowing_loss_settlement_replacementItemId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 36,
+          "endLine": 36
+        },
+        {
+          "name": "borrowing_loss_settlement_photo_photoKey_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 46,
+          "endLine": 46
+        },
+        {
+          "name": "borrowing_loss_settlement_photo_settlementId_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 47,
+          "endLine": 47
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 5
+      }
+    },
+    {
+      "path": "prisma/migrations/20261028050000_borrowing_loss_write_off/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 31,
+      "nonEmptyLines": 28,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "prisma/migrations/migration_lock.toml",
+      "language": "toml",
+      "fileCategory": "config",
+      "totalLines": 3,
+      "nonEmptyLines": 3,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 0
+      }
+    },
+    {
+      "path": "scripts/create-dev-user.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 121,
+      "nonEmptyLines": 104,
+      "functions": [
+        {
+          "name": "main",
+          "startLine": 15,
+          "endLine": 114,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "main",
+          "callee": "loadEnvConfig",
+          "lineNumber": 16
+        },
+        {
+          "caller": "main",
+          "callee": "process.cwd",
+          "lineNumber": 16
+        },
+        {
+          "caller": "main",
+          "callee": "process.argv.includes",
+          "lineNumber": 22
+        },
+        {
+          "caller": "main",
+          "callee": "z.object({\r\n    password: z.string().min(12).max(128),\r\n    DATABASE_URL: z.url(),\r\n  }).safeParse",
+          "lineNumber": 24
+        },
+        {
+          "caller": "main",
+          "callee": "z.object",
+          "lineNumber": 24
+        },
+        {
+          "caller": "main",
+          "callee": "z.string().min(12).max",
+          "lineNumber": 25
+        },
+        {
+          "caller": "main",
+          "callee": "z.string().min",
+          "lineNumber": 25
+        },
+        {
+          "caller": "main",
+          "callee": "z.string",
+          "lineNumber": 25
+        },
+        {
+          "caller": "main",
+          "callee": "z.url",
+          "lineNumber": 26
+        },
+        {
+          "caller": "main",
+          "callee": "console.error",
+          "lineNumber": 33
+        },
+        {
+          "caller": "main",
+          "callee": "[\r\n      ...new Set(input.error.issues.map((issue) => issue.path[0] === \"password\"\r\n        ? allRoles ? \"DEV_TEST_USERS_PASSWORD\" : \"DEV_USER_PASSWORD\"\r\n        : issue.path.join(\".\"))),\r\n    ].join",
+          "lineNumber": 33
+        },
+        {
+          "caller": "main",
+          "callee": "input.error.issues.map",
+          "lineNumber": 34
+        },
+        {
+          "caller": "main",
+          "callee": "issue.path.join",
+          "lineNumber": 36
+        },
+        {
+          "caller": "main",
+          "callee": "z.object({\r\n      DEV_USER_NAME: z.string().trim().min(1),\r\n      DEV_USER_EMAIL: z.email().trim().toLowerCase(),\r\n    }).safeParse",
+          "lineNumber": 44
+        },
+        {
+          "caller": "main",
+          "callee": "z.object",
+          "lineNumber": 44
+        },
+        {
+          "caller": "main",
+          "callee": "z.string().trim().min",
+          "lineNumber": 45
+        },
+        {
+          "caller": "main",
+          "callee": "z.string().trim",
+          "lineNumber": 45
+        },
+        {
+          "caller": "main",
+          "callee": "z.string",
+          "lineNumber": 45
+        },
+        {
+          "caller": "main",
+          "callee": "z.email().trim().toLowerCase",
+          "lineNumber": 46
+        },
+        {
+          "caller": "main",
+          "callee": "z.email().trim",
+          "lineNumber": 46
+        },
+        {
+          "caller": "main",
+          "callee": "z.email",
+          "lineNumber": 46
+        },
+        {
+          "caller": "main",
+          "callee": "console.error",
+          "lineNumber": 49
+        },
+        {
+          "caller": "main",
+          "callee": "[\"localhost\", \"127.0.0.1\", \"[::1]\"].includes",
+          "lineNumber": 59
+        },
+        {
+          "caller": "main",
+          "callee": "import",
+          "lineNumber": 66
+        },
+        {
+          "caller": "main",
+          "callee": "db.role.findMany",
+          "lineNumber": 69
+        },
+        {
+          "caller": "main",
+          "callee": "roles.map",
+          "lineNumber": 70
+        },
+        {
+          "caller": "main",
+          "callee": "testingAccounts.some",
+          "lineNumber": 71
+        },
+        {
+          "caller": "main",
+          "callee": "roleIds.has",
+          "lineNumber": 71
+        },
+        {
+          "caller": "main",
+          "callee": "console.error",
+          "lineNumber": 72
+        },
+        {
+          "caller": "main",
+          "callee": "Promise.all",
+          "lineNumber": 77
+        },
+        {
+          "caller": "main",
+          "callee": "accounts.map",
+          "lineNumber": 77
+        },
+        {
+          "caller": "main",
+          "callee": "hashPassword",
+          "lineNumber": 79
+        },
+        {
+          "caller": "main",
+          "callee": "db.$transaction",
+          "lineNumber": 82
+        },
+        {
+          "caller": "main",
+          "callee": "tx.user.findUnique",
+          "lineNumber": 85
+        },
+        {
+          "caller": "main",
+          "callee": "results.push",
+          "lineNumber": 87
+        },
+        {
+          "caller": "main",
+          "callee": "tx.user.create",
+          "lineNumber": 91
+        },
+        {
+          "caller": "main",
+          "callee": "tx.account.create",
+          "lineNumber": 92
+        },
+        {
+          "caller": "main",
+          "callee": "roleIds.get",
+          "lineNumber": 101
+        },
+        {
+          "caller": "main",
+          "callee": "tx.userRole.create",
+          "lineNumber": 103
+        },
+        {
+          "caller": "main",
+          "callee": "results.push",
+          "lineNumber": 105
+        },
+        {
+          "caller": "main",
+          "callee": "results.forEach",
+          "lineNumber": 110
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 110
+        },
+        {
+          "caller": "main",
+          "callee": "db.$disconnect",
+          "lineNumber": 112
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/qa/loss-workflow.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 301,
+      "nonEmptyLines": 299,
+      "functions": [
+        {
+          "name": "playwrightRuntime",
+          "startLine": 23,
+          "endLine": 37,
+          "params": []
+        },
+        {
+          "name": "step",
+          "startLine": 38,
+          "endLine": 44,
+          "params": [
+            "name",
+            "run"
+          ]
+        },
+        {
+          "name": "fixtures",
+          "startLine": 45,
+          "endLine": 66,
+          "params": []
+        },
+        {
+          "name": "login",
+          "startLine": 67,
+          "endLine": 77,
+          "params": [
+            "role"
+          ]
+        },
+        {
+          "name": "open",
+          "startLine": 78,
+          "endLine": 82,
+          "params": [
+            "page",
+            "trigger"
+          ]
+        },
+        {
+          "name": "saved",
+          "startLine": 83,
+          "endLine": 88,
+          "params": [
+            "page",
+            "dialog"
+          ]
+        },
+        {
+          "name": "approveReport",
+          "startLine": 89,
+          "endLine": 97,
+          "params": [
+            "page",
+            "report"
+          ]
+        },
+        {
+          "name": "decide",
+          "startLine": 98,
+          "endLine": 104,
+          "params": [
+            "page",
+            "decision"
+          ]
+        },
+        {
+          "name": "lineState",
+          "startLine": 105,
+          "endLine": 107,
+          "params": [
+            "line"
+          ]
+        },
+        {
+          "name": "main",
+          "startLine": 108,
+          "endLine": 297,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "playwrightRuntime",
+          "callee": "import",
+          "lineNumber": 26
+        },
+        {
+          "caller": "playwrightRuntime",
+          "callee": "path.isAbsolute",
+          "lineNumber": 26
+        },
+        {
+          "caller": "playwrightRuntime",
+          "callee": "pathToFileURL",
+          "lineNumber": 26
+        },
+        {
+          "caller": "playwrightRuntime",
+          "callee": "path.join",
+          "lineNumber": 29
+        },
+        {
+          "caller": "playwrightRuntime",
+          "callee": "path.join",
+          "lineNumber": 29
+        },
+        {
+          "caller": "playwrightRuntime",
+          "callee": "homedir",
+          "lineNumber": 29
+        },
+        {
+          "caller": "playwrightRuntime",
+          "callee": "readdir",
+          "lineNumber": 30
+        },
+        {
+          "caller": "playwrightRuntime",
+          "callee": "path.join",
+          "lineNumber": 30
+        },
+        {
+          "caller": "playwrightRuntime",
+          "callee": "entry.isDirectory",
+          "lineNumber": 31
+        },
+        {
+          "caller": "playwrightRuntime",
+          "callee": "path.join",
+          "lineNumber": 32
+        },
+        {
+          "caller": "playwrightRuntime",
+          "callee": "access",
+          "lineNumber": 33
+        },
+        {
+          "caller": "playwrightRuntime",
+          "callee": "import",
+          "lineNumber": 34
+        },
+        {
+          "caller": "playwrightRuntime",
+          "callee": "pathToFileURL",
+          "lineNumber": 34
+        },
+        {
+          "caller": "step",
+          "callee": "console.log",
+          "lineNumber": 40
+        },
+        {
+          "caller": "step",
+          "callee": "run",
+          "lineNumber": 41
+        },
+        {
+          "caller": "step",
+          "callee": "results.push",
+          "lineNumber": 42
+        },
+        {
+          "caller": "step",
+          "callee": "writeFile",
+          "lineNumber": 43
+        },
+        {
+          "caller": "step",
+          "callee": "path.join",
+          "lineNumber": 43
+        },
+        {
+          "caller": "step",
+          "callee": "JSON.stringify",
+          "lineNumber": 43
+        },
+        {
+          "caller": "fixtures",
+          "callee": "db.query",
+          "lineNumber": 46
+        },
+        {
+          "caller": "fixtures",
+          "callee": "assert",
+          "lineNumber": 47
+        },
+        {
+          "caller": "fixtures",
+          "callee": "randomUUID",
+          "lineNumber": 48
+        },
+        {
+          "caller": "fixtures",
+          "callee": "randomUUID",
+          "lineNumber": 48
+        },
+        {
+          "caller": "fixtures",
+          "callee": "randomUUID",
+          "lineNumber": 48
+        },
+        {
+          "caller": "fixtures",
+          "callee": "Date.now",
+          "lineNumber": 49
+        },
+        {
+          "caller": "fixtures",
+          "callee": "db.query",
+          "lineNumber": 50
+        },
+        {
+          "caller": "fixtures",
+          "callee": "db.query",
+          "lineNumber": 52
+        },
+        {
+          "caller": "fixtures",
+          "callee": "data.label.toLowerCase",
+          "lineNumber": 52
+        },
+        {
+          "caller": "fixtures",
+          "callee": "db.query",
+          "lineNumber": 53
+        },
+        {
+          "caller": "fixtures",
+          "callee": "data.label.toLowerCase",
+          "lineNumber": 53
+        },
+        {
+          "caller": "fixtures",
+          "callee": "db.query",
+          "lineNumber": 54
+        },
+        {
+          "caller": "fixtures",
+          "callee": "\"0\".repeat",
+          "lineNumber": 54
+        },
+        {
+          "caller": "fixtures",
+          "callee": "randomUUID",
+          "lineNumber": 56
+        },
+        {
+          "caller": "fixtures",
+          "callee": "randomUUID",
+          "lineNumber": 56
+        },
+        {
+          "caller": "fixtures",
+          "callee": "randomUUID",
+          "lineNumber": 56
+        },
+        {
+          "caller": "fixtures",
+          "callee": "db.query",
+          "lineNumber": 57
+        },
+        {
+          "caller": "fixtures",
+          "callee": "db.query",
+          "lineNumber": 58
+        },
+        {
+          "caller": "fixtures",
+          "callee": "db.query",
+          "lineNumber": 59
+        },
+        {
+          "caller": "fixtures",
+          "callee": "\"0\".repeat",
+          "lineNumber": 59
+        },
+        {
+          "caller": "fixtures",
+          "callee": "data.reports.push",
+          "lineNumber": 60
+        },
+        {
+          "caller": "fixtures",
+          "callee": "db.query",
+          "lineNumber": 62
+        },
+        {
+          "caller": "fixtures",
+          "callee": "db.query",
+          "lineNumber": 63
+        },
+        {
+          "caller": "fixtures",
+          "callee": "writeFile",
+          "lineNumber": 64
+        },
+        {
+          "caller": "fixtures",
+          "callee": "path.join",
+          "lineNumber": 64
+        },
+        {
+          "caller": "fixtures",
+          "callee": "JSON.stringify",
+          "lineNumber": 64
+        },
+        {
+          "caller": "login",
+          "callee": "browser.newContext",
+          "lineNumber": 68
+        },
+        {
+          "caller": "login",
+          "callee": "context.newPage",
+          "lineNumber": 69
+        },
+        {
+          "caller": "login",
+          "callee": "page.setDefaultTimeout",
+          "lineNumber": 70
+        },
+        {
+          "caller": "login",
+          "callee": "page.goto",
+          "lineNumber": 71
+        },
+        {
+          "caller": "login",
+          "callee": "page.getByLabel(\"Email\", { exact: true }).fill",
+          "lineNumber": 72
+        },
+        {
+          "caller": "login",
+          "callee": "page.getByLabel",
+          "lineNumber": 72
+        },
+        {
+          "caller": "login",
+          "callee": "page.getByLabel(\"Kata sandi\", { exact: true }).fill",
+          "lineNumber": 73
+        },
+        {
+          "caller": "login",
+          "callee": "page.getByLabel",
+          "lineNumber": 73
+        },
+        {
+          "caller": "login",
+          "callee": "page.getByRole(\"button\", { name: \"Masuk\", exact: true }).click",
+          "lineNumber": 74
+        },
+        {
+          "caller": "login",
+          "callee": "page.getByRole",
+          "lineNumber": 74
+        },
+        {
+          "caller": "login",
+          "callee": "page.waitForURL",
+          "lineNumber": 75
+        },
+        {
+          "caller": "open",
+          "callee": "page.getByRole(\"button\", { name: trigger, exact: true }).click",
+          "lineNumber": 80
+        },
+        {
+          "caller": "open",
+          "callee": "page.getByRole",
+          "lineNumber": 80
+        },
+        {
+          "caller": "open",
+          "callee": "page.getByRole",
+          "lineNumber": 81
+        },
+        {
+          "caller": "open",
+          "callee": "dialog.waitFor",
+          "lineNumber": 81
+        },
+        {
+          "caller": "saved",
+          "callee": "dialog.getByText(\"Pencatatan berhasil disimpan.\", { exact: true }).waitFor",
+          "lineNumber": 84
+        },
+        {
+          "caller": "saved",
+          "callee": "dialog.getByText",
+          "lineNumber": 84
+        },
+        {
+          "caller": "saved",
+          "callee": "dialog.getByRole(\"button\", { name: \"Kembali ke riwayat\", exact: true }).click",
+          "lineNumber": 85
+        },
+        {
+          "caller": "saved",
+          "callee": "dialog.getByRole",
+          "lineNumber": 85
+        },
+        {
+          "caller": "saved",
+          "callee": "dialog.waitFor",
+          "lineNumber": 86
+        },
+        {
+          "caller": "saved",
+          "callee": "page.reload",
+          "lineNumber": 87
+        },
+        {
+          "caller": "approveReport",
+          "callee": "page.goto",
+          "lineNumber": 90
+        },
+        {
+          "caller": "approveReport",
+          "callee": "open",
+          "lineNumber": 91
+        },
+        {
+          "caller": "approveReport",
+          "callee": "dialog.getByRole(\"combobox\").selectOption",
+          "lineNumber": 92
+        },
+        {
+          "caller": "approveReport",
+          "callee": "dialog.getByRole",
+          "lineNumber": 92
+        },
+        {
+          "caller": "approveReport",
+          "callee": "dialog.getByRole(\"button\", { name: \"Simpan keputusan\", exact: true }).click",
+          "lineNumber": 93
+        },
+        {
+          "caller": "approveReport",
+          "callee": "dialog.getByRole",
+          "lineNumber": 93
+        },
+        {
+          "caller": "approveReport",
+          "callee": "dialog.getByText(\"Keputusan laporan kehilangan berhasil dicatat.\", { exact: true }).waitFor",
+          "lineNumber": 94
+        },
+        {
+          "caller": "approveReport",
+          "callee": "dialog.getByText",
+          "lineNumber": 94
+        },
+        {
+          "caller": "approveReport",
+          "callee": "dialog.getByRole(\"button\", { name: \"Kembali ke riwayat\", exact: true }).click",
+          "lineNumber": 95
+        },
+        {
+          "caller": "approveReport",
+          "callee": "dialog.getByRole",
+          "lineNumber": 95
+        },
+        {
+          "caller": "approveReport",
+          "callee": "dialog.waitFor",
+          "lineNumber": 96
+        },
+        {
+          "caller": "approveReport",
+          "callee": "page.reload",
+          "lineNumber": 96
+        },
+        {
+          "caller": "decide",
+          "callee": "open",
+          "lineNumber": 99
+        },
+        {
+          "caller": "decide",
+          "callee": "dialog.getByRole(\"combobox\").selectOption",
+          "lineNumber": 100
+        },
+        {
+          "caller": "decide",
+          "callee": "dialog.getByRole",
+          "lineNumber": 100
+        },
+        {
+          "caller": "decide",
+          "callee": "dialog.getByRole(\"textbox\").fill",
+          "lineNumber": 101
+        },
+        {
+          "caller": "decide",
+          "callee": "dialog.getByRole",
+          "lineNumber": 101
+        },
+        {
+          "caller": "decide",
+          "callee": "dialog.getByRole(\"button\", { name: \"Simpan\", exact: true }).click",
+          "lineNumber": 102
+        },
+        {
+          "caller": "decide",
+          "callee": "dialog.getByRole",
+          "lineNumber": 102
+        },
+        {
+          "caller": "decide",
+          "callee": "saved",
+          "lineNumber": 103
+        },
+        {
+          "caller": "lineState",
+          "callee": "db.query",
+          "lineNumber": 106
+        },
+        {
+          "caller": "main",
+          "callee": "assert",
+          "lineNumber": 109
+        },
+        {
+          "caller": "main",
+          "callee": "process.argv.includes",
+          "lineNumber": 109
+        },
+        {
+          "caller": "main",
+          "callee": "assert",
+          "lineNumber": 111
+        },
+        {
+          "caller": "main",
+          "callee": "[\"localhost\", \"127.0.0.1\", \"[::1]\"].includes",
+          "lineNumber": 111
+        },
+        {
+          "caller": "main",
+          "callee": "assert",
+          "lineNumber": 112
+        },
+        {
+          "caller": "main",
+          "callee": "assert",
+          "lineNumber": 113
+        },
+        {
+          "caller": "main",
+          "callee": "Number.isInteger",
+          "lineNumber": 113
+        },
+        {
+          "caller": "main",
+          "callee": "playwrightRuntime",
+          "lineNumber": 114
+        },
+        {
+          "caller": "main",
+          "callee": "mkdir",
+          "lineNumber": 115
+        },
+        {
+          "caller": "main",
+          "callee": "db.connect",
+          "lineNumber": 116
+        },
+        {
+          "caller": "main",
+          "callee": "chromium.launch",
+          "lineNumber": 117
+        },
+        {
+          "caller": "main",
+          "callee": "JSON.parse",
+          "lineNumber": 119
+        },
+        {
+          "caller": "main",
+          "callee": "readFile",
+          "lineNumber": 119
+        },
+        {
+          "caller": "main",
+          "callee": "path.join",
+          "lineNumber": 119
+        },
+        {
+          "caller": "main",
+          "callee": "fixtures",
+          "lineNumber": 119
+        },
+        {
+          "caller": "main",
+          "callee": "assert",
+          "lineNumber": 121
+        },
+        {
+          "caller": "main",
+          "callee": "data.label.startsWith",
+          "lineNumber": 121
+        },
+        {
+          "caller": "main",
+          "callee": "JSON.parse",
+          "lineNumber": 122
+        },
+        {
+          "caller": "main",
+          "callee": "readFile",
+          "lineNumber": 122
+        },
+        {
+          "caller": "main",
+          "callee": "path.join",
+          "lineNumber": 122
+        },
+        {
+          "caller": "main",
+          "callee": "assert",
+          "lineNumber": 123
+        },
+        {
+          "caller": "main",
+          "callee": "results.push",
+          "lineNumber": 124
+        },
+        {
+          "caller": "main",
+          "callee": "previous.slice",
+          "lineNumber": 124
+        },
+        {
+          "caller": "main",
+          "callee": "login",
+          "lineNumber": 126
+        },
+        {
+          "caller": "main",
+          "callee": "login",
+          "lineNumber": 126
+        },
+        {
+          "caller": "main",
+          "callee": "login",
+          "lineNumber": 126
+        },
+        {
+          "caller": "main",
+          "callee": "sharp({ create: { width: 32, height: 32, channels: 3, background: \"#131b2e\" } }).webp().toBuffer",
+          "lineNumber": 128
+        },
+        {
+          "caller": "main",
+          "callee": "sharp({ create: { width: 32, height: 32, channels: 3, background: \"#131b2e\" } }).webp",
+          "lineNumber": 128
+        },
+        {
+          "caller": "main",
+          "callee": "sharp",
+          "lineNumber": 128
+        },
+        {
+          "caller": "go",
+          "callee": "actor.page.goto",
+          "lineNumber": 131
+        },
+        {
+          "caller": "go",
+          "callee": "actor.page.getByRole(\"heading\", { name: \"Detail kehilangan\", exact: true }).waitFor",
+          "lineNumber": 132
+        },
+        {
+          "caller": "go",
+          "callee": "actor.page.getByRole",
+          "lineNumber": 132
+        },
+        {
+          "caller": "main",
+          "callee": "step",
+          "lineNumber": 134
+        },
+        {
+          "caller": "main",
+          "callee": "go",
+          "lineNumber": 135
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 135
+        },
+        {
+          "caller": "main",
+          "callee": "actor.page.getByRole(\"button\", { name: \"Tinjau laporan\", exact: true }).count",
+          "lineNumber": 135
+        },
+        {
+          "caller": "main",
+          "callee": "actor.page.getByRole",
+          "lineNumber": 135
+        },
+        {
+          "caller": "main",
+          "callee": "go",
+          "lineNumber": 136
+        },
+        {
+          "caller": "main",
+          "callee": "open",
+          "lineNumber": 136
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"button\", { name: \"Simpan keputusan\", exact: true }).click",
+          "lineNumber": 137
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 137
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 138
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"combobox\").getAttribute",
+          "lineNumber": 138
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 138
+        },
+        {
+          "caller": "main",
+          "callee": "page.keyboard.press",
+          "lineNumber": 139
+        },
+        {
+          "caller": "main",
+          "callee": "approveReport",
+          "lineNumber": 139
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 140
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole(\"button\", { name: \"Tinjau laporan\", exact: true }).count",
+          "lineNumber": 140
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole",
+          "lineNumber": 140
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 141
+        },
+        {
+          "caller": "main",
+          "callee": "lineState",
+          "lineNumber": 141
+        },
+        {
+          "caller": "main",
+          "callee": "step",
+          "lineNumber": 143
+        },
+        {
+          "caller": "main",
+          "callee": "page.route",
+          "lineNumber": 145
+        },
+        {
+          "caller": "main",
+          "callee": "bodies.push",
+          "lineNumber": 146
+        },
+        {
+          "caller": "main",
+          "callee": "route.request().postData",
+          "lineNumber": 146
+        },
+        {
+          "caller": "main",
+          "callee": "route.request",
+          "lineNumber": 146
+        },
+        {
+          "caller": "main",
+          "callee": "route.fetch",
+          "lineNumber": 147
+        },
+        {
+          "caller": "main",
+          "callee": "route.fulfill",
+          "lineNumber": 147
+        },
+        {
+          "caller": "main",
+          "callee": "route.continue",
+          "lineNumber": 147
+        },
+        {
+          "caller": "main",
+          "callee": "open",
+          "lineNumber": 149
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"button\", { name: \"Simpan\", exact: true }).click",
+          "lineNumber": 150
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 150
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 151
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel(\"Nominal kompensasi\", { exact: false }).getAttribute",
+          "lineNumber": 151
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel",
+          "lineNumber": 151
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel(\"Nominal kompensasi\", { exact: false }).fill",
+          "lineNumber": 152
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel",
+          "lineNumber": 152
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel(\"Kode mata uang\", { exact: false }).fill",
+          "lineNumber": 153
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel",
+          "lineNumber": 153
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"textbox\", { name: \"Catatan penerimaan\", exact: false }).fill",
+          "lineNumber": 154
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 154
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"button\", { name: \"Simpan\", exact: true }).click",
+          "lineNumber": 155
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 155
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"button\", { name: \"Periksa penyimpanan\", exact: true }).waitFor",
+          "lineNumber": 156
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 156
+        },
+        {
+          "caller": "main",
+          "callee": "assert",
+          "lineNumber": 157
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"textbox\").first().isDisabled",
+          "lineNumber": 157
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"textbox\").first",
+          "lineNumber": 157
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 157
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"button\", { name: \"Periksa penyimpanan\", exact: true }).click",
+          "lineNumber": 158
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 158
+        },
+        {
+          "caller": "main",
+          "callee": "saved",
+          "lineNumber": 159
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 159
+        },
+        {
+          "caller": "main",
+          "callee": "page.unroute",
+          "lineNumber": 159
+        },
+        {
+          "caller": "main",
+          "callee": "go",
+          "lineNumber": 160
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 160
+        },
+        {
+          "caller": "main",
+          "callee": "actor.page.getByRole(\"button\", { name: \"Tinjau penyelesaian\", exact: true }).count",
+          "lineNumber": 160
+        },
+        {
+          "caller": "main",
+          "callee": "actor.page.getByRole",
+          "lineNumber": 160
+        },
+        {
+          "caller": "main",
+          "callee": "go",
+          "lineNumber": 161
+        },
+        {
+          "caller": "main",
+          "callee": "decide",
+          "lineNumber": 161
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 162
+        },
+        {
+          "caller": "main",
+          "callee": "lineState",
+          "lineNumber": 162
+        },
+        {
+          "caller": "main",
+          "callee": "step",
+          "lineNumber": 164
+        },
+        {
+          "caller": "main",
+          "callee": "lineState",
+          "lineNumber": 165
+        },
+        {
+          "caller": "main",
+          "callee": "page.route",
+          "lineNumber": 166
+        },
+        {
+          "caller": "main",
+          "callee": "bodies.push",
+          "lineNumber": 167
+        },
+        {
+          "caller": "main",
+          "callee": "route.request().postDataBuffer",
+          "lineNumber": 167
+        },
+        {
+          "caller": "main",
+          "callee": "route.request",
+          "lineNumber": 167
+        },
+        {
+          "caller": "main",
+          "callee": "route.fetch",
+          "lineNumber": 168
+        },
+        {
+          "caller": "main",
+          "callee": "route.fulfill",
+          "lineNumber": 168
+        },
+        {
+          "caller": "main",
+          "callee": "route.continue",
+          "lineNumber": 168
+        },
+        {
+          "caller": "main",
+          "callee": "open",
+          "lineNumber": 170
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel(\"Lokasi penerimaan\", { exact: false }).selectOption",
+          "lineNumber": 171
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel",
+          "lineNumber": 171
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"textbox\", { name: \"Catatan\", exact: false }).fill",
+          "lineNumber": 172
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 172
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.locator('input[type=\"file\"]').setInputFiles",
+          "lineNumber": 173
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.locator",
+          "lineNumber": 173
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"button\", { name: \"Simpan\", exact: true }).click",
+          "lineNumber": 174
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 174
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"button\", { name: \"Periksa penyimpanan\", exact: true }).waitFor",
+          "lineNumber": 175
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 175
+        },
+        {
+          "caller": "main",
+          "callee": "assert",
+          "lineNumber": 176
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"combobox\").first().isDisabled",
+          "lineNumber": 176
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"combobox\").first",
+          "lineNumber": 176
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 176
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"button\", { name: \"Periksa penyimpanan\", exact: true }).click",
+          "lineNumber": 177
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 177
+        },
+        {
+          "caller": "main",
+          "callee": "saved",
+          "lineNumber": 178
+        },
+        {
+          "caller": "main",
+          "callee": "assert.deepEqual",
+          "lineNumber": 178
+        },
+        {
+          "caller": "main",
+          "callee": "page.unroute",
+          "lineNumber": 178
+        },
+        {
+          "caller": "main",
+          "callee": "assert.deepEqual",
+          "lineNumber": 179
+        },
+        {
+          "caller": "main",
+          "callee": "lineState",
+          "lineNumber": 179
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole(\"heading\", { name: \"Penerimaan unit asli\", exact: true }).waitFor",
+          "lineNumber": 180
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole",
+          "lineNumber": 180
+        },
+        {
+          "caller": "main",
+          "callee": "step",
+          "lineNumber": 182
+        },
+        {
+          "caller": "main",
+          "callee": "approveReport",
+          "lineNumber": 183
+        },
+        {
+          "caller": "main",
+          "callee": "open",
+          "lineNumber": 183
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.locator(\"summary\").filter({ hasText: \"Pilih jenis barang\" }).click",
+          "lineNumber": 184
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.locator(\"summary\").filter",
+          "lineNumber": 184
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.locator",
+          "lineNumber": 184
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel(\"Cari jenis barang untuk filter\", { exact: true }).fill",
+          "lineNumber": 185
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel",
+          "lineNumber": 185
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"button\", { name: data.label, exact: true }).click",
+          "lineNumber": 186
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 186
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel(\"Barang pengganti sudah diterima secara fisik\", { exact: false }).check",
+          "lineNumber": 187
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel",
+          "lineNumber": 187
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"textbox\", { name: \"Catatan penerimaan\", exact: false }).fill",
+          "lineNumber": 188
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 188
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"button\", { name: \"Simpan\", exact: true }).click",
+          "lineNumber": 189
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 189
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 190
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.locator('input[type=\"file\"]').getAttribute",
+          "lineNumber": 190
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.locator",
+          "lineNumber": 190
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.locator('input[type=\"file\"]').setInputFiles",
+          "lineNumber": 191
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.locator",
+          "lineNumber": 191
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"button\", { name: \"Simpan\", exact: true }).click",
+          "lineNumber": 192
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 192
+        },
+        {
+          "caller": "main",
+          "callee": "saved",
+          "lineNumber": 192
+        },
+        {
+          "caller": "main",
+          "callee": "Number",
+          "lineNumber": 193
+        },
+        {
+          "caller": "main",
+          "callee": "db.query",
+          "lineNumber": 193
+        },
+        {
+          "caller": "main",
+          "callee": "decide",
+          "lineNumber": 194
+        },
+        {
+          "caller": "main",
+          "callee": "Number",
+          "lineNumber": 195
+        },
+        {
+          "caller": "main",
+          "callee": "db.query",
+          "lineNumber": 195
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 196
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 196
+        },
+        {
+          "caller": "main",
+          "callee": "lineState",
+          "lineNumber": 196
+        },
+        {
+          "caller": "main",
+          "callee": "step",
+          "lineNumber": 198
+        },
+        {
+          "caller": "main",
+          "callee": "approveReport",
+          "lineNumber": 199
+        },
+        {
+          "caller": "main",
+          "callee": "go",
+          "lineNumber": 200
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 200
+        },
+        {
+          "caller": "main",
+          "callee": "actor.page.getByRole(\"button\", { name: \"Ajukan penghapusan kewajiban\", exact: true }).count",
+          "lineNumber": 200
+        },
+        {
+          "caller": "main",
+          "callee": "actor.page.getByRole",
+          "lineNumber": 200
+        },
+        {
+          "caller": "main",
+          "callee": "go",
+          "lineNumber": 201
+        },
+        {
+          "caller": "main",
+          "callee": "open",
+          "lineNumber": 201
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"textbox\").fill",
+          "lineNumber": 202
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 202
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"button\", { name: \"Simpan\", exact: true }).click",
+          "lineNumber": 202
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 202
+        },
+        {
+          "caller": "main",
+          "callee": "saved",
+          "lineNumber": 202
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 203
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole(\"button\", { name: \"Tinjau penyelesaian\", exact: true }).count",
+          "lineNumber": 203
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole",
+          "lineNumber": 203
+        },
+        {
+          "caller": "main",
+          "callee": "go",
+          "lineNumber": 204
+        },
+        {
+          "caller": "main",
+          "callee": "open",
+          "lineNumber": 204
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"combobox\").selectOption",
+          "lineNumber": 205
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 205
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"button\", { name: \"Simpan\", exact: true }).click",
+          "lineNumber": 205
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 205
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 206
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"textbox\").getAttribute",
+          "lineNumber": 206
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 206
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"textbox\").fill",
+          "lineNumber": 207
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 207
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"button\", { name: \"Simpan\", exact: true }).click",
+          "lineNumber": 207
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 207
+        },
+        {
+          "caller": "main",
+          "callee": "saved",
+          "lineNumber": 207
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 208
+        },
+        {
+          "caller": "main",
+          "callee": "lineState",
+          "lineNumber": 208
+        },
+        {
+          "caller": "main",
+          "callee": "step",
+          "lineNumber": 210
+        },
+        {
+          "caller": "main",
+          "callee": "approveReport",
+          "lineNumber": 211
+        },
+        {
+          "caller": "main",
+          "callee": "approveReport",
+          "lineNumber": 211
+        },
+        {
+          "caller": "main",
+          "callee": "go",
+          "lineNumber": 211
+        },
+        {
+          "caller": "main",
+          "callee": "open",
+          "lineNumber": 212
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel(\"Lokasi penerimaan\", { exact: false }).selectOption",
+          "lineNumber": 213
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel",
+          "lineNumber": 213
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"textbox\", { name: \"Catatan\", exact: false }).fill",
+          "lineNumber": 214
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 214
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.locator('input[type=\"file\"]').setInputFiles",
+          "lineNumber": 215
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.locator",
+          "lineNumber": 215
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"button\", { name: \"Simpan\", exact: true }).click",
+          "lineNumber": 216
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 216
+        },
+        {
+          "caller": "main",
+          "callee": "saved",
+          "lineNumber": 216
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 217
+        },
+        {
+          "caller": "main",
+          "callee": "lineState",
+          "lineNumber": 217
+        },
+        {
+          "caller": "main",
+          "callee": "step",
+          "lineNumber": 219
+        },
+        {
+          "caller": "main",
+          "callee": "go",
+          "lineNumber": 220
+        },
+        {
+          "caller": "main",
+          "callee": "page.setViewportSize",
+          "lineNumber": 220
+        },
+        {
+          "caller": "main",
+          "callee": "open",
+          "lineNumber": 221
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel(\"Lokasi penerimaan\", { exact: false }).focus",
+          "lineNumber": 222
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel",
+          "lineNumber": 222
+        },
+        {
+          "caller": "main",
+          "callee": "page.keyboard.press",
+          "lineNumber": 222
+        },
+        {
+          "caller": "main",
+          "callee": "assert",
+          "lineNumber": 223
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel(\"Kondisi unit\", { exact: false }).evaluate",
+          "lineNumber": 223
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel",
+          "lineNumber": 223
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.locator(\"footer\").boundingBox",
+          "lineNumber": 224
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.locator",
+          "lineNumber": 224
+        },
+        {
+          "caller": "main",
+          "callee": "assert",
+          "lineNumber": 224
+        },
+        {
+          "caller": "main",
+          "callee": "page.screenshot",
+          "lineNumber": 225
+        },
+        {
+          "caller": "main",
+          "callee": "path.join",
+          "lineNumber": 225
+        },
+        {
+          "caller": "main",
+          "callee": "page.keyboard.press",
+          "lineNumber": 226
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 226
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole(\"dialog\").count",
+          "lineNumber": 226
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole",
+          "lineNumber": 226
+        },
+        {
+          "caller": "main",
+          "callee": "page.setViewportSize",
+          "lineNumber": 227
+        },
+        {
+          "caller": "main",
+          "callee": "step",
+          "lineNumber": 229
+        },
+        {
+          "caller": "main",
+          "callee": "page.route",
+          "lineNumber": 231
+        },
+        {
+          "caller": "main",
+          "callee": "bodies.push",
+          "lineNumber": 231
+        },
+        {
+          "caller": "main",
+          "callee": "route.request().postData",
+          "lineNumber": 231
+        },
+        {
+          "caller": "main",
+          "callee": "route.request",
+          "lineNumber": 231
+        },
+        {
+          "caller": "main",
+          "callee": "route.abort",
+          "lineNumber": 231
+        },
+        {
+          "caller": "main",
+          "callee": "route.continue",
+          "lineNumber": 231
+        },
+        {
+          "caller": "main",
+          "callee": "open",
+          "lineNumber": 232
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel(\"Nominal kompensasi\", { exact: false }).fill",
+          "lineNumber": 233
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel",
+          "lineNumber": 233
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel(\"Kode mata uang\", { exact: false }).fill",
+          "lineNumber": 233
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel",
+          "lineNumber": 233
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"textbox\", { name: \"Catatan penerimaan\", exact: false }).fill",
+          "lineNumber": 234
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 234
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"button\", { name: \"Simpan\", exact: true }).click",
+          "lineNumber": 235
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 235
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"button\", { name: \"Periksa penyimpanan\", exact: true }).waitFor",
+          "lineNumber": 235
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 235
+        },
+        {
+          "caller": "main",
+          "callee": "assert",
+          "lineNumber": 236
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"textbox\").first().isDisabled",
+          "lineNumber": 236
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"textbox\").first",
+          "lineNumber": 236
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 236
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"button\", { name: \"Periksa penyimpanan\", exact: true }).click",
+          "lineNumber": 236
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 236
+        },
+        {
+          "caller": "main",
+          "callee": "saved",
+          "lineNumber": 237
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 237
+        },
+        {
+          "caller": "main",
+          "callee": "page.unroute",
+          "lineNumber": 237
+        },
+        {
+          "caller": "main",
+          "callee": "step",
+          "lineNumber": 239
+        },
+        {
+          "caller": "main",
+          "callee": "go",
+          "lineNumber": 240
+        },
+        {
+          "caller": "main",
+          "callee": "open",
+          "lineNumber": 240
+        },
+        {
+          "caller": "main",
+          "callee": "supervisor.context.request.post",
+          "lineNumber": 241
+        },
+        {
+          "caller": "main",
+          "callee": "randomUUID",
+          "lineNumber": 241
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 241
+        },
+        {
+          "caller": "main",
+          "callee": "response.status",
+          "lineNumber": 241
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"combobox\").selectOption",
+          "lineNumber": 242
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 242
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"button\", { name: \"Simpan keputusan\", exact: true }).click",
+          "lineNumber": 242
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 242
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"alert\").waitFor",
+          "lineNumber": 242
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 242
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 243
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByText(\"Keputusan laporan kehilangan berhasil dicatat.\", { exact: true }).count",
+          "lineNumber": 243
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByText",
+          "lineNumber": 243
+        },
+        {
+          "caller": "main",
+          "callee": "page.keyboard.press",
+          "lineNumber": 243
+        },
+        {
+          "caller": "main",
+          "callee": "go",
+          "lineNumber": 244
+        },
+        {
+          "caller": "main",
+          "callee": "open",
+          "lineNumber": 244
+        },
+        {
+          "caller": "main",
+          "callee": "db.query",
+          "lineNumber": 244
+        },
+        {
+          "caller": "main",
+          "callee": "page.route",
+          "lineNumber": 246
+        },
+        {
+          "caller": "main",
+          "callee": "supervisor.context.request.post",
+          "lineNumber": 247
+        },
+        {
+          "caller": "main",
+          "callee": "JSON.stringify",
+          "lineNumber": 247
+        },
+        {
+          "caller": "main",
+          "callee": "randomUUID",
+          "lineNumber": 247
+        },
+        {
+          "caller": "main",
+          "callee": "returned.status",
+          "lineNumber": 248
+        },
+        {
+          "caller": "main",
+          "callee": "route.continue",
+          "lineNumber": 248
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"combobox\").selectOption",
+          "lineNumber": 250
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 250
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"button\", { name: \"Simpan keputusan\", exact: true }).click",
+          "lineNumber": 250
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 250
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"alert\").waitFor",
+          "lineNumber": 250
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 250
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 251
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 251
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByText(\"Keputusan laporan kehilangan berhasil dicatat.\", { exact: true }).count",
+          "lineNumber": 251
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByText",
+          "lineNumber": 251
+        },
+        {
+          "caller": "main",
+          "callee": "page.unroute",
+          "lineNumber": 252
+        },
+        {
+          "caller": "main",
+          "callee": "page.screenshot",
+          "lineNumber": 252
+        },
+        {
+          "caller": "main",
+          "callee": "path.join",
+          "lineNumber": 252
+        },
+        {
+          "caller": "main",
+          "callee": "step",
+          "lineNumber": 254
+        },
+        {
+          "caller": "main",
+          "callee": "go",
+          "lineNumber": 255
+        },
+        {
+          "caller": "main",
+          "callee": "open",
+          "lineNumber": 256
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel(\"Lokasi penerimaan\", { exact: false }).selectOption",
+          "lineNumber": 257
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel",
+          "lineNumber": 257
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"textbox\", { name: \"Catatan\", exact: false }).fill",
+          "lineNumber": 258
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 258
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.locator('input[type=\"file\"]').setInputFiles",
+          "lineNumber": 259
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.locator",
+          "lineNumber": 259
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"button\", { name: \"Simpan\", exact: true }).click",
+          "lineNumber": 260
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 260
+        },
+        {
+          "caller": "main",
+          "callee": "saved",
+          "lineNumber": 260
+        },
+        {
+          "caller": "main",
+          "callee": "lineState",
+          "lineNumber": 261
+        },
+        {
+          "caller": "main",
+          "callee": "open",
+          "lineNumber": 262
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 263
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"combobox\").locator('option[value=\"APPROVE\"]').count",
+          "lineNumber": 263
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"combobox\").locator",
+          "lineNumber": 263
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 263
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"combobox\").selectOption",
+          "lineNumber": 264
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 264
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"button\", { name: \"Simpan\", exact: true }).click",
+          "lineNumber": 265
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 265
+        },
+        {
+          "caller": "main",
+          "callee": "saved",
+          "lineNumber": 265
+        },
+        {
+          "caller": "main",
+          "callee": "assert.deepEqual",
+          "lineNumber": 266
+        },
+        {
+          "caller": "main",
+          "callee": "lineState",
+          "lineNumber": 266
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole(\"heading\", { name: \"Kompensasi · Ditolak\", exact: true }).waitFor",
+          "lineNumber": 267
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole",
+          "lineNumber": 267
+        },
+        {
+          "caller": "main",
+          "callee": "step",
+          "lineNumber": 269
+        },
+        {
+          "caller": "main",
+          "callee": "go",
+          "lineNumber": 271
+        },
+        {
+          "caller": "main",
+          "callee": "lineState",
+          "lineNumber": 271
+        },
+        {
+          "caller": "main",
+          "callee": "open",
+          "lineNumber": 272
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel(\"Lokasi penerimaan\", { exact: false }).selectOption",
+          "lineNumber": 273
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByLabel",
+          "lineNumber": 273
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"textbox\", { name: \"Catatan\", exact: false }).fill",
+          "lineNumber": 274
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 274
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.locator('input[type=\"file\"]').setInputFiles",
+          "lineNumber": 275
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.locator",
+          "lineNumber": 275
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole(\"button\", { name: \"Simpan\", exact: true }).click",
+          "lineNumber": 276
+        },
+        {
+          "caller": "main",
+          "callee": "dialog.getByRole",
+          "lineNumber": 276
+        },
+        {
+          "caller": "main",
+          "callee": "saved",
+          "lineNumber": 276
+        },
+        {
+          "caller": "main",
+          "callee": "assert.deepEqual",
+          "lineNumber": 277
+        },
+        {
+          "caller": "main",
+          "callee": "lineState",
+          "lineNumber": 277
+        },
+        {
+          "caller": "main",
+          "callee": "step",
+          "lineNumber": 280
+        },
+        {
+          "caller": "main",
+          "callee": "page.goto",
+          "lineNumber": 281
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByLabel(\"Cari laporan\", { exact: true }).fill",
+          "lineNumber": 282
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByLabel",
+          "lineNumber": 282
+        },
+        {
+          "caller": "main",
+          "callee": "page.locator(\"summary\").filter({ hasText: \"Menunggu keputusan\" }).click",
+          "lineNumber": 283
+        },
+        {
+          "caller": "main",
+          "callee": "page.locator(\"summary\").filter",
+          "lineNumber": 283
+        },
+        {
+          "caller": "main",
+          "callee": "page.locator",
+          "lineNumber": 283
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole(\"button\", { name: \"Semua status\", exact: true }).click",
+          "lineNumber": 284
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole",
+          "lineNumber": 284
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole(\"button\", { name: \"Terapkan\", exact: true }).click",
+          "lineNumber": 285
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole",
+          "lineNumber": 285
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByText(\"12 laporan · Terbaru lebih dulu\", { exact: true }).waitFor",
+          "lineNumber": 286
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByText",
+          "lineNumber": 286
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 287
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole(\"link\", { name: /^Lihat laporan/ }).count",
+          "lineNumber": 287
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole",
+          "lineNumber": 287
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole(\"link\", { name: \"Berikutnya\", exact: true }).click",
+          "lineNumber": 288
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole",
+          "lineNumber": 288
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByText(\"Menampilkan 11–12 dari 12 laporan\", { exact: true }).waitFor",
+          "lineNumber": 289
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByText",
+          "lineNumber": 289
+        },
+        {
+          "caller": "main",
+          "callee": "assert.equal",
+          "lineNumber": 290
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole(\"link\", { name: /^Lihat laporan/ }).count",
+          "lineNumber": 290
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole",
+          "lineNumber": 290
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole(\"link\", { name: /^Lihat laporan/ }).first().click",
+          "lineNumber": 291
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole(\"link\", { name: /^Lihat laporan/ }).first",
+          "lineNumber": 291
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole",
+          "lineNumber": 291
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole(\"heading\", { name: \"Detail kehilangan\", exact: true }).waitFor",
+          "lineNumber": 292
+        },
+        {
+          "caller": "main",
+          "callee": "page.getByRole",
+          "lineNumber": 292
+        },
+        {
+          "caller": "main",
+          "callee": "page.screenshot",
+          "lineNumber": 293
+        },
+        {
+          "caller": "main",
+          "callee": "path.join",
+          "lineNumber": 293
+        },
+        {
+          "caller": "main",
+          "callee": "assert",
+          "lineNumber": 295
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 296
+        },
+        {
+          "caller": "main",
+          "callee": "JSON.stringify",
+          "lineNumber": 296
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 10,
+        "classCount": 0
+      }
+    }
+  ]
+}

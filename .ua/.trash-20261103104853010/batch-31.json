@@ -1,0 +1,441 @@
+{
+  "nodes": [
+    {
+      "id": "document:.agents/skills/antislop/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": ".agents/skills/antislop/SKILL.md",
+      "summary": "Project-local design quality guidance that sets visual, responsive, accessibility, and evidence-based UI requirements.",
+      "tags": [
+        "documentation",
+        "format-md",
+        "agent-guidance",
+        "housekeeping"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:.agents/skills/antislop/VERSION",
+      "type": "file",
+      "name": "VERSION",
+      "filePath": ".agents/skills/antislop/VERSION",
+      "summary": "Version marker identifying the installed Anti Slop guidance package.",
+      "tags": [
+        "source-file",
+        "agent-guidance",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/housekeeping-context/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": ".agents/skills/housekeeping-context/SKILL.md",
+      "summary": "Project handoff guide for resuming Housekeeping work by checking the context snapshot and recent development log.",
+      "tags": [
+        "documentation",
+        "format-md",
+        "agent-guidance",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.agents/skills/playwright/agents/openai.yaml",
+      "type": "config",
+      "name": "openai.yaml",
+      "filePath": ".agents/skills/playwright/agents/openai.yaml",
+      "summary": "Agent interface metadata for the Playwright skill.",
+      "tags": [
+        "configuration",
+        "format-yaml",
+        "browser-check",
+        "agent-guidance",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/playwright/references/cli.md",
+      "type": "document",
+      "name": "cli.md",
+      "filePath": ".agents/skills/playwright/references/cli.md",
+      "summary": "Playwright CLI reference covering browser navigation, interaction, extraction, DevTools, and session commands.",
+      "tags": [
+        "documentation",
+        "format-md",
+        "browser-check",
+        "agent-guidance",
+        "housekeeping"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/playwright/references/workflows.md",
+      "type": "document",
+      "name": "workflows.md",
+      "filePath": ".agents/skills/playwright/references/workflows.md",
+      "summary": "Playwright workflow guide for browser interaction loops, form submission, data extraction, debugging, and configuration.",
+      "tags": [
+        "documentation",
+        "format-md",
+        "browser-check",
+        "agent-guidance",
+        "housekeeping"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:.agents/skills/playwright/scripts/playwright_cli.sh",
+      "type": "file",
+      "name": "playwright_cli.sh",
+      "filePath": ".agents/skills/playwright/scripts/playwright_cli.sh",
+      "summary": "Shell wrapper that invokes the Playwright CLI and forwards an optional saved session.",
+      "tags": [
+        "script",
+        "format-sh",
+        "browser-check",
+        "agent-guidance",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/security-best-practices/LICENSE.txt",
+      "type": "document",
+      "name": "LICENSE.txt",
+      "filePath": ".agents/skills/security-best-practices/LICENSE.txt",
+      "summary": "License text for the bundled security best-practices guidance.",
+      "tags": [
+        "documentation",
+        "format-txt",
+        "agent-guidance",
+        "housekeeping"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/security-best-practices/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": ".agents/skills/security-best-practices/SKILL.md",
+      "summary": "Security guidance outlining review workflow, issue reporting, remediation, and general web application advice.",
+      "tags": [
+        "documentation",
+        "format-md",
+        "agent-guidance",
+        "housekeeping"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:.agents/skills/security-best-practices/agents/openai.yaml",
+      "type": "config",
+      "name": "openai.yaml",
+      "filePath": ".agents/skills/security-best-practices/agents/openai.yaml",
+      "summary": "Agent interface metadata for the security review skill.",
+      "tags": [
+        "configuration",
+        "format-yaml",
+        "agent-guidance",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:.agents/skills/systematic-debugging/condition-based-waiting-example.ts",
+      "type": "file",
+      "name": "condition-based-waiting-example.ts",
+      "filePath": ".agents/skills/systematic-debugging/condition-based-waiting-example.ts",
+      "summary": "TypeScript examples for waiting on thread events with timeouts and predicates instead of arbitrary sleeps.",
+      "tags": [
+        "source-file",
+        "format-ts",
+        "agent-guidance",
+        "housekeeping"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/test-driven-development/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": ".agents/skills/test-driven-development/SKILL.md",
+      "summary": "Test-driven development guide describing the red-green-refactor cycle and implementation workflow.",
+      "tags": [
+        "documentation",
+        "format-md",
+        "agent-guidance",
+        "housekeeping"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:.agents/skills/test-driven-development/writing-good-tests.md",
+      "type": "document",
+      "name": "writing-good-tests.md",
+      "filePath": ".agents/skills/test-driven-development/writing-good-tests.md",
+      "summary": "Guidance for writing focused, maintainable tests with useful assertions and clear test structure.",
+      "tags": [
+        "documentation",
+        "format-md",
+        "agent-guidance",
+        "housekeeping"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/verification-before-completion/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": ".agents/skills/verification-before-completion/SKILL.md",
+      "summary": "Checklist for verifying work with relevant commands and evidence before reporting completion.",
+      "tags": [
+        "documentation",
+        "format-md",
+        "agent-guidance",
+        "housekeeping"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/web-design-guidelines/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": ".agents/skills/web-design-guidelines/SKILL.md",
+      "summary": "Compact instruction for reviewing web interfaces against accessibility and interaction guidelines.",
+      "tags": [
+        "documentation",
+        "format-md",
+        "agent-guidance",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.impeccable/config.json",
+      "type": "config",
+      "name": "config.json",
+      "filePath": ".impeccable/config.json",
+      "summary": "Impeccable configuration for its build output and review hook limits.",
+      "tags": [
+        "configuration",
+        "format-json",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.impeccable/config.local.json",
+      "type": "config",
+      "name": "config.local.json",
+      "filePath": ".impeccable/config.local.json",
+      "summary": "Local Impeccable settings recording the user consent preference for its review hook.",
+      "tags": [
+        "configuration",
+        "format-json",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.impeccable/live/config.json",
+      "type": "config",
+      "name": "config.json",
+      "filePath": ".impeccable/live/config.json",
+      "summary": "Live Impeccable injection settings targeting the application layout.",
+      "tags": [
+        "configuration",
+        "format-json",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.ua/config.json",
+      "type": "config",
+      "name": "config.json",
+      "filePath": ".ua/config.json",
+      "summary": "Understand-Anything project settings with English as the graph output language.",
+      "tags": [
+        "configuration",
+        "format-json",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/design-history/DESIGN_SYSTEM-before-consolidation-2026-10-22.md",
+      "type": "document",
+      "name": "DESIGN_SYSTEM-before-consolidation-2026-10-22.md",
+      "filePath": "docs/design-history/DESIGN_SYSTEM-before-consolidation-2026-10-22.md",
+      "summary": "Historical design-system notes preserved from before the October 2026 consolidation.",
+      "tags": [
+        "documentation",
+        "format-md",
+        "housekeeping"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/guides/UNIT-PHOTO-STOCK-IMPLEMENTATION.md",
+      "type": "document",
+      "name": "UNIT-PHOTO-STOCK-IMPLEMENTATION.md",
+      "filePath": "docs/guides/UNIT-PHOTO-STOCK-IMPLEMENTATION.md",
+      "summary": "Implementation guide for requiring and storing physical-unit photos during stock registration.",
+      "tags": [
+        "documentation",
+        "format-md",
+        "housekeeping"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:eslint.config.mjs",
+      "type": "file",
+      "name": "eslint.config.mjs",
+      "filePath": "eslint.config.mjs",
+      "summary": "ESLint flat configuration for the project source and generated-file exclusions.",
+      "tags": [
+        "source-file",
+        "format-mjs",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:innerWidth",
+      "type": "file",
+      "name": "innerWidth",
+      "filePath": "innerWidth",
+      "summary": "Browser evaluation error output recording a syntax error caused by an invalid assignment expression.",
+      "tags": [
+        "source-file",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:l.includes('cursor",
+      "type": "file",
+      "name": "l.includes('cursor",
+      "filePath": "l.includes('cursor",
+      "summary": "Standalone text artifact containing the Playwright CLI version string.",
+      "tags": [
+        "source-file",
+        "format-includes-cursor",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:next.config.ts",
+      "type": "file",
+      "name": "next.config.ts",
+      "filePath": "next.config.ts",
+      "summary": "Next.js configuration for the standalone Housekeeping application.",
+      "tags": [
+        "source-file",
+        "format-ts",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:.agents/skills/systematic-debugging/condition-based-waiting-example.ts:waitForEvent",
+      "type": "function",
+      "name": "waitForEvent",
+      "filePath": ".agents/skills/systematic-debugging/condition-based-waiting-example.ts",
+      "lineRange": [
+        20,
+        44
+      ],
+      "summary": "waitForEvent implements an exported or substantial operation in condition-based-waiting-example.ts.",
+      "tags": [
+        "function",
+        "exported",
+        "application-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:.agents/skills/systematic-debugging/condition-based-waiting-example.ts:waitForEventCount",
+      "type": "function",
+      "name": "waitForEventCount",
+      "filePath": ".agents/skills/systematic-debugging/condition-based-waiting-example.ts",
+      "lineRange": [
+        60,
+        89
+      ],
+      "summary": "waitForEventCount implements an exported or substantial operation in condition-based-waiting-example.ts.",
+      "tags": [
+        "function",
+        "exported",
+        "application-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:.agents/skills/systematic-debugging/condition-based-waiting-example.ts:waitForEventMatch",
+      "type": "function",
+      "name": "waitForEventMatch",
+      "filePath": ".agents/skills/systematic-debugging/condition-based-waiting-example.ts",
+      "lineRange": [
+        111,
+        136
+      ],
+      "summary": "waitForEventMatch implements an exported or substantial operation in condition-based-waiting-example.ts.",
+      "tags": [
+        "function",
+        "exported",
+        "application-logic"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:.agents/skills/systematic-debugging/condition-based-waiting-example.ts",
+      "target": "function:.agents/skills/systematic-debugging/condition-based-waiting-example.ts:waitForEvent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:.agents/skills/systematic-debugging/condition-based-waiting-example.ts",
+      "target": "function:.agents/skills/systematic-debugging/condition-based-waiting-example.ts:waitForEvent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:.agents/skills/systematic-debugging/condition-based-waiting-example.ts",
+      "target": "function:.agents/skills/systematic-debugging/condition-based-waiting-example.ts:waitForEventCount",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:.agents/skills/systematic-debugging/condition-based-waiting-example.ts",
+      "target": "function:.agents/skills/systematic-debugging/condition-based-waiting-example.ts:waitForEventCount",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:.agents/skills/systematic-debugging/condition-based-waiting-example.ts",
+      "target": "function:.agents/skills/systematic-debugging/condition-based-waiting-example.ts:waitForEventMatch",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:.agents/skills/systematic-debugging/condition-based-waiting-example.ts",
+      "target": "function:.agents/skills/systematic-debugging/condition-based-waiting-example.ts:waitForEventMatch",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

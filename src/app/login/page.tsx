@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import Image, { getImageProps } from "next/image";
+import { getImageProps } from "next/image";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 
+import { BrandLogo } from "@/components/brand-logo";
 import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = {
@@ -9,7 +12,17 @@ export const metadata: Metadata = {
     "Portal internal Housekeeping untuk peminjaman dan pengembalian barang hotel.",
 };
 
-export default function LoginPage() {
+export default async function LoginPage() {
+  const baseURL = process.env.BETTER_AUTH_URL;
+  if (baseURL) {
+    const canonical = new URL(baseURL);
+    const loopbackHosts = ["localhost", "127.0.0.1", "[::1]"];
+    const host = (await headers()).get("host");
+    const localHosts = loopbackHosts.map(name => `${name}${canonical.port ? `:${canonical.port}` : ""}`);
+    if (loopbackHosts.includes(canonical.hostname) && host && localHosts.includes(host) && host !== canonical.host) {
+      redirect(new URL("/login", canonical).toString());
+    }
+  }
   const common = {
     alt: "",
     fill: true,
@@ -70,25 +83,11 @@ export default function LoginPage() {
           aria-labelledby="login-heading"
           className="w-full max-w-[400px] justify-self-center rounded-lg border border-white/20 bg-ws-sidebar/95 p-6 shadow-[0_12px_32px_#00000040] backdrop-blur-md supports-[backdrop-filter:blur(1px)]:bg-ws-sidebar/40 md:justify-self-end md:p-8"
         >
-          <header className="mb-8 text-center">
-            <Image
-              src="/images/login/housekeeping-emblem.png"
-              alt=""
-              width={56}
-              height={56}
-              className="mx-auto mb-4 h-14 w-14 object-contain brightness-0 invert"
-            />
-
-            <h2
-              id="login-heading"
-              className="text-2xl font-semibold tracking-tight text-white"
-            >
-              Housekeeping
+          <header className="mb-10 flex justify-center">
+            <BrandLogo onDark className="block" widthClass="w-[260px]" />
+            <h2 id="login-heading" className="sr-only">
+              Masuk ke Housekeeping
             </h2>
-
-            <p className="mt-2 text-sm leading-6">
-              Masuk dengan akun staf Anda.
-            </p>
           </header>
 
           <LoginForm />

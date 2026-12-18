@@ -1,0 +1,44 @@
+{
+  "nodes": [
+    {
+      "id": "document:.agents/skills/playwright/LICENSE.txt",
+      "type": "document",
+      "name": "LICENSE.txt",
+      "filePath": ".agents/skills/playwright/LICENSE.txt",
+      "summary": "Contains the Apache License 2.0 terms governing the bundled Playwright skill materials.",
+      "tags": [
+        "documentation",
+        "reference",
+        "project-guidance"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:.agents/skills/playwright/NOTICE.txt",
+      "type": "document",
+      "name": "NOTICE.txt",
+      "filePath": ".agents/skills/playwright/NOTICE.txt",
+      "summary": "Attributes Microsoft Playwright CLI source material and records local adaptations included in the skill.",
+      "tags": [
+        "documentation",
+        "reference",
+        "project-guidance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/playwright/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": ".agents/skills/playwright/SKILL.md",
+      "summary": "Explains the repository Playwright CLI workflow, browser preflight, and UI-flow automation conventions.",
+      "tags": [
+        "documentation",
+        "reference",
+        "project-guidance"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": []
+}

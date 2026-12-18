@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Inter } from "next/font/google";
 
 import { getNavigationItems } from "@/lib/navigation";
+import { hasPermission } from "@/lib/permissions";
 import { requireActiveUser } from "@/server/require-active-user";
 
 import { WorkspaceShell } from "./workspace-shell";
@@ -18,7 +19,11 @@ export default async function WorkspaceLayout({
 
   return (
     <div className={inter.variable}>
-      <WorkspaceShell userName={user.name} items={navigationItems}>
+      <WorkspaceShell
+        userName={user.name}
+        items={navigationItems}
+        canCreateBorrowing={hasPermission(user.roles, "borrowing:create")}
+      >
         {children}
       </WorkspaceShell>
     </div>

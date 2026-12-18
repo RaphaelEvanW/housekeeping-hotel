@@ -1,0 +1,1636 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/server/borrowing-loss-post.ts",
+      "type": "file",
+      "name": "borrowing-loss-post.ts",
+      "filePath": "src/server/borrowing-loss-post.ts",
+      "summary": "Server-side borrowing-loss reporting and resolution logic for borrowing loss post, with database and domain-rule handling kept off the client.",
+      "tags": [
+        "service",
+        "server-side",
+        "domain-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/borrowing-loss-post.ts:createBorrowingLossPost",
+      "type": "function",
+      "name": "createBorrowingLossPost",
+      "filePath": "src/server/borrowing-loss-post.ts",
+      "lineRange": [
+        12,
+        76
+      ],
+      "summary": "Implements create borrowing loss post for borrowing-loss reporting and resolution.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/borrowing-loss-replacement.ts",
+      "type": "file",
+      "name": "borrowing-loss-replacement.ts",
+      "filePath": "src/server/borrowing-loss-replacement.ts",
+      "summary": "Server-side borrowing-loss reporting and resolution logic for borrowing loss replacement, with database and domain-rule handling kept off the client.",
+      "tags": [
+        "service",
+        "server-side",
+        "domain-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/borrowing-loss-replacement.ts:findReplay",
+      "type": "function",
+      "name": "findReplay",
+      "filePath": "src/server/borrowing-loss-replacement.ts",
+      "lineRange": [
+        29,
+        49
+      ],
+      "summary": "Supports borrowing-loss reporting and resolution by checking transactional preconditions, replay state, or persisted event data.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/borrowing-loss-replacement.ts:proposeReplacement",
+      "type": "function",
+      "name": "proposeReplacement",
+      "filePath": "src/server/borrowing-loss-replacement.ts",
+      "lineRange": [
+        51,
+        160
+      ],
+      "summary": "Validates and records a proposed borrowing-loss reporting and resolution resolution for a later authorized decision.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/borrowing-loss-settlement-input.ts",
+      "type": "file",
+      "name": "borrowing-loss-settlement-input.ts",
+      "filePath": "src/server/borrowing-loss-settlement-input.ts",
+      "summary": "Server-side borrowing-loss reporting and resolution logic for borrowing loss settlement input, with database and domain-rule handling kept off the client.",
+      "tags": [
+        "service",
+        "server-side",
+        "domain-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/borrowing-loss-settlement.ts",
+      "type": "file",
+      "name": "borrowing-loss-settlement.ts",
+      "filePath": "src/server/borrowing-loss-settlement.ts",
+      "summary": "Coordinates compensation, replacement, and write-off proposals and decisions under row locks, eligibility checks, and transactional audit recording.",
+      "tags": [
+        "service",
+        "server-side",
+        "domain-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/server/borrowing-loss-settlement.ts:lockReport",
+      "type": "function",
+      "name": "lockReport",
+      "filePath": "src/server/borrowing-loss-settlement.ts",
+      "lineRange": [
+        30,
+        58
+      ],
+      "summary": "Supports borrowing-loss reporting and resolution by checking transactional preconditions, replay state, or persisted event data.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/borrowing-loss-settlement.ts:assertUnresolvedLoss",
+      "type": "function",
+      "name": "assertUnresolvedLoss",
+      "filePath": "src/server/borrowing-loss-settlement.ts",
+      "lineRange": [
+        60,
+        75
+      ],
+      "summary": "Supports borrowing-loss reporting and resolution by checking transactional preconditions, replay state, or persisted event data.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/borrowing-loss-settlement.ts:assertNoPendingSettlement",
+      "type": "function",
+      "name": "assertNoPendingSettlement",
+      "filePath": "src/server/borrowing-loss-settlement.ts",
+      "lineRange": [
+        77,
+        88
+      ],
+      "summary": "Supports borrowing-loss reporting and resolution by checking transactional preconditions, replay state, or persisted event data.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/borrowing-loss-settlement.ts:assertReplacementItem",
+      "type": "function",
+      "name": "assertReplacementItem",
+      "filePath": "src/server/borrowing-loss-settlement.ts",
+      "lineRange": [
+        90,
+        97
+      ],
+      "summary": "Supports borrowing-loss reporting and resolution by checking transactional preconditions, replay state, or persisted event data.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/borrowing-loss-settlement.ts:createReplacementUnit",
+      "type": "function",
+      "name": "createReplacementUnit",
+      "filePath": "src/server/borrowing-loss-settlement.ts",
+      "lineRange": [
+        99,
+        172
+      ],
+      "summary": "Implements create replacement unit for borrowing-loss reporting and resolution.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/borrowing-loss-settlement.ts:proposeCompensation",
+      "type": "function",
+      "name": "proposeCompensation",
+      "filePath": "src/server/borrowing-loss-settlement.ts",
+      "lineRange": [
+        174,
+        192
+      ],
+      "summary": "Validates and records a proposed borrowing-loss reporting and resolution resolution for a later authorized decision.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/borrowing-loss-settlement.ts:proposeWriteOff",
+      "type": "function",
+      "name": "proposeWriteOff",
+      "filePath": "src/server/borrowing-loss-settlement.ts",
+      "lineRange": [
+        194,
+        205
+      ],
+      "summary": "Validates and records a proposed borrowing-loss reporting and resolution resolution for a later authorized decision.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/borrowing-loss-settlement.ts:proposeSimpleSettlement",
+      "type": "function",
+      "name": "proposeSimpleSettlement",
+      "filePath": "src/server/borrowing-loss-settlement.ts",
+      "lineRange": [
+        207,
+        283
+      ],
+      "summary": "Validates and records a proposed borrowing-loss reporting and resolution resolution for a later authorized decision.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/borrowing-loss-settlement.ts:decideCompensation",
+      "type": "function",
+      "name": "decideCompensation",
+      "filePath": "src/server/borrowing-loss-settlement.ts",
+      "lineRange": [
+        285,
+        292
+      ],
+      "summary": "Applies an authorized decision to a pending borrowing-loss reporting and resolution request within the transaction boundary.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/borrowing-loss-settlement.ts:decideReplacement",
+      "type": "function",
+      "name": "decideReplacement",
+      "filePath": "src/server/borrowing-loss-settlement.ts",
+      "lineRange": [
+        294,
+        301
+      ],
+      "summary": "Applies an authorized decision to a pending borrowing-loss reporting and resolution request within the transaction boundary.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/borrowing-loss-settlement.ts:decideWriteOff",
+      "type": "function",
+      "name": "decideWriteOff",
+      "filePath": "src/server/borrowing-loss-settlement.ts",
+      "lineRange": [
+        303,
+        310
+      ],
+      "summary": "Applies an authorized decision to a pending borrowing-loss reporting and resolution request within the transaction boundary.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/borrowing-loss-settlement.ts:decideSettlement",
+      "type": "function",
+      "name": "decideSettlement",
+      "filePath": "src/server/borrowing-loss-settlement.ts",
+      "lineRange": [
+        312,
+        457
+      ],
+      "summary": "Applies an authorized decision to a pending borrowing-loss reporting and resolution request within the transaction boundary.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/borrowing-loss.ts",
+      "type": "file",
+      "name": "borrowing-loss.ts",
+      "filePath": "src/server/borrowing-loss.ts",
+      "summary": "Implements the borrowing-loss lifecycle: locking an outstanding borrowing line, reporting and deciding loss, reading report details, and cancelling pending reports.",
+      "tags": [
+        "service",
+        "server-side",
+        "domain-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/server/borrowing-loss.ts:borrowingLossSettlementView",
+      "type": "function",
+      "name": "borrowingLossSettlementView",
+      "filePath": "src/server/borrowing-loss.ts",
+      "lineRange": [
+        82,
+        91
+      ],
+      "summary": "Maps persisted borrowing-loss reporting and resolution events into the list or detail representation used by the UI.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/borrowing-loss.ts:borrowingLossReportView",
+      "type": "function",
+      "name": "borrowingLossReportView",
+      "filePath": "src/server/borrowing-loss.ts",
+      "lineRange": [
+        93,
+        96
+      ],
+      "summary": "Maps persisted borrowing-loss reporting and resolution events into the list or detail representation used by the UI.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/borrowing-loss.ts:lockRequest",
+      "type": "function",
+      "name": "lockRequest",
+      "filePath": "src/server/borrowing-loss.ts",
+      "lineRange": [
+        134,
+        140
+      ],
+      "summary": "Supports borrowing-loss reporting and resolution by checking transactional preconditions, replay state, or persisted event data.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/borrowing-loss.ts:lockBorrowingLine",
+      "type": "function",
+      "name": "lockBorrowingLine",
+      "filePath": "src/server/borrowing-loss.ts",
+      "lineRange": [
+        142,
+        228
+      ],
+      "summary": "Supports borrowing-loss reporting and resolution by checking transactional preconditions, replay state, or persisted event data.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/borrowing-loss.ts:assertReportable",
+      "type": "function",
+      "name": "assertReportable",
+      "filePath": "src/server/borrowing-loss.ts",
+      "lineRange": [
+        230,
+        246
+      ],
+      "summary": "Supports borrowing-loss reporting and resolution by checking transactional preconditions, replay state, or persisted event data.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/borrowing-loss.ts:mapTransactionError",
+      "type": "function",
+      "name": "mapTransactionError",
+      "filePath": "src/server/borrowing-loss.ts",
+      "lineRange": [
+        248,
+        264
+      ],
+      "summary": "Supports borrowing-loss reporting and resolution by checking transactional preconditions, replay state, or persisted event data.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/borrowing-loss.ts:reportBorrowingLoss",
+      "type": "function",
+      "name": "reportBorrowingLoss",
+      "filePath": "src/server/borrowing-loss.ts",
+      "lineRange": [
+        266,
+        371
+      ],
+      "summary": "Validates and records borrowing-loss reporting and resolution activity with the corresponding unit-state and audit updates.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/borrowing-loss.ts:decideBorrowingLoss",
+      "type": "function",
+      "name": "decideBorrowingLoss",
+      "filePath": "src/server/borrowing-loss.ts",
+      "lineRange": [
+        373,
+        524
+      ],
+      "summary": "Applies an authorized decision to a pending borrowing-loss reporting and resolution request within the transaction boundary.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/borrowing-loss.ts:getBorrowingLossReport",
+      "type": "function",
+      "name": "getBorrowingLossReport",
+      "filePath": "src/server/borrowing-loss.ts",
+      "lineRange": [
+        526,
+        533
+      ],
+      "summary": "Retrieves and maps borrowing-loss reporting and resolution data for an authorized server or page consumer.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/borrowing-loss.ts:cancelPendingBorrowingLossReports",
+      "type": "function",
+      "name": "cancelPendingBorrowingLossReports",
+      "filePath": "src/server/borrowing-loss.ts",
+      "lineRange": [
+        535,
+        596
+      ],
+      "summary": "Implements cancel pending borrowing loss reports for borrowing-loss reporting and resolution.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/server/borrowing-loss.ts:BorrowingLossError",
+      "type": "class",
+      "name": "BorrowingLossError",
+      "filePath": "src/server/borrowing-loss.ts",
+      "lineRange": [
+        32,
+        40
+      ],
+      "summary": "BorrowingLossError defines the typed error or domain object used by borrowing-loss reporting and resolution.",
+      "tags": [
+        "class",
+        "domain-model",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/list-borrowing-loss-reports.ts",
+      "type": "file",
+      "name": "list-borrowing-loss-reports.ts",
+      "filePath": "src/server/list-borrowing-loss-reports.ts",
+      "summary": "Server-side borrowing-loss reporting and resolution logic for list borrowing loss reports, with database and domain-rule handling kept off the client.",
+      "tags": [
+        "service",
+        "server-side",
+        "domain-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/list-borrowing-loss-reports.ts:listBorrowingLossReports",
+      "type": "function",
+      "name": "listBorrowingLossReports",
+      "filePath": "src/server/list-borrowing-loss-reports.ts",
+      "lineRange": [
+        8,
+        79
+      ],
+      "summary": "Validates filters and retrieves paginated borrowing-loss reporting and resolution records for the calling workflow.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/recover-borrowed-unit.ts",
+      "type": "file",
+      "name": "recover-borrowed-unit.ts",
+      "filePath": "src/server/recover-borrowed-unit.ts",
+      "summary": "Records physical recovery of a unit previously reported lost, preserving its borrowing history while updating custody, readiness, evidence, and audit events.",
+      "tags": [
+        "service",
+        "server-side",
+        "domain-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/server/recover-borrowed-unit.ts:recoveryView",
+      "type": "function",
+      "name": "recoveryView",
+      "filePath": "src/server/recover-borrowed-unit.ts",
+      "lineRange": [
+        70,
+        91
+      ],
+      "summary": "Records physical recovery of missing or lost units while preserving the existing obligation history and updating the unit's operational state.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/recover-borrowed-unit.ts:findReplay",
+      "type": "function",
+      "name": "findReplay",
+      "filePath": "src/server/recover-borrowed-unit.ts",
+      "lineRange": [
+        93,
+        124
+      ],
+      "summary": "Supports physical recovery of missing or lost units by checking transactional preconditions, replay state, or persisted event data.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/recover-borrowed-unit.ts:recoverBorrowedUnit",
+      "type": "function",
+      "name": "recoverBorrowedUnit",
+      "filePath": "src/server/recover-borrowed-unit.ts",
+      "lineRange": [
+        130,
+        453
+      ],
+      "summary": "Records physical recovery of missing or lost units while preserving the existing obligation history and updating the unit's operational state.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/server/recover-borrowed-unit.ts:getBorrowingRecovery",
+      "type": "function",
+      "name": "getBorrowingRecovery",
+      "filePath": "src/server/recover-borrowed-unit.ts",
+      "lineRange": [
+        455,
+        480
+      ],
+      "summary": "Retrieves and maps physical recovery of missing or lost units data for an authorized server or page consumer.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/recover-stock-unit-input.ts",
+      "type": "file",
+      "name": "recover-stock-unit-input.ts",
+      "filePath": "src/server/recover-stock-unit-input.ts",
+      "summary": "Server-side physical recovery of missing or lost units logic for recover stock unit input, with database and domain-rule handling kept off the client.",
+      "tags": [
+        "service",
+        "server-side",
+        "domain-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/report-unit-damage-input.ts",
+      "type": "file",
+      "name": "report-unit-damage-input.ts",
+      "filePath": "src/server/report-unit-damage-input.ts",
+      "summary": "Server-side unit condition and damage reporting logic for report unit damage input, with database and domain-rule handling kept off the client.",
+      "tags": [
+        "service",
+        "server-side",
+        "domain-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/report-unit-damage.ts",
+      "type": "file",
+      "name": "report-unit-damage.ts",
+      "filePath": "src/server/report-unit-damage.ts",
+      "summary": "Records unit damage and condition corrections with photo evidence, idempotency, state validation, and audit events.",
+      "tags": [
+        "service",
+        "server-side",
+        "domain-logic"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/server/report-unit-damage.ts:reportView",
+      "type": "function",
+      "name": "reportView",
+      "filePath": "src/server/report-unit-damage.ts",
+      "lineRange": [
+        56,
+        68
+      ],
+      "summary": "Validates and records unit condition and damage reporting activity with the corresponding unit-state and audit updates.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/report-unit-damage.ts:findReplay",
+      "type": "function",
+      "name": "findReplay",
+      "filePath": "src/server/report-unit-damage.ts",
+      "lineRange": [
+        70,
+        110
+      ],
+      "summary": "Supports unit condition and damage reporting by checking transactional preconditions, replay state, or persisted event data.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/report-unit-damage.ts:reportUnitDamage",
+      "type": "function",
+      "name": "reportUnitDamage",
+      "filePath": "src/server/report-unit-damage.ts",
+      "lineRange": [
+        112,
+        119
+      ],
+      "summary": "Validates and records unit condition and damage reporting activity with the corresponding unit-state and audit updates.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/report-unit-damage.ts:updateUnitCondition",
+      "type": "function",
+      "name": "updateUnitCondition",
+      "filePath": "src/server/report-unit-damage.ts",
+      "lineRange": [
+        121,
+        128
+      ],
+      "summary": "Implements update unit condition for unit condition and damage reporting.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/report-unit-damage.ts:recordUnitCondition",
+      "type": "function",
+      "name": "recordUnitCondition",
+      "filePath": "src/server/report-unit-damage.ts",
+      "lineRange": [
+        130,
+        412
+      ],
+      "summary": "Validates and records unit condition and damage reporting activity with the corresponding unit-state and audit updates.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/server/report-unit-damage.ts:UnitDamageReportError",
+      "type": "class",
+      "name": "UnitDamageReportError",
+      "filePath": "src/server/report-unit-damage.ts",
+      "lineRange": [
+        30,
+        38
+      ],
+      "summary": "UnitDamageReportError defines the typed error or domain object used by unit condition and damage reporting.",
+      "tags": [
+        "class",
+        "domain-model",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/unit-condition-post.ts",
+      "type": "file",
+      "name": "unit-condition-post.ts",
+      "filePath": "src/server/unit-condition-post.ts",
+      "summary": "Server-side unit condition and damage reporting logic for unit condition post, with database and domain-rule handling kept off the client.",
+      "tags": [
+        "service",
+        "server-side",
+        "domain-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/unit-condition-post.ts:createUnitConditionPost",
+      "type": "function",
+      "name": "createUnitConditionPost",
+      "filePath": "src/server/unit-condition-post.ts",
+      "lineRange": [
+        17,
+        125
+      ],
+      "summary": "Implements create unit condition post for unit condition and damage reporting.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/unit-condition-update-input.ts",
+      "type": "file",
+      "name": "unit-condition-update-input.ts",
+      "filePath": "src/server/unit-condition-update-input.ts",
+      "summary": "Server-side unit condition and damage reporting logic for unit condition update input, with database and domain-rule handling kept off the client.",
+      "tags": [
+        "service",
+        "server-side",
+        "domain-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/unit-maintenance-post.ts",
+      "type": "file",
+      "name": "unit-maintenance-post.ts",
+      "filePath": "src/server/unit-maintenance-post.ts",
+      "summary": "Server-side unit maintenance and verification logic for unit maintenance post, with database and domain-rule handling kept off the client.",
+      "tags": [
+        "service",
+        "server-side",
+        "domain-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/unit-maintenance-post.ts:createUnitMaintenancePost",
+      "type": "function",
+      "name": "createUnitMaintenancePost",
+      "filePath": "src/server/unit-maintenance-post.ts",
+      "lineRange": [
+        15,
+        46
+      ],
+      "summary": "Implements create unit maintenance post for unit maintenance and verification.",
+      "tags": [
+        "server-side",
+        "domain-logic",
+        "database"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/server/borrowing-loss-post.ts",
+      "target": "function:src/server/borrowing-loss-post.ts:createBorrowingLossPost",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss-post.ts",
+      "target": "function:src/server/borrowing-loss-post.ts:createBorrowingLossPost",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/borrowing-loss-post.ts",
+      "target": "file:src/lib/permissions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/borrowing-loss-post.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/borrowing-loss-post.ts",
+      "target": "file:src/server/borrowing-loss.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/borrowing-loss-post.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/borrowing-loss-post.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/borrowing-loss-replacement.ts",
+      "target": "function:src/server/borrowing-loss-replacement.ts:findReplay",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss-replacement.ts",
+      "target": "function:src/server/borrowing-loss-replacement.ts:proposeReplacement",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss-replacement.ts",
+      "target": "function:src/server/borrowing-loss-replacement.ts:proposeReplacement",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/borrowing-loss-replacement.ts",
+      "target": "file:src/server/borrowing-loss-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/borrowing-loss-replacement.ts",
+      "target": "file:src/server/borrowing-loss-settlement-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/borrowing-loss-replacement.ts",
+      "target": "file:src/server/borrowing-loss-settlement.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/borrowing-loss-replacement.ts",
+      "target": "file:src/server/borrowing-loss.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/borrowing-loss-replacement.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/borrowing-loss-replacement.ts",
+      "target": "file:src/server/unit-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement-input.ts",
+      "target": "file:src/server/item-unit-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "function:src/server/borrowing-loss-settlement.ts:lockReport",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "function:src/server/borrowing-loss-settlement.ts:lockReport",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "function:src/server/borrowing-loss-settlement.ts:assertUnresolvedLoss",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "function:src/server/borrowing-loss-settlement.ts:assertUnresolvedLoss",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "function:src/server/borrowing-loss-settlement.ts:assertNoPendingSettlement",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "function:src/server/borrowing-loss-settlement.ts:assertNoPendingSettlement",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "function:src/server/borrowing-loss-settlement.ts:assertReplacementItem",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "function:src/server/borrowing-loss-settlement.ts:assertReplacementItem",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "function:src/server/borrowing-loss-settlement.ts:createReplacementUnit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "function:src/server/borrowing-loss-settlement.ts:proposeCompensation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "function:src/server/borrowing-loss-settlement.ts:proposeCompensation",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "function:src/server/borrowing-loss-settlement.ts:proposeWriteOff",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "function:src/server/borrowing-loss-settlement.ts:proposeWriteOff",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "function:src/server/borrowing-loss-settlement.ts:proposeSimpleSettlement",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "function:src/server/borrowing-loss-settlement.ts:decideCompensation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "function:src/server/borrowing-loss-settlement.ts:decideCompensation",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "function:src/server/borrowing-loss-settlement.ts:decideReplacement",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "function:src/server/borrowing-loss-settlement.ts:decideReplacement",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "function:src/server/borrowing-loss-settlement.ts:decideWriteOff",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "function:src/server/borrowing-loss-settlement.ts:decideWriteOff",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "function:src/server/borrowing-loss-settlement.ts:decideSettlement",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "file:src/server/borrowing-loss-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "file:src/server/borrowing-loss-settlement-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "file:src/server/borrowing-loss.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/borrowing-loss-settlement.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/borrowing-loss.ts",
+      "target": "function:src/server/borrowing-loss.ts:borrowingLossSettlementView",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss.ts",
+      "target": "function:src/server/borrowing-loss.ts:borrowingLossSettlementView",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/borrowing-loss.ts",
+      "target": "function:src/server/borrowing-loss.ts:borrowingLossReportView",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss.ts",
+      "target": "function:src/server/borrowing-loss.ts:borrowingLossReportView",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/borrowing-loss.ts",
+      "target": "function:src/server/borrowing-loss.ts:lockRequest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss.ts",
+      "target": "function:src/server/borrowing-loss.ts:lockRequest",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/borrowing-loss.ts",
+      "target": "function:src/server/borrowing-loss.ts:lockBorrowingLine",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss.ts",
+      "target": "function:src/server/borrowing-loss.ts:lockBorrowingLine",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/borrowing-loss.ts",
+      "target": "function:src/server/borrowing-loss.ts:assertReportable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss.ts",
+      "target": "function:src/server/borrowing-loss.ts:mapTransactionError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss.ts",
+      "target": "function:src/server/borrowing-loss.ts:mapTransactionError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/borrowing-loss.ts",
+      "target": "function:src/server/borrowing-loss.ts:reportBorrowingLoss",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss.ts",
+      "target": "function:src/server/borrowing-loss.ts:reportBorrowingLoss",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/borrowing-loss.ts",
+      "target": "function:src/server/borrowing-loss.ts:decideBorrowingLoss",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss.ts",
+      "target": "function:src/server/borrowing-loss.ts:decideBorrowingLoss",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/borrowing-loss.ts",
+      "target": "function:src/server/borrowing-loss.ts:getBorrowingLossReport",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss.ts",
+      "target": "function:src/server/borrowing-loss.ts:getBorrowingLossReport",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/borrowing-loss.ts",
+      "target": "function:src/server/borrowing-loss.ts:cancelPendingBorrowingLossReports",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss.ts",
+      "target": "function:src/server/borrowing-loss.ts:cancelPendingBorrowingLossReports",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/borrowing-loss.ts",
+      "target": "class:src/server/borrowing-loss.ts:BorrowingLossError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/borrowing-loss.ts",
+      "target": "class:src/server/borrowing-loss.ts:BorrowingLossError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/borrowing-loss.ts",
+      "target": "file:src/server/borrowing-loss-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/borrowing-loss.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/list-borrowing-loss-reports.ts",
+      "target": "function:src/server/list-borrowing-loss-reports.ts:listBorrowingLossReports",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/list-borrowing-loss-reports.ts",
+      "target": "function:src/server/list-borrowing-loss-reports.ts:listBorrowingLossReports",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/list-borrowing-loss-reports.ts",
+      "target": "file:src/server/borrowing-loss-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/list-borrowing-loss-reports.ts",
+      "target": "file:src/server/borrowing-loss.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/list-borrowing-loss-reports.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/recover-borrowed-unit.ts",
+      "target": "function:src/server/recover-borrowed-unit.ts:recoveryView",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/recover-borrowed-unit.ts",
+      "target": "function:src/server/recover-borrowed-unit.ts:findReplay",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/recover-borrowed-unit.ts",
+      "target": "function:src/server/recover-borrowed-unit.ts:recoverBorrowedUnit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/recover-borrowed-unit.ts",
+      "target": "function:src/server/recover-borrowed-unit.ts:recoverBorrowedUnit",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/recover-borrowed-unit.ts",
+      "target": "function:src/server/recover-borrowed-unit.ts:getBorrowingRecovery",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/recover-borrowed-unit.ts",
+      "target": "function:src/server/recover-borrowed-unit.ts:getBorrowingRecovery",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/recover-borrowed-unit.ts",
+      "target": "file:src/server/borrowing-loss-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/recover-borrowed-unit.ts",
+      "target": "file:src/server/borrowing-loss.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/recover-borrowed-unit.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/recover-borrowed-unit.ts",
+      "target": "file:src/server/unit-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/recover-stock-unit-input.ts",
+      "target": "file:src/server/borrowing-loss-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/recover-stock-unit-input.ts",
+      "target": "file:tests/unit/recover-stock-unit-input.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/server/report-unit-damage-input.ts",
+      "target": "file:tests/unit/report-unit-damage-input.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/server/report-unit-damage.ts",
+      "target": "function:src/server/report-unit-damage.ts:reportView",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/report-unit-damage.ts",
+      "target": "function:src/server/report-unit-damage.ts:findReplay",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/report-unit-damage.ts",
+      "target": "function:src/server/report-unit-damage.ts:reportUnitDamage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/report-unit-damage.ts",
+      "target": "function:src/server/report-unit-damage.ts:reportUnitDamage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/report-unit-damage.ts",
+      "target": "function:src/server/report-unit-damage.ts:updateUnitCondition",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/report-unit-damage.ts",
+      "target": "function:src/server/report-unit-damage.ts:updateUnitCondition",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/report-unit-damage.ts",
+      "target": "function:src/server/report-unit-damage.ts:recordUnitCondition",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/report-unit-damage.ts",
+      "target": "class:src/server/report-unit-damage.ts:UnitDamageReportError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/report-unit-damage.ts",
+      "target": "class:src/server/report-unit-damage.ts:UnitDamageReportError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/report-unit-damage.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/report-unit-damage.ts",
+      "target": "file:src/server/report-unit-damage-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/report-unit-damage.ts",
+      "target": "file:src/server/unit-condition-update-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/report-unit-damage.ts",
+      "target": "file:src/server/unit-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/report-unit-damage.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/server/unit-condition-post.ts",
+      "target": "function:src/server/unit-condition-post.ts:createUnitConditionPost",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/unit-condition-post.ts",
+      "target": "function:src/server/unit-condition-post.ts:createUnitConditionPost",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/unit-condition-post.ts",
+      "target": "file:src/lib/permissions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/unit-condition-post.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/unit-condition-post.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/unit-condition-post.ts",
+      "target": "file:src/server/read-unit-photo-form.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/unit-condition-post.ts",
+      "target": "file:src/server/report-unit-damage.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/unit-condition-post.ts",
+      "target": "file:src/server/unit-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/unit-condition-post.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/unit-condition-update-input.ts",
+      "target": "file:src/server/report-unit-damage-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/unit-condition-update-input.ts",
+      "target": "file:tests/unit/unit-condition-update-input.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/server/unit-maintenance-post.ts",
+      "target": "function:src/server/unit-maintenance-post.ts:createUnitMaintenancePost",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/unit-maintenance-post.ts",
+      "target": "function:src/server/unit-maintenance-post.ts:createUnitMaintenancePost",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/unit-maintenance-post.ts",
+      "target": "file:src/lib/permissions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/unit-maintenance-post.ts",
+      "target": "file:src/server/unit-condition-post.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/unit-maintenance-post.ts",
+      "target": "file:src/server/unit-maintenance-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/unit-maintenance-post.ts",
+      "target": "file:src/server/unit-maintenance.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

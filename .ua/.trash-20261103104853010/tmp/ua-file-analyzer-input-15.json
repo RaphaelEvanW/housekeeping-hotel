@@ -1,0 +1,28 @@
+{
+  "projectRoot": "D:\\Raphael\\Projects\\Housekeeping\\housekeeping",
+  "batchFiles": [
+    {
+      "path": ".agents/skills/playwright/LICENSE.txt",
+      "language": "txt",
+      "sizeLines": 201,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/playwright/NOTICE.txt",
+      "language": "txt",
+      "sizeLines": 14,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/playwright/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 155,
+      "fileCategory": "docs"
+    }
+  ],
+  "batchImportData": {
+    ".agents/skills/playwright/LICENSE.txt": [],
+    ".agents/skills/playwright/NOTICE.txt": [],
+    ".agents/skills/playwright/SKILL.md": []
+  }
+}

@@ -1,0 +1,1236 @@
+{
+  "nodes": [
+    {
+      "id": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "file",
+      "name": "issue-borrowing-api.test.ts",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "summary": "Automated integration coverage for integration, including representative request, validation, and state-transition behavior.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:post",
+      "type": "function",
+      "name": "post",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        71,
+        86
+      ],
+      "summary": "Builds test input or exercises integration behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:postReturn",
+      "type": "function",
+      "name": "postReturn",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        97,
+        115
+      ],
+      "summary": "Builds test input or exercises integration behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:prepareDamageReportUnit",
+      "type": "function",
+      "name": "prepareDamageReportUnit",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        124,
+        133
+      ],
+      "summary": "Builds test input or exercises integration behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:postCheckout",
+      "type": "function",
+      "name": "postCheckout",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        135,
+        147
+      ],
+      "summary": "Builds test input or exercises integration behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:postLossDecision",
+      "type": "function",
+      "name": "postLossDecision",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        168,
+        183
+      ],
+      "summary": "Builds test input or exercises integration behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:postCompensation",
+      "type": "function",
+      "name": "postCompensation",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        201,
+        210
+      ],
+      "summary": "Builds test input or exercises integration behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:postCompensationDecision",
+      "type": "function",
+      "name": "postCompensationDecision",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        212,
+        221
+      ],
+      "summary": "Builds test input or exercises integration behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:replacementInput",
+      "type": "function",
+      "name": "replacementInput",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        223,
+        233
+      ],
+      "summary": "Implements replacement input for integration.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:postReplacement",
+      "type": "function",
+      "name": "postReplacement",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        235,
+        245
+      ],
+      "summary": "Builds test input or exercises integration behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:postReplacementDecision",
+      "type": "function",
+      "name": "postReplacementDecision",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        247,
+        256
+      ],
+      "summary": "Builds test input or exercises integration behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:postWriteOff",
+      "type": "function",
+      "name": "postWriteOff",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        269,
+        278
+      ],
+      "summary": "Builds test input or exercises integration behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:postWriteOffDecision",
+      "type": "function",
+      "name": "postWriteOffDecision",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        280,
+        289
+      ],
+      "summary": "Builds test input or exercises integration behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:postLossRecovery",
+      "type": "function",
+      "name": "postLossRecovery",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        291,
+        307
+      ],
+      "summary": "Builds test input or exercises integration behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:prepareApprovedLossRecovery",
+      "type": "function",
+      "name": "prepareApprovedLossRecovery",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        318,
+        359
+      ],
+      "summary": "Builds test input or exercises integration behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:prepareLossList",
+      "type": "function",
+      "name": "prepareLossList",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        367,
+        395
+      ],
+      "summary": "Builds test input or exercises integration behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:postDamage",
+      "type": "function",
+      "name": "postDamage",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        397,
+        413
+      ],
+      "summary": "Builds test input or exercises integration behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:postConditionUpdate",
+      "type": "function",
+      "name": "postConditionUpdate",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        433,
+        447
+      ],
+      "summary": "Builds test input or exercises integration behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:postVerification",
+      "type": "function",
+      "name": "postVerification",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        449,
+        468
+      ],
+      "summary": "Builds test input or exercises integration behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:maintenanceHandoverInput",
+      "type": "function",
+      "name": "maintenanceHandoverInput",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        470,
+        483
+      ],
+      "summary": "Builds test input or exercises integration behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:maintenanceReceiveInput",
+      "type": "function",
+      "name": "maintenanceReceiveInput",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        485,
+        501
+      ],
+      "summary": "Builds test input or exercises integration behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:postMaintenance",
+      "type": "function",
+      "name": "postMaintenance",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        503,
+        524
+      ],
+      "summary": "Builds test input or exercises integration behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:prepareVerificationInput",
+      "type": "function",
+      "name": "prepareVerificationInput",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        533,
+        556
+      ],
+      "summary": "Builds test input or exercises integration behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:patchVisit",
+      "type": "function",
+      "name": "patchVisit",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        568,
+        580
+      ],
+      "summary": "Implements patch visit for integration.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:getBorrowings",
+      "type": "function",
+      "name": "getBorrowings",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        582,
+        594
+      ],
+      "summary": "Builds test input or exercises integration behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tests/integration/issue-borrowing-api.test.ts:expectNoIssue",
+      "type": "function",
+      "name": "expectNoIssue",
+      "filePath": "tests/integration/issue-borrowing-api.test.ts",
+      "lineRange": [
+        603,
+        627
+      ],
+      "summary": "Builds test input or exercises integration behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "integration-test",
+        "domain-workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/permissions.test.ts",
+      "type": "file",
+      "name": "permissions.test.ts",
+      "filePath": "tests/unit/permissions.test.ts",
+      "summary": "Automated unit coverage for authentication and access control, including representative request, validation, and state-transition behavior.",
+      "tags": [
+        "test",
+        "unit-test",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/unit/recover-stock-unit-input.test.ts",
+      "type": "file",
+      "name": "recover-stock-unit-input.test.ts",
+      "filePath": "tests/unit/recover-stock-unit-input.test.ts",
+      "summary": "Automated unit coverage for physical recovery of missing or lost units, including representative request, validation, and state-transition behavior.",
+      "tags": [
+        "test",
+        "unit-test",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/unit/recover-stock-unit-input.test.ts:input",
+      "type": "function",
+      "name": "input",
+      "filePath": "tests/unit/recover-stock-unit-input.test.ts",
+      "lineRange": [
+        9,
+        19
+      ],
+      "summary": "Builds test input or exercises physical recovery of missing or lost units behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "unit-test",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/report-unit-damage-input.test.ts",
+      "type": "file",
+      "name": "report-unit-damage-input.test.ts",
+      "filePath": "tests/unit/report-unit-damage-input.test.ts",
+      "summary": "Automated unit coverage for unit condition and damage reporting, including representative request, validation, and state-transition behavior.",
+      "tags": [
+        "test",
+        "unit-test",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/unit-condition-update-input.test.ts",
+      "type": "file",
+      "name": "unit-condition-update-input.test.ts",
+      "filePath": "tests/unit/unit-condition-update-input.test.ts",
+      "summary": "Automated unit coverage for unit condition and damage reporting, including representative request, validation, and state-transition behavior.",
+      "tags": [
+        "test",
+        "unit-test",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/unit/unit-damage-report.test.ts",
+      "type": "file",
+      "name": "unit-damage-report.test.ts",
+      "filePath": "tests/unit/unit-damage-report.test.ts",
+      "summary": "Automated unit coverage for unit condition and damage reporting, including representative request, validation, and state-transition behavior.",
+      "tags": [
+        "test",
+        "unit-test",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/unit/unit-damage-report.test.ts:response",
+      "type": "function",
+      "name": "response",
+      "filePath": "tests/unit/unit-damage-report.test.ts",
+      "lineRange": [
+        23,
+        35
+      ],
+      "summary": "Builds test input or exercises unit condition and damage reporting behavior in the automated test suite.",
+      "tags": [
+        "test",
+        "unit-test",
+        "validation"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:post",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:postReturn",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:prepareDamageReportUnit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:postCheckout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:postLossDecision",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:postCompensation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:postCompensationDecision",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:replacementInput",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:postReplacement",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:postReplacementDecision",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:postWriteOff",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:postWriteOffDecision",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:postLossRecovery",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:prepareApprovedLossRecovery",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:prepareLossList",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:postDamage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:postConditionUpdate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:postVerification",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:maintenanceHandoverInput",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:maintenanceReceiveInput",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:postMaintenance",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:prepareVerificationInput",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:patchVisit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:getBorrowings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "function:tests/integration/issue-borrowing-api.test.ts:expectNoIssue",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/borrowing-loss-reports/[reportId]/compensations/[settlementId]/decision/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/borrowing-loss-reports/[reportId]/compensations/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/borrowing-loss-reports/[reportId]/decision/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/borrowing-loss-reports/[reportId]/recovery/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/borrowing-loss-reports/[reportId]/replacements/[settlementId]/decision/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/borrowing-loss-reports/[reportId]/replacements/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/borrowing-loss-reports/[reportId]/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/borrowing-loss-reports/[reportId]/settlements/[settlementId]/photos/[photoId]/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/borrowing-loss-reports/[reportId]/write-offs/[settlementId]/decision/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/borrowing-loss-reports/[reportId]/write-offs/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/borrowing-loss-reports/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/borrowings/[borrowingId]/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/borrowings/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/guest-visits/[visitId]/borrowings/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/guest-visits/[visitId]/checkout/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/guest-visits/[visitId]/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/item-unit-condition-updates/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/item-unit-damage-reports/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/item-units/[unitId]/history/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/item-units/[unitId]/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/items/[itemId]/reactivations/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/returns/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/unit-maintenance/[handoverId]/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/unit-maintenance/complete/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/unit-maintenance/handover/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/unit-maintenance/receive/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/app/api/unit-verifications/route.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/server/get-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/server/item-units.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/server/maintenance-log.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/server/report-unit-damage.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/integration/issue-borrowing-api.test.ts",
+      "target": "file:src/server/unit-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/compensations/[settlementId]/decision/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/compensations/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/decision/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/recovery/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/replacements/[settlementId]/decision/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/replacements/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/settlements/[settlementId]/photos/[photoId]/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/write-offs/[settlementId]/decision/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/[reportId]/write-offs/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/borrowing-loss-reports/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/borrowings/[borrowingId]/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/borrowings/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/guest-visits/[visitId]/borrowings/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/guest-visits/[visitId]/checkout/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/guest-visits/[visitId]/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/item-unit-condition-updates/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/item-unit-damage-reports/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/item-units/[unitId]/history/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/item-units/[unitId]/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/items/[itemId]/reactivations/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/returns/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/unit-maintenance/[handoverId]/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/unit-maintenance/complete/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/unit-maintenance/handover/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/unit-maintenance/receive/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/unit-verifications/route.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/server/db.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/server/get-active-user.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/server/item-units.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/server/maintenance-log.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/server/unit-photo.ts",
+      "target": "file:tests/integration/issue-borrowing-api.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/permissions.test.ts",
+      "target": "file:src/lib/permissions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/permissions.ts",
+      "target": "file:tests/unit/permissions.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/unit/recover-stock-unit-input.test.ts",
+      "target": "function:tests/unit/recover-stock-unit-input.test.ts:input",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/unit/recover-stock-unit-input.test.ts",
+      "target": "file:src/server/recover-stock-unit-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/report-unit-damage-input.test.ts",
+      "target": "file:src/server/report-unit-damage-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/unit-condition-update-input.test.ts",
+      "target": "file:src/server/unit-condition-update-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/unit/unit-damage-report.test.ts",
+      "target": "function:tests/unit/unit-damage-report.test.ts:response",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/unit/unit-damage-report.test.ts",
+      "target": "file:src/lib/unit-damage-report.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/unit-damage-report.ts",
+      "target": "file:tests/unit/unit-damage-report.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

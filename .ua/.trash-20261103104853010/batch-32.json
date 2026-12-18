@@ -1,0 +1,1179 @@
+{
+  "nodes": [
+    {
+      "id": "file:output/verify-drawer-layout.mjs",
+      "type": "file",
+      "name": "verify-drawer-layout.mjs",
+      "filePath": "output/verify-drawer-layout.mjs",
+      "summary": "Browser verification script for the inventory unit drawer layout.",
+      "tags": [
+        "source-file",
+        "format-mjs",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:output/verify-unit-details.mjs",
+      "type": "file",
+      "name": "verify-unit-details.mjs",
+      "filePath": "output/verify-unit-details.mjs",
+      "summary": "Browser verification script for inventory unit detail presentation and interaction.",
+      "tags": [
+        "source-file",
+        "format-mjs",
+        "housekeeping"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:prisma/migrations/20261014091222_foundation/migration.sql",
+      "type": "file",
+      "name": "migration.sql",
+      "filePath": "prisma/migrations/20261014091222_foundation/migration.sql",
+      "summary": "PostgreSQL migration 20261014091222_foundation changes Housekeeping authentication, inventory, guest borrowing, returns, or loss-settlement data structures.",
+      "tags": [
+        "source-file",
+        "format-sql",
+        "database",
+        "migration",
+        "housekeeping"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:prisma/migrations/20261019093821_item_master/migration.sql",
+      "type": "file",
+      "name": "migration.sql",
+      "filePath": "prisma/migrations/20261019093821_item_master/migration.sql",
+      "summary": "PostgreSQL migration 20261019093821_item_master changes Housekeeping authentication, inventory, guest borrowing, returns, or loss-settlement data structures.",
+      "tags": [
+        "source-file",
+        "format-sql",
+        "database",
+        "migration",
+        "inventory"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:prisma/migrations/20261020014500_item_units/migration.sql",
+      "type": "file",
+      "name": "migration.sql",
+      "filePath": "prisma/migrations/20261020014500_item_units/migration.sql",
+      "summary": "PostgreSQL migration 20261020014500_item_units changes Housekeeping authentication, inventory, guest borrowing, returns, or loss-settlement data structures.",
+      "tags": [
+        "source-file",
+        "format-sql",
+        "database",
+        "migration",
+        "inventory"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:prisma/migrations/20261020022919_stock_batches/migration.sql",
+      "type": "file",
+      "name": "migration.sql",
+      "filePath": "prisma/migrations/20261020022919_stock_batches/migration.sql",
+      "summary": "PostgreSQL migration 20261020022919_stock_batches changes Housekeeping authentication, inventory, guest borrowing, returns, or loss-settlement data structures.",
+      "tags": [
+        "source-file",
+        "format-sql",
+        "database",
+        "migration",
+        "inventory"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:prisma/migrations/20261021090000_item_deactivation_requests/migration.sql",
+      "type": "file",
+      "name": "migration.sql",
+      "filePath": "prisma/migrations/20261021090000_item_deactivation_requests/migration.sql",
+      "summary": "PostgreSQL migration 20261021090000_item_deactivation_requests changes Housekeeping authentication, inventory, guest borrowing, returns, or loss-settlement data structures.",
+      "tags": [
+        "source-file",
+        "format-sql",
+        "database",
+        "migration",
+        "inventory"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:prisma/migrations/20261021100000_guest_visits/migration.sql",
+      "type": "file",
+      "name": "migration.sql",
+      "filePath": "prisma/migrations/20261021100000_guest_visits/migration.sql",
+      "summary": "PostgreSQL migration 20261021100000_guest_visits changes Housekeeping authentication, inventory, guest borrowing, returns, or loss-settlement data structures.",
+      "tags": [
+        "source-file",
+        "format-sql",
+        "database",
+        "migration",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:prisma/migrations/20261022090000_item_catalog_details/migration.sql",
+      "type": "file",
+      "name": "migration.sql",
+      "filePath": "prisma/migrations/20261022090000_item_catalog_details/migration.sql",
+      "summary": "PostgreSQL migration 20261022090000_item_catalog_details changes Housekeeping authentication, inventory, guest borrowing, returns, or loss-settlement data structures.",
+      "tags": [
+        "source-file",
+        "format-sql",
+        "database",
+        "migration",
+        "inventory"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:prisma/migrations/20261026010000_item_unit_name/migration.sql",
+      "type": "file",
+      "name": "migration.sql",
+      "filePath": "prisma/migrations/20261026010000_item_unit_name/migration.sql",
+      "summary": "PostgreSQL migration 20261026010000_item_unit_name changes Housekeeping authentication, inventory, guest borrowing, returns, or loss-settlement data structures.",
+      "tags": [
+        "source-file",
+        "format-sql",
+        "database",
+        "migration",
+        "inventory"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:prisma/migrations/20261026020000_item_unit_photos/migration.sql",
+      "type": "file",
+      "name": "migration.sql",
+      "filePath": "prisma/migrations/20261026020000_item_unit_photos/migration.sql",
+      "summary": "PostgreSQL migration 20261026020000_item_unit_photos changes Housekeeping authentication, inventory, guest borrowing, returns, or loss-settlement data structures.",
+      "tags": [
+        "source-file",
+        "format-sql",
+        "database",
+        "migration",
+        "inventory"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:prisma/migrations/20261026030000_guest_visit_registration/migration.sql",
+      "type": "file",
+      "name": "migration.sql",
+      "filePath": "prisma/migrations/20261026030000_guest_visit_registration/migration.sql",
+      "summary": "PostgreSQL migration 20261026030000_guest_visit_registration changes Housekeeping authentication, inventory, guest borrowing, returns, or loss-settlement data structures.",
+      "tags": [
+        "source-file",
+        "format-sql",
+        "database",
+        "migration",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:prisma/migrations/20261026040000_borrowing_foundation/migration.sql",
+      "type": "file",
+      "name": "migration.sql",
+      "filePath": "prisma/migrations/20261026040000_borrowing_foundation/migration.sql",
+      "summary": "PostgreSQL migration 20261026040000_borrowing_foundation changes Housekeeping authentication, inventory, guest borrowing, returns, or loss-settlement data structures.",
+      "tags": [
+        "source-file",
+        "format-sql",
+        "database",
+        "migration",
+        "housekeeping"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:prisma/migrations/20261026050000_with_guest_location/migration.sql",
+      "type": "file",
+      "name": "migration.sql",
+      "filePath": "prisma/migrations/20261026050000_with_guest_location/migration.sql",
+      "summary": "PostgreSQL migration 20261026050000_with_guest_location changes Housekeeping authentication, inventory, guest borrowing, returns, or loss-settlement data structures.",
+      "tags": [
+        "source-file",
+        "format-sql",
+        "database",
+        "migration",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:prisma/migrations/20261026060000_item_catalog_multiple_photos/migration.sql",
+      "type": "file",
+      "name": "migration.sql",
+      "filePath": "prisma/migrations/20261026060000_item_catalog_multiple_photos/migration.sql",
+      "summary": "PostgreSQL migration 20261026060000_item_catalog_multiple_photos changes Housekeeping authentication, inventory, guest borrowing, returns, or loss-settlement data structures.",
+      "tags": [
+        "source-file",
+        "format-sql",
+        "database",
+        "migration",
+        "inventory"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:prisma/migrations/20261027010000_return_foundation/migration.sql",
+      "type": "file",
+      "name": "migration.sql",
+      "filePath": "prisma/migrations/20261027010000_return_foundation/migration.sql",
+      "summary": "PostgreSQL migration 20261027010000_return_foundation changes Housekeeping authentication, inventory, guest borrowing, returns, or loss-settlement data structures.",
+      "tags": [
+        "source-file",
+        "format-sql",
+        "database",
+        "migration",
+        "housekeeping"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:prisma/migrations/20261028010000_borrowing_loss_reports/migration.sql",
+      "type": "file",
+      "name": "migration.sql",
+      "filePath": "prisma/migrations/20261028010000_borrowing_loss_reports/migration.sql",
+      "summary": "PostgreSQL migration 20261028010000_borrowing_loss_reports changes Housekeeping authentication, inventory, guest borrowing, returns, or loss-settlement data structures.",
+      "tags": [
+        "source-file",
+        "format-sql",
+        "database",
+        "migration",
+        "borrowing-loss"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:prisma/migrations/20261028020000_borrowing_physical_recovery/migration.sql",
+      "type": "file",
+      "name": "migration.sql",
+      "filePath": "prisma/migrations/20261028020000_borrowing_physical_recovery/migration.sql",
+      "summary": "PostgreSQL migration 20261028020000_borrowing_physical_recovery changes Housekeeping authentication, inventory, guest borrowing, returns, or loss-settlement data structures.",
+      "tags": [
+        "source-file",
+        "format-sql",
+        "database",
+        "migration",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:prisma/migrations/20261028030000_borrowing_loss_compensation/migration.sql",
+      "type": "file",
+      "name": "migration.sql",
+      "filePath": "prisma/migrations/20261028030000_borrowing_loss_compensation/migration.sql",
+      "summary": "PostgreSQL migration 20261028030000_borrowing_loss_compensation changes Housekeeping authentication, inventory, guest borrowing, returns, or loss-settlement data structures.",
+      "tags": [
+        "source-file",
+        "format-sql",
+        "database",
+        "migration",
+        "borrowing-loss"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:prisma/migrations/20261028040000_borrowing_loss_replacement/migration.sql",
+      "type": "file",
+      "name": "migration.sql",
+      "filePath": "prisma/migrations/20261028040000_borrowing_loss_replacement/migration.sql",
+      "summary": "PostgreSQL migration 20261028040000_borrowing_loss_replacement changes Housekeeping authentication, inventory, guest borrowing, returns, or loss-settlement data structures.",
+      "tags": [
+        "source-file",
+        "format-sql",
+        "database",
+        "migration",
+        "borrowing-loss"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:prisma/migrations/20261028050000_borrowing_loss_write_off/migration.sql",
+      "type": "file",
+      "name": "migration.sql",
+      "filePath": "prisma/migrations/20261028050000_borrowing_loss_write_off/migration.sql",
+      "summary": "PostgreSQL migration 20261028050000_borrowing_loss_write_off changes Housekeeping authentication, inventory, guest borrowing, returns, or loss-settlement data structures.",
+      "tags": [
+        "source-file",
+        "format-sql",
+        "database",
+        "migration",
+        "borrowing-loss"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:prisma/migrations/migration_lock.toml",
+      "type": "config",
+      "name": "migration_lock.toml",
+      "filePath": "prisma/migrations/migration_lock.toml",
+      "summary": "PostgreSQL migration migrations changes Housekeeping authentication, inventory, guest borrowing, returns, or loss-settlement data structures.",
+      "tags": [
+        "configuration",
+        "format-toml",
+        "database",
+        "migration",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "schema:prisma/schema.prisma",
+      "type": "schema",
+      "name": "schema.prisma",
+      "filePath": "prisma/schema.prisma",
+      "summary": "Prisma data model defining PostgreSQL authentication, inventory, guest visit, borrowing, return, audit, and loss-settlement records.",
+      "tags": [
+        "database",
+        "schema-definition",
+        "format-prisma",
+        "housekeeping"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:scripts/create-dev-user.ts",
+      "type": "file",
+      "name": "create-dev-user.ts",
+      "filePath": "scripts/create-dev-user.ts",
+      "summary": "Development utility that provisions local Housekeeping users and role assignments.",
+      "tags": [
+        "source-file",
+        "format-ts",
+        "housekeeping"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/qa/loss-workflow.mjs",
+      "type": "file",
+      "name": "loss-workflow.mjs",
+      "filePath": "scripts/qa/loss-workflow.mjs",
+      "summary": "End-to-end browser workflow for guest borrowing loss reports and Supervisor settlement decisions.",
+      "tags": [
+        "source-file",
+        "format-mjs",
+        "borrowing-loss",
+        "housekeeping"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:scripts/create-dev-user.ts:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/create-dev-user.ts",
+      "lineRange": [
+        15,
+        114
+      ],
+      "summary": "main implements an exported or substantial operation in create-dev-user.ts.",
+      "tags": [
+        "function",
+        "implementation",
+        "application-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/qa/loss-workflow.mjs:playwrightRuntime",
+      "type": "function",
+      "name": "playwrightRuntime",
+      "filePath": "scripts/qa/loss-workflow.mjs",
+      "lineRange": [
+        23,
+        37
+      ],
+      "summary": "playwrightRuntime implements an exported or substantial operation in loss-workflow.mjs.",
+      "tags": [
+        "function",
+        "implementation",
+        "borrowing-loss"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/qa/loss-workflow.mjs:fixtures",
+      "type": "function",
+      "name": "fixtures",
+      "filePath": "scripts/qa/loss-workflow.mjs",
+      "lineRange": [
+        45,
+        66
+      ],
+      "summary": "fixtures implements an exported or substantial operation in loss-workflow.mjs.",
+      "tags": [
+        "function",
+        "implementation",
+        "borrowing-loss"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/qa/loss-workflow.mjs:login",
+      "type": "function",
+      "name": "login",
+      "filePath": "scripts/qa/loss-workflow.mjs",
+      "lineRange": [
+        67,
+        77
+      ],
+      "summary": "login implements an exported or substantial operation in loss-workflow.mjs.",
+      "tags": [
+        "function",
+        "implementation",
+        "borrowing-loss"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/qa/loss-workflow.mjs:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/qa/loss-workflow.mjs",
+      "lineRange": [
+        108,
+        297
+      ],
+      "summary": "main implements an exported or substantial operation in loss-workflow.mjs.",
+      "tags": [
+        "function",
+        "implementation",
+        "borrowing-loss"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "table:prisma/schema.prisma:user",
+      "type": "table",
+      "name": "user",
+      "filePath": "prisma/schema.prisma",
+      "summary": "Authentication and application account records",
+      "tags": [
+        "database",
+        "table",
+        "prisma-schema",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:prisma/schema.prisma:session",
+      "type": "table",
+      "name": "session",
+      "filePath": "prisma/schema.prisma",
+      "summary": "Active sign-in session records",
+      "tags": [
+        "database",
+        "table",
+        "prisma-schema",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:prisma/schema.prisma:account",
+      "type": "table",
+      "name": "account",
+      "filePath": "prisma/schema.prisma",
+      "summary": "External or credential account records",
+      "tags": [
+        "database",
+        "table",
+        "prisma-schema",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:prisma/schema.prisma:verification",
+      "type": "table",
+      "name": "verification",
+      "filePath": "prisma/schema.prisma",
+      "summary": "Authentication verification records",
+      "tags": [
+        "database",
+        "table",
+        "prisma-schema",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:prisma/schema.prisma:role",
+      "type": "table",
+      "name": "role",
+      "filePath": "prisma/schema.prisma",
+      "summary": "Access role definitions",
+      "tags": [
+        "database",
+        "table",
+        "prisma-schema",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:prisma/schema.prisma:user_role",
+      "type": "table",
+      "name": "user_role",
+      "filePath": "prisma/schema.prisma",
+      "summary": "User-to-role assignments",
+      "tags": [
+        "database",
+        "table",
+        "prisma-schema",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:prisma/schema.prisma:location",
+      "type": "table",
+      "name": "location",
+      "filePath": "prisma/schema.prisma",
+      "summary": "Housekeeping storage locations",
+      "tags": [
+        "database",
+        "table",
+        "prisma-schema",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:prisma/schema.prisma:item",
+      "type": "table",
+      "name": "item",
+      "filePath": "prisma/schema.prisma",
+      "summary": "Loanable item type catalog",
+      "tags": [
+        "database",
+        "table",
+        "prisma-schema",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:prisma/schema.prisma:item_photo",
+      "type": "table",
+      "name": "item_photo",
+      "filePath": "prisma/schema.prisma",
+      "summary": "Item catalog photographs",
+      "tags": [
+        "database",
+        "table",
+        "prisma-schema",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:prisma/schema.prisma:item_unit",
+      "type": "table",
+      "name": "item_unit",
+      "filePath": "prisma/schema.prisma",
+      "summary": "Individual tracked physical inventory units",
+      "tags": [
+        "database",
+        "table",
+        "prisma-schema",
+        "housekeeping"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "table:prisma/schema.prisma:stock_batch",
+      "type": "table",
+      "name": "stock_batch",
+      "filePath": "prisma/schema.prisma",
+      "summary": "Atomic unit stock additions",
+      "tags": [
+        "database",
+        "table",
+        "prisma-schema",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:prisma/schema.prisma:audit_event",
+      "type": "table",
+      "name": "audit_event",
+      "filePath": "prisma/schema.prisma",
+      "summary": "Audited operational and administrative changes",
+      "tags": [
+        "database",
+        "table",
+        "prisma-schema",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:prisma/schema.prisma:item_deactivation_request",
+      "type": "table",
+      "name": "item_deactivation_request",
+      "filePath": "prisma/schema.prisma",
+      "summary": "Requests and decisions for item type deactivation",
+      "tags": [
+        "database",
+        "table",
+        "prisma-schema",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:prisma/schema.prisma:guest_visit",
+      "type": "table",
+      "name": "guest_visit",
+      "filePath": "prisma/schema.prisma",
+      "summary": "Registered guest stay and room snapshots",
+      "tags": [
+        "database",
+        "table",
+        "prisma-schema",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:prisma/schema.prisma:item_unit_photo",
+      "type": "table",
+      "name": "item_unit_photo",
+      "filePath": "prisma/schema.prisma",
+      "summary": "Physical-unit condition and transaction evidence",
+      "tags": [
+        "database",
+        "table",
+        "prisma-schema",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:prisma/schema.prisma:borrowing",
+      "type": "table",
+      "name": "borrowing",
+      "filePath": "prisma/schema.prisma",
+      "summary": "Guest borrowing transactions",
+      "tags": [
+        "database",
+        "table",
+        "prisma-schema",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:prisma/schema.prisma:borrowing_line",
+      "type": "table",
+      "name": "borrowing_line",
+      "filePath": "prisma/schema.prisma",
+      "summary": "Individual physical units issued in borrowings",
+      "tags": [
+        "database",
+        "table",
+        "prisma-schema",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:prisma/schema.prisma:borrowing_loss_report",
+      "type": "table",
+      "name": "borrowing_loss_report",
+      "filePath": "prisma/schema.prisma",
+      "summary": "Reports for units unresolved after borrowing",
+      "tags": [
+        "database",
+        "table",
+        "prisma-schema",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:prisma/schema.prisma:borrowing_loss_settlement",
+      "type": "table",
+      "name": "borrowing_loss_settlement",
+      "filePath": "prisma/schema.prisma",
+      "summary": "Approved compensation, replacement, or write-off decisions",
+      "tags": [
+        "database",
+        "table",
+        "prisma-schema",
+        "housekeeping"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "table:prisma/schema.prisma:borrowing_loss_settlement_photo",
+      "type": "table",
+      "name": "borrowing_loss_settlement_photo",
+      "filePath": "prisma/schema.prisma",
+      "summary": "Evidence images attached to replacement settlements",
+      "tags": [
+        "database",
+        "table",
+        "prisma-schema",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:prisma/schema.prisma:return_batch",
+      "type": "table",
+      "name": "return_batch",
+      "filePath": "prisma/schema.prisma",
+      "summary": "Combined physical return events",
+      "tags": [
+        "database",
+        "table",
+        "prisma-schema",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:prisma/schema.prisma:return_line",
+      "type": "table",
+      "name": "return_line",
+      "filePath": "prisma/schema.prisma",
+      "summary": "Per-unit lines in physical return events",
+      "tags": [
+        "database",
+        "table",
+        "prisma-schema",
+        "housekeeping"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:scripts/create-dev-user.ts",
+      "target": "function:scripts/create-dev-user.ts:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/qa/loss-workflow.mjs",
+      "target": "function:scripts/qa/loss-workflow.mjs:playwrightRuntime",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/qa/loss-workflow.mjs",
+      "target": "function:scripts/qa/loss-workflow.mjs:fixtures",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/qa/loss-workflow.mjs",
+      "target": "function:scripts/qa/loss-workflow.mjs:login",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/qa/loss-workflow.mjs",
+      "target": "function:scripts/qa/loss-workflow.mjs:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "schema:prisma/schema.prisma",
+      "target": "table:prisma/schema.prisma:user",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "schema:prisma/schema.prisma",
+      "target": "table:prisma/schema.prisma:session",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "schema:prisma/schema.prisma",
+      "target": "table:prisma/schema.prisma:account",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "schema:prisma/schema.prisma",
+      "target": "table:prisma/schema.prisma:verification",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "schema:prisma/schema.prisma",
+      "target": "table:prisma/schema.prisma:role",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "schema:prisma/schema.prisma",
+      "target": "table:prisma/schema.prisma:user_role",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "schema:prisma/schema.prisma",
+      "target": "table:prisma/schema.prisma:location",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "schema:prisma/schema.prisma",
+      "target": "table:prisma/schema.prisma:item",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "schema:prisma/schema.prisma",
+      "target": "table:prisma/schema.prisma:item_photo",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "schema:prisma/schema.prisma",
+      "target": "table:prisma/schema.prisma:item_unit",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "schema:prisma/schema.prisma",
+      "target": "table:prisma/schema.prisma:stock_batch",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "schema:prisma/schema.prisma",
+      "target": "table:prisma/schema.prisma:audit_event",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "schema:prisma/schema.prisma",
+      "target": "table:prisma/schema.prisma:item_deactivation_request",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "schema:prisma/schema.prisma",
+      "target": "table:prisma/schema.prisma:guest_visit",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "schema:prisma/schema.prisma",
+      "target": "table:prisma/schema.prisma:item_unit_photo",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "schema:prisma/schema.prisma",
+      "target": "table:prisma/schema.prisma:borrowing",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "schema:prisma/schema.prisma",
+      "target": "table:prisma/schema.prisma:borrowing_line",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "schema:prisma/schema.prisma",
+      "target": "table:prisma/schema.prisma:borrowing_loss_report",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "schema:prisma/schema.prisma",
+      "target": "table:prisma/schema.prisma:borrowing_loss_settlement",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "schema:prisma/schema.prisma",
+      "target": "table:prisma/schema.prisma:borrowing_loss_settlement_photo",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "schema:prisma/schema.prisma",
+      "target": "table:prisma/schema.prisma:return_batch",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "schema:prisma/schema.prisma",
+      "target": "table:prisma/schema.prisma:return_line",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:prisma/migrations/20261014091222_foundation/migration.sql",
+      "target": "table:prisma/schema.prisma:user",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261014091222_foundation/migration.sql",
+      "target": "table:prisma/schema.prisma:session",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261014091222_foundation/migration.sql",
+      "target": "table:prisma/schema.prisma:account",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261014091222_foundation/migration.sql",
+      "target": "table:prisma/schema.prisma:verification",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261014091222_foundation/migration.sql",
+      "target": "table:prisma/schema.prisma:role",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261014091222_foundation/migration.sql",
+      "target": "table:prisma/schema.prisma:user_role",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261014091222_foundation/migration.sql",
+      "target": "table:prisma/schema.prisma:location",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261014091222_foundation/migration.sql",
+      "target": "table:prisma/schema.prisma:audit_event",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261019093821_item_master/migration.sql",
+      "target": "table:prisma/schema.prisma:item",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261020014500_item_units/migration.sql",
+      "target": "table:prisma/schema.prisma:item_unit",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261020022919_stock_batches/migration.sql",
+      "target": "table:prisma/schema.prisma:item_unit",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261020022919_stock_batches/migration.sql",
+      "target": "table:prisma/schema.prisma:stock_batch",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261021090000_item_deactivation_requests/migration.sql",
+      "target": "table:prisma/schema.prisma:item_deactivation_request",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261021100000_guest_visits/migration.sql",
+      "target": "table:prisma/schema.prisma:guest_visit",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261022090000_item_catalog_details/migration.sql",
+      "target": "table:prisma/schema.prisma:item",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261026010000_item_unit_name/migration.sql",
+      "target": "table:prisma/schema.prisma:item_unit",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261026020000_item_unit_photos/migration.sql",
+      "target": "table:prisma/schema.prisma:item_unit_photo",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261026030000_guest_visit_registration/migration.sql",
+      "target": "table:prisma/schema.prisma:guest_visit",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261026040000_borrowing_foundation/migration.sql",
+      "target": "table:prisma/schema.prisma:borrowing",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261026040000_borrowing_foundation/migration.sql",
+      "target": "table:prisma/schema.prisma:borrowing_line",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261026040000_borrowing_foundation/migration.sql",
+      "target": "table:prisma/schema.prisma:item_unit_photo",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261026060000_item_catalog_multiple_photos/migration.sql",
+      "target": "table:prisma/schema.prisma:item_photo",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261027010000_return_foundation/migration.sql",
+      "target": "table:prisma/schema.prisma:return_batch",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261027010000_return_foundation/migration.sql",
+      "target": "table:prisma/schema.prisma:return_line",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261027010000_return_foundation/migration.sql",
+      "target": "table:prisma/schema.prisma:item_unit_photo",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261028010000_borrowing_loss_reports/migration.sql",
+      "target": "table:prisma/schema.prisma:borrowing_loss_report",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261028020000_borrowing_physical_recovery/migration.sql",
+      "target": "table:prisma/schema.prisma:borrowing_line",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261028030000_borrowing_loss_compensation/migration.sql",
+      "target": "table:prisma/schema.prisma:borrowing_loss_settlement",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261028040000_borrowing_loss_replacement/migration.sql",
+      "target": "table:prisma/schema.prisma:borrowing_loss_settlement",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261028040000_borrowing_loss_replacement/migration.sql",
+      "target": "table:prisma/schema.prisma:borrowing_loss_settlement_photo",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:prisma/migrations/20261028050000_borrowing_loss_write_off/migration.sql",
+      "target": "table:prisma/schema.prisma:borrowing_loss_settlement",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "config:prisma/migrations/migration_lock.toml",
+      "target": "schema:prisma/schema.prisma",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "projectRoot": "D:\\Raphael\\Projects\\Housekeeping\\housekeeping",
+  "batchFiles": [
+    {
+      "path": ".playwright-cli/page-2026-10-22T04-34-35-244Z.yml",
+      "language": "yaml",
+      "sizeLines": 23,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".playwright-cli/page-2026-10-22T04-40-35-026Z.yml",
+      "language": "yaml",
+      "sizeLines": 22,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".playwright-cli/page-2026-10-22T06-23-49-220Z.yml",
+      "language": "yaml",
+      "sizeLines": 85,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".playwright-cli/page-2026-10-23T01-18-44-818Z.yml",
+      "language": "yaml",
+      "sizeLines": 20,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".playwright-cli/page-2026-10-23T01-19-35-089Z.yml",
+      "language": "yaml",
+      "sizeLines": 18,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".playwright-cli/page-2026-10-23T09-44-42-334Z.yml",
+      "language": "yaml",
+      "sizeLines": 580,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".playwright-cli/page-2026-10-23T09-53-46-624Z.yml",
+      "language": "yaml",
+      "sizeLines": 580,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".playwright-cli/page-2026-10-23T09-58-54-498Z.yml",
+      "language": "yaml",
+      "sizeLines": 580,
+      "fileCategory": "config"
+    }
+  ],
+  "batchImportData": {
+    ".playwright-cli/page-2026-10-22T04-34-35-244Z.yml": [],
+    ".playwright-cli/page-2026-10-22T04-40-35-026Z.yml": [],
+    ".playwright-cli/page-2026-10-22T06-23-49-220Z.yml": [],
+    ".playwright-cli/page-2026-10-23T01-18-44-818Z.yml": [],
+    ".playwright-cli/page-2026-10-23T01-19-35-089Z.yml": [],
+    ".playwright-cli/page-2026-10-23T09-44-42-334Z.yml": [],
+    ".playwright-cli/page-2026-10-23T09-53-46-624Z.yml": [],
+    ".playwright-cli/page-2026-10-23T09-58-54-498Z.yml": []
+  }
+}

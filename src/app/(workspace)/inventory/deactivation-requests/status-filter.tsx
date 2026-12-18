@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useLiveFilterForm } from "@/components/live-filters";
 import { WorkspaceFilterDropdown, closeFilterDropdown, filterOptionClass } from "@/components/workspace-filter-dropdown";
 
 export function StatusFilter({ initialValue, options }: {
@@ -8,6 +9,7 @@ export function StatusFilter({ initialValue, options }: {
   options: { value: string; label: string }[];
 }) {
   const [selected, setSelected] = useState(initialValue);
+  const live = useLiveFilterForm();
   const [search, setSearch] = useState("");
   const label = options.find(option => option.value === selected)!.label;
   const visible = options.filter(option => option.label.toLocaleLowerCase("id-ID").includes(search.trim().toLocaleLowerCase("id-ID")));
@@ -21,7 +23,7 @@ export function StatusFilter({ initialValue, options }: {
             <ul aria-label="Pilihan status pengajuan" className="mt-2 max-h-52 overflow-y-auto overscroll-contain border-t border-ws-divider">
               {visible.map(option => (
                 <li key={option.value}>
-                  <button type="button" onClick={event => { setSelected(option.value); closeFilterDropdown(event); }} className={`${filterOptionClass} ${option.value === selected ? "bg-ws-inset font-medium text-ws-primary" : "text-ws-strong"}`}>
+                  <button type="button" onClick={event => { setSelected(option.value); closeFilterDropdown(event); live?.apply({ status: option.value }); }} className={`${filterOptionClass} ${option.value === selected ? "bg-ws-inset font-medium text-ws-primary" : "text-ws-strong"}`}>
                     {option.label}{option.value === selected ? <span className="sr-only">Dipilih</span> : null}
                   </button>
                 </li>

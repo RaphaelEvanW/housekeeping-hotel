@@ -1,0 +1,285 @@
+{
+  "nodes": [
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/client-passive-event-listeners.md",
+      "type": "document",
+      "name": "client-passive-event-listeners.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/client-passive-event-listeners.md",
+      "summary": "Documents the React and Next.js performance guideline “Use Passive Event Listeners for Scrolling Performance,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "client-performance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/client-swr-dedup.md",
+      "type": "document",
+      "name": "client-swr-dedup.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/client-swr-dedup.md",
+      "summary": "Documents the React and Next.js performance guideline “Use SWR for Automatic Deduplication,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "client-performance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/js-batch-dom-css.md",
+      "type": "document",
+      "name": "js-batch-dom-css.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/js-batch-dom-css.md",
+      "summary": "Documents the React and Next.js performance guideline “Avoid Layout Thrashing,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "javascript-performance"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/js-cache-function-results.md",
+      "type": "document",
+      "name": "js-cache-function-results.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/js-cache-function-results.md",
+      "summary": "Documents the React and Next.js performance guideline “Cache Repeated Function Calls,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "javascript-performance"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/js-cache-property-access.md",
+      "type": "document",
+      "name": "js-cache-property-access.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/js-cache-property-access.md",
+      "summary": "Documents the React and Next.js performance guideline “Cache Property Access in Loops,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "javascript-performance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/js-cache-storage.md",
+      "type": "document",
+      "name": "js-cache-storage.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/js-cache-storage.md",
+      "summary": "Documents the React and Next.js performance guideline “Cache Storage API Calls,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "javascript-performance"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/js-combine-iterations.md",
+      "type": "document",
+      "name": "js-combine-iterations.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/js-combine-iterations.md",
+      "summary": "Documents the React and Next.js performance guideline “Combine Multiple Array Iterations,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "javascript-performance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/js-early-exit.md",
+      "type": "document",
+      "name": "js-early-exit.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/js-early-exit.md",
+      "summary": "Documents the React and Next.js performance guideline “Early Return from Functions,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "javascript-performance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/js-flatmap-filter.md",
+      "type": "document",
+      "name": "js-flatmap-filter.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/js-flatmap-filter.md",
+      "summary": "Documents the React and Next.js performance guideline “Use flatMap to Map and Filter in One Pass,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "javascript-performance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/js-hoist-regexp.md",
+      "type": "document",
+      "name": "js-hoist-regexp.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/js-hoist-regexp.md",
+      "summary": "Documents the React and Next.js performance guideline “Hoist RegExp Creation,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "javascript-performance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/js-index-maps.md",
+      "type": "document",
+      "name": "js-index-maps.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/js-index-maps.md",
+      "summary": "Documents the React and Next.js performance guideline “Build Index Maps for Repeated Lookups,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "javascript-performance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/js-length-check-first.md",
+      "type": "document",
+      "name": "js-length-check-first.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/js-length-check-first.md",
+      "summary": "Documents the React and Next.js performance guideline “Early Length Check for Array Comparisons,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "javascript-performance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/js-min-max-loop.md",
+      "type": "document",
+      "name": "js-min-max-loop.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/js-min-max-loop.md",
+      "summary": "Documents the React and Next.js performance guideline “Use Loop for Min/Max Instead of Sort,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "javascript-performance"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/js-request-idle-callback.md",
+      "type": "document",
+      "name": "js-request-idle-callback.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/js-request-idle-callback.md",
+      "summary": "Documents the React and Next.js performance guideline “Defer Non-Critical Work with requestIdleCallback,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "javascript-performance"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/js-set-map-lookups.md",
+      "type": "document",
+      "name": "js-set-map-lookups.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/js-set-map-lookups.md",
+      "summary": "Documents the React and Next.js performance guideline “Use Set/Map for O(1) Lookups,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "javascript-performance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/js-tosorted-immutable.md",
+      "type": "document",
+      "name": "js-tosorted-immutable.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/js-tosorted-immutable.md",
+      "summary": "Documents the React and Next.js performance guideline “Use toSorted() Instead of sort() for Immutability,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "javascript-performance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rendering-activity.md",
+      "type": "document",
+      "name": "rendering-activity.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rendering-activity.md",
+      "summary": "Documents the React and Next.js performance guideline “Use Activity Component for Show/Hide,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rendering-performance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rendering-animate-svg-wrapper.md",
+      "type": "document",
+      "name": "rendering-animate-svg-wrapper.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rendering-animate-svg-wrapper.md",
+      "summary": "Documents the React and Next.js performance guideline “Animate SVG Wrapper Instead of SVG Element,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rendering-performance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rendering-conditional-render.md",
+      "type": "document",
+      "name": "rendering-conditional-render.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rendering-conditional-render.md",
+      "summary": "Documents the React and Next.js performance guideline “Use Explicit Conditional Rendering,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rendering-performance"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.agents/skills/vercel-react-best-practices/rules/rendering-content-visibility.md",
+      "type": "document",
+      "name": "rendering-content-visibility.md",
+      "filePath": ".agents/skills/vercel-react-best-practices/rules/rendering-content-visibility.md",
+      "summary": "Documents the React and Next.js performance guideline “CSS content-visibility for Long Lists,” explaining the recommended implementation pattern and its rationale.",
+      "tags": [
+        "documentation",
+        "react",
+        "performance",
+        "rendering-performance"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": []
+}

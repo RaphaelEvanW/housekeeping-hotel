@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 
@@ -12,6 +12,19 @@ type WorkspaceNavigationProps = {
   collapsed?: boolean;
   onNavigate?: () => void;
 };
+
+function NavigationStatus({ label }: { label: string }) {
+  const { pending } = useLinkStatus();
+  return (
+    <span role="status" className="pointer-events-none absolute right-2">
+      {pending ? <span className="sr-only">{label}</span> : null}
+      <span
+        aria-hidden="true"
+        className={`block size-1.5 rounded-full bg-ws-accent transition-opacity ${pending ? "opacity-100 delay-150" : "opacity-0"}`}
+      />
+    </span>
+  );
+}
 
 export function WorkspaceNavigation({ items, collapsed = false, onNavigate }: WorkspaceNavigationProps) {
   const pathname = usePathname();
@@ -34,6 +47,14 @@ export function WorkspaceNavigation({ items, collapsed = false, onNavigate }: Wo
           const isActive =
             pathname === item.href || pathname.startsWith(`${item.href}/`);
           const label = item.href === "/dashboard" ? "Dashboard Operasional" : item.href === "/inventory" ? "Inventaris & Aset" : item.label;
+          const pendingLabel =
+            item.href === "/dashboard" ? "Memuat ringkasan operasional…" :
+            item.href === "/inventory" ? "Memuat inventaris…" :
+            item.href === "/guests" ? "Memuat daftar tamu…" :
+            item.href === "/history" ? "Memuat riwayat aktivitas…" :
+            item.href === "/loss" ? "Memuat laporan dan riwayat kehilangan…" :
+            item.href === "/maintenance" ? "Memuat catatan maintenance…" :
+            item.href === "/audit" ? "Memuat daftar audit stok…" : null;
 
           return (
             <li key={item.href}>
@@ -55,6 +76,7 @@ export function WorkspaceNavigation({ items, collapsed = false, onNavigate }: Wo
                   ) : <WorkspaceIcon href={item.href} />}
                   <span className={collapsed ? "sr-only" : "whitespace-nowrap"}>{label}</span>
                 </span>
+                {pendingLabel ? <NavigationStatus label={pendingLabel} /> : null}
               </Link>
             </li>
           );

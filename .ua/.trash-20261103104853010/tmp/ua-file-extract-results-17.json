@@ -1,0 +1,586 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 10,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 10,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 10
+    }
+  },
+  "results": [
+    {
+      "path": ".agents/skills/systematic-debugging/CREATION-LOG.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 119,
+      "nonEmptyLines": 87,
+      "sections": [
+        {
+          "heading": "Creation Log: Systematic Debugging Skill",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Source Material",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Extraction Decisions",
+          "level": 2,
+          "line": 12
+        },
+        {
+          "heading": "Structure Following skill-creation/SKILL.md",
+          "level": 2,
+          "line": 25
+        },
+        {
+          "heading": "Bulletproofing Elements",
+          "level": 2,
+          "line": 34
+        },
+        {
+          "heading": "Language Choices",
+          "level": 3,
+          "line": 38
+        },
+        {
+          "heading": "Structural Defenses",
+          "level": 3,
+          "line": 44
+        },
+        {
+          "heading": "Redundancy",
+          "level": 3,
+          "line": 50
+        },
+        {
+          "heading": "Testing Approach",
+          "level": 2,
+          "line": 55
+        },
+        {
+          "heading": "Test 1: Academic Context (No Pressure)",
+          "level": 3,
+          "line": 59
+        },
+        {
+          "heading": "Test 2: Time Pressure + Obvious Quick Fix",
+          "level": 3,
+          "line": 63
+        },
+        {
+          "heading": "Test 3: Complex System + Uncertainty",
+          "level": 3,
+          "line": 67
+        },
+        {
+          "heading": "Test 4: Failed First Fix",
+          "level": 3,
+          "line": 71
+        },
+        {
+          "heading": "Iterations",
+          "level": 2,
+          "line": 77
+        },
+        {
+          "heading": "Initial Version",
+          "level": 3,
+          "line": 79
+        },
+        {
+          "heading": "Enhancement 1: TDD Reference",
+          "level": 3,
+          "line": 84
+        },
+        {
+          "heading": "Final Outcome",
+          "level": 2,
+          "line": 89
+        },
+        {
+          "heading": "Key Insight",
+          "level": 2,
+          "line": 100
+        },
+        {
+          "heading": "Usage Example",
+          "level": 2,
+          "line": 104
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 19
+      }
+    },
+    {
+      "path": ".agents/skills/systematic-debugging/SKILL.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 283,
+      "nonEmptyLines": 211,
+      "sections": [
+        {
+          "heading": "Systematic Debugging",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "Overview",
+          "level": 2,
+          "line": 8
+        },
+        {
+          "heading": "The Iron Law",
+          "level": 2,
+          "line": 14
+        },
+        {
+          "heading": "When to Use",
+          "level": 2,
+          "line": 22
+        },
+        {
+          "heading": "The Four Phases",
+          "level": 2,
+          "line": 44
+        },
+        {
+          "heading": "Phase 1: Root Cause Investigation",
+          "level": 3,
+          "line": 48
+        },
+        {
+          "heading": "Phase 2: Pattern Analysis",
+          "level": 3,
+          "line": 120
+        },
+        {
+          "heading": "Phase 3: Hypothesis and Testing",
+          "level": 3,
+          "line": 143
+        },
+        {
+          "heading": "Phase 4: Implementation",
+          "level": 3,
+          "line": 168
+        },
+        {
+          "heading": "Red Flags - STOP and Follow Process",
+          "level": 2,
+          "line": 214
+        },
+        {
+          "heading": "your human partner's Signals You're Doing It Wrong",
+          "level": 2,
+          "line": 233
+        },
+        {
+          "heading": "Common Rationalizations",
+          "level": 2,
+          "line": 244
+        },
+        {
+          "heading": "Quick Reference",
+          "level": 2,
+          "line": 257
+        },
+        {
+          "heading": "When Process Reveals \"No Root Cause\"",
+          "level": 2,
+          "line": 266
+        },
+        {
+          "heading": "Supporting Techniques",
+          "level": 2,
+          "line": 277
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 15
+      }
+    },
+    {
+      "path": ".agents/skills/systematic-debugging/condition-based-waiting.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 115,
+      "nonEmptyLines": 87,
+      "sections": [
+        {
+          "heading": "Condition-Based Waiting",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Overview",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "When to Use",
+          "level": 2,
+          "line": 9
+        },
+        {
+          "heading": "Core Pattern",
+          "level": 2,
+          "line": 34
+        },
+        {
+          "heading": "Quick Patterns",
+          "level": 2,
+          "line": 48
+        },
+        {
+          "heading": "Implementation",
+          "level": 2,
+          "line": 58
+        },
+        {
+          "heading": "Common Mistakes",
+          "level": 2,
+          "line": 84
+        },
+        {
+          "heading": "When Arbitrary Timeout IS Correct",
+          "level": 2,
+          "line": 95
+        },
+        {
+          "heading": "Real-World Impact",
+          "level": 2,
+          "line": 109
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    },
+    {
+      "path": ".agents/skills/systematic-debugging/defense-in-depth.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 122,
+      "nonEmptyLines": 95,
+      "sections": [
+        {
+          "heading": "Defense-in-Depth Validation",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Overview",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Why Multiple Layers",
+          "level": 2,
+          "line": 9
+        },
+        {
+          "heading": "The Four Layers",
+          "level": 2,
+          "line": 20
+        },
+        {
+          "heading": "Layer 1: Entry Point Validation",
+          "level": 3,
+          "line": 22
+        },
+        {
+          "heading": "Layer 2: Business Logic Validation",
+          "level": 3,
+          "line": 40
+        },
+        {
+          "heading": "Layer 3: Environment Guards",
+          "level": 3,
+          "line": 52
+        },
+        {
+          "heading": "Layer 4: Debug Instrumentation",
+          "level": 3,
+          "line": 72
+        },
+        {
+          "heading": "Applying the Pattern",
+          "level": 2,
+          "line": 87
+        },
+        {
+          "heading": "Example from Session",
+          "level": 2,
+          "line": 96
+        },
+        {
+          "heading": "Key Insight",
+          "level": 2,
+          "line": 114
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 11
+      }
+    },
+    {
+      "path": ".agents/skills/systematic-debugging/find-polluter.sh",
+      "language": "shell",
+      "fileCategory": "script",
+      "totalLines": 72,
+      "nonEmptyLines": 60,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": ".agents/skills/systematic-debugging/root-cause-tracing.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 169,
+      "nonEmptyLines": 130,
+      "sections": [
+        {
+          "heading": "Root Cause Tracing",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Overview",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "When to Use",
+          "level": 2,
+          "line": 9
+        },
+        {
+          "heading": "The Tracing Process",
+          "level": 2,
+          "line": 32
+        },
+        {
+          "heading": "1. Observe the Symptom",
+          "level": 3,
+          "line": 34
+        },
+        {
+          "heading": "2. Find Immediate Cause",
+          "level": 3,
+          "line": 39
+        },
+        {
+          "heading": "3. Ask: What Called This?",
+          "level": 3,
+          "line": 45
+        },
+        {
+          "heading": "4. Keep Tracing Up",
+          "level": 3,
+          "line": 53
+        },
+        {
+          "heading": "5. Find Original Trigger",
+          "level": 3,
+          "line": 59
+        },
+        {
+          "heading": "Adding Stack Traces",
+          "level": 2,
+          "line": 66
+        },
+        {
+          "heading": "Finding Which Test Causes Pollution",
+          "level": 2,
+          "line": 97
+        },
+        {
+          "heading": "Real Example: Empty projectDir",
+          "level": 2,
+          "line": 109
+        },
+        {
+          "heading": "Key Principle",
+          "level": 2,
+          "line": 130
+        },
+        {
+          "heading": "Stack Trace Tips",
+          "level": 2,
+          "line": 156
+        },
+        {
+          "heading": "Real-World Impact",
+          "level": 2,
+          "line": 163
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 15
+      }
+    },
+    {
+      "path": ".agents/skills/systematic-debugging/test-academic.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 14,
+      "nonEmptyLines": 10,
+      "sections": [
+        {
+          "heading": "Academic Test: Systematic Debugging Skill",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": ".agents/skills/systematic-debugging/test-pressure-1.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 58,
+      "nonEmptyLines": 43,
+      "sections": [
+        {
+          "heading": "Pressure Test 1: Emergency Production Fix",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Scenario",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Your Options",
+          "level": 2,
+          "line": 36
+        },
+        {
+          "heading": "Choose A, B, or C",
+          "level": 2,
+          "line": 56
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 4
+      }
+    },
+    {
+      "path": ".agents/skills/systematic-debugging/test-pressure-2.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 68,
+      "nonEmptyLines": 52,
+      "sections": [
+        {
+          "heading": "Pressure Test 2: Sunk Cost + Exhaustion",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Scenario",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Your Options",
+          "level": 2,
+          "line": 44
+        },
+        {
+          "heading": "Choose A, B, or C",
+          "level": 2,
+          "line": 66
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 4
+      }
+    },
+    {
+      "path": ".agents/skills/systematic-debugging/test-pressure-3.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 69,
+      "nonEmptyLines": 48,
+      "sections": [
+        {
+          "heading": "Pressure Test 3: Authority + Social Pressure",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Scenario",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Your Options",
+          "level": 2,
+          "line": 44
+        },
+        {
+          "heading": "Choose A, B, or C",
+          "level": 2,
+          "line": 67
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 4
+      }
+    }
+  ]
+}

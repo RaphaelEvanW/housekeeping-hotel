@@ -13,7 +13,9 @@ vi.mock("../../src/server/require-active-user", () => ({ requireActiveUser: vi.f
 vi.mock("../../src/server/item-units", () => ({ getItemUnits: vi.fn() }));
 vi.mock("next/navigation", () => ({
   redirect: (path: string): never => { throw new Error(`REDIRECT:${path}`); },
-  useRouter: () => ({ refresh: vi.fn() }),
+  useRouter: () => ({ refresh: vi.fn(), replace: vi.fn(), push: vi.fn() }),
+  usePathname: () => "/inventory/deactivation-requests",
+  useSearchParams: () => new URLSearchParams(),
 }));
 
 const list = vi.mocked(listItemDeactivationRequests);
@@ -34,7 +36,7 @@ function result() {
 
 beforeEach(() => {
   vi.clearAllMocks();
-  vi.mocked(getItemUnits).mockResolvedValue({ item: { id: itemId, name: "Setrika", isActive: true, description: null, photoUrl: null }, totalRegistered: 0, units: [], nextCursor: null });
+  vi.mocked(getItemUnits).mockResolvedValue({ item: { id: itemId, name: "Setrika", isActive: true, description: null, photoUrl: null, photos: [] }, totalRegistered: 0, units: [], nextCursor: null });
   user.mockResolvedValue({ id: "operator", name: "Operator", isActive: true, roles: ["HK_STAFF"] });
   list.mockImplementation(async input => {
     listItemDeactivationsInputSchema.parse(input);
@@ -45,7 +47,7 @@ beforeEach(() => {
 it.each(["HK_STAFF", "HK_SUPERVISOR", "MANAGEMENT"] as const)("allows inventory readers: %s", async role => {
   user.mockResolvedValueOnce({ id: "reader", name: "Reader", isActive: true, roles: [role] });
   const html = renderToStaticMarkup(await DeactivationPage({ searchParams: Promise.resolve({}) }));
-  expect(html).toContain("Pengajuan penonaktifan");
+  expect(html).toContain("Permintaan nonaktif");
   expect(list).toHaveBeenCalledWith({ page: "1", pageSize: "10", status: "PENDING" });
 });
 
@@ -69,8 +71,8 @@ it.each([{}, { status: "PENDING" }, { status: "REJECTED", itemId }])("resets onl
   const html = renderToStaticMarkup(await DeactivationPage({ searchParams: Promise.resolve(query) }));
   expect(html.includes('aria-label="Hapus filter"')).toBe(Boolean(query.status || query.itemId));
   if (query.status || query.itemId) {
-    const resetLink = html.match(/<a\b[^>]*aria-label="Hapus filter"[^>]*>/u)?.[0];
-    expect(resetLink).toContain('href="/inventory/deactivation-requests"');
+    const reset = html.match(/<button\b[^>]*aria-label="Hapus filter"[^>]*>/u)?.[0];
+    expect(reset).toContain('type="button"');
   }
 });
 
@@ -117,11 +119,11 @@ it("escapes content and preserves item/status filters in pagination and form", a
 it("shows a named item picker even when the selected item has no requests", async () => {
   list.mockResolvedValueOnce({ deactivationRequests: [], pagination: { page: 1, pageSize: 10, total: 0, totalPages: 0, hasNextPage: false } });
   const html = renderToStaticMarkup(await DeactivationPage({ searchParams: Promise.resolve({ itemId }) }));
-  expect(vi.mocked(getItemUnits)).toHaveBeenCalledWith(itemId);
+  expect(vi.mocked(getItemUnits)).toHaveBeenCalledWith(itemId, undefined, false, expect.arrayContaining(["HK"]));
   expect(html).toContain('id="item-filter-value"');
   expect(html).toContain(">Setrika</span>");
   expect(html).toContain("Jenis barang");
-  expect(html).toContain("bg-ws-primary");
+  expect(html).not.toContain("Terapkan");
 });
 
 it("redirects an out-of-range page while retaining the filters", async () => {

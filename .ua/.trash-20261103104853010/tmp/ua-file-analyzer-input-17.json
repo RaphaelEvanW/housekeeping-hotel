@@ -1,0 +1,77 @@
+{
+  "projectRoot": "D:\\Raphael\\Projects\\Housekeeping\\housekeeping",
+  "batchFiles": [
+    {
+      "path": ".agents/skills/systematic-debugging/CREATION-LOG.md",
+      "language": "markdown",
+      "sizeLines": 119,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/systematic-debugging/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 283,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/systematic-debugging/condition-based-waiting.md",
+      "language": "markdown",
+      "sizeLines": 115,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/systematic-debugging/defense-in-depth.md",
+      "language": "markdown",
+      "sizeLines": 122,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/systematic-debugging/find-polluter.sh",
+      "language": "shell",
+      "sizeLines": 72,
+      "fileCategory": "script"
+    },
+    {
+      "path": ".agents/skills/systematic-debugging/root-cause-tracing.md",
+      "language": "markdown",
+      "sizeLines": 169,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/systematic-debugging/test-academic.md",
+      "language": "markdown",
+      "sizeLines": 14,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/systematic-debugging/test-pressure-1.md",
+      "language": "markdown",
+      "sizeLines": 58,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/systematic-debugging/test-pressure-2.md",
+      "language": "markdown",
+      "sizeLines": 68,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/systematic-debugging/test-pressure-3.md",
+      "language": "markdown",
+      "sizeLines": 69,
+      "fileCategory": "docs"
+    }
+  ],
+  "batchImportData": {
+    ".agents/skills/systematic-debugging/CREATION-LOG.md": [],
+    ".agents/skills/systematic-debugging/SKILL.md": [],
+    ".agents/skills/systematic-debugging/condition-based-waiting.md": [],
+    ".agents/skills/systematic-debugging/defense-in-depth.md": [],
+    ".agents/skills/systematic-debugging/find-polluter.sh": [],
+    ".agents/skills/systematic-debugging/root-cause-tracing.md": [],
+    ".agents/skills/systematic-debugging/test-academic.md": [],
+    ".agents/skills/systematic-debugging/test-pressure-1.md": [],
+    ".agents/skills/systematic-debugging/test-pressure-2.md": [],
+    ".agents/skills/systematic-debugging/test-pressure-3.md": []
+  }
+}

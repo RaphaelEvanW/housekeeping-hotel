@@ -1,0 +1,32 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 0,
+  "filesSkipped": [
+    "output/playwright/refinement-visual-check.pw.txt",
+    "output/playwright/rename-action-row-check.pw.txt",
+    "output/playwright/rename-item-check.pw.txt",
+    "output/playwright/rename-session.pw.txt",
+    "output/playwright/sidebar-drawer-check.pw.txt",
+    "output/playwright/sidebar-drawer-interactions.pw.txt",
+    "output/playwright/spinner-diagnosis.pw.txt",
+    "output/playwright/stock-accordion-location-check.pw.txt",
+    "output/playwright/stock-catalog-check.pw.txt",
+    "output/playwright/stock-pending-check.pw.txt",
+    "output/playwright/stock-usability-check.pw.txt",
+    "output/playwright/validate-interactions.pw.txt",
+    "output/playwright/validate-layout.pw.txt"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 0,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": []
+}

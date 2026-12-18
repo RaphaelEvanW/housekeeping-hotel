@@ -1,0 +1,2508 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 28,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 28,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 28,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "prisma.config.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 14,
+      "nonEmptyLines": 12,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "prisma/seed-reference.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 21,
+      "nonEmptyLines": 20,
+      "functions": [
+        {
+          "name": "seedReferenceData",
+          "startLine": 3,
+          "endLine": 21,
+          "params": [
+            "tx"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "seedReferenceData",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "seedReferenceData",
+          "callee": "tx.role.createMany",
+          "lineNumber": 5
+        },
+        {
+          "caller": "seedReferenceData",
+          "callee": "tx.location.createMany",
+          "lineNumber": 14
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "prisma/seed.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 16,
+      "functions": [
+        {
+          "name": "main",
+          "startLine": 4,
+          "endLine": 13,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "main",
+          "callee": "loadEnvConfig",
+          "lineNumber": 5
+        },
+        {
+          "caller": "main",
+          "callee": "process.cwd",
+          "lineNumber": 5
+        },
+        {
+          "caller": "main",
+          "callee": "import",
+          "lineNumber": 6
+        },
+        {
+          "caller": "main",
+          "callee": "db.$transaction",
+          "lineNumber": 8
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 9
+        },
+        {
+          "caller": "main",
+          "callee": "db.$disconnect",
+          "lineNumber": 11
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/audit-photo-storage.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 100,
+      "nonEmptyLines": 92,
+      "functions": [
+        {
+          "name": "main",
+          "startLine": 4,
+          "endLine": 93,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "main",
+          "callee": "process.argv.slice",
+          "lineNumber": 5
+        },
+        {
+          "caller": "main",
+          "callee": "args.some",
+          "lineNumber": 8
+        },
+        {
+          "caller": "main",
+          "callee": "allowedArguments.has",
+          "lineNumber": 8
+        },
+        {
+          "caller": "main",
+          "callee": "console.error",
+          "lineNumber": 11
+        },
+        {
+          "caller": "main",
+          "callee": "args.includes",
+          "lineNumber": 17
+        },
+        {
+          "caller": "main",
+          "callee": "args.includes",
+          "lineNumber": 18
+        },
+        {
+          "caller": "main",
+          "callee": "loadEnvConfig",
+          "lineNumber": 20
+        },
+        {
+          "caller": "main",
+          "callee": "process.cwd",
+          "lineNumber": 20
+        },
+        {
+          "caller": "main",
+          "callee": "Promise.all",
+          "lineNumber": 22
+        },
+        {
+          "caller": "main",
+          "callee": "import",
+          "lineNumber": 23
+        },
+        {
+          "caller": "main",
+          "callee": "import",
+          "lineNumber": 24
+        },
+        {
+          "caller": "main",
+          "callee": "import",
+          "lineNumber": 25
+        },
+        {
+          "caller": "main",
+          "callee": "db.$transaction",
+          "lineNumber": 29
+        },
+        {
+          "caller": "main",
+          "callee": "tx.$executeRaw",
+          "lineNumber": 30
+        },
+        {
+          "caller": "main",
+          "callee": "Promise.all",
+          "lineNumber": 32
+        },
+        {
+          "caller": "main",
+          "callee": "tx.item.findMany",
+          "lineNumber": 33
+        },
+        {
+          "caller": "main",
+          "callee": "tx.itemPhoto.findMany",
+          "lineNumber": 37
+        },
+        {
+          "caller": "main",
+          "callee": "tx.itemUnitPhoto.findMany",
+          "lineNumber": 40
+        },
+        {
+          "caller": "main",
+          "callee": "tx.borrowingLossSettlementPhoto.findMany",
+          "lineNumber": 43
+        },
+        {
+          "caller": "main",
+          "callee": "covers.map",
+          "lineNumber": 49
+        },
+        {
+          "caller": "main",
+          "callee": "catalog.map",
+          "lineNumber": 55
+        },
+        {
+          "caller": "main",
+          "callee": "units.map",
+          "lineNumber": 61
+        },
+        {
+          "caller": "main",
+          "callee": "settlements.map",
+          "lineNumber": 67
+        },
+        {
+          "caller": "main",
+          "callee": "auditPhotoFiles",
+          "lineNumber": 80
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 84
+        },
+        {
+          "caller": "main",
+          "callee": "JSON.stringify",
+          "lineNumber": 84
+        },
+        {
+          "caller": "main",
+          "callee": "new Date().toISOString",
+          "lineNumber": 85
+        },
+        {
+          "caller": "main",
+          "callee": "db.$disconnect",
+          "lineNumber": 91
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/migrate-test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 17,
+      "nonEmptyLines": 14,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(workspace)/inventory/deactivation-requests/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 199,
+      "nonEmptyLines": 185,
+      "functions": [
+        {
+          "name": "DeactivationPage",
+          "startLine": 38,
+          "endLine": 199,
+          "params": [
+            "{ searchParams }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "DeactivationPage",
+          "line": 38,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "DeactivationPage",
+          "callee": "requireActiveUser",
+          "lineNumber": 41
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "hasPermission",
+          "lineNumber": 42
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "redirect",
+          "lineNumber": 42
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "listItemDeactivationsInputSchema.safeParse",
+          "lineNumber": 45
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "Promise.all",
+          "lineNumber": 62
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "listItemDeactivationRequests",
+          "lineNumber": 63
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "String",
+          "lineNumber": 64
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "getItemUnits",
+          "lineNumber": 67
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "Promise.resolve",
+          "lineNumber": 67
+        },
+        {
+          "caller": "href",
+          "callee": "String",
+          "lineNumber": 71
+        },
+        {
+          "caller": "href",
+          "callee": "query.set",
+          "lineNumber": 72
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "Math.max",
+          "lineNumber": 76
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "redirect",
+          "lineNumber": 76
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "href",
+          "lineNumber": 76
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "Math.min",
+          "lineNumber": 80
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "href",
+          "lineNumber": 103
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "Object.entries(statusLabels).map",
+          "lineNumber": 114
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "Object.entries",
+          "lineNumber": 114
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "result.deactivationRequests.map",
+          "lineNumber": 135
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "request.createdAt.toISOString",
+          "lineNumber": 152
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "dateFormat.format",
+          "lineNumber": 152
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "request.decidedAt.toISOString",
+          "lineNumber": 159
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "dateFormat.format",
+          "lineNumber": 159
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "hasPermission",
+          "lineNumber": 163
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "hasPermission",
+          "lineNumber": 164
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "request.createdAt.toISOString",
+          "lineNumber": 173
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "hasPermission",
+          "lineNumber": 176
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "hasPermission",
+          "lineNumber": 177
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "href",
+          "lineNumber": 191
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "Math.max",
+          "lineNumber": 192
+        },
+        {
+          "caller": "DeactivationPage",
+          "callee": "href",
+          "lineNumber": 193
+        }
+      ],
+      "metrics": {
+        "importCount": 11,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/auth/[...all]/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 3,
+      "exports": [
+        {
+          "name": "{ GET, POST }",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/items/[itemId]/photo/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 13,
+      "nonEmptyLines": 12,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 6,
+          "endLine": 13,
+          "params": [
+            "_request",
+            "{ params }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GET",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 7
+        },
+        {
+          "caller": "GET",
+          "callee": "z.string().uuid().safeParse",
+          "lineNumber": 10
+        },
+        {
+          "caller": "GET",
+          "callee": "z.string().uuid",
+          "lineNumber": 10
+        },
+        {
+          "caller": "GET",
+          "callee": "z.string",
+          "lineNumber": 10
+        },
+        {
+          "caller": "GET",
+          "callee": "itemPhotoResponse",
+          "lineNumber": 10
+        },
+        {
+          "caller": "GET",
+          "callee": "db.item.findUnique",
+          "lineNumber": 11
+        },
+        {
+          "caller": "GET",
+          "callee": "itemPhotoResponse",
+          "lineNumber": 12
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/items/[itemId]/photos/[photoId]/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 18,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 8,
+          "endLine": 20,
+          "params": [
+            "_request",
+            "{ params }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GET",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 11
+        },
+        {
+          "caller": "GET",
+          "callee": "paramsSchema.safeParse",
+          "lineNumber": 13
+        },
+        {
+          "caller": "GET",
+          "callee": "itemPhotoResponse",
+          "lineNumber": 14
+        },
+        {
+          "caller": "GET",
+          "callee": "db.itemPhoto.findFirst",
+          "lineNumber": 15
+        },
+        {
+          "caller": "GET",
+          "callee": "itemPhotoResponse",
+          "lineNumber": 19
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/items/[itemId]/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 130,
+      "nonEmptyLines": 112,
+      "functions": [
+        {
+          "name": "PATCH",
+          "startLine": 22,
+          "endLine": 130,
+          "params": [
+            "request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "PATCH",
+          "line": 22,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "PATCH",
+          "callee": "authorizeApi",
+          "lineNumber": 26
+        },
+        {
+          "caller": "PATCH",
+          "callee": "validateMutationRequest",
+          "lineNumber": 32
+        },
+        {
+          "caller": "PATCH",
+          "callee": "itemIdSchema.safeParse",
+          "lineNumber": 39
+        },
+        {
+          "caller": "PATCH",
+          "callee": "Response.json",
+          "lineNumber": 42
+        },
+        {
+          "caller": "PATCH",
+          "callee": "readJsonBody",
+          "lineNumber": 57
+        },
+        {
+          "caller": "PATCH",
+          "callee": "Response.json",
+          "lineNumber": 61
+        },
+        {
+          "caller": "PATCH",
+          "callee": "updateItemInputSchema.safeParse",
+          "lineNumber": 75
+        },
+        {
+          "caller": "PATCH",
+          "callee": "Response.json",
+          "lineNumber": 78
+        },
+        {
+          "caller": "PATCH",
+          "callee": "updateItem",
+          "lineNumber": 91
+        },
+        {
+          "caller": "PATCH",
+          "callee": "Response.json",
+          "lineNumber": 97
+        },
+        {
+          "caller": "PATCH",
+          "callee": "Response.json",
+          "lineNumber": 103
+        },
+        {
+          "caller": "PATCH",
+          "callee": "Response.json",
+          "lineNumber": 116
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/items/[itemId]/units/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 80,
+      "nonEmptyLines": 69,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 24,
+          "endLine": 80,
+          "params": [
+            "request",
+            "context"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GET",
+          "line": 24,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 30
+        },
+        {
+          "caller": "GET",
+          "callee": "inputSchema.safeParse",
+          "lineNumber": 39
+        },
+        {
+          "caller": "GET",
+          "callee": "url.searchParams.get",
+          "lineNumber": 40
+        },
+        {
+          "caller": "GET",
+          "callee": "url.searchParams.get",
+          "lineNumber": 42
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 46
+        },
+        {
+          "caller": "GET",
+          "callee": "getItemUnits",
+          "lineNumber": 58
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 65
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 77
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/items/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 151,
+      "nonEmptyLines": 129,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 21,
+          "endLine": 54,
+          "params": [
+            "request"
+          ]
+        },
+        {
+          "name": "POST",
+          "startLine": 56,
+          "endLine": 151,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GET",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "POST",
+          "line": 56,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 22
+        },
+        {
+          "caller": "GET",
+          "callee": "listItemsInputSchema.safeParse",
+          "lineNumber": 30
+        },
+        {
+          "caller": "GET",
+          "callee": "searchParams.get",
+          "lineNumber": 31
+        },
+        {
+          "caller": "GET",
+          "callee": "searchParams.get",
+          "lineNumber": 32
+        },
+        {
+          "caller": "GET",
+          "callee": "searchParams.get",
+          "lineNumber": 33
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 37
+        },
+        {
+          "caller": "GET",
+          "callee": "listItems",
+          "lineNumber": 49
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 51
+        },
+        {
+          "caller": "POST",
+          "callee": "authorizeApi",
+          "lineNumber": 57
+        },
+        {
+          "caller": "POST",
+          "callee": "validateMutationRequest",
+          "lineNumber": 63
+        },
+        {
+          "caller": "POST",
+          "callee": "request.headers.get(\"content-type\")?.toLowerCase().startsWith",
+          "lineNumber": 71
+        },
+        {
+          "caller": "POST",
+          "callee": "request.headers.get(\"content-type\")?.toLowerCase",
+          "lineNumber": 71
+        },
+        {
+          "caller": "POST",
+          "callee": "request.headers.get",
+          "lineNumber": 71
+        },
+        {
+          "caller": "POST",
+          "callee": "readItemForm",
+          "lineNumber": 75
+        },
+        {
+          "caller": "POST",
+          "callee": "[\"name\", \"description\"].some",
+          "lineNumber": 76
+        },
+        {
+          "caller": "POST",
+          "callee": "form.getAll",
+          "lineNumber": 76
+        },
+        {
+          "caller": "POST",
+          "callee": "Array.from(form.keys()).some",
+          "lineNumber": 77
+        },
+        {
+          "caller": "POST",
+          "callee": "Array.from",
+          "lineNumber": 77
+        },
+        {
+          "caller": "POST",
+          "callee": "form.keys",
+          "lineNumber": 77
+        },
+        {
+          "caller": "POST",
+          "callee": "[\"name\", \"description\", \"photo\"].includes",
+          "lineNumber": 77
+        },
+        {
+          "caller": "POST",
+          "callee": "form.get",
+          "lineNumber": 78
+        },
+        {
+          "caller": "POST",
+          "callee": "form.get",
+          "lineNumber": 78
+        },
+        {
+          "caller": "POST",
+          "callee": "form.getAll",
+          "lineNumber": 79
+        },
+        {
+          "caller": "POST",
+          "callee": "photos.push",
+          "lineNumber": 83
+        },
+        {
+          "caller": "POST",
+          "callee": "readJsonBody",
+          "lineNumber": 86
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 91
+        },
+        {
+          "caller": "POST",
+          "callee": "createItemInputSchema.safeParse",
+          "lineNumber": 105
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 108
+        },
+        {
+          "caller": "POST",
+          "callee": "preparedPhotos.push",
+          "lineNumber": 124
+        },
+        {
+          "caller": "POST",
+          "callee": "prepareItemPhoto",
+          "lineNumber": 124
+        },
+        {
+          "caller": "POST",
+          "callee": "createItem",
+          "lineNumber": 125
+        },
+        {
+          "caller": "POST",
+          "callee": "itemPhotoUrls",
+          "lineNumber": 126
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 128
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 137
+        },
+        {
+          "caller": "POST",
+          "callee": "Response.json",
+          "lineNumber": 140
+        }
+      ],
+      "metrics": {
+        "importCount": 10,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/unit-maintenance/eligible-units/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 18,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 5,
+          "endLine": 18,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GET",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 6
+        },
+        {
+          "caller": "GET",
+          "callee": "Object.fromEntries",
+          "lineNumber": 10
+        },
+        {
+          "caller": "GET",
+          "callee": "listItemsInputSchema.parse",
+          "lineNumber": 11
+        },
+        {
+          "caller": "GET",
+          "callee": "listMaintenanceCandidates",
+          "lineNumber": 12
+        },
+        {
+          "caller": "GET",
+          "callee": "String",
+          "lineNumber": 12
+        },
+        {
+          "caller": "GET",
+          "callee": "String",
+          "lineNumber": 12
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 13
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 15
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/add-stock-input.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 34,
+      "nonEmptyLines": 30,
+      "exports": [
+        {
+          "name": "addStockInputSchema",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/add-stock.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 293,
+      "nonEmptyLines": 263,
+      "functions": [
+        {
+          "name": "batchResult",
+          "startLine": 33,
+          "endLine": 43,
+          "params": [
+            "batch",
+            "replayed"
+          ]
+        },
+        {
+          "name": "replayBatch",
+          "startLine": 45,
+          "endLine": 61,
+          "params": [
+            "batch",
+            "actorId",
+            "requestHash"
+          ]
+        },
+        {
+          "name": "addStock",
+          "startLine": 63,
+          "endLine": 293,
+          "params": [
+            "rawInput",
+            "actorId",
+            "photos"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "AddStockError",
+          "startLine": 23,
+          "endLine": 31,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AddStockError",
+          "line": 23,
+          "isDefault": false
+        },
+        {
+          "name": "addStock",
+          "line": 63,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 28
+        },
+        {
+          "caller": "replayBatch",
+          "callee": "batchResult",
+          "lineNumber": 60
+        },
+        {
+          "caller": "addStock",
+          "callee": "addStockInputSchema.parse",
+          "lineNumber": 68
+        },
+        {
+          "caller": "addStock",
+          "callee": "Array.from",
+          "lineNumber": 70
+        },
+        {
+          "caller": "addStock",
+          "callee": "photos.some",
+          "lineNumber": 84
+        },
+        {
+          "caller": "addStock",
+          "callee": "Array.isArray",
+          "lineNumber": 84
+        },
+        {
+          "caller": "addStock",
+          "callee": "hashes.push",
+          "lineNumber": 94
+        },
+        {
+          "caller": "addStock",
+          "callee": "createHash(\"sha256\").update(Buffer.from(await file.arrayBuffer())).digest",
+          "lineNumber": 94
+        },
+        {
+          "caller": "addStock",
+          "callee": "createHash(\"sha256\").update",
+          "lineNumber": 94
+        },
+        {
+          "caller": "addStock",
+          "callee": "createHash",
+          "lineNumber": 94
+        },
+        {
+          "caller": "addStock",
+          "callee": "Buffer.from",
+          "lineNumber": 94
+        },
+        {
+          "caller": "addStock",
+          "callee": "file.arrayBuffer",
+          "lineNumber": 94
+        },
+        {
+          "caller": "addStock",
+          "callee": "photoHashes.push",
+          "lineNumber": 96
+        },
+        {
+          "caller": "addStock",
+          "callee": "createHash(\"sha256\")\r\n    .update(\r\n      JSON.stringify({\r\n        itemId: input.itemId,\r\n        quantity: input.quantity,\r\n        units,\r\n        ...(input.initialLocationId ? { initialLocationId: input.initialLocationId } : {}),\r\n        ...(photoHashes ? { photoHashes } : {}),\r\n      }),\r\n    )\r\n    .digest",
+          "lineNumber": 100
+        },
+        {
+          "caller": "addStock",
+          "callee": "createHash(\"sha256\")\r\n    .update",
+          "lineNumber": 100
+        },
+        {
+          "caller": "addStock",
+          "callee": "createHash",
+          "lineNumber": 100
+        },
+        {
+          "caller": "addStock",
+          "callee": "JSON.stringify",
+          "lineNumber": 102
+        },
+        {
+          "caller": "addStock",
+          "callee": "db.stockBatch.findUnique",
+          "lineNumber": 112
+        },
+        {
+          "caller": "addStock",
+          "callee": "replayBatch",
+          "lineNumber": 117
+        },
+        {
+          "caller": "addStock",
+          "callee": "units.map",
+          "lineNumber": 124
+        },
+        {
+          "caller": "addStock",
+          "callee": "randomUUID",
+          "lineNumber": 124
+        },
+        {
+          "caller": "addStock",
+          "callee": "photos.entries",
+          "lineNumber": 130
+        },
+        {
+          "caller": "addStock",
+          "callee": "prepareUnitPhoto",
+          "lineNumber": 133
+        },
+        {
+          "caller": "addStock",
+          "callee": "storeUnitPhoto",
+          "lineNumber": 134
+        },
+        {
+          "caller": "addStock",
+          "callee": "storedKeys.push",
+          "lineNumber": 135
+        },
+        {
+          "caller": "addStock",
+          "callee": "keys.push",
+          "lineNumber": 136
+        },
+        {
+          "caller": "addStock",
+          "callee": "keysByUnitId.set",
+          "lineNumber": 138
+        },
+        {
+          "caller": "addStock",
+          "callee": "db.$transaction",
+          "lineNumber": 141
+        },
+        {
+          "caller": "addStock",
+          "callee": "tx.stockBatch.create",
+          "lineNumber": 142
+        },
+        {
+          "caller": "addStock",
+          "callee": "await tx.$queryRaw<\r\n        { id: string; isActive: boolean }[]\r\n      >",
+          "lineNumber": 152
+        },
+        {
+          "caller": "addStock",
+          "callee": "input.initialLocationId ? await tx.$queryRaw<{ id: string; isActive: boolean }[]>`\r\n        SELECT \"id\", \"isActive\"\r\n        FROM \"location\"\r\n        WHERE \"id\" = ${input.initialLocationId}\r\n          AND \"code\" <> 'WITH_GUEST'\r\n        FOR SHARE\r\n      ` : await tx.$queryRaw<\r\n        { id: string; isActive: boolean }[]\r\n      >",
+          "lineNumber": 175
+        },
+        {
+          "caller": "addStock",
+          "callee": "await tx.$queryRaw<{ id: string; isActive: boolean }[]>",
+          "lineNumber": 175
+        },
+        {
+          "caller": "addStock",
+          "callee": "tx.itemUnit.createManyAndReturn",
+          "lineNumber": 197
+        },
+        {
+          "caller": "addStock",
+          "callee": "units.map",
+          "lineNumber": 198
+        },
+        {
+          "caller": "addStock",
+          "callee": "tx.auditEvent.createManyAndReturn",
+          "lineNumber": 216
+        },
+        {
+          "caller": "addStock",
+          "callee": "createdUnits.map",
+          "lineNumber": 217
+        },
+        {
+          "caller": "addStock",
+          "callee": "tx.itemUnitPhoto.createMany",
+          "lineNumber": 239
+        },
+        {
+          "caller": "addStock",
+          "callee": "createdEvents.flatMap",
+          "lineNumber": 240
+        },
+        {
+          "caller": "addStock",
+          "callee": "keysByUnitId.get",
+          "lineNumber": 241
+        },
+        {
+          "caller": "addStock",
+          "callee": "keys.map",
+          "lineNumber": 245
+        },
+        {
+          "caller": "addStock",
+          "callee": "batchResult",
+          "lineNumber": 253
+        },
+        {
+          "caller": "addStock",
+          "callee": "[\"P2002\", \"P2003\", \"P2034\"].includes",
+          "lineNumber": 258
+        },
+        {
+          "caller": "addStock",
+          "callee": "Promise.allSettled",
+          "lineNumber": 262
+        },
+        {
+          "caller": "addStock",
+          "callee": "storedKeys.map",
+          "lineNumber": 262
+        },
+        {
+          "caller": "addStock",
+          "callee": "removeUnitPhoto",
+          "lineNumber": 262
+        },
+        {
+          "caller": "addStock",
+          "callee": "db.stockBatch.findUnique",
+          "lineNumber": 267
+        },
+        {
+          "caller": "addStock",
+          "callee": "replayBatch",
+          "lineNumber": 272
+        },
+        {
+          "caller": "addStock",
+          "callee": "db.item.findUnique",
+          "lineNumber": 277
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 2,
+        "functionCount": 3,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/server/auth.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 41,
+      "nonEmptyLines": 33,
+      "exports": [
+        {
+          "name": "auth",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/db.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 16,
+      "exports": [
+        {
+          "name": "db",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/env.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 54,
+      "nonEmptyLines": 48,
+      "functions": [
+        {
+          "name": "parseUrl",
+          "startLine": 19,
+          "endLine": 25,
+          "params": [
+            "value",
+            "name"
+          ]
+        },
+        {
+          "name": "databaseTarget",
+          "startLine": 27,
+          "endLine": 32,
+          "params": [
+            "url"
+          ]
+        },
+        {
+          "name": "readDatabaseEnv",
+          "startLine": 34,
+          "endLine": 54,
+          "params": [
+            "source"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "readDatabaseEnv",
+          "line": 34,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "parseUrl",
+          "callee": "postgresUrl.safeParse",
+          "lineNumber": 20
+        },
+        {
+          "caller": "databaseTarget",
+          "callee": "[\"localhost\", \"127.0.0.1\", \"[::1]\"].includes",
+          "lineNumber": 28
+        },
+        {
+          "caller": "databaseTarget",
+          "callee": "decodeURIComponent",
+          "lineNumber": 31
+        },
+        {
+          "caller": "readDatabaseEnv",
+          "callee": "parseUrl",
+          "lineNumber": 35
+        },
+        {
+          "caller": "readDatabaseEnv",
+          "callee": "parseUrl",
+          "lineNumber": 38
+        },
+        {
+          "caller": "readDatabaseEnv",
+          "callee": "[\"localhost\", \"127.0.0.1\", \"[::1]\"].includes",
+          "lineNumber": 41
+        },
+        {
+          "caller": "readDatabaseEnv",
+          "callee": "databaseTarget",
+          "lineNumber": 50
+        },
+        {
+          "caller": "readDatabaseEnv",
+          "callee": "databaseTarget",
+          "lineNumber": 50
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/item-catalog-view.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 11,
+      "nonEmptyLines": 9,
+      "functions": [
+        {
+          "name": "itemPhotoUrls",
+          "startLine": 5,
+          "endLine": 11,
+          "params": [
+            "itemId",
+            "photos"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "catalogPhotoSelect",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "itemPhotoUrls",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "itemPhotoUrls",
+          "callee": "photos.map",
+          "lineNumber": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/item-deactivation-input.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 37,
+      "nonEmptyLines": 33,
+      "exports": [
+        {
+          "name": "requestItemDeactivationSchema",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "decideItemDeactivationSchema",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "listItemDeactivationsInputSchema",
+          "line": 20,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 3,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/item-input.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 24,
+      "nonEmptyLines": 21,
+      "exports": [
+        {
+          "name": "itemNameSchema",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "createItemInputSchema",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "updateItemInputSchema",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/item-name-conflict.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 21,
+      "nonEmptyLines": 19,
+      "functions": [
+        {
+          "name": "isItemNameConflict",
+          "startLine": 18,
+          "endLine": 21,
+          "params": [
+            "error"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "isItemNameConflict",
+          "line": 18,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "isItemNameConflict",
+          "callee": "conflictMetadata.safeParse",
+          "lineNumber": 20
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/item-photo.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 110,
+      "nonEmptyLines": 99,
+      "functions": [
+        {
+          "name": "photoPath",
+          "startLine": 15,
+          "endLine": 28,
+          "params": [
+            "key",
+            "scope"
+          ]
+        },
+        {
+          "name": "preparePhoto",
+          "startLine": 30,
+          "endLine": 62,
+          "params": [
+            "file"
+          ]
+        },
+        {
+          "name": "storePhoto",
+          "startLine": 64,
+          "endLine": 78,
+          "params": [
+            "bytes",
+            "scope"
+          ]
+        },
+        {
+          "name": "readPhoto",
+          "startLine": 80,
+          "endLine": 82,
+          "params": [
+            "key",
+            "scope"
+          ]
+        },
+        {
+          "name": "removePhoto",
+          "startLine": 83,
+          "endLine": 85,
+          "params": [
+            "key",
+            "scope"
+          ]
+        },
+        {
+          "name": "itemPhotoResponse",
+          "startLine": 87,
+          "endLine": 103,
+          "params": [
+            "key"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "InvalidItemPhotoError",
+          "startLine": 12,
+          "endLine": 12,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "MAX_PHOTO_BYTES",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "MAX_CATALOG_PHOTOS",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "MAX_CATALOG_FORM_BYTES",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "InvalidItemPhotoError",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "photoPath",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "preparePhoto",
+          "line": 30,
+          "isDefault": false
+        },
+        {
+          "name": "storePhoto",
+          "line": 64,
+          "isDefault": false
+        },
+        {
+          "name": "readPhoto",
+          "line": 80,
+          "isDefault": false
+        },
+        {
+          "name": "removePhoto",
+          "line": 83,
+          "isDefault": false
+        },
+        {
+          "name": "itemPhotoResponse",
+          "line": 87,
+          "isDefault": false
+        },
+        {
+          "name": "prepareItemPhoto",
+          "line": 105,
+          "isDefault": false
+        },
+        {
+          "name": "storeItemPhoto",
+          "line": 105,
+          "isDefault": false
+        },
+        {
+          "name": "readItemPhoto",
+          "line": 105,
+          "isDefault": false
+        },
+        {
+          "name": "removeItemPhoto",
+          "line": 105,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "photoPath",
+          "callee": "/^[0-9a-f-]{36}\\.webp$/u.test",
+          "lineNumber": 16
+        },
+        {
+          "caller": "photoPath",
+          "callee": "join",
+          "lineNumber": 25
+        },
+        {
+          "caller": "photoPath",
+          "callee": "process.cwd",
+          "lineNumber": 25
+        },
+        {
+          "caller": "photoPath",
+          "callee": "resolve",
+          "lineNumber": 26
+        },
+        {
+          "caller": "photoPath",
+          "callee": "join",
+          "lineNumber": 26
+        },
+        {
+          "caller": "photoPath",
+          "callee": "process.cwd",
+          "lineNumber": 26
+        },
+        {
+          "caller": "photoPath",
+          "callee": "join",
+          "lineNumber": 27
+        },
+        {
+          "caller": "preparePhoto",
+          "callee": "Buffer.from",
+          "lineNumber": 33
+        },
+        {
+          "caller": "preparePhoto",
+          "callee": "file.arrayBuffer",
+          "lineNumber": 33
+        },
+        {
+          "caller": "preparePhoto",
+          "callee": "bytes\r\n    .subarray(0, 8)\r\n    .equals",
+          "lineNumber": 34
+        },
+        {
+          "caller": "preparePhoto",
+          "callee": "bytes\r\n    .subarray",
+          "lineNumber": 34
+        },
+        {
+          "caller": "preparePhoto",
+          "callee": "Buffer.from",
+          "lineNumber": 36
+        },
+        {
+          "caller": "preparePhoto",
+          "callee": "bytes.toString",
+          "lineNumber": 39
+        },
+        {
+          "caller": "preparePhoto",
+          "callee": "bytes.toString",
+          "lineNumber": 40
+        },
+        {
+          "caller": "preparePhoto",
+          "callee": "sharp",
+          "lineNumber": 44
+        },
+        {
+          "caller": "preparePhoto",
+          "callee": "image.metadata",
+          "lineNumber": 45
+        },
+        {
+          "caller": "preparePhoto",
+          "callee": "image\r\n      .rotate()\r\n      .resize({\r\n        width: 1600,\r\n        height: 1600,\r\n        fit: \"inside\",\r\n        withoutEnlargement: true,\r\n      })\r\n      .webp({ quality: 85 })\r\n      .toBuffer",
+          "lineNumber": 47
+        },
+        {
+          "caller": "preparePhoto",
+          "callee": "image\r\n      .rotate()\r\n      .resize({\r\n        width: 1600,\r\n        height: 1600,\r\n        fit: \"inside\",\r\n        withoutEnlargement: true,\r\n      })\r\n      .webp",
+          "lineNumber": 47
+        },
+        {
+          "caller": "preparePhoto",
+          "callee": "image\r\n      .rotate()\r\n      .resize",
+          "lineNumber": 47
+        },
+        {
+          "caller": "preparePhoto",
+          "callee": "image\r\n      .rotate",
+          "lineNumber": 47
+        },
+        {
+          "caller": "storePhoto",
+          "callee": "randomUUID",
+          "lineNumber": 65
+        },
+        {
+          "caller": "storePhoto",
+          "callee": "photoPath",
+          "lineNumber": 66
+        },
+        {
+          "caller": "storePhoto",
+          "callee": "mkdir",
+          "lineNumber": 67
+        },
+        {
+          "caller": "storePhoto",
+          "callee": "writeFile",
+          "lineNumber": 69
+        },
+        {
+          "caller": "storePhoto",
+          "callee": "rm(file, { force: true }).catch",
+          "lineNumber": 73
+        },
+        {
+          "caller": "storePhoto",
+          "callee": "rm",
+          "lineNumber": 73
+        },
+        {
+          "caller": "readPhoto",
+          "callee": "readFile",
+          "lineNumber": 81
+        },
+        {
+          "caller": "readPhoto",
+          "callee": "photoPath",
+          "lineNumber": 81
+        },
+        {
+          "caller": "removePhoto",
+          "callee": "rm",
+          "lineNumber": 84
+        },
+        {
+          "caller": "removePhoto",
+          "callee": "photoPath",
+          "lineNumber": 84
+        },
+        {
+          "caller": "itemPhotoResponse",
+          "callee": "readPhoto",
+          "lineNumber": 91
+        },
+        {
+          "caller": "itemPhotoResponse",
+          "callee": "String",
+          "lineNumber": 95
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 14,
+        "functionCount": 6,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/server/item-unit-detail.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 76,
+      "nonEmptyLines": 71,
+      "functions": [
+        {
+          "name": "getItemUnitDetail",
+          "startLine": 5,
+          "endLine": 76,
+          "params": [
+            "unitId"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "getItemUnitDetail",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getItemUnitDetail",
+          "callee": "db.itemUnit.findUnique",
+          "lineNumber": 6
+        },
+        {
+          "caller": "getItemUnitDetail",
+          "callee": "String(unit.unitNumber).padStart",
+          "lineNumber": 70
+        },
+        {
+          "caller": "getItemUnitDetail",
+          "callee": "String",
+          "lineNumber": 70
+        },
+        {
+          "caller": "getItemUnitDetail",
+          "callee": "photos.map",
+          "lineNumber": 71
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/item-unit-input.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 38,
+      "nonEmptyLines": 34,
+      "exports": [
+        {
+          "name": "unitNameSchema",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "updateItemUnitInputSchema",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "itemUnitHistoryInputSchema",
+          "line": 31,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 3,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/item-units.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 191,
+      "nonEmptyLines": 172,
+      "functions": [
+        {
+          "name": "getItemUnits",
+          "startLine": 10,
+          "endLine": 111,
+          "params": [
+            "itemId",
+            "after",
+            "borrowableOnly"
+          ]
+        },
+        {
+          "name": "updateItemUnitDetails",
+          "startLine": 120,
+          "endLine": 191,
+          "params": [
+            "unitId",
+            "rawInput",
+            "actorId"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ItemUnitNotFoundError",
+          "startLine": 113,
+          "endLine": 118,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "getItemUnits",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "ItemUnitNotFoundError",
+          "line": 113,
+          "isDefault": false
+        },
+        {
+          "name": "updateItemUnitDetails",
+          "line": 120,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getItemUnits",
+          "callee": "db.$transaction",
+          "lineNumber": 35
+        },
+        {
+          "caller": "getItemUnits",
+          "callee": "tx.item.findUnique",
+          "lineNumber": 37
+        },
+        {
+          "caller": "getItemUnits",
+          "callee": "item.units.slice",
+          "lineNumber": 87
+        },
+        {
+          "caller": "getItemUnits",
+          "callee": "pageUnits.at",
+          "lineNumber": 88
+        },
+        {
+          "caller": "getItemUnits",
+          "callee": "itemPhotoUrls",
+          "lineNumber": 97
+        },
+        {
+          "caller": "getItemUnits",
+          "callee": "pageUnits.map",
+          "lineNumber": 100
+        },
+        {
+          "caller": "getItemUnits",
+          "callee": "String(unit.unitNumber).padStart",
+          "lineNumber": 102
+        },
+        {
+          "caller": "getItemUnits",
+          "callee": "String",
+          "lineNumber": 102
+        },
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 115
+        },
+        {
+          "caller": "updateItemUnitDetails",
+          "callee": "updateItemUnitInputSchema.parse",
+          "lineNumber": 125
+        },
+        {
+          "caller": "updateItemUnitDetails",
+          "callee": "db.$transaction",
+          "lineNumber": 127
+        },
+        {
+          "caller": "updateItemUnitDetails",
+          "callee": "await tx.$queryRaw<{ id: string }[]>",
+          "lineNumber": 128
+        },
+        {
+          "caller": "updateItemUnitDetails",
+          "callee": "tx.itemUnit.findUniqueOrThrow",
+          "lineNumber": 139
+        },
+        {
+          "caller": "updateItemUnitDetails",
+          "callee": "tx.itemUnit.update",
+          "lineNumber": 160
+        },
+        {
+          "caller": "updateItemUnitDetails",
+          "callee": "tx.auditEvent.create",
+          "lineNumber": 170
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 3,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/server/items.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 211,
+      "nonEmptyLines": 191,
+      "functions": [
+        {
+          "name": "prepareItemName",
+          "startLine": 21,
+          "endLine": 28,
+          "params": [
+            "input"
+          ]
+        },
+        {
+          "name": "createItem",
+          "startLine": 30,
+          "endLine": 100,
+          "params": [
+            "name",
+            "actorId",
+            "details"
+          ]
+        },
+        {
+          "name": "updateItem",
+          "startLine": 109,
+          "endLine": 211,
+          "params": [
+            "itemId",
+            "rawInput",
+            "actorId"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "DuplicateItemNameError",
+          "startLine": 14,
+          "endLine": 19,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ItemNotFoundError",
+          "startLine": 102,
+          "endLine": 107,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "DuplicateItemNameError",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "prepareItemName",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "createItem",
+          "line": 30,
+          "isDefault": false
+        },
+        {
+          "name": "ItemNotFoundError",
+          "line": 102,
+          "isDefault": false
+        },
+        {
+          "name": "updateItem",
+          "line": 109,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 16
+        },
+        {
+          "caller": "prepareItemName",
+          "callee": "itemNameSchema.parse",
+          "lineNumber": 22
+        },
+        {
+          "caller": "prepareItemName",
+          "callee": "name.toLowerCase",
+          "lineNumber": 26
+        },
+        {
+          "caller": "createItem",
+          "callee": "createItemInputSchema.parse",
+          "lineNumber": 31
+        },
+        {
+          "caller": "createItem",
+          "callee": "prepareItemName",
+          "lineNumber": 32
+        },
+        {
+          "caller": "createItem",
+          "callee": "photoKeys.push",
+          "lineNumber": 39
+        },
+        {
+          "caller": "createItem",
+          "callee": "storeItemPhoto",
+          "lineNumber": 39
+        },
+        {
+          "caller": "createItem",
+          "callee": "db.$transaction",
+          "lineNumber": 41
+        },
+        {
+          "caller": "createItem",
+          "callee": "tx.item.create",
+          "lineNumber": 44
+        },
+        {
+          "caller": "createItem",
+          "callee": "photoKeys.map",
+          "lineNumber": 49
+        },
+        {
+          "caller": "createItem",
+          "callee": "tx.auditEvent.create",
+          "lineNumber": 65
+        },
+        {
+          "caller": "createItem",
+          "callee": "item.photos.map",
+          "lineNumber": 77
+        },
+        {
+          "caller": "createItem",
+          "callee": "[\"P2002\", \"P2003\", \"P2034\"].includes",
+          "lineNumber": 89
+        },
+        {
+          "caller": "createItem",
+          "callee": "Promise.allSettled",
+          "lineNumber": 92
+        },
+        {
+          "caller": "createItem",
+          "callee": "photoKeys.map",
+          "lineNumber": 92
+        },
+        {
+          "caller": "createItem",
+          "callee": "removeItemPhoto",
+          "lineNumber": 92
+        },
+        {
+          "caller": "createItem",
+          "callee": "isItemNameConflict",
+          "lineNumber": 94
+        },
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 104
+        },
+        {
+          "caller": "updateItem",
+          "callee": "updateItemInputSchema.parse",
+          "lineNumber": 114
+        },
+        {
+          "caller": "updateItem",
+          "callee": "prepareItemName",
+          "lineNumber": 115
+        },
+        {
+          "caller": "updateItem",
+          "callee": "db.$transaction",
+          "lineNumber": 118
+        },
+        {
+          "caller": "updateItem",
+          "callee": "await tx.$queryRaw<{ id: string }[]>",
+          "lineNumber": 119
+        },
+        {
+          "caller": "updateItem",
+          "callee": "tx.item.findUniqueOrThrow",
+          "lineNumber": 130
+        },
+        {
+          "caller": "updateItem",
+          "callee": "tx.item.update",
+          "lineNumber": 164
+        },
+        {
+          "caller": "updateItem",
+          "callee": "tx.auditEvent.create",
+          "lineNumber": 181
+        },
+        {
+          "caller": "updateItem",
+          "callee": "isItemNameConflict",
+          "lineNumber": 205
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 5,
+        "functionCount": 3,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "src/server/list-item-deactivation.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 70,
+      "nonEmptyLines": 65,
+      "functions": [
+        {
+          "name": "listItemDeactivationRequests",
+          "startLine": 7,
+          "endLine": 70,
+          "params": [
+            "rawInput"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "listItemDeactivationRequests",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "listItemDeactivationRequests",
+          "callee": "listItemDeactivationsInputSchema.parse",
+          "lineNumber": 9
+        },
+        {
+          "caller": "listItemDeactivationRequests",
+          "callee": "db.$transaction",
+          "lineNumber": 16
+        },
+        {
+          "caller": "listItemDeactivationRequests",
+          "callee": "db.itemDeactivationRequest.findMany",
+          "lineNumber": 18
+        },
+        {
+          "caller": "listItemDeactivationRequests",
+          "callee": "db.itemDeactivationRequest.count",
+          "lineNumber": 53
+        },
+        {
+          "caller": "listItemDeactivationRequests",
+          "callee": "Math.ceil",
+          "lineNumber": 66
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    }
+  ]
+}

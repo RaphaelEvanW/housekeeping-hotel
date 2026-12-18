@@ -1,0 +1,1482 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 17,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 17,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 17,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/app/(workspace)/guests/status-filter.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 38,
+      "nonEmptyLines": 36,
+      "functions": [
+        {
+          "name": "StatusFilter",
+          "startLine": 6,
+          "endLine": 38,
+          "params": [
+            "{ initialValue, options, label = \"Status tamu\" }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "StatusFilter",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "StatusFilter",
+          "callee": "useState",
+          "lineNumber": 11
+        },
+        {
+          "caller": "StatusFilter",
+          "callee": "options.find",
+          "lineNumber": 12
+        },
+        {
+          "caller": "StatusFilter",
+          "callee": "label.toLowerCase",
+          "lineNumber": 17
+        },
+        {
+          "caller": "StatusFilter",
+          "callee": "options.map",
+          "lineNumber": 18
+        },
+        {
+          "caller": "StatusFilter",
+          "callee": "setSelectedValue",
+          "lineNumber": 24
+        },
+        {
+          "caller": "StatusFilter",
+          "callee": "closeFilterDropdown",
+          "lineNumber": 25
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(workspace)/history/error.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 9,
+      "functions": [
+        {
+          "name": "HistoryError",
+          "startLine": 3,
+          "endLine": 9,
+          "params": [
+            "{ retry }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "HistoryError",
+          "line": 3,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(workspace)/history/history-filters.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 51,
+      "nonEmptyLines": 49,
+      "functions": [
+        {
+          "name": "GlobalHistoryFilters",
+          "startLine": 9,
+          "endLine": 51,
+          "params": [
+            "{ initial }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GlobalHistoryFilters",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GlobalHistoryFilters",
+          "callee": "useState",
+          "lineNumber": 10
+        },
+        {
+          "caller": "GlobalHistoryFilters",
+          "callee": "useState",
+          "lineNumber": 11
+        },
+        {
+          "caller": "GlobalHistoryFilters",
+          "callee": "historyActivityOptions.find",
+          "lineNumber": 12
+        },
+        {
+          "caller": "GlobalHistoryFilters",
+          "callee": "Boolean",
+          "lineNumber": 13
+        },
+        {
+          "caller": "submit",
+          "callee": "event.currentTarget.elements.namedItem",
+          "lineNumber": 15
+        },
+        {
+          "caller": "submit",
+          "callee": "event.currentTarget.elements.namedItem",
+          "lineNumber": 16
+        },
+        {
+          "caller": "submit",
+          "callee": "event.preventDefault",
+          "lineNumber": 17
+        },
+        {
+          "caller": "submit",
+          "callee": "event.preventDefault",
+          "lineNumber": 19
+        },
+        {
+          "caller": "submit",
+          "callee": "setDateError",
+          "lineNumber": 19
+        },
+        {
+          "caller": "submit",
+          "callee": "(!from.validity.valid ? from : to).focus",
+          "lineNumber": 20
+        },
+        {
+          "caller": "submit",
+          "callee": "event.preventDefault",
+          "lineNumber": 23
+        },
+        {
+          "caller": "submit",
+          "callee": "setDateError",
+          "lineNumber": 23
+        },
+        {
+          "caller": "submit",
+          "callee": "to.focus",
+          "lineNumber": 23
+        },
+        {
+          "caller": "submit",
+          "callee": "setDateError",
+          "lineNumber": 25
+        },
+        {
+          "caller": "GlobalHistoryFilters",
+          "callee": "historyActivityOptions.map",
+          "lineNumber": 36
+        },
+        {
+          "caller": "GlobalHistoryFilters",
+          "callee": "setActivity",
+          "lineNumber": 38
+        },
+        {
+          "caller": "GlobalHistoryFilters",
+          "callee": "closeFilterDropdown",
+          "lineNumber": 38
+        },
+        {
+          "caller": "GlobalHistoryFilters",
+          "callee": "([\"from\", \"to\"] as const).map",
+          "lineNumber": 41
+        },
+        {
+          "caller": "GlobalHistoryFilters",
+          "callee": "setDateError",
+          "lineNumber": 44
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(workspace)/history/history-view.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 79,
+      "nonEmptyLines": 78,
+      "functions": [
+        {
+          "name": "GlobalHistoryView",
+          "startLine": 10,
+          "endLine": 39,
+          "params": [
+            "{ state }"
+          ]
+        },
+        {
+          "name": "HistoryResults",
+          "startLine": 40,
+          "endLine": 79,
+          "params": [
+            "{ state }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GlobalHistoryView",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GlobalHistoryView",
+          "callee": "JSON.stringify",
+          "lineNumber": 21
+        },
+        {
+          "caller": "HistoryResults",
+          "callee": "Math.max",
+          "lineNumber": 42
+        },
+        {
+          "caller": "HistoryResults",
+          "callee": "Math.ceil",
+          "lineNumber": 42
+        },
+        {
+          "caller": "HistoryResults",
+          "callee": "Boolean",
+          "lineNumber": 45
+        },
+        {
+          "caller": "HistoryResults",
+          "callee": "historyPageHref",
+          "lineNumber": 48
+        },
+        {
+          "caller": "HistoryResults",
+          "callee": "rows.map",
+          "lineNumber": 50
+        },
+        {
+          "caller": "HistoryResults",
+          "callee": "unitDisplayName",
+          "lineNumber": 51
+        },
+        {
+          "caller": "HistoryResults",
+          "callee": "historyDetailLink",
+          "lineNumber": 51
+        },
+        {
+          "caller": "HistoryResults",
+          "callee": "globalHistoryTitle",
+          "lineNumber": 56
+        },
+        {
+          "caller": "HistoryResults",
+          "callee": "Number.isFinite",
+          "lineNumber": 59
+        },
+        {
+          "caller": "HistoryResults",
+          "callee": "date.getTime",
+          "lineNumber": 59
+        },
+        {
+          "caller": "HistoryResults",
+          "callee": "time.format",
+          "lineNumber": 59
+        },
+        {
+          "caller": "HistoryResults",
+          "callee": "row.actorName?.trim",
+          "lineNumber": 60
+        },
+        {
+          "caller": "HistoryResults",
+          "callee": "historyPageHref",
+          "lineNumber": 72
+        },
+        {
+          "caller": "HistoryResults",
+          "callee": "historyPageHref",
+          "lineNumber": 74
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(workspace)/history/loading.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 4,
+      "nonEmptyLines": 4,
+      "functions": [
+        {
+          "name": "HistoryLoading",
+          "startLine": 2,
+          "endLine": 4,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "HistoryLoading",
+          "line": 2,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(workspace)/history/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 40,
+      "nonEmptyLines": 33,
+      "functions": [
+        {
+          "name": "HistoryPage",
+          "startLine": 12,
+          "endLine": 40,
+          "params": [
+            "{\r\n  searchParams,\r\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "HistoryPage",
+          "line": 12,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "HistoryPage",
+          "callee": "requireActiveUser",
+          "lineNumber": 17
+        },
+        {
+          "caller": "HistoryPage",
+          "callee": "hasPermission",
+          "lineNumber": 18
+        },
+        {
+          "caller": "HistoryPage",
+          "callee": "redirect",
+          "lineNumber": 19
+        },
+        {
+          "caller": "HistoryPage",
+          "callee": "globalHistoryInputSchema.safeParse",
+          "lineNumber": 23
+        },
+        {
+          "caller": "HistoryPage",
+          "callee": "listGlobalHistory",
+          "lineNumber": 30
+        },
+        {
+          "caller": "HistoryPage",
+          "callee": "String",
+          "lineNumber": 35
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(workspace)/inventory/deactivation-requests/status-filter.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 34,
+      "nonEmptyLines": 31,
+      "functions": [
+        {
+          "name": "StatusFilter",
+          "startLine": 6,
+          "endLine": 34,
+          "params": [
+            "{ initialValue, options }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "StatusFilter",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "StatusFilter",
+          "callee": "useState",
+          "lineNumber": 10
+        },
+        {
+          "caller": "StatusFilter",
+          "callee": "useState",
+          "lineNumber": 11
+        },
+        {
+          "caller": "StatusFilter",
+          "callee": "options.find",
+          "lineNumber": 12
+        },
+        {
+          "caller": "StatusFilter",
+          "callee": "options.filter",
+          "lineNumber": 13
+        },
+        {
+          "caller": "StatusFilter",
+          "callee": "option.label.toLocaleLowerCase(\"id-ID\").includes",
+          "lineNumber": 13
+        },
+        {
+          "caller": "StatusFilter",
+          "callee": "option.label.toLocaleLowerCase",
+          "lineNumber": 13
+        },
+        {
+          "caller": "StatusFilter",
+          "callee": "search.trim().toLocaleLowerCase",
+          "lineNumber": 13
+        },
+        {
+          "caller": "StatusFilter",
+          "callee": "search.trim",
+          "lineNumber": 13
+        },
+        {
+          "caller": "StatusFilter",
+          "callee": "setSearch",
+          "lineNumber": 20
+        },
+        {
+          "caller": "StatusFilter",
+          "callee": "event.preventDefault",
+          "lineNumber": 20
+        },
+        {
+          "caller": "StatusFilter",
+          "callee": "visible.map",
+          "lineNumber": 22
+        },
+        {
+          "caller": "StatusFilter",
+          "callee": "setSelected",
+          "lineNumber": 24
+        },
+        {
+          "caller": "StatusFilter",
+          "callee": "closeFilterDropdown",
+          "lineNumber": 24
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/(workspace)/maintenance/page.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 81,
+      "nonEmptyLines": 81,
+      "functions": [
+        {
+          "name": "MaintenancePage",
+          "startLine": 13,
+          "endLine": 81,
+          "params": [
+            "{ searchParams }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "metadata",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "MaintenancePage",
+          "line": 13,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "MaintenancePage",
+          "callee": "requireActiveUser",
+          "lineNumber": 16
+        },
+        {
+          "caller": "MaintenancePage",
+          "callee": "hasPermission",
+          "lineNumber": 17
+        },
+        {
+          "caller": "MaintenancePage",
+          "callee": "redirect",
+          "lineNumber": 17
+        },
+        {
+          "caller": "MaintenancePage",
+          "callee": "maintenanceListInputSchema.safeParse",
+          "lineNumber": 19
+        },
+        {
+          "caller": "MaintenancePage",
+          "callee": "listMaintenance",
+          "lineNumber": 26
+        },
+        {
+          "caller": "MaintenancePage",
+          "callee": "String",
+          "lineNumber": 26
+        },
+        {
+          "caller": "href",
+          "callee": "String",
+          "lineNumber": 27
+        },
+        {
+          "caller": "MaintenancePage",
+          "callee": "Math.max",
+          "lineNumber": 29
+        },
+        {
+          "caller": "MaintenancePage",
+          "callee": "redirect",
+          "lineNumber": 29
+        },
+        {
+          "caller": "MaintenancePage",
+          "callee": "href",
+          "lineNumber": 29
+        },
+        {
+          "caller": "MaintenancePage",
+          "callee": "hasPermission",
+          "lineNumber": 36
+        },
+        {
+          "caller": "MaintenancePage",
+          "callee": "Object.entries({ ALL: \"Semua status\", ...maintenanceLabels }).map",
+          "lineNumber": 50
+        },
+        {
+          "caller": "MaintenancePage",
+          "callee": "Object.entries",
+          "lineNumber": 50
+        },
+        {
+          "caller": "MaintenancePage",
+          "callee": "result.maintenance.map",
+          "lineNumber": 55
+        },
+        {
+          "caller": "MaintenancePage",
+          "callee": "String(row.unitNumber).padStart",
+          "lineNumber": 56
+        },
+        {
+          "caller": "MaintenancePage",
+          "callee": "String",
+          "lineNumber": 56
+        },
+        {
+          "caller": "MaintenancePage",
+          "callee": "unitDisplayName",
+          "lineNumber": 57
+        },
+        {
+          "caller": "MaintenancePage",
+          "callee": "time.format",
+          "lineNumber": 62
+        },
+        {
+          "caller": "MaintenancePage",
+          "callee": "Math.min",
+          "lineNumber": 71
+        },
+        {
+          "caller": "MaintenancePage",
+          "callee": "href",
+          "lineNumber": 73
+        },
+        {
+          "caller": "MaintenancePage",
+          "callee": "Math.max",
+          "lineNumber": 74
+        },
+        {
+          "caller": "MaintenancePage",
+          "callee": "href",
+          "lineNumber": 75
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/api/unit-maintenance/route.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 18,
+      "functions": [
+        {
+          "name": "GET",
+          "startLine": 5,
+          "endLine": 18,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "GET",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GET",
+          "callee": "authorizeApi",
+          "lineNumber": 6
+        },
+        {
+          "caller": "GET",
+          "callee": "Object.fromEntries",
+          "lineNumber": 10
+        },
+        {
+          "caller": "GET",
+          "callee": "maintenanceListInputSchema.parse",
+          "lineNumber": 11
+        },
+        {
+          "caller": "GET",
+          "callee": "listMaintenance",
+          "lineNumber": 12
+        },
+        {
+          "caller": "GET",
+          "callee": "String",
+          "lineNumber": 12
+        },
+        {
+          "caller": "GET",
+          "callee": "String",
+          "lineNumber": 12
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 13
+        },
+        {
+          "caller": "GET",
+          "callee": "Response.json",
+          "lineNumber": 15
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/workspace-filter-dropdown.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 57,
+      "nonEmptyLines": 51,
+      "functions": [
+        {
+          "name": "closeFilterDropdown",
+          "startLine": 8,
+          "endLine": 14,
+          "params": [
+            "event"
+          ]
+        },
+        {
+          "name": "WorkspaceFilterDropdown",
+          "startLine": 16,
+          "endLine": 57,
+          "params": [
+            "{ id, label, value, children, className = \"\", onOpenChange }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "filterOptionClass",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "closeFilterDropdown",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "WorkspaceFilterDropdown",
+          "line": 16,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "closeFilterDropdown",
+          "callee": "event.currentTarget.closest",
+          "lineNumber": 9
+        },
+        {
+          "caller": "closeFilterDropdown",
+          "callee": "dropdown.querySelector(\"summary\")?.focus",
+          "lineNumber": 12
+        },
+        {
+          "caller": "closeFilterDropdown",
+          "callee": "dropdown.querySelector",
+          "lineNumber": 12
+        },
+        {
+          "caller": "WorkspaceFilterDropdown",
+          "callee": "useRef",
+          "lineNumber": 24
+        },
+        {
+          "caller": "WorkspaceFilterDropdown",
+          "callee": "useState",
+          "lineNumber": 25
+        },
+        {
+          "caller": "WorkspaceFilterDropdown",
+          "callee": "useEffect",
+          "lineNumber": 27
+        },
+        {
+          "caller": "outside",
+          "callee": "dropdown.current.contains",
+          "lineNumber": 30
+        },
+        {
+          "caller": "WorkspaceFilterDropdown",
+          "callee": "document.addEventListener",
+          "lineNumber": 32
+        },
+        {
+          "caller": "WorkspaceFilterDropdown",
+          "callee": "document.removeEventListener",
+          "lineNumber": 33
+        },
+        {
+          "caller": "WorkspaceFilterDropdown",
+          "callee": "setExpanded",
+          "lineNumber": 41
+        },
+        {
+          "caller": "WorkspaceFilterDropdown",
+          "callee": "onOpenChange",
+          "lineNumber": 41
+        },
+        {
+          "caller": "WorkspaceFilterDropdown",
+          "callee": "event.preventDefault",
+          "lineNumber": 42
+        },
+        {
+          "caller": "WorkspaceFilterDropdown",
+          "callee": "event.stopPropagation",
+          "lineNumber": 42
+        },
+        {
+          "caller": "WorkspaceFilterDropdown",
+          "callee": "closeFilterDropdown",
+          "lineNumber": 42
+        },
+        {
+          "caller": "WorkspaceFilterDropdown",
+          "callee": "event.currentTarget.contains",
+          "lineNumber": 43
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 3,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/global-history-view.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 71,
+      "nonEmptyLines": 70,
+      "functions": [
+        {
+          "name": "globalHistoryTitle",
+          "startLine": 38,
+          "endLine": 53,
+          "params": [
+            "action"
+          ]
+        },
+        {
+          "name": "historyPageHref",
+          "startLine": 54,
+          "endLine": 62,
+          "params": [
+            "filters",
+            "page"
+          ]
+        },
+        {
+          "name": "historyDetailLink",
+          "startLine": 63,
+          "endLine": 71,
+          "params": [
+            "detail"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "historyActivityOptions",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "defaultHistoryFilters",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "globalHistoryTitle",
+          "line": 38,
+          "isDefault": false
+        },
+        {
+          "name": "historyPageHref",
+          "line": 54,
+          "isDefault": false
+        },
+        {
+          "name": "historyDetailLink",
+          "line": 63,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "globalHistoryTitle",
+          "callee": "Object.prototype.hasOwnProperty.call",
+          "lineNumber": 49
+        },
+        {
+          "caller": "globalHistoryTitle",
+          "callee": "historyEventTitle",
+          "lineNumber": 51
+        },
+        {
+          "caller": "historyPageHref",
+          "callee": "query.set",
+          "lineNumber": 56
+        },
+        {
+          "caller": "historyPageHref",
+          "callee": "query.set",
+          "lineNumber": 57
+        },
+        {
+          "caller": "historyPageHref",
+          "callee": "query.set",
+          "lineNumber": 58
+        },
+        {
+          "caller": "historyPageHref",
+          "callee": "query.set",
+          "lineNumber": 59
+        },
+        {
+          "caller": "historyPageHref",
+          "callee": "query.set",
+          "lineNumber": 60
+        },
+        {
+          "caller": "historyPageHref",
+          "callee": "String",
+          "lineNumber": 60
+        },
+        {
+          "caller": "historyDetailLink",
+          "callee": "encodeURIComponent",
+          "lineNumber": 65
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 5,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/global-history-input.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 35,
+      "nonEmptyLines": 29,
+      "functions": [
+        {
+          "name": "historyDateBounds",
+          "startLine": 28,
+          "endLine": 35,
+          "params": [
+            "from",
+            "to"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "globalHistoryInputSchema",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "historyDateBounds",
+          "line": 28,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "historyDateBounds",
+          "callee": "new Date(`${to}T00:00:00+07:00`).getTime",
+          "lineNumber": 31
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/global-history.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 172,
+      "nonEmptyLines": 162,
+      "functions": [
+        {
+          "name": "detailFor",
+          "startLine": 58,
+          "endLine": 80,
+          "params": [
+            "row"
+          ]
+        },
+        {
+          "name": "listGlobalHistory",
+          "startLine": 82,
+          "endLine": 172,
+          "params": [
+            "rawInput"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "listGlobalHistory",
+          "line": 82,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "detailFor",
+          "callee": "row.action.startsWith",
+          "lineNumber": 59
+        },
+        {
+          "caller": "detailFor",
+          "callee": "row.action.startsWith",
+          "lineNumber": 60
+        },
+        {
+          "caller": "detailFor",
+          "callee": "row.action.startsWith",
+          "lineNumber": 61
+        },
+        {
+          "caller": "detailFor",
+          "callee": "row.action.startsWith",
+          "lineNumber": 62
+        },
+        {
+          "caller": "detailFor",
+          "callee": "row.action.startsWith",
+          "lineNumber": 63
+        },
+        {
+          "caller": "detailFor",
+          "callee": "row.action.startsWith",
+          "lineNumber": 64
+        },
+        {
+          "caller": "detailFor",
+          "callee": "/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu.test",
+          "lineNumber": 72
+        },
+        {
+          "caller": "detailFor",
+          "callee": "row.action.startsWith",
+          "lineNumber": 78
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "globalHistoryInputSchema.parse",
+          "lineNumber": 83
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "Object.values(activityActions).flat",
+          "lineNumber": 85
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "Object.values",
+          "lineNumber": 85
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "historyDateBounds",
+          "lineNumber": 87
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "Prisma.sql",
+          "lineNumber": 89
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "Prisma.sql",
+          "lineNumber": 90
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "Prisma.join",
+          "lineNumber": 90
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "input.q.replace",
+          "lineNumber": 94
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "conditions.push",
+          "lineNumber": 95
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "Prisma.sql",
+          "lineNumber": 95
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "conditions.push",
+          "lineNumber": 102
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "Prisma.sql",
+          "lineNumber": 102
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "conditions.push",
+          "lineNumber": 103
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "Prisma.sql",
+          "lineNumber": 103
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "Prisma.join",
+          "lineNumber": 105
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "db.$transaction",
+          "lineNumber": 108
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "Promise.all",
+          "lineNumber": 109
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "tx.$queryRaw",
+          "lineNumber": 110
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "Prisma.sql",
+          "lineNumber": 110
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "tx.$queryRaw",
+          "lineNumber": 118
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "Prisma.sql",
+          "lineNumber": 118
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "Number",
+          "lineNumber": 143
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "BigInt",
+          "lineNumber": 143
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "records.map",
+          "lineNumber": 144
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "row.createdAt.toISOString",
+          "lineNumber": 147
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "String(row.unitNumber).padStart",
+          "lineNumber": 155
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "String",
+          "lineNumber": 155
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "detailFor",
+          "lineNumber": 157
+        },
+        {
+          "caller": "listGlobalHistory",
+          "callee": "Math.ceil",
+          "lineNumber": 167
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/server/maintenance-log.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 76,
+      "nonEmptyLines": 75,
+      "functions": [
+        {
+          "name": "cycleRows",
+          "startLine": 17,
+          "endLine": 57,
+          "params": []
+        },
+        {
+          "name": "listMaintenance",
+          "startLine": 58,
+          "endLine": 72,
+          "params": [
+            "rawInput"
+          ]
+        },
+        {
+          "name": "getMaintenanceRow",
+          "startLine": 73,
+          "endLine": 76,
+          "params": [
+            "handoverId"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "maintenanceListInputSchema",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "listMaintenance",
+          "line": 58,
+          "isDefault": false
+        },
+        {
+          "name": "getMaintenanceRow",
+          "line": 73,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "cycleRows",
+          "callee": "Prisma.sql",
+          "lineNumber": 18
+        },
+        {
+          "caller": "listMaintenance",
+          "callee": "maintenanceListInputSchema.parse",
+          "lineNumber": 59
+        },
+        {
+          "caller": "listMaintenance",
+          "callee": "q.replace",
+          "lineNumber": 60
+        },
+        {
+          "caller": "listMaintenance",
+          "callee": "Prisma.sql",
+          "lineNumber": 61
+        },
+        {
+          "caller": "listMaintenance",
+          "callee": "db.$transaction",
+          "lineNumber": 64
+        },
+        {
+          "caller": "listMaintenance",
+          "callee": "await tx.$queryRaw<{ total: number }[]>",
+          "lineNumber": 65
+        },
+        {
+          "caller": "listMaintenance",
+          "callee": "cycleRows",
+          "lineNumber": 65
+        },
+        {
+          "caller": "listMaintenance",
+          "callee": "await tx.$queryRaw<MaintenanceRow[]>",
+          "lineNumber": 67
+        },
+        {
+          "caller": "listMaintenance",
+          "callee": "cycleRows",
+          "lineNumber": 67
+        },
+        {
+          "caller": "listMaintenance",
+          "callee": "Math.ceil",
+          "lineNumber": 70
+        },
+        {
+          "caller": "getMaintenanceRow",
+          "callee": "await db.$queryRaw<MaintenanceRow[]>",
+          "lineNumber": 74
+        },
+        {
+          "caller": "getMaintenanceRow",
+          "callee": "cycleRows",
+          "lineNumber": 74
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/global-history-input.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 65,
+      "nonEmptyLines": 59,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/global-history-page.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 368,
+      "nonEmptyLines": 317,
+      "functions": [
+        {
+          "name": "historyResult",
+          "startLine": 38,
+          "endLine": 66,
+          "params": [
+            "page",
+            "total"
+          ]
+        },
+        {
+          "name": "renderPage",
+          "startLine": 68,
+          "endLine": 72,
+          "params": [
+            "query"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "historyResult",
+          "callee": "Math.max",
+          "lineNumber": 39
+        },
+        {
+          "caller": "historyResult",
+          "callee": "Math.min",
+          "lineNumber": 39
+        },
+        {
+          "caller": "historyResult",
+          "callee": "Array.from",
+          "lineNumber": 43
+        },
+        {
+          "caller": "historyResult",
+          "callee": "Math.ceil",
+          "lineNumber": 62
+        },
+        {
+          "caller": "renderPage",
+          "callee": "renderToStaticMarkup",
+          "lineNumber": 69
+        },
+        {
+          "caller": "renderPage",
+          "callee": "HistoryPage",
+          "lineNumber": 70
+        },
+        {
+          "caller": "renderPage",
+          "callee": "Promise.resolve",
+          "lineNumber": 70
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/unit/status-filter.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 17,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

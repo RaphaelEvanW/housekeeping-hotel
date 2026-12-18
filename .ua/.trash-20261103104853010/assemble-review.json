@@ -1,0 +1,13 @@
+{
+  "fixedSectionOk": true,
+  "nodesRecovered": 0,
+  "edgesRestored": 0,
+  "crossBatchEdgesAdded": 0,
+  "typesRemapped": 0,
+  "complexityRemapped": 0,
+  "notes": [
+    "No unknown node types, missing IDs, duplicate IDs, unknown complexity values, or dangling edges found.",
+    "All 942 import relationships from the scan importMap matched existing imports edges.",
+    "All 577 scanned files are represented in the graph; no source files were modified."
+  ]
+}

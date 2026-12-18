@@ -1,0 +1,1135 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/server/add-stock.ts",
+      "type": "file",
+      "name": "add-stock.ts",
+      "filePath": "src/server/add-stock.ts",
+      "summary": "Provides server-side server add stock logic, including Add Stock Error, add Stock. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/server/auth.ts",
+      "type": "file",
+      "name": "auth.ts",
+      "filePath": "src/server/auth.ts",
+      "summary": "Provides server-side server auth logic, including auth. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/db.ts",
+      "type": "file",
+      "name": "db.ts",
+      "filePath": "src/server/db.ts",
+      "summary": "Provides server-side server db logic, including db. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/env.ts",
+      "type": "file",
+      "name": "env.ts",
+      "filePath": "src/server/env.ts",
+      "summary": "Provides server-side server env logic, including read Database Env. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/item-catalog-view.ts",
+      "type": "file",
+      "name": "item-catalog-view.ts",
+      "filePath": "src/server/item-catalog-view.ts",
+      "summary": "Provides server-side server item catalog view logic, including catalog Photo Select, item Photo Urls. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/item-deactivation-input.ts",
+      "type": "file",
+      "name": "item-deactivation-input.ts",
+      "filePath": "src/server/item-deactivation-input.ts",
+      "summary": "Provides server-side server item deactivation input logic, including request Item Deactivation Schema, decide Item Deactivation Schema, list Item Deactivations Input Schema. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/item-input.ts",
+      "type": "file",
+      "name": "item-input.ts",
+      "filePath": "src/server/item-input.ts",
+      "summary": "Provides server-side server item input logic, including item Name Schema, create Item Input Schema, update Item Input Schema. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/item-name-conflict.ts",
+      "type": "file",
+      "name": "item-name-conflict.ts",
+      "filePath": "src/server/item-name-conflict.ts",
+      "summary": "Provides server-side server item name conflict logic, including is Item Name Conflict. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/item-photo.ts",
+      "type": "file",
+      "name": "item-photo.ts",
+      "filePath": "src/server/item-photo.ts",
+      "summary": "Provides server-side server item photo logic, including MAX PHOTO BYTES, MAX CATALOG PHOTOS, MAX CATALOG FORM BYTES, Invalid Item Photo Error. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/item-unit-detail.ts",
+      "type": "file",
+      "name": "item-unit-detail.ts",
+      "filePath": "src/server/item-unit-detail.ts",
+      "summary": "Provides server-side server item unit detail logic, including get Item Unit Detail. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/item-unit-input.ts",
+      "type": "file",
+      "name": "item-unit-input.ts",
+      "filePath": "src/server/item-unit-input.ts",
+      "summary": "Provides server-side server item unit input logic, including unit Name Schema, update Item Unit Input Schema, item Unit History Input Schema. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/item-units.ts",
+      "type": "file",
+      "name": "item-units.ts",
+      "filePath": "src/server/item-units.ts",
+      "summary": "Provides server-side server item units logic, including get Item Units, Item Unit Not Found Error, update Item Unit Details. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/items.ts",
+      "type": "file",
+      "name": "items.ts",
+      "filePath": "src/server/items.ts",
+      "summary": "Provides server-side server items logic, including Duplicate Item Name Error, prepare Item Name, create Item, Item Not Found Error. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/list-item-deactivation.ts",
+      "type": "file",
+      "name": "list-item-deactivation.ts",
+      "filePath": "src/server/list-item-deactivation.ts",
+      "summary": "Provides server-side server list item deactivation logic, including list Item Deactivation Requests. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/add-stock.ts:batchResult",
+      "type": "function",
+      "name": "batchResult",
+      "filePath": "src/server/add-stock.ts",
+      "lineRange": [
+        33,
+        43
+      ],
+      "summary": "Handles batch result as part of the add stock workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/add-stock.ts:replayBatch",
+      "type": "function",
+      "name": "replayBatch",
+      "filePath": "src/server/add-stock.ts",
+      "lineRange": [
+        45,
+        61
+      ],
+      "summary": "Handles replay batch as part of the add stock workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/add-stock.ts:addStock",
+      "type": "function",
+      "name": "addStock",
+      "filePath": "src/server/add-stock.ts",
+      "lineRange": [
+        63,
+        293
+      ],
+      "summary": "Creates or persists stock as part of the add stock workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/server/add-stock.ts:AddStockError",
+      "type": "class",
+      "name": "AddStockError",
+      "filePath": "src/server/add-stock.ts",
+      "lineRange": [
+        23,
+        31
+      ],
+      "summary": "Defines add stock error as a reusable type for add stock.",
+      "tags": [
+        "class",
+        "housekeeping",
+        "domain-type"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/env.ts:readDatabaseEnv",
+      "type": "function",
+      "name": "readDatabaseEnv",
+      "filePath": "src/server/env.ts",
+      "lineRange": [
+        34,
+        54
+      ],
+      "summary": "Reads or assembles database env as part of the env workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/item-catalog-view.ts:itemPhotoUrls",
+      "type": "function",
+      "name": "itemPhotoUrls",
+      "filePath": "src/server/item-catalog-view.ts",
+      "lineRange": [
+        5,
+        11
+      ],
+      "summary": "Handles item photo urls as part of the item catalog view workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/item-name-conflict.ts:isItemNameConflict",
+      "type": "function",
+      "name": "isItemNameConflict",
+      "filePath": "src/server/item-name-conflict.ts",
+      "lineRange": [
+        18,
+        21
+      ],
+      "summary": "Handles is item name conflict as part of the item name conflict workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/item-photo.ts:photoPath",
+      "type": "function",
+      "name": "photoPath",
+      "filePath": "src/server/item-photo.ts",
+      "lineRange": [
+        15,
+        28
+      ],
+      "summary": "Handles photo path as part of the item photo workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/item-photo.ts:preparePhoto",
+      "type": "function",
+      "name": "preparePhoto",
+      "filePath": "src/server/item-photo.ts",
+      "lineRange": [
+        30,
+        62
+      ],
+      "summary": "Handles prepare photo as part of the item photo workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/item-photo.ts:storePhoto",
+      "type": "function",
+      "name": "storePhoto",
+      "filePath": "src/server/item-photo.ts",
+      "lineRange": [
+        64,
+        78
+      ],
+      "summary": "Handles store photo as part of the item photo workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/item-photo.ts:readPhoto",
+      "type": "function",
+      "name": "readPhoto",
+      "filePath": "src/server/item-photo.ts",
+      "lineRange": [
+        80,
+        82
+      ],
+      "summary": "Reads or assembles photo as part of the item photo workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/item-photo.ts:removePhoto",
+      "type": "function",
+      "name": "removePhoto",
+      "filePath": "src/server/item-photo.ts",
+      "lineRange": [
+        83,
+        85
+      ],
+      "summary": "Handles remove photo as part of the item photo workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/item-photo.ts:itemPhotoResponse",
+      "type": "function",
+      "name": "itemPhotoResponse",
+      "filePath": "src/server/item-photo.ts",
+      "lineRange": [
+        87,
+        103
+      ],
+      "summary": "Handles item photo response as part of the item photo workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/server/item-photo.ts:InvalidItemPhotoError",
+      "type": "class",
+      "name": "InvalidItemPhotoError",
+      "filePath": "src/server/item-photo.ts",
+      "lineRange": [
+        12,
+        12
+      ],
+      "summary": "Defines invalid item photo error as a reusable type for item photo.",
+      "tags": [
+        "class",
+        "housekeeping",
+        "domain-type"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/item-unit-detail.ts:getItemUnitDetail",
+      "type": "function",
+      "name": "getItemUnitDetail",
+      "filePath": "src/server/item-unit-detail.ts",
+      "lineRange": [
+        5,
+        76
+      ],
+      "summary": "Reads or assembles item unit detail as part of the item unit detail workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/item-units.ts:getItemUnits",
+      "type": "function",
+      "name": "getItemUnits",
+      "filePath": "src/server/item-units.ts",
+      "lineRange": [
+        10,
+        111
+      ],
+      "summary": "Reads or assembles item units as part of the item units workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/item-units.ts:updateItemUnitDetails",
+      "type": "function",
+      "name": "updateItemUnitDetails",
+      "filePath": "src/server/item-units.ts",
+      "lineRange": [
+        120,
+        191
+      ],
+      "summary": "Updates item unit details as part of the item units workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/server/item-units.ts:ItemUnitNotFoundError",
+      "type": "class",
+      "name": "ItemUnitNotFoundError",
+      "filePath": "src/server/item-units.ts",
+      "lineRange": [
+        113,
+        118
+      ],
+      "summary": "Defines item unit not found error as a reusable type for item units.",
+      "tags": [
+        "class",
+        "housekeeping",
+        "domain-type"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/items.ts:prepareItemName",
+      "type": "function",
+      "name": "prepareItemName",
+      "filePath": "src/server/items.ts",
+      "lineRange": [
+        21,
+        28
+      ],
+      "summary": "Handles prepare item name as part of the items workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/items.ts:createItem",
+      "type": "function",
+      "name": "createItem",
+      "filePath": "src/server/items.ts",
+      "lineRange": [
+        30,
+        100
+      ],
+      "summary": "Creates or persists item as part of the items workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/items.ts:updateItem",
+      "type": "function",
+      "name": "updateItem",
+      "filePath": "src/server/items.ts",
+      "lineRange": [
+        109,
+        211
+      ],
+      "summary": "Updates item as part of the items workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/server/items.ts:DuplicateItemNameError",
+      "type": "class",
+      "name": "DuplicateItemNameError",
+      "filePath": "src/server/items.ts",
+      "lineRange": [
+        14,
+        19
+      ],
+      "summary": "Defines duplicate item name error as a reusable type for items.",
+      "tags": [
+        "class",
+        "housekeeping",
+        "domain-type"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/server/items.ts:ItemNotFoundError",
+      "type": "class",
+      "name": "ItemNotFoundError",
+      "filePath": "src/server/items.ts",
+      "lineRange": [
+        102,
+        107
+      ],
+      "summary": "Defines item not found error as a reusable type for items.",
+      "tags": [
+        "class",
+        "housekeeping",
+        "domain-type"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/list-item-deactivation.ts:listItemDeactivationRequests",
+      "type": "function",
+      "name": "listItemDeactivationRequests",
+      "filePath": "src/server/list-item-deactivation.ts",
+      "lineRange": [
+        7,
+        70
+      ],
+      "summary": "Reads or assembles item deactivation requests as part of the list item deactivation workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/server/add-stock.ts",
+      "target": "function:src/server/add-stock.ts:batchResult",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/add-stock.ts",
+      "target": "function:src/server/add-stock.ts:replayBatch",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/add-stock.ts",
+      "target": "function:src/server/add-stock.ts:addStock",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/add-stock.ts",
+      "target": "function:src/server/add-stock.ts:addStock",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/add-stock.ts",
+      "target": "class:src/server/add-stock.ts:AddStockError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/add-stock.ts",
+      "target": "class:src/server/add-stock.ts:AddStockError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/add-stock.ts:replayBatch",
+      "target": "function:src/server/add-stock.ts:batchResult",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/add-stock.ts:addStock",
+      "target": "function:src/server/add-stock.ts:replayBatch",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/add-stock.ts:addStock",
+      "target": "function:src/server/add-stock.ts:batchResult",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/add-stock.ts:addStock",
+      "target": "function:src/server/add-stock.ts:replayBatch",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/add-stock.ts",
+      "target": "file:src/server/add-stock-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/add-stock.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/add-stock.ts",
+      "target": "file:src/server/unit-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/auth.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/db.ts",
+      "target": "file:src/server/env.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/db.ts",
+      "target": "file:src/server/serialized-prisma-pg.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/env.ts",
+      "target": "function:src/server/env.ts:readDatabaseEnv",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/env.ts",
+      "target": "function:src/server/env.ts:readDatabaseEnv",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/item-catalog-view.ts",
+      "target": "function:src/server/item-catalog-view.ts:itemPhotoUrls",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/item-catalog-view.ts",
+      "target": "function:src/server/item-catalog-view.ts:itemPhotoUrls",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/item-deactivation-input.ts",
+      "target": "file:src/server/list-items-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/item-name-conflict.ts",
+      "target": "function:src/server/item-name-conflict.ts:isItemNameConflict",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/item-name-conflict.ts",
+      "target": "function:src/server/item-name-conflict.ts:isItemNameConflict",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/item-photo.ts",
+      "target": "function:src/server/item-photo.ts:photoPath",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/item-photo.ts",
+      "target": "function:src/server/item-photo.ts:photoPath",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/item-photo.ts",
+      "target": "function:src/server/item-photo.ts:preparePhoto",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/item-photo.ts",
+      "target": "function:src/server/item-photo.ts:preparePhoto",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/item-photo.ts",
+      "target": "function:src/server/item-photo.ts:storePhoto",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/item-photo.ts",
+      "target": "function:src/server/item-photo.ts:storePhoto",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/item-photo.ts",
+      "target": "function:src/server/item-photo.ts:readPhoto",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/item-photo.ts",
+      "target": "function:src/server/item-photo.ts:readPhoto",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/item-photo.ts",
+      "target": "function:src/server/item-photo.ts:removePhoto",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/item-photo.ts",
+      "target": "function:src/server/item-photo.ts:removePhoto",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/item-photo.ts",
+      "target": "function:src/server/item-photo.ts:itemPhotoResponse",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/item-photo.ts",
+      "target": "function:src/server/item-photo.ts:itemPhotoResponse",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/item-photo.ts",
+      "target": "class:src/server/item-photo.ts:InvalidItemPhotoError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/item-photo.ts",
+      "target": "class:src/server/item-photo.ts:InvalidItemPhotoError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/item-photo.ts:storePhoto",
+      "target": "function:src/server/item-photo.ts:photoPath",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/item-photo.ts:readPhoto",
+      "target": "function:src/server/item-photo.ts:photoPath",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/item-photo.ts:removePhoto",
+      "target": "function:src/server/item-photo.ts:photoPath",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/item-photo.ts:itemPhotoResponse",
+      "target": "function:src/server/item-photo.ts:readPhoto",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/item-unit-detail.ts",
+      "target": "function:src/server/item-unit-detail.ts:getItemUnitDetail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/item-unit-detail.ts",
+      "target": "function:src/server/item-unit-detail.ts:getItemUnitDetail",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/item-unit-detail.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/item-unit-input.ts",
+      "target": "file:src/server/list-items-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/item-units.ts",
+      "target": "function:src/server/item-units.ts:getItemUnits",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/item-units.ts",
+      "target": "function:src/server/item-units.ts:getItemUnits",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/item-units.ts",
+      "target": "function:src/server/item-units.ts:updateItemUnitDetails",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/item-units.ts",
+      "target": "function:src/server/item-units.ts:updateItemUnitDetails",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/item-units.ts",
+      "target": "class:src/server/item-units.ts:ItemUnitNotFoundError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/item-units.ts",
+      "target": "class:src/server/item-units.ts:ItemUnitNotFoundError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/item-units.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/item-units.ts",
+      "target": "file:src/server/item-catalog-view.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/item-units.ts",
+      "target": "file:src/server/item-unit-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/items.ts",
+      "target": "function:src/server/items.ts:prepareItemName",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/items.ts",
+      "target": "function:src/server/items.ts:prepareItemName",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/items.ts",
+      "target": "function:src/server/items.ts:createItem",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/items.ts",
+      "target": "function:src/server/items.ts:createItem",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/items.ts",
+      "target": "function:src/server/items.ts:updateItem",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/items.ts",
+      "target": "function:src/server/items.ts:updateItem",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/items.ts",
+      "target": "class:src/server/items.ts:DuplicateItemNameError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/items.ts",
+      "target": "class:src/server/items.ts:DuplicateItemNameError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/items.ts",
+      "target": "class:src/server/items.ts:ItemNotFoundError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/items.ts",
+      "target": "class:src/server/items.ts:ItemNotFoundError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/items.ts:createItem",
+      "target": "function:src/server/items.ts:prepareItemName",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/items.ts:updateItem",
+      "target": "function:src/server/items.ts:prepareItemName",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/items.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/items.ts",
+      "target": "file:src/server/item-catalog-view.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/items.ts",
+      "target": "file:src/server/item-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/items.ts",
+      "target": "file:src/server/item-name-conflict.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/items.ts",
+      "target": "file:src/server/item-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/list-item-deactivation.ts",
+      "target": "function:src/server/list-item-deactivation.ts:listItemDeactivationRequests",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/list-item-deactivation.ts",
+      "target": "function:src/server/list-item-deactivation.ts:listItemDeactivationRequests",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/list-item-deactivation.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/list-item-deactivation.ts",
+      "target": "file:src/server/item-deactivation-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

@@ -4,7 +4,12 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: [
     "conservation-deck-foot-trout.trycloudflare.com",
   ],
-  /* config options here */
+  experimental: {
+    staleTimes: {
+      dynamic: 30,
+      static: 180,
+    },
+  },
   turbopack: {
     rules: {
       "*.css": {

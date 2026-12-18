@@ -1,0 +1,264 @@
+{
+  "projectRoot": "D:\\Raphael\\Projects\\Housekeeping\\housekeeping",
+  "batchFiles": [
+    {
+      "path": "src/app/(workspace)/administration/account-form.tsx",
+      "language": "typescript",
+      "sizeLines": 248,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/administration/error.tsx",
+      "language": "typescript",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/administration/loading.tsx",
+      "language": "typescript",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/administration/page.tsx",
+      "language": "typescript",
+      "sizeLines": 236,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/dashboard/dashboard-overview.tsx",
+      "language": "typescript",
+      "sizeLines": 170,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/dashboard/error.tsx",
+      "language": "typescript",
+      "sizeLines": 29,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/dashboard/loading.tsx",
+      "language": "typescript",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/dashboard/page.tsx",
+      "language": "typescript",
+      "sizeLines": 30,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/error.tsx",
+      "language": "typescript",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/loading.tsx",
+      "language": "typescript",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/guests/[visitId]/error.tsx",
+      "language": "typescript",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/guests/[visitId]/loading.tsx",
+      "language": "typescript",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/guests/[visitId]/not-found.tsx",
+      "language": "typescript",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/[itemId]/reactivations/error.tsx",
+      "language": "typescript",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/[itemId]/reactivations/loading.tsx",
+      "language": "typescript",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/[itemId]/reactivations/page.tsx",
+      "language": "typescript",
+      "sizeLines": 133,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/deactivation-requests/error.tsx",
+      "language": "typescript",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/deactivation-requests/loading.tsx",
+      "language": "typescript",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/error.tsx",
+      "language": "typescript",
+      "sizeLines": 30,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/loading.tsx",
+      "language": "typescript",
+      "sizeLines": 31,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/stock-loss/error.tsx",
+      "language": "typescript",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/inventory/stock-loss/loading.tsx",
+      "language": "typescript",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/layout.tsx",
+      "language": "typescript",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/maintenance/new/page.tsx",
+      "language": "typescript",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/workspace-navigation.tsx",
+      "language": "typescript",
+      "sizeLines": 65,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/(workspace)/workspace-shell.tsx",
+      "language": "typescript",
+      "sizeLines": 97,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/app/(workspace)/administration/account-form.tsx": [],
+    "src/app/(workspace)/administration/error.tsx": [
+      "src/components/workspace-page-heading.tsx"
+    ],
+    "src/app/(workspace)/administration/loading.tsx": [
+      "src/components/workspace-page-heading.tsx"
+    ],
+    "src/app/(workspace)/administration/page.tsx": [
+      "src/app/(workspace)/administration/account-form.tsx",
+      "src/components/workspace-page-heading.tsx",
+      "src/lib/permissions.ts",
+      "src/server/account-administration-input.ts",
+      "src/server/account-administration.ts",
+      "src/server/require-active-user.ts"
+    ],
+    "src/app/(workspace)/dashboard/dashboard-overview.tsx": [
+      "src/components/workspace-page-heading.tsx",
+      "src/server/dashboard-summary.ts"
+    ],
+    "src/app/(workspace)/dashboard/error.tsx": [
+      "src/components/workspace-page-heading.tsx"
+    ],
+    "src/app/(workspace)/dashboard/loading.tsx": [
+      "src/app/(workspace)/dashboard/dashboard-overview.tsx"
+    ],
+    "src/app/(workspace)/dashboard/page.tsx": [
+      "src/app/(workspace)/dashboard/dashboard-overview.tsx",
+      "src/lib/permissions.ts",
+      "src/server/dashboard-summary.ts",
+      "src/server/require-active-user.ts"
+    ],
+    "src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/error.tsx": [
+      "src/components/workspace-page-heading.tsx"
+    ],
+    "src/app/(workspace)/guests/[visitId]/borrowings/[borrowingId]/loading.tsx": [
+      "src/components/workspace-page-heading.tsx"
+    ],
+    "src/app/(workspace)/guests/[visitId]/error.tsx": [
+      "src/components/workspace-page-heading.tsx"
+    ],
+    "src/app/(workspace)/guests/[visitId]/loading.tsx": [
+      "src/components/workspace-page-heading.tsx"
+    ],
+    "src/app/(workspace)/guests/[visitId]/not-found.tsx": [
+      "src/components/workspace-page-heading.tsx"
+    ],
+    "src/app/(workspace)/inventory/[itemId]/reactivations/error.tsx": [
+      "src/components/workspace-page-heading.tsx"
+    ],
+    "src/app/(workspace)/inventory/[itemId]/reactivations/loading.tsx": [
+      "src/components/workspace-page-heading.tsx"
+    ],
+    "src/app/(workspace)/inventory/[itemId]/reactivations/page.tsx": [
+      "src/app/(workspace)/inventory/inventory-action.tsx",
+      "src/components/workspace-page-heading.tsx",
+      "src/lib/permissions.ts",
+      "src/server/item-reactivation-input.ts",
+      "src/server/item-reactivation.ts",
+      "src/server/require-active-user.ts"
+    ],
+    "src/app/(workspace)/inventory/deactivation-requests/error.tsx": [
+      "src/components/workspace-page-heading.tsx"
+    ],
+    "src/app/(workspace)/inventory/deactivation-requests/loading.tsx": [
+      "src/components/workspace-page-heading.tsx"
+    ],
+    "src/app/(workspace)/inventory/error.tsx": [
+      "src/components/workspace-page-heading.tsx"
+    ],
+    "src/app/(workspace)/inventory/loading.tsx": [
+      "src/components/workspace-page-heading.tsx"
+    ],
+    "src/app/(workspace)/inventory/stock-loss/error.tsx": [
+      "src/components/workspace-page-heading.tsx"
+    ],
+    "src/app/(workspace)/inventory/stock-loss/loading.tsx": [
+      "src/components/workspace-page-heading.tsx"
+    ],
+    "src/app/(workspace)/layout.tsx": [
+      "src/app/(workspace)/workspace-shell.tsx",
+      "src/lib/navigation.ts",
+      "src/server/require-active-user.ts"
+    ],
+    "src/app/(workspace)/maintenance/new/page.tsx": [
+      "src/app/(workspace)/maintenance/unit-picker.tsx",
+      "src/components/workspace-page-heading.tsx",
+      "src/lib/permissions.ts",
+      "src/server/require-active-user.ts"
+    ],
+    "src/app/(workspace)/workspace-navigation.tsx": [
+      "src/components/workspace-icon.tsx",
+      "src/lib/navigation.ts"
+    ],
+    "src/app/(workspace)/workspace-shell.tsx": [
+      "src/app/(workspace)/workspace-navigation.tsx",
+      "src/components/logout-button.tsx",
+      "src/components/workspace-breadcrumbs.tsx",
+      "src/components/workspace-control-icon.tsx",
+      "src/lib/navigation.ts",
+      "src/lib/panel-motion.ts"
+    ]
+  }
+}

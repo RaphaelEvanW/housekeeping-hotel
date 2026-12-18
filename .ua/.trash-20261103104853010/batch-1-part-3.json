@@ -1,0 +1,1149 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/api/unit-verifications/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/unit-verifications/route.ts",
+      "summary": "Implements the POST API route for app / api / unit-verifications. The handler connects the request boundary to the corresponding Housekeeping workflow.",
+      "tags": [
+        "api-handler",
+        "route-handler",
+        "housekeeping",
+        "request-boundary"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/account-administration-http.ts",
+      "type": "file",
+      "name": "account-administration-http.ts",
+      "filePath": "src/server/account-administration-http.ts",
+      "summary": "Provides server-side server account administration http logic, including administration Headers, account Query, account Error Response. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/account-administration.ts",
+      "type": "file",
+      "name": "account-administration.ts",
+      "filePath": "src/server/account-administration.ts",
+      "summary": "Provides server-side server account administration logic, including Account Administration Error, save Account, reset Account Password, list Accounts. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/server/authorize-api.ts",
+      "type": "file",
+      "name": "authorize-api.ts",
+      "filePath": "src/server/authorize-api.ts",
+      "summary": "Provides server-side server authorize api logic, including authorize Api. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/confirm-stock-loss-input.ts",
+      "type": "file",
+      "name": "confirm-stock-loss-input.ts",
+      "filePath": "src/server/confirm-stock-loss-input.ts",
+      "summary": "Provides server-side server confirm stock loss input logic, including confirm Stock Loss Input Schema. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/confirm-stock-loss.ts",
+      "type": "file",
+      "name": "confirm-stock-loss.ts",
+      "filePath": "src/server/confirm-stock-loss.ts",
+      "summary": "Provides server-side server confirm stock loss logic, including confirm Stock Loss. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/server/get-active-user.ts",
+      "type": "file",
+      "name": "get-active-user.ts",
+      "filePath": "src/server/get-active-user.ts",
+      "summary": "Provides server-side server get active user logic, including get Active User. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/issue-borrowing-input.ts",
+      "type": "file",
+      "name": "issue-borrowing-input.ts",
+      "filePath": "src/server/issue-borrowing-input.ts",
+      "summary": "Provides server-side server issue borrowing input logic, including issue Borrowing Input Schema. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/server/issue-borrowing.ts",
+      "type": "file",
+      "name": "issue-borrowing.ts",
+      "filePath": "src/server/issue-borrowing.ts",
+      "summary": "Provides server-side server issue borrowing logic, including Issue Borrowing Error, issue Borrowing. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/server/item-deactivation.ts",
+      "type": "file",
+      "name": "item-deactivation.ts",
+      "filePath": "src/server/item-deactivation.ts",
+      "summary": "Provides server-side server item deactivation logic, including Item Deactivation Error, request Item Deactivation, decide Item Deactivation, cancel Item Deactivation. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/server/item-unit-history.ts",
+      "type": "file",
+      "name": "item-unit-history.ts",
+      "filePath": "src/server/item-unit-history.ts",
+      "summary": "Provides server-side server item unit history logic, including get Item Unit History. It keeps this workflow's validation and data operations in the server layer.",
+      "tags": [
+        "server-logic",
+        "domain-service",
+        "housekeeping",
+        "data-access"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/unit-verifications/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/unit-verifications/route.ts",
+      "lineRange": [
+        16,
+        97
+      ],
+      "summary": "Processes the requested creation or workflow action through route.ts for App Api Unit Verifications.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/account-administration-http.ts:accountQuery",
+      "type": "function",
+      "name": "accountQuery",
+      "filePath": "src/server/account-administration-http.ts",
+      "lineRange": [
+        10,
+        18
+      ],
+      "summary": "Handles account query as part of the account administration http workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/account-administration-http.ts:accountErrorResponse",
+      "type": "function",
+      "name": "accountErrorResponse",
+      "filePath": "src/server/account-administration-http.ts",
+      "lineRange": [
+        20,
+        51
+      ],
+      "summary": "Handles account error response as part of the account administration http workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/account-administration.ts:visibleAccess",
+      "type": "function",
+      "name": "visibleAccess",
+      "filePath": "src/server/account-administration.ts",
+      "lineRange": [
+        83,
+        92
+      ],
+      "summary": "Handles visible access as part of the account administration workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/account-administration.ts:eventView",
+      "type": "function",
+      "name": "eventView",
+      "filePath": "src/server/account-administration.ts",
+      "lineRange": [
+        94,
+        105
+      ],
+      "summary": "Handles event view as part of the account administration workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/account-administration.ts:lockAdministration",
+      "type": "function",
+      "name": "lockAdministration",
+      "filePath": "src/server/account-administration.ts",
+      "lineRange": [
+        117,
+        146
+      ],
+      "summary": "Handles lock administration as part of the account administration workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/account-administration.ts:roleIds",
+      "type": "function",
+      "name": "roleIds",
+      "filePath": "src/server/account-administration.ts",
+      "lineRange": [
+        148,
+        160
+      ],
+      "summary": "Handles role ids as part of the account administration workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/account-administration.ts:saveAccount",
+      "type": "function",
+      "name": "saveAccount",
+      "filePath": "src/server/account-administration.ts",
+      "lineRange": [
+        162,
+        350
+      ],
+      "summary": "Creates or persists account as part of the account administration workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/account-administration.ts:resetAccountPassword",
+      "type": "function",
+      "name": "resetAccountPassword",
+      "filePath": "src/server/account-administration.ts",
+      "lineRange": [
+        352,
+        466
+      ],
+      "summary": "Handles reset account password as part of the account administration workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/account-administration.ts:listAccounts",
+      "type": "function",
+      "name": "listAccounts",
+      "filePath": "src/server/account-administration.ts",
+      "lineRange": [
+        468,
+        506
+      ],
+      "summary": "Reads or assembles accounts as part of the account administration workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/account-administration.ts:getAccount",
+      "type": "function",
+      "name": "getAccount",
+      "filePath": "src/server/account-administration.ts",
+      "lineRange": [
+        508,
+        546
+      ],
+      "summary": "Reads or assembles account as part of the account administration workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/server/account-administration.ts:AccountAdministrationError",
+      "type": "class",
+      "name": "AccountAdministrationError",
+      "filePath": "src/server/account-administration.ts",
+      "lineRange": [
+        32,
+        37
+      ],
+      "summary": "Defines account administration error as a reusable type for account administration.",
+      "tags": [
+        "class",
+        "housekeeping",
+        "domain-type"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/authorize-api.ts:authorizeApi",
+      "type": "function",
+      "name": "authorizeApi",
+      "filePath": "src/server/authorize-api.ts",
+      "lineRange": [
+        14,
+        55
+      ],
+      "summary": "Handles authorize api as part of the authorize api workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/confirm-stock-loss.ts:confirmStockLoss",
+      "type": "function",
+      "name": "confirmStockLoss",
+      "filePath": "src/server/confirm-stock-loss.ts",
+      "lineRange": [
+        28,
+        149
+      ],
+      "summary": "Confirms stock loss as part of the confirm stock loss workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/get-active-user.ts:getActiveUser",
+      "type": "function",
+      "name": "getActiveUser",
+      "filePath": "src/server/get-active-user.ts",
+      "lineRange": [
+        8,
+        45
+      ],
+      "summary": "Reads or assembles active user as part of the get active user workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/issue-borrowing.ts:findReplay",
+      "type": "function",
+      "name": "findReplay",
+      "filePath": "src/server/issue-borrowing.ts",
+      "lineRange": [
+        59,
+        86
+      ],
+      "summary": "Handles find replay as part of the issue borrowing workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/issue-borrowing.ts:issueBorrowing",
+      "type": "function",
+      "name": "issueBorrowing",
+      "filePath": "src/server/issue-borrowing.ts",
+      "lineRange": [
+        88,
+        443
+      ],
+      "summary": "Issues borrowing as part of the issue borrowing workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/server/issue-borrowing.ts:IssueBorrowingError",
+      "type": "class",
+      "name": "IssueBorrowingError",
+      "filePath": "src/server/issue-borrowing.ts",
+      "lineRange": [
+        25,
+        33
+      ],
+      "summary": "Defines issue borrowing error as a reusable type for issue borrowing.",
+      "tags": [
+        "class",
+        "housekeeping",
+        "domain-type"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/item-deactivation.ts:requestItemDeactivation",
+      "type": "function",
+      "name": "requestItemDeactivation",
+      "filePath": "src/server/item-deactivation.ts",
+      "lineRange": [
+        29,
+        114
+      ],
+      "summary": "Handles request item deactivation as part of the item deactivation workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/item-deactivation.ts:decideItemDeactivation",
+      "type": "function",
+      "name": "decideItemDeactivation",
+      "filePath": "src/server/item-deactivation.ts",
+      "lineRange": [
+        116,
+        224
+      ],
+      "summary": "Handles decide item deactivation as part of the item deactivation workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/server/item-deactivation.ts:cancelItemDeactivation",
+      "type": "function",
+      "name": "cancelItemDeactivation",
+      "filePath": "src/server/item-deactivation.ts",
+      "lineRange": [
+        226,
+        303
+      ],
+      "summary": "Handles cancel item deactivation as part of the item deactivation workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/server/item-deactivation.ts:ItemDeactivationError",
+      "type": "class",
+      "name": "ItemDeactivationError",
+      "filePath": "src/server/item-deactivation.ts",
+      "lineRange": [
+        19,
+        27
+      ],
+      "summary": "Defines item deactivation error as a reusable type for item deactivation.",
+      "tags": [
+        "class",
+        "housekeeping",
+        "domain-type"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/item-unit-history.ts:visibleNewValues",
+      "type": "function",
+      "name": "visibleNewValues",
+      "filePath": "src/server/item-unit-history.ts",
+      "lineRange": [
+        8,
+        46
+      ],
+      "summary": "Handles visible new values as part of the item unit history workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/server/item-unit-history.ts:getItemUnitHistory",
+      "type": "function",
+      "name": "getItemUnitHistory",
+      "filePath": "src/server/item-unit-history.ts",
+      "lineRange": [
+        48,
+        157
+      ],
+      "summary": "Reads or assembles item unit history as part of the item unit history workflow.",
+      "tags": [
+        "function",
+        "housekeeping",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/api/unit-verifications/route.ts",
+      "target": "function:src/app/api/unit-verifications/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/unit-verifications/route.ts",
+      "target": "function:src/app/api/unit-verifications/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/unit-verifications/route.ts",
+      "target": "file:src/server/authorize-api.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/unit-verifications/route.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/unit-verifications/route.ts",
+      "target": "file:src/server/read-unit-photo-form.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/unit-verifications/route.ts",
+      "target": "file:src/server/unit-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/unit-verifications/route.ts",
+      "target": "file:src/server/validate-mutation-request.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/unit-verifications/route.ts",
+      "target": "file:src/server/verify-units-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/unit-verifications/route.ts",
+      "target": "file:src/server/verify-units.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/account-administration-http.ts",
+      "target": "function:src/server/account-administration-http.ts:accountQuery",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/account-administration-http.ts",
+      "target": "function:src/server/account-administration-http.ts:accountQuery",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/account-administration-http.ts",
+      "target": "function:src/server/account-administration-http.ts:accountErrorResponse",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/account-administration-http.ts",
+      "target": "function:src/server/account-administration-http.ts:accountErrorResponse",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/account-administration-http.ts",
+      "target": "file:src/server/account-administration.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/account-administration-http.ts",
+      "target": "file:src/server/read-json-body.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/account-administration.ts",
+      "target": "function:src/server/account-administration.ts:visibleAccess",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/account-administration.ts",
+      "target": "function:src/server/account-administration.ts:eventView",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/account-administration.ts",
+      "target": "function:src/server/account-administration.ts:lockAdministration",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/account-administration.ts",
+      "target": "function:src/server/account-administration.ts:roleIds",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/account-administration.ts",
+      "target": "function:src/server/account-administration.ts:saveAccount",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/account-administration.ts",
+      "target": "function:src/server/account-administration.ts:saveAccount",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/account-administration.ts",
+      "target": "function:src/server/account-administration.ts:resetAccountPassword",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/account-administration.ts",
+      "target": "function:src/server/account-administration.ts:resetAccountPassword",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/account-administration.ts",
+      "target": "function:src/server/account-administration.ts:listAccounts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/account-administration.ts",
+      "target": "function:src/server/account-administration.ts:listAccounts",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/account-administration.ts",
+      "target": "function:src/server/account-administration.ts:getAccount",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/account-administration.ts",
+      "target": "function:src/server/account-administration.ts:getAccount",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/account-administration.ts",
+      "target": "class:src/server/account-administration.ts:AccountAdministrationError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/account-administration.ts",
+      "target": "class:src/server/account-administration.ts:AccountAdministrationError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/account-administration.ts:eventView",
+      "target": "function:src/server/account-administration.ts:visibleAccess",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/account-administration.ts:eventView",
+      "target": "function:src/server/account-administration.ts:visibleAccess",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/account-administration.ts:saveAccount",
+      "target": "function:src/server/account-administration.ts:lockAdministration",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/account-administration.ts:saveAccount",
+      "target": "function:src/server/account-administration.ts:eventView",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/account-administration.ts:saveAccount",
+      "target": "function:src/server/account-administration.ts:roleIds",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/account-administration.ts:saveAccount",
+      "target": "function:src/server/account-administration.ts:roleIds",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/account-administration.ts:saveAccount",
+      "target": "function:src/server/account-administration.ts:eventView",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/account-administration.ts:resetAccountPassword",
+      "target": "function:src/server/account-administration.ts:lockAdministration",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/account-administration.ts:resetAccountPassword",
+      "target": "function:src/server/account-administration.ts:eventView",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/account-administration.ts:resetAccountPassword",
+      "target": "function:src/server/account-administration.ts:eventView",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/account-administration.ts",
+      "target": "file:src/server/account-administration-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/account-administration.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/authorize-api.ts",
+      "target": "function:src/server/authorize-api.ts:authorizeApi",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/authorize-api.ts",
+      "target": "function:src/server/authorize-api.ts:authorizeApi",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/authorize-api.ts",
+      "target": "file:src/lib/permissions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/authorize-api.ts",
+      "target": "file:src/server/get-active-user.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/confirm-stock-loss-input.ts",
+      "target": "file:src/server/report-stock-missing-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/confirm-stock-loss.ts",
+      "target": "function:src/server/confirm-stock-loss.ts:confirmStockLoss",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/confirm-stock-loss.ts",
+      "target": "function:src/server/confirm-stock-loss.ts:confirmStockLoss",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/confirm-stock-loss.ts",
+      "target": "file:src/server/confirm-stock-loss-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/confirm-stock-loss.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/confirm-stock-loss.ts",
+      "target": "file:src/server/report-stock-missing.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/get-active-user.ts",
+      "target": "function:src/server/get-active-user.ts:getActiveUser",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/get-active-user.ts",
+      "target": "function:src/server/get-active-user.ts:getActiveUser",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/get-active-user.ts",
+      "target": "file:src/server/auth.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/get-active-user.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/issue-borrowing.ts",
+      "target": "function:src/server/issue-borrowing.ts:findReplay",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/issue-borrowing.ts",
+      "target": "function:src/server/issue-borrowing.ts:issueBorrowing",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/issue-borrowing.ts",
+      "target": "function:src/server/issue-borrowing.ts:issueBorrowing",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/issue-borrowing.ts",
+      "target": "class:src/server/issue-borrowing.ts:IssueBorrowingError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/issue-borrowing.ts",
+      "target": "class:src/server/issue-borrowing.ts:IssueBorrowingError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/issue-borrowing.ts:issueBorrowing",
+      "target": "function:src/server/issue-borrowing.ts:findReplay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/issue-borrowing.ts:issueBorrowing",
+      "target": "function:src/server/issue-borrowing.ts:findReplay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/issue-borrowing.ts:issueBorrowing",
+      "target": "function:src/server/issue-borrowing.ts:findReplay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/issue-borrowing.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/issue-borrowing.ts",
+      "target": "file:src/server/issue-borrowing-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/issue-borrowing.ts",
+      "target": "file:src/server/unit-photo.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/item-deactivation.ts",
+      "target": "function:src/server/item-deactivation.ts:requestItemDeactivation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/item-deactivation.ts",
+      "target": "function:src/server/item-deactivation.ts:requestItemDeactivation",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/item-deactivation.ts",
+      "target": "function:src/server/item-deactivation.ts:decideItemDeactivation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/item-deactivation.ts",
+      "target": "function:src/server/item-deactivation.ts:decideItemDeactivation",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/item-deactivation.ts",
+      "target": "function:src/server/item-deactivation.ts:cancelItemDeactivation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/item-deactivation.ts",
+      "target": "function:src/server/item-deactivation.ts:cancelItemDeactivation",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/item-deactivation.ts",
+      "target": "class:src/server/item-deactivation.ts:ItemDeactivationError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/item-deactivation.ts",
+      "target": "class:src/server/item-deactivation.ts:ItemDeactivationError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/item-deactivation.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/item-deactivation.ts",
+      "target": "file:src/server/item-deactivation-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/item-unit-history.ts",
+      "target": "function:src/server/item-unit-history.ts:visibleNewValues",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/item-unit-history.ts",
+      "target": "function:src/server/item-unit-history.ts:getItemUnitHistory",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/server/item-unit-history.ts",
+      "target": "function:src/server/item-unit-history.ts:getItemUnitHistory",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/server/item-unit-history.ts:getItemUnitHistory",
+      "target": "function:src/server/item-unit-history.ts:visibleNewValues",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/server/item-unit-history.ts",
+      "target": "file:src/server/db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/item-unit-history.ts",
+      "target": "file:src/server/item-unit-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/server/item-unit-history.ts",
+      "target": "file:src/server/retire-unit-input.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

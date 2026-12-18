@@ -1,0 +1,35 @@
+{
+  "projectRoot": "D:\\Raphael\\Projects\\Housekeeping\\housekeeping",
+  "batchFiles": [
+    {
+      "path": "output/add-stock-dialog.proposed.txt",
+      "language": "txt",
+      "sizeLines": 357,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/add-unit-form-guide.md",
+      "language": "markdown",
+      "sizeLines": 24,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/backend-edit-item-guide.md",
+      "language": "markdown",
+      "sizeLines": 268,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "output/verify-drawer-layout-browser.snippet.txt",
+      "language": "txt",
+      "sizeLines": 68,
+      "fileCategory": "docs"
+    }
+  ],
+  "batchImportData": {
+    "output/add-stock-dialog.proposed.txt": [],
+    "output/add-unit-form-guide.md": [],
+    "output/backend-edit-item-guide.md": [],
+    "output/verify-drawer-layout-browser.snippet.txt": []
+  }
+}

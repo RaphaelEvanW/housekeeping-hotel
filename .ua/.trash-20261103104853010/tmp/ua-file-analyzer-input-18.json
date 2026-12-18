@@ -1,0 +1,28 @@
+{
+  "projectRoot": "D:\\Raphael\\Projects\\Housekeeping\\housekeeping",
+  "batchFiles": [
+    {
+      "path": ".agents/skills/vercel-react-best-practices/AGENTS.md",
+      "language": "markdown",
+      "sizeLines": 3810,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/vercel-react-best-practices/README.md",
+      "language": "markdown",
+      "sizeLines": 123,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/vercel-react-best-practices/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 149,
+      "fileCategory": "docs"
+    }
+  ],
+  "batchImportData": {
+    ".agents/skills/vercel-react-best-practices/AGENTS.md": [],
+    ".agents/skills/vercel-react-best-practices/README.md": [],
+    ".agents/skills/vercel-react-best-practices/SKILL.md": []
+  }
+}

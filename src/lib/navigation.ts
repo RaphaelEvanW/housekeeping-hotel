@@ -24,17 +24,7 @@ const navigationItems = [
     permission: "guests:view",
   },
   {
-    label: "Peminjaman",
-    href: "/borrowings",
-    permission: "borrowing:view",
-  },
-  {
-    label: "Pengembalian",
-    href: "/returns",
-    permission: "returns:view",
-  },
-  {
-    label: "Inspeksi & Perawatan",
+    label: "Inspeksi & Maintenance",
     href: "/maintenance",
     permission: "maintenance:view",
   },
@@ -42,6 +32,11 @@ const navigationItems = [
     label: "Kehilangan",
     href: "/loss",
     permission: "loss:view",
+  },
+  {
+    label: "Audit Stok",
+    href: "/audit",
+    permission: "audit:view",
   },
   {
     label: "Riwayat",
@@ -58,6 +53,11 @@ const navigationItems = [
 const availableRoutes = new Set<string>([
   "/dashboard",
   "/inventory",
+  "/guests",
+  "/loss",
+  "/maintenance",
+  "/audit",
+  "/history",
   "/administration",
 ]);
 
