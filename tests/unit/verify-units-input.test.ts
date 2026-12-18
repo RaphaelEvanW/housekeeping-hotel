@@ -11,7 +11,7 @@ function input() {
         unitId: randomUUID(),
         expectedUpdatedAt: "2026-10-27T00:00:00.000Z",
         result: "FIT_FOR_USE",
-        notes: "  Sudah diperiksa dan layak digunakan.  ",
+        notes: "  Sudah diperiksa dan layak pakai.  ",
       },
     ],
   };
@@ -20,7 +20,7 @@ function input() {
 it("requires per-unit results, notes and a data version", () => {
   expect(verifyUnitsInputSchema.parse(input()).units[0]).toMatchObject({
     result: "FIT_FOR_USE",
-    notes: "Sudah diperiksa dan layak digunakan.",
+    notes: "Sudah diperiksa dan layak pakai.",
   });
 });
 

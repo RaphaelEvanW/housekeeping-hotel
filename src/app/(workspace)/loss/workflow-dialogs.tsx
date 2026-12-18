@@ -92,7 +92,7 @@ function ConditionField({
       {fixed ? (
         <p className="mt-2 text-xs leading-5">
           Klasifikasi kerusakan yang sudah tercatat tetap dipertahankan. Hasil
-          perbaikan dicatat melalui alur perawatan.
+          perbaikan dicatat melalui alur maintenance.
         </p>
       ) : null}
       <FieldError
@@ -183,7 +183,7 @@ export function ProposeSettlementDialog({
       title={"Pengajuan " + methodLabels[method].toLocaleLowerCase("id-ID")}
       description={
         method === "WRITE_OFF"
-          ? "Ajukan dasar penghapusan kewajiban untuk keputusan Management."
+          ? "Ajukan dasar write-off untuk keputusan Management."
           : "Catat penyelesaian yang diterima untuk ditinjau Supervisor. Kewajiban baru selesai setelah disetujui."
       }
       build={async (data, id) => {

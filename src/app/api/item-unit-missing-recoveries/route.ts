@@ -1,6 +1,8 @@
 import { ZodError } from "zod";
 
 import { authorizeApi } from "@/server/authorize-api";
+import { getOperableDepartments } from "@/lib/permissions";
+import { departmentForbidden, legacyUnitBodyOutsideDepartments } from "@/server/department-scope";
 import { PayloadTooLargeError, readJsonBody } from "@/server/read-json-body";
 import { StockMissingError } from "@/server/report-stock-missing";
 import { recoverStockUnit } from "@/server/recover-stock-unit";
@@ -18,8 +20,12 @@ export async function POST(request: Request) {
   if (rejected) return rejected;
 
   try {
+    const body = await readJsonBody(request);
+    if (await legacyUnitBodyOutsideDepartments(body, getOperableDepartments(authorization.user.roles))) {
+      return departmentForbidden();
+    }
     const result = await recoverStockUnit(
-      await readJsonBody(request),
+      body,
       authorization.user.id,
       "MISSING",
     );

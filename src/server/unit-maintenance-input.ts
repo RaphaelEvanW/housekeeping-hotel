@@ -40,7 +40,7 @@ export const receiveMaintainedUnitInputSchema = z
       context.addIssue({
         code: "custom",
         path: ["performedBy"],
-        message: "Pelaksana dan waktu selesai pekerjaan harus diisi bersama.",
+        message: "Teknisi dan waktu selesai pekerjaan harus diisi bersama.",
       });
     }
   });

@@ -156,7 +156,7 @@ const historyValueLabels: Record<string, Readonly<Record<string, string>>> = {
   custody: custodyLabels,
   result: {
     FIT_FOR_USE: "Layak digunakan",
-    UNFIT_FOR_USE: "Tidak layak digunakan",
+    UNFIT_FOR_USE: "Tidak layak pakai",
   },
 };
 
@@ -218,18 +218,18 @@ export function historyEventDetails(event: UnitHistoryEvent) {
         : "Kondisi tercatat",
   ]);
   if (event.action !== "BORROWING_ISSUED") {
-    fields.push(["readiness", "Kesiapan setelah kejadian"]);
+    fields.push(["readiness", "Status siap setelah kejadian"]);
   }
   if (event.action === "ITEM_UNIT_VERIFIED") {
     fields.unshift(["result", "Hasil verifikasi"]);
   }
   if (event.action === "ITEM_UNIT_SENT_TO_ENGINEERING") {
-    fields.unshift(["handedOverTo", "Penerima di Engineering"]);
+    fields.unshift(["handedOverTo", "Diterima oleh Engineering"]);
   }
   if (event.action === "ITEM_UNIT_RECEIVED_FROM_ENGINEERING" || event.action === "ITEM_UNIT_MAINTENANCE_COMPLETED") {
     fields.unshift(
       ["receivedFrom", "Diserahkan oleh"],
-      ["performedBy", "Pelaksana perbaikan"],
+      ["performedBy", "Teknisi"],
     );
   }
 
@@ -307,7 +307,7 @@ export function historyChanges(event: UnitHistoryEvent) {
   const fields: readonly (readonly [string, string])[] = operational
     ? [
         ["condition", "Kondisi"],
-        ["readiness", "Kesiapan"],
+        ["readiness", "Status siap"],
         ["custody", "Pemegang unit"],
       ]
     : [

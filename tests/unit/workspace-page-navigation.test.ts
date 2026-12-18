@@ -14,7 +14,7 @@ afterEach(() => { vi.clearAllMocks(); vi.unstubAllGlobals(); });
 it("shows the nested page hierarchy without matching unrelated prefixes", () => {
   expect(workspaceBreadcrumbs("/inventory/deactivation-requests")).toEqual([
     { href: "/inventory", label: "Inventaris" },
-    { href: "/inventory/deactivation-requests", label: "Pengajuan penonaktifan" },
+    { href: "/inventory/deactivation-requests", label: "Permintaan nonaktif" },
   ]);
   expect(workspaceBreadcrumbs("/dashboard")[0].label).toBe("Dashboard Operasional");
   expect(workspaceBreadcrumbs("/administration")[0].label).toBe("Administrasi");
@@ -26,7 +26,7 @@ it("renders current-route breadcrumbs instead of a static Portal Aset label", ()
   expect(html).toContain("Mövenpick Hotel");
   expect(html).toContain('href="/inventory"');
   expect(html).toContain('aria-current="page"');
-  expect(html).toContain("Pengajuan penonaktifan");
+  expect(html).toContain("Permintaan nonaktif");
   expect(html).not.toContain("Portal Aset");
 });
 
@@ -45,10 +45,10 @@ it("uses a parent fallback when opened in a new tab", () => {
 });
 
 it("keeps a labelled icon button beside the heading, including error headings", () => {
-  const html = renderToStaticMarkup(WorkspacePageHeading({ children: "Pengajuan penonaktifan", fallbackHref: "/inventory" }));
+  const html = renderToStaticMarkup(WorkspacePageHeading({ children: "Permintaan nonaktif", fallbackHref: "/inventory" }));
   expect(html).toContain('aria-label="Kembali ke halaman sebelumnya"');
   expect(html).toContain("rotate-180");
-  expect(html).toContain("Pengajuan penonaktifan");
+  expect(html).toContain("Permintaan nonaktif");
 });
 
 it("does not add back navigation to a root menu heading", () => {

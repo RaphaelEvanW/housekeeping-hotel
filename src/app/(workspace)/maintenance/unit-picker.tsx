@@ -49,7 +49,7 @@ export function MaintenanceUnitPicker() {
   }, [query]);
   return <section className="space-y-4 rounded-lg border border-ws-divider bg-ws-surface p-4 md:p-5">
     <div>
-      <label htmlFor="maintenance-unit-search" className="block text-sm font-medium text-ws-strong">Cari unit untuk perawatan</label>
+      <label htmlFor="maintenance-unit-search" className="block text-sm font-medium text-ws-strong">Cari unit untuk maintenance</label>
       <input id="maintenance-unit-search" type="search" maxLength={100} value={query.q}
         onChange={event => setQuery({ q: event.target.value, page: 1, revision: 0 })}
         placeholder="Nama barang, nomor seri, atau kode unit"
@@ -66,7 +66,7 @@ export function MaintenanceUnitPicker() {
       {current.expired ? <a href="/login" target="_blank" rel="noopener noreferrer" className="ws-button-secondary">Masuk kembali (tab baru)</a>
         : <button type="button" className="ws-button-secondary" onClick={() => setQuery(previous => ({ ...previous, revision: previous.revision + 1 }))}>Coba lagi</button>}
     </div> : <>
-      <ul aria-label="Unit untuk perawatan" className="divide-y divide-ws-divider">
+      <ul aria-label="Unit untuk maintenance" className="divide-y divide-ws-divider">
         {current.data.units.map(unit => <li key={unit.id}>
           <button type="button" aria-pressed={selected?.id === unit.id} onClick={() => setSelected(unit)}
             className={`flex min-h-14 w-full flex-wrap items-center justify-between gap-2 rounded-md px-3 py-3 text-left focus-visible:outline-2 focus-visible:outline-ws-primary ${
@@ -81,7 +81,7 @@ export function MaintenanceUnitPicker() {
         </li>)}
       </ul>
       {!current.data.units.length ? <p className="text-sm">Tidak ada unit yang sesuai. Unit yang masih dipinjam, hilang, atau sedang di Engineering tidak dapat dipilih.</p> : null}
-      <nav aria-label="Halaman unit perawatan" className="flex items-center justify-end gap-3">
+      <nav aria-label="Halaman unit maintenance" className="flex items-center justify-end gap-3">
         <button type="button" className="ws-button-secondary" disabled={query.page <= 1}
           onClick={() => setQuery(previous => ({ ...previous, page: previous.page - 1 }))}>Sebelumnya</button>
         <span className="text-xs tabular-nums">{query.page} / {Math.max(1, current.data.pagination.totalPages)}</span>

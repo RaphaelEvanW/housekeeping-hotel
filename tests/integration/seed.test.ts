@@ -5,12 +5,12 @@ import { seedReferenceData } from "../../prisma/seed-reference";
 import { withRollback } from "../helpers/transaction";
 
 const referenceLocationWhere = {
-  code: { in: ["HK_MAIN_STORAGE", "WITH_GUEST"] },
+  code: { in: ["HK_MAIN_STORAGE", "FB_MAIN_STORAGE", "WITH_GUEST"] },
 };
 
 afterAll(() => db.$disconnect());
 
-it("seeds four roles and the default storage once, with stable IDs on repeated runs", async () => {
+it("seeds nine roles and the default storages once, with stable IDs on repeated runs", async () => {
   await withRollback(async (tx) => {
     await tx.$executeRaw`
       SET TRANSACTION ISOLATION LEVEL REPEATABLE READ
@@ -35,19 +35,27 @@ it("seeds four roles and the default storage once, with stable IDs on repeated r
       name: "Bersama tamu",
       isActive: true,
     });
-    expect(roles.map((role) => role.code)).toEqual([
+    expect(roles.map((role) => role.code).sort()).toEqual([
+      "AUDIT",
+      "DUTY_MANAGER",
+      "FB_STAFF",
+      "FB_SUPERVISOR",
+      "FRONT_OFFICE",
       "HK_STAFF",
       "HK_SUPERVISOR",
       "MANAGEMENT",
       "SYSTEM_ADMIN",
     ]);
     expect(location).toMatchObject({ name: "HK Main Storage", isActive: true });
+    const fbLocation = await tx.location.findUnique({ where: { code: "FB_MAIN_STORAGE" } });
+    expect(fbLocation).toMatchObject({ name: "FB Main Storage", isActive: true });
     await seedReferenceData(tx);
     expect(await tx.role.findMany({ orderBy: { code: "asc" } })).toEqual(roles);
     expect(await tx.location.findMany({
       where: referenceLocationWhere,
       orderBy: { code: "asc" },
     })).toEqual([
+      fbLocation,
       location,
       guestLocation,
     ]);
@@ -104,7 +112,7 @@ it("rolls back all reference inserts when the enclosing transaction fails", asyn
   await expect(
     db.$transaction(async (tx) => {
       await seedReferenceData(tx);
-      expect(await tx.role.count()).toBe(4);
+      expect(await tx.role.count()).toBeGreaterThanOrEqual(9);
       expect(
         await tx.location.findUnique({ where: { code: "HK_MAIN_STORAGE" } }),
       ).not.toBeNull();

@@ -8,7 +8,7 @@ import { prepareUnitPhotoUpload } from "@/lib/stock-upload";
 import { conditionLabels } from "@/lib/unit-state-labels";
 
 const actions = {
-  missing: ["Laporkan belum ditemukan", "/api/item-unit-missing-reports", "report"],
+  missing: ["Laporkan hilang", "/api/item-unit-missing-reports", "report"],
   confirm: ["Konfirmasi hilang", "/api/item-unit-loss-confirmations", "confirmation"],
   recoverMissing: ["Terima kembali unit", "/api/item-unit-missing-recoveries", "recovery"],
   recoverLost: ["Terima kembali unit", "/api/item-unit-recoveries", "recovery"],
@@ -248,7 +248,7 @@ export function InventoryAction({ command }: { command: Command }) {
                 <select name="result" defaultValue="" required className={fieldClass}>
                   <option value="" disabled>Pilih hasil</option>
                   <option value="FIT_FOR_USE">Layak digunakan</option>
-                  <option value="UNFIT_FOR_USE">Belum layak digunakan</option>
+                  <option value="UNFIT_FOR_USE">Belum layak pakai</option>
                 </select>
               </label>
               <label className="block text-xs">

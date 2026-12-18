@@ -45,7 +45,7 @@ export async function completeMaintenance(rawInput: unknown, actorId: string) {
       if (prior) return replay(prior);
       const handover = await tx.auditEvent.findUnique({ where: { id: input.handoverId }, select });
       if (!handover || handover.action !== "ITEM_UNIT_SENT_TO_ENGINEERING" || handover.entityType !== "ITEM_UNIT") {
-        throw new UnitMaintenanceError("HANDOVER_NOT_FOUND", "Catatan perawatan tidak ditemukan.");
+        throw new UnitMaintenanceError("HANDOVER_NOT_FOUND", "Catatan maintenance tidak ditemukan.");
       }
       const unitId = handover.entityId;
       await tx.$queryRaw`SELECT "id" FROM "item_unit" WHERE "id"=${unitId} FOR UPDATE`;
@@ -57,7 +57,7 @@ export async function completeMaintenance(rawInput: unknown, actorId: string) {
       });
       if (latest?.id !== input.handoverId || unit.lifecycle !== "ACTIVE" ||
         unit.custody !== "ENGINEERING" || unit.readiness !== "ON_HOLD" || unit.lossState !== "NONE") {
-        throw new UnitMaintenanceError("UNIT_STATE_CONFLICT", "Unit tidak berada dalam perawatan ini. Muat ulang data.");
+        throw new UnitMaintenanceError("UNIT_STATE_CONFLICT", "Unit tidak berada dalam maintenance ini. Muat ulang data.");
       }
       if (unit.updatedAt.toISOString() !== input.expectedUpdatedAt) throw new UnitMaintenanceError("STALE_UNIT", "Data unit sudah berubah. Muat ulang sebelum melanjutkan.");
       if (await tx.borrowingLine.findFirst({ where: { unitId, status: "OUTSTANDING" }, select: { id: true } })) {
@@ -67,11 +67,11 @@ export async function completeMaintenance(rawInput: unknown, actorId: string) {
         entityType: "ITEM_UNIT", entityId: unitId, action: { in: [COMPLETION_ACTION, "ITEM_UNIT_RECEIVED_FROM_ENGINEERING"] },
         newValues: { path: ["handoverId"], equals: input.handoverId },
       }, select: { id: true } });
-      if (existing) throw new UnitMaintenanceError("UNIT_STATE_CONFLICT", "Hasil perawatan sudah dicatat atau unit sudah diterima.");
+      if (existing) throw new UnitMaintenanceError("UNIT_STATE_CONFLICT", "Hasil maintenance sudah dicatat atau unit sudah diterima.");
       const occurredAt = values(handover).occurredAt, completedAt = Date.parse(input.workCompletedAt);
       if (typeof occurredAt !== "string" || !Number.isFinite(Date.parse(occurredAt)) ||
         completedAt < Date.parse(occurredAt) || completedAt > Date.now()) {
-        throw new UnitMaintenanceError("INVALID_TIME", "Waktu selesai harus setelah perawatan dimulai dan tidak boleh di masa depan.");
+        throw new UnitMaintenanceError("INVALID_TIME", "Waktu selesai harus setelah maintenance dimulai dan tidak boleh di masa depan.");
       }
       await tx.itemUnit.update({ where: { id: unitId }, data: {
         updatedById: actorId, updatedAt: new Date(Math.max(Date.now(), unit.updatedAt.getTime() + 1)),

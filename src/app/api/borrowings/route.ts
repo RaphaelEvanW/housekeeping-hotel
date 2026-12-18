@@ -1,6 +1,8 @@
 import { ZodError } from "zod";
 
 import { authorizeApi } from "@/server/authorize-api";
+import { getOperableDepartments } from "@/lib/permissions";
+import { departmentForbidden, legacyUnitBodyOutsideDepartments } from "@/server/department-scope";
 import {
   issueBorrowing,
   IssueBorrowingError,
@@ -32,6 +34,9 @@ export async function POST(request: Request) {
 
     body = parsed.body;
     photos = parsed.photos;
+    if (await legacyUnitBodyOutsideDepartments(body, getOperableDepartments(authorization.user.roles))) {
+      return departmentForbidden();
+    }
   } catch (error) {
     const tooLarge = error instanceof PayloadTooLargeError;
 

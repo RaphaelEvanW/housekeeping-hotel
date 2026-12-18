@@ -76,7 +76,7 @@ export async function reportStockMissing(rawInput: unknown, actorId: string) {
       ) {
         throw new StockMissingError(
           "UNIT_STATE_CONFLICT",
-          "Unit tidak dapat dilaporkan belum ditemukan pada keadaan saat ini.",
+          "Unit tidak dapat dilaporkan hilang pada keadaan saat ini.",
         );
       }
       if (unit.updatedAt.toISOString() !== input.expectedUpdatedAt) {

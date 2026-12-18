@@ -38,6 +38,13 @@ model User {
   borrowingLossClosures BorrowingLossReport[] @relation("BorrowingLossClosedBy")
   borrowingLossSettlementsProposed BorrowingLossSettlement[] @relation("LossSettlementProposedBy")
   borrowingLossSettlementsDecided BorrowingLossSettlement[] @relation("LossSettlementDecidedBy")
+  stockMovementsCreated StockMovement[] @relation("StockMovementCreatedBy")
+  stockMaintenanceEntriesCreated StockMaintenanceEntry[] @relation("StockMaintenanceCreatedBy")
+  stockMaintenanceReleasesCreated StockMaintenanceRelease[] @relation("StockMaintenanceReleaseCreatedBy")
+  stockAuditsCreated StockAudit[] @relation("StockAuditCreatedBy")
+  stockAuditsStarted StockAudit[] @relation("StockAuditStartedBy")
+  stockAuditsCompleted StockAudit[] @relation("StockAuditCompletedBy")
+  stockAuditLogs StockAuditLog[] @relation("StockAuditLogActor")
 
   @@map("user")
 }
@@ -90,9 +97,19 @@ model Verification {
   @@map("verification")
 }
 
+enum Department {
+  HK
+  FB
+}
+
 enum RoleCode {
   HK_STAFF
   HK_SUPERVISOR
+  FB_STAFF
+  FB_SUPERVISOR
+  AUDIT
+  FRONT_OFFICE
+  DUTY_MANAGER
   MANAGEMENT
   SYSTEM_ADMIN
 }
@@ -130,30 +147,43 @@ model Location {
   units     ItemUnit[]
   returnBatchesDefault ReturnBatch[] @relation("ReturnBatchDefaultLocation")
   returnLines          ReturnLine[] @relation("ReturnLineLocation")
+  stockReturnLines     StockReturnLine[]
+  stockBalances        StockBalance[]
+  stockBatches         StockBatch[]
+  stockIssueAllocations StockIssueAllocation[]
+  stockMaintenanceEntries StockMaintenanceEntry[]
+  stockMaintenanceReleases StockMaintenanceRelease[]
 
   @@map("location")
 }
 
 model Item {
-  id             String   @id @default(uuid())
+  id             String     @id @default(uuid())
   name           String
-  normalizedName String   @unique
+  normalizedName String     @unique
+  department     Department @default(HK)
   description    String?
   photoKey       String? // First-photo cover retained for existing clients.
-  isActive       Boolean  @default(true)
+  isActive       Boolean    @default(true)
   createdById    String
   updatedById    String
-  createdAt      DateTime @default(now()) @db.Timestamptz(3)
-  updatedAt      DateTime @updatedAt @db.Timestamptz(3)
+  createdAt      DateTime   @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime   @updatedAt @db.Timestamptz(3)
 
   createdBy User @relation("ItemCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
   updatedBy User @relation("ItemUpdatedBy", fields: [updatedById], references: [id], onDelete: Restrict)
   units     ItemUnit[]
   stockBatches StockBatch[]
+  stockBalances StockBalance[]
+  stockBorrowingLines StockBorrowingLine[]
+  stockMovements StockMovement[]
+  stockMaintenanceEntries StockMaintenanceEntry[]
+  stockAuditScopeItems StockAuditScopeItem[]
   deactivationRequests ItemDeactivationRequest[]
   photos ItemPhoto[]
   replacementSettlements BorrowingLossSettlement[] @relation("SettlementReplacementItem")
 
+  @@index([isActive, department, name])
   @@index([isActive, name])
   @@map("item")
 }
@@ -239,21 +269,59 @@ model ItemUnit {
   @@map("item_unit")
 }
 
-model StockBatch {
-  id          String   @id
-  itemId      String
-  quantity    Int
-  requestHash String
-  createdById String
-  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+enum StockBalanceStatus {
+  READY
+  IN_CARE
+  PENDING_VERIFICATION
+  MISSING
+  LOST
+  RETIRED
+}
 
-  item      Item       @relation(fields: [itemId], references: [id], onDelete: Restrict)
-  createdBy User       @relation(fields: [createdById], references: [id], onDelete: Restrict)
-  units     ItemUnit[]
+model StockBatch {
+  id                String   @id
+  itemId            String
+  initialLocationId String?
+  quantity          Int
+  requestHash       String
+  createdById       String
+  createdAt         DateTime @default(now()) @db.Timestamptz(3)
+
+  item            Item                @relation(fields: [itemId], references: [id], onDelete: Restrict)
+  initialLocation Location?           @relation(fields: [initialLocationId], references: [id], onDelete: Restrict)
+  createdBy       User                @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  units           ItemUnit[]
+  photos          StockBatchPhoto[]
 
   @@index([itemId, createdAt])
   @@index([createdById])
+  @@index([initialLocationId])
   @@map("stock_batch")
+}
+
+model StockBatchPhoto {
+  id           String @id @default(uuid())
+  stockBatchId String
+  photoKey     String @unique
+
+  stockBatch StockBatch @relation(fields: [stockBatchId], references: [id], onDelete: Restrict)
+
+  @@index([stockBatchId])
+  @@map("stock_batch_photo")
+}
+
+model StockBalance {
+  itemId     String
+  locationId String
+  status     StockBalanceStatus
+  quantity   Int
+
+  item     Item     @relation(fields: [itemId], references: [id], onDelete: Restrict)
+  location Location @relation(fields: [locationId], references: [id], onDelete: Restrict)
+
+  @@id([itemId, locationId, status])
+  @@index([locationId])
+  @@map("stock_balance")
 }
 
 model AuditEvent {
@@ -310,13 +378,13 @@ enum GuestVisitStatus {
 
 model GuestVisit {
   id                         String           @id @default(uuid())
-  primaryGuestName           String
-  normalizedPrimaryGuestName String
+  primaryGuestName           String?
+  normalizedPrimaryGuestName String?
   roomNumber                 String
   bookingNumber              String?
   registrationRequestHash    String?          @db.Char(64)
-  checkInDate                DateTime         @db.Date
-  plannedCheckoutDate        DateTime         @db.Date
+  checkInDate                DateTime?        @db.Date
+  plannedCheckoutDate        DateTime?        @db.Date
   status                     GuestVisitStatus @default(STAYING)
   checkedOutAt               DateTime?        @db.Timestamptz(3)
   isDuplicate                Boolean          @default(false)
@@ -386,10 +454,14 @@ model Borrowing {
   roomNumberSnapshot       String
   issuedById               String
   issuedAt                 DateTime @default(now()) @db.Timestamptz(3)
+  signatureKey             String?  @unique
+  signerName               String?
 
   guestVisit GuestVisit @relation(fields: [guestVisitId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   issuedBy   User       @relation("BorrowingIssuedBy", fields: [issuedById], references: [id], onDelete: Restrict, onUpdate: Restrict)
   lines      BorrowingLine[]
+  stockLines StockBorrowingLine[]
+  stockPhotos StockBorrowingPhoto[]
 
   @@index([guestVisitId, issuedAt])
   @@index([issuedById])
@@ -415,6 +487,49 @@ model BorrowingLine {
   @@unique([id, unitId])
   @@index([unitId])
   @@map("borrowing_line")
+}
+
+model StockBorrowingLine {
+  id                  String @id @default(uuid())
+  borrowingId         String
+  itemId              String
+  issuedQuantity      Int
+  outstandingQuantity Int
+
+  borrowing Borrowing @relation(fields: [borrowingId], references: [id], onDelete: Restrict)
+  item      Item      @relation(fields: [itemId], references: [id], onDelete: Restrict)
+  returns   StockReturnLine[]
+  allocations StockIssueAllocation[]
+  auditChecks StockAuditCheckDetail[]
+
+  @@index([borrowingId])
+  @@index([itemId])
+  @@map("stock_borrowing_line")
+}
+
+model StockBorrowingPhoto {
+  id          String @id @default(uuid())
+  borrowingId String
+  photoKey    String @unique
+
+  borrowing Borrowing @relation(fields: [borrowingId], references: [id], onDelete: Restrict)
+
+  @@index([borrowingId])
+  @@map("stock_borrowing_photo")
+}
+
+model StockIssueAllocation {
+  id                   String @id @default(uuid())
+  stockBorrowingLineId String
+  locationId           String
+  quantity             Int
+
+  stockBorrowingLine StockBorrowingLine @relation(fields: [stockBorrowingLineId], references: [id], onDelete: Restrict)
+  location           Location           @relation(fields: [locationId], references: [id], onDelete: Restrict)
+
+  @@unique([stockBorrowingLineId, locationId])
+  @@index([locationId])
+  @@map("stock_issue_allocation")
 }
 
 model BorrowingLossReport {
@@ -507,11 +622,15 @@ model ReturnBatch {
   defaultLocationId String
   receivedById      String
   receivedAt        DateTime @default(now()) @db.Timestamptz(3)
+  signatureKey      String?  @unique
+  signerName        String?
 
   guestVisit      GuestVisit @relation(fields: [guestVisitId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   defaultLocation Location   @relation("ReturnBatchDefaultLocation", fields: [defaultLocationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   receivedBy      User       @relation("ReturnBatchReceivedBy", fields: [receivedById], references: [id], onDelete: Restrict, onUpdate: Restrict)
   lines           ReturnLine[]
+  stockLines      StockReturnLine[]
+  stockPhotos     StockReturnPhoto[]
 
   @@index([guestVisitId, receivedAt])
   @@index([defaultLocationId])
@@ -535,4 +654,249 @@ model ReturnLine {
   @@index([returnBatchId])
   @@index([locationId])
   @@map("return_line")
+}
+
+model StockReturnLine {
+  id                   String        @id @default(uuid())
+  returnBatchId        String
+  stockBorrowingLineId String
+  locationId           String
+  quantity             Int
+  condition            UnitCondition
+  needsCare            Boolean
+
+  returnBatch        ReturnBatch        @relation(fields: [returnBatchId], references: [id], onDelete: Restrict)
+  stockBorrowingLine StockBorrowingLine @relation(fields: [stockBorrowingLineId], references: [id], onDelete: Restrict)
+  location           Location           @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  maintenanceEntry   StockMaintenanceEntry?
+
+  @@index([returnBatchId])
+  @@index([stockBorrowingLineId])
+  @@index([locationId])
+  @@map("stock_return_line")
+}
+
+model StockReturnPhoto {
+  id            String @id @default(uuid())
+  returnBatchId String
+  photoKey      String @unique
+
+  returnBatch ReturnBatch @relation(fields: [returnBatchId], references: [id], onDelete: Restrict)
+
+  @@index([returnBatchId])
+  @@map("stock_return_photo")
+}
+
+// --- Quantity Ledger, Maintenance & Stock Audit (aligned with AppSheet v1.000228) ---
+
+enum StockMovementType {
+  OPENING
+  STOCK_IN
+  BORROW
+  RETURN
+  CONDITION_TRANSFER
+  MAINTENANCE_RELEASE
+  STOCK_ADJUSTMENT
+}
+
+enum StockMovementStatus {
+  OPENING
+  AVAILABLE
+  BORROWED
+  MAINTENANCE
+  PENDING_VERIFICATION
+  ADJUSTMENT
+}
+
+model StockMovement {
+  id           String              @id @default(uuid())
+  movementKey  String?             @unique
+  itemId       String
+  movementType StockMovementType
+  fromStatus   StockMovementStatus
+  toStatus     StockMovementStatus
+  quantity     Int
+  referenceId  String?
+  notes        String?
+  createdById  String
+  createdAt    DateTime            @default(now()) @db.Timestamptz(3)
+
+  item      Item @relation(fields: [itemId], references: [id], onDelete: Restrict)
+  createdBy User @relation("StockMovementCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@index([itemId, createdAt])
+  @@index([movementType, createdAt])
+  @@map("stock_movement")
+}
+
+enum StockMaintenanceSource {
+  AVAILABLE
+  RETURN
+}
+
+enum StockMaintenanceStatus {
+  DRAFT
+  IN_MAINTENANCE
+  PARTIALLY_RELEASED
+  COMPLETED
+}
+
+model StockMaintenanceEntry {
+  id                String                 @id @default(uuid())
+  itemId            String
+  locationId        String
+  sourceType        StockMaintenanceSource @default(AVAILABLE)
+  stockReturnLineId String?                @unique
+  quantity          Int
+  releasedQuantity  Int                    @default(0)
+  pendingQuantity   Int                    @default(0)
+  status            StockMaintenanceStatus @default(DRAFT)
+  notes             String
+  createdById       String
+  createdAt         DateTime               @default(now()) @db.Timestamptz(3)
+  completedAt       DateTime?              @db.Timestamptz(3)
+
+  item            Item                    @relation(fields: [itemId], references: [id], onDelete: Restrict)
+  location        Location                @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  stockReturnLine StockReturnLine?        @relation(fields: [stockReturnLineId], references: [id], onDelete: Restrict)
+  createdBy       User                    @relation("StockMaintenanceCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  releases        StockMaintenanceRelease[]
+  auditChecks     StockAuditCheckDetail[]
+
+  @@index([itemId, status])
+  @@index([status, createdAt])
+  @@map("stock_maintenance_entry")
+}
+
+model StockMaintenanceRelease {
+  id          String   @id @default(uuid())
+  entryId     String
+  locationId  String
+  quantity    Int
+  notes       String
+  createdById String
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+
+  entry     StockMaintenanceEntry @relation(fields: [entryId], references: [id], onDelete: Restrict)
+  location  Location              @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  createdBy User                  @relation("StockMaintenanceReleaseCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@index([entryId, createdAt])
+  @@map("stock_maintenance_release")
+}
+
+enum StockAuditStatus {
+  DRAFT
+  ACTIVE
+  COMPLETED
+  CANCELED
+}
+
+enum WarehouseCheckStatus {
+  BELUM_DIPERIKSA
+  TERVERIFIKASI
+  BELUM_DAPAT_DIVERIFIKASI
+}
+
+enum AuditCheckType {
+  BORROWED
+  MAINTENANCE
+}
+
+model StockAudit {
+  id          String           @id @default(uuid())
+  sessionCode String           @unique
+  department  Department
+  auditDate   DateTime         @db.Date
+  status      StockAuditStatus @default(DRAFT)
+  notes       String?
+  snapshotAt  DateTime?        @db.Timestamptz(3)
+  startedAt   DateTime?        @db.Timestamptz(3)
+  startedById String?
+  completedAt DateTime?        @db.Timestamptz(3)
+  completedById String?
+  createdById String
+  createdAt   DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime         @updatedAt @db.Timestamptz(3)
+
+  createdBy   User                  @relation("StockAuditCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  startedBy   User?                 @relation("StockAuditStartedBy", fields: [startedById], references: [id], onDelete: Restrict)
+  completedBy User?                 @relation("StockAuditCompletedBy", fields: [completedById], references: [id], onDelete: Restrict)
+  scopeItems  StockAuditScopeItem[]
+  logs        StockAuditLog[]
+
+  @@index([status, createdAt])
+  @@index([department, status])
+  @@map("stock_audit")
+}
+
+model StockAuditScopeItem {
+  id                      String               @id @default(uuid())
+  auditId                 String
+  itemId                  String
+  isInScope               Boolean              @default(true)
+  reservedQty             Int                  @default(0)
+  snapshotWarehouseQty    Int?
+  snapshotBorrowedQty     Int?
+  snapshotMaintenanceQty  Int?
+  borrowedInfoSnapshot    String?
+  maintenanceInfoSnapshot String?
+  warehouseStatus         WarehouseCheckStatus @default(BELUM_DIPERIKSA)
+  warehouseQty            Int?
+  expectedWarehouseQty    Int?
+  warehouseDifference     Int?
+  warehouseReason         String?
+  systemNote              String?
+  countCutoffAt           DateTime?            @db.Timestamptz(3)
+  warehouseCountedById    String?
+  warehouseCountedAt      DateTime?            @db.Timestamptz(3)
+  warehouseUpdatedById    String?
+  warehouseUpdatedAt      DateTime?            @db.Timestamptz(3)
+
+  audit  StockAudit              @relation(fields: [auditId], references: [id], onDelete: Cascade)
+  item   Item                    @relation(fields: [itemId], references: [id], onDelete: Restrict)
+  checks StockAuditCheckDetail[]
+
+  @@unique([auditId, itemId])
+  @@index([itemId, isInScope])
+  @@map("stock_audit_scope_item")
+}
+
+model StockAuditCheckDetail {
+  id                   String               @id @default(uuid())
+  scopeItemId          String
+  checkType            AuditCheckType
+  stockBorrowingLineId String?
+  maintenanceEntryId   String?
+  expectedQty          Int
+  verificationStatus   WarehouseCheckStatus @default(BELUM_DIPERIKSA)
+  verifiedQty          Int?
+  reason               String?
+  needsFollowUp        Boolean              @default(false)
+  countedById          String?
+  countedAt            DateTime?            @db.Timestamptz(3)
+  updatedById          String?
+  updatedAt            DateTime?            @db.Timestamptz(3)
+
+  scopeItem          StockAuditScopeItem    @relation(fields: [scopeItemId], references: [id], onDelete: Cascade)
+  stockBorrowingLine StockBorrowingLine?    @relation(fields: [stockBorrowingLineId], references: [id], onDelete: Restrict)
+  maintenanceEntry   StockMaintenanceEntry? @relation(fields: [maintenanceEntryId], references: [id], onDelete: Restrict)
+
+  @@index([scopeItemId])
+  @@map("stock_audit_check_detail")
+}
+
+model StockAuditLog {
+  id          String   @id @default(uuid())
+  auditId     String
+  actorId     String
+  action      String
+  description String
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+
+  audit StockAudit @relation(fields: [auditId], references: [id], onDelete: Cascade)
+  actor User       @relation("StockAuditLogActor", fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@index([auditId, createdAt])
+  @@map("stock_audit_log")
 }

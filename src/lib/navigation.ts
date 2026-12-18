@@ -24,7 +24,7 @@ const navigationItems = [
     permission: "guests:view",
   },
   {
-    label: "Inspeksi & Perawatan",
+    label: "Inspeksi & Maintenance",
     href: "/maintenance",
     permission: "maintenance:view",
   },
@@ -32,6 +32,11 @@ const navigationItems = [
     label: "Kehilangan",
     href: "/loss",
     permission: "loss:view",
+  },
+  {
+    label: "Audit Stok",
+    href: "/audit",
+    permission: "audit:view",
   },
   {
     label: "Riwayat",
@@ -51,6 +56,7 @@ const availableRoutes = new Set<string>([
   "/guests",
   "/loss",
   "/maintenance",
+  "/audit",
   "/history",
   "/administration",
 ]);

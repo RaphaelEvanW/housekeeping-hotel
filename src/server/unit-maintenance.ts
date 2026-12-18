@@ -449,7 +449,7 @@ async function recordMaintenance(
             ) {
               throw new UnitMaintenanceError(
                 "INVALID_WORK_RESULT",
-                "Perubahan kondisi memerlukan nama pelaksana dan waktu pekerjaan selesai.",
+                "Perubahan kondisi memerlukan nama teknisi dan waktu pekerjaan selesai.",
               );
             }
 

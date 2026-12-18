@@ -4,6 +4,10 @@ import { ZodError } from "zod";
 
 import type { Permission } from "@/lib/permissions";
 import { authorizeApi } from "@/server/authorize-api";
+import { getOperableDepartments } from "@/lib/permissions";
+import { departmentForbidden, isLossReportOutsideDepartments,
+  legacyUnitBodyOutsideDepartments,
+  lossReportIdFromRequest, } from "@/server/department-scope";
 import { PayloadTooLargeError } from "@/server/read-json-body";
 import { readUnitPhotoForm } from "@/server/read-unit-photo-form";
 import {
@@ -45,6 +49,14 @@ export function createUnitConditionPost(options: {
       );
       body = parsed.body;
       photos = parsed.photos;
+      const operable = getOperableDepartments(authorization.user.roles);
+      const lossReportId = lossReportIdFromRequest(request);
+      if (
+        (await legacyUnitBodyOutsideDepartments(body, operable)) ||
+        (lossReportId && (await isLossReportOutsideDepartments(lossReportId, operable)))
+      ) {
+        return departmentForbidden();
+      }
     } catch (error) {
       const tooLarge = error instanceof PayloadTooLargeError;
 

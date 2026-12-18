@@ -17,6 +17,7 @@
     "db:migrate": "prisma migrate deploy",
     "db:migrate:test": "node --import tsx scripts/migrate-test.ts",
     "db:seed": "prisma db seed",
+    "db:backfill-legacy-stock": "node --conditions=react-server --import tsx scripts/backfill-legacy-stock.ts",
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration"

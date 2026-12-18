@@ -233,6 +233,23 @@ export async function receiveReturn(
             );
           }
 
+          const mirrored = await tx.$queryRaw<{ id: string }[]>`
+            SELECT line."id"
+            FROM "borrowing_line" line
+            JOIN "item_unit" u ON u."id" = line."unitId"
+            WHERE line."id" IN (${Prisma.join(lineIds)})
+              AND EXISTS (
+                SELECT 1 FROM "stock_borrowing_line" sl
+                WHERE sl."borrowingId" = line."borrowingId" AND sl."itemId" = u."itemId"
+              )
+          `;
+          if (mirrored.length > 0) {
+            throw new ReceiveReturnError(
+              "LINES_UNAVAILABLE",
+              "Pinjaman ini sudah dicatat sebagai stok jumlah. Terima pengembaliannya lewat pengembalian stok.",
+            );
+          }
+
           const units = await tx.$queryRaw<LockedUnit[]>`
             SELECT "id", "custody", "condition", "readiness", "lossState", "locationId"
             FROM "item_unit"

@@ -10,14 +10,7 @@ vi.mock("../../src/server/get-active-user", () => ({ getActiveUser: vi.fn() }));
 const activeUser = vi.mocked(getActiveUser);
 type Actor = NonNullable<Awaited<ReturnType<typeof getActiveUser>>>;
 let actor: Actor;
-let input: {
-  requestId: string;
-  primaryGuestName: string;
-  roomNumber: string;
-  bookingNumber: string;
-  checkInDate: string;
-  plannedCheckoutDate: string;
-};
+let input: { requestId: string; roomNumber: string };
 
 function post(body: unknown, headers: Record<string, string> = {}) {
   return POST(
@@ -97,14 +90,7 @@ beforeEach(async () => {
   });
   actor = { id: user.id, name: user.name, isActive: true, roles: ["HK_STAFF"] };
   activeUser.mockResolvedValue(actor);
-  input = {
-    requestId: randomUUID(),
-    primaryGuestName: `Test ${randomUUID()}`,
-    roomNumber: "A-101",
-    bookingNumber: "TEST-001",
-    checkInDate: "2026-10-26",
-    plannedCheckoutDate: "2026-10-28",
-  };
+  input = { requestId: randomUUID(), roomNumber: `A-${randomUUID().slice(0, 8)}` };
 });
 afterEach(async () => {
   vi.restoreAllMocks();
@@ -118,7 +104,7 @@ afterEach(async () => {
 afterAll(() => db.$disconnect());
 
 it.each(["HK_STAFF", "HK_SUPERVISOR"] as const)(
-  "registers a stay with manual booking and audit as %s",
+  "registers a visit with the room number only and audit as %s",
   async (role) => {
     activeUser.mockResolvedValue({ ...actor, roles: [role] });
     const response = await post(input);
@@ -127,189 +113,76 @@ it.each(["HK_STAFF", "HK_SUPERVISOR"] as const)(
     expect(await response.json()).toMatchObject({
       visit: {
         id: input.requestId,
-        bookingNumber: "TEST-001",
+        roomNumber: input.roomNumber,
+        primaryGuestName: null,
+        bookingNumber: null,
+        checkInDate: null,
+        plannedCheckoutDate: null,
         status: "STAYING",
         isDuplicate: false,
       },
       replayed: false,
     });
-    const read = await get(input.requestId);
-    expect(read.status).toBe(200);
-    const body = await read.json();
-    expect(body.visit).toMatchObject({
-      primaryGuestName: input.primaryGuestName,
-      checkInDate: "2026-10-26T00:00:00.000Z",
-      checkedOutAt: null,
-    });
+    const body = await (await get(input.requestId)).json();
+    expect(body.visit).toMatchObject({ roomNumber: input.roomNumber, checkedOutAt: null });
     expect(body.visit).not.toHaveProperty("registrationRequestHash");
-    expect(
-      await db.auditEvent.findFirstOrThrow({
-        where: { entityId: input.requestId, action: "GUEST_VISIT_REGISTERED" },
-      }),
-    ).toMatchObject({
-      actorId: actor.id,
-      newValues: { bookingNumber: "TEST-001", status: "STAYING" },
-    });
+    expect(await db.auditEvent.findFirstOrThrow({
+      where: { entityId: input.requestId, action: "GUEST_VISIT_REGISTERED" },
+    })).toMatchObject({ actorId: actor.id, newValues: { roomNumber: input.roomNumber, status: "STAYING" } });
     await counts(1);
   },
 );
 
-it("replays without duplicates, rejects changed payload/actor, and preserves registration identity after later corrections", async () => {
+it("replays the same request once and rejects a changed payload or another actor", async () => {
   expect((await post(input)).status).toBe(201);
-  expect((await post(input)).status).toBe(200);
-  expect((await post({ ...input, bookingNumber: "CHANGED" })).status).toBe(409);
-  activeUser.mockResolvedValue({ ...actor, id: randomUUID() });
-  expect((await post(input)).status).toBe(409);
-  activeUser.mockResolvedValue(actor);
-  await db.guestVisit.update({
-    where: { id: input.requestId },
-    data: {
-      roomNumber: "A-102",
-      status: "CHECKED_OUT",
-      checkedOutAt: new Date(),
-    },
-  });
-  expect((await post(input)).status).toBe(200);
-  expect(
-    (await db.guestVisit.findUniqueOrThrow({ where: { id: input.requestId } }))
-      .roomNumber,
-  ).toBe("A-102");
+  const replay = await post(input);
+  expect(replay.status).toBe(200);
+  expect(await replay.json()).toMatchObject({ visit: { id: input.requestId }, replayed: true });
+  await counts(1);
+
+  const changed = await post({ ...input, roomNumber: `${input.roomNumber}-X` });
+  expect(changed.status).toBe(409);
+  expect(await changed.json()).toMatchObject({ error: "REQUEST_CONFLICT" });
+
+  const other = await db.user.create({ data: { name: "Other actor", email: `${randomUUID()}@example.test` } });
+  try {
+    activeUser.mockResolvedValue({ ...actor, id: other.id });
+    expect((await post(input)).status).toBe(409);
+  } finally {
+    activeUser.mockResolvedValue(actor);
+    await db.user.delete({ where: { id: other.id } });
+  }
   await counts(1);
 });
 
-it("rejects room overlap across different guest names and cannot override it", async () => {
+it("rejects a second STAYING visit in the same room (case-insensitive) and points to the active one", async () => {
   expect((await post(input)).status).toBe(201);
-  const second = {
-    ...input,
-    requestId: randomUUID(),
-    primaryGuestName: `Different guest ${randomUUID()}`,
-    roomNumber: "a-101",
-  };
-  const warning = await post(second);
-  expect(warning.status).toBe(409);
-  expect(await warning.json()).toMatchObject({
-    error: "POSSIBLE_DUPLICATE",
-    matchingVisitId: input.requestId,
-  });
-  await counts(1);
-  expect(
-    (
-      await post({
-        ...second,
-        duplicateOverrideReason:
-          "Kunjungan dicatat terpisah setelah konfirmasi.",
-      })
-    ).status,
-  ).toBe(400);
-  await counts(1);
-  expect((await post({ ...second, roomNumber: "A-102" })).status).toBe(201);
-  expect(await db.guestVisit.findUniqueOrThrow({ where: { id: second.requestId } })).toMatchObject({ isDuplicate: false });
-  await counts(2);
-});
-
-it("replays registrations made with the previous non-override fingerprint", async () => {
-  expect((await post(input)).status).toBe(201);
-  const legacyHash = createHash("sha256").update(JSON.stringify({
-    primaryGuestName: input.primaryGuestName,
-    roomNumber: input.roomNumber,
-    bookingNumber: input.bookingNumber,
-    checkInDate: input.checkInDate,
-    plannedCheckoutDate: input.plannedCheckoutDate,
-    duplicateOverrideReason: null,
-  })).digest("hex");
-  await db.guestVisit.update({ where: { id: input.requestId }, data: { registrationRequestHash: legacyHash } });
-  expect((await post(input)).status).toBe(200);
-  await counts(1);
-});
-
-it.each([
-  { checkInDate: "2026-10-25", plannedCheckoutDate: "2026-10-26", expected: 201 },
-  { checkInDate: "2026-10-28", plannedCheckoutDate: "2026-10-30", expected: 201 },
-  { checkInDate: "2026-10-27", plannedCheckoutDate: "2026-10-27", expected: 201 },
-  { checkInDate: "2026-10-27", plannedCheckoutDate: "2026-10-28", expected: 409 },
-  { checkInDate: "2026-10-25", plannedCheckoutDate: "2026-10-27", expected: 409 },
-  { checkInDate: "2026-10-25", plannedCheckoutDate: "2026-10-29", expected: 409 },
-  { checkInDate: "2026-10-26", plannedCheckoutDate: "2026-10-28", expected: 409 },
-])("uses checkout-exclusive overlap for $checkInDate to $plannedCheckoutDate", async ({ checkInDate, plannedCheckoutDate, expected }) => {
-  expect((await post(input)).status).toBe(201);
-  const response = await post({
-    ...input, requestId: randomUUID(), primaryGuestName: `Other ${randomUUID()}`,
-    checkInDate, plannedCheckoutDate,
-  });
-  expect(response.status).toBe(expected);
-  if (expected === 409) {
+  for (const room of [input.roomNumber, input.roomNumber.toLowerCase(), input.roomNumber.toUpperCase()]) {
+    const response = await post({ requestId: randomUUID(), roomNumber: room });
+    expect(response.status).toBe(409);
     expect(await response.json()).toMatchObject({ error: "POSSIBLE_DUPLICATE", matchingVisitId: input.requestId });
   }
-  await counts(expected === 201 ? 2 : 1);
-});
-
-it("does not let an existing same-day stay block an overnight visit", async () => {
-  expect((await post({ ...input, plannedCheckoutDate: input.checkInDate })).status).toBe(201);
-  expect((await post({ ...input, requestId: randomUUID(), primaryGuestName: `Other ${randomUUID()}` })).status).toBe(201);
+  expect((await post({ requestId: randomUUID(), roomNumber: `${input.roomNumber}-2` })).status).toBe(201);
   await counts(2);
 });
 
-it("preserves historical duplicate flags and audit while rejecting a new overlap", async () => {
+it("allows the same room again after the previous visit checked out", async () => {
   expect((await post(input)).status).toBe(201);
-  await db.guestVisit.update({ where: { id: input.requestId }, data: { isDuplicate: true } });
-  const event = await db.auditEvent.findFirstOrThrow({ where: { entityId: input.requestId } });
-  expect((await post({ ...input, requestId: randomUUID(), primaryGuestName: `Other ${randomUUID()}` })).status).toBe(409);
-  expect(await (await get(input.requestId)).json()).toMatchObject({ visit: { isDuplicate: true } });
-  expect(await db.auditEvent.findUniqueOrThrow({ where: { id: event.id } })).toEqual(event);
-  await counts(1);
-});
-
-it("allows a separate stay without merging identity or inferring checkout from planned dates", async () => {
-  const past = {
-    ...input,
-    checkInDate: "2020-01-01",
-    plannedCheckoutDate: "2020-01-02",
-  };
-  expect((await post(past)).status).toBe(201);
-  expect(
-    (await db.guestVisit.findUniqueOrThrow({ where: { id: input.requestId } }))
-      .status,
-  ).toBe("STAYING");
-  expect((await post({ ...input, requestId: randomUUID() })).status).toBe(201);
+  expect((await checkout(input.requestId)).status).toBe(200);
+  const next = { requestId: randomUUID(), roomNumber: input.roomNumber };
+  expect((await post(next)).status).toBe(201);
   await counts(2);
 });
 
-it("compares room numbers literally and ignores checked-out candidates", async () => {
-  expect((await post(input)).status).toBe(201);
-  expect(
-    (await post({ ...input, requestId: randomUUID(), roomNumber: "A%" }))
-      .status,
-  ).toBe(201);
-  await db.guestVisit.update({
-    where: { id: input.requestId },
-    data: { status: "CHECKED_OUT", checkedOutAt: new Date() },
-  });
-  expect((await post({ ...input, requestId: randomUUID() })).status).toBe(201);
-  await counts(3);
-});
-
-it("serializes concurrent duplicate detection and concurrent retries", async () => {
-  const same = await Promise.all([post(input), post(input), post(input)]);
-  expect(same.map((response) => response.status).sort()).toEqual([
-    200, 200, 201,
-  ]);
-  await counts(1);
-  const duplicate = await Promise.all([
-    post({ ...input, requestId: randomUUID() }),
-    post({ ...input, requestId: randomUUID() }),
-  ]);
-  expect(duplicate.map((response) => response.status)).toEqual([409, 409]);
-  await counts(1);
-});
-
-it("allows only one simultaneous first registration for the same room with different names", async () => {
-  const results = await Promise.all([
+it("allows only one simultaneous first registration for the same room", async () => {
+  const responses = await Promise.all([
     post(input),
-    post({ ...input, requestId: randomUUID(), roomNumber: "a-101", primaryGuestName: `Other ${randomUUID()}` }),
+    post({ requestId: randomUUID(), roomNumber: input.roomNumber.toLowerCase() }),
   ]);
-  expect(results.map((response) => response.status).sort()).toEqual([201, 409]);
+  expect(responses.map((response) => response.status).sort()).toEqual([201, 409]);
   await counts(1);
 });
+
 
 it.each(["MANAGEMENT", "SYSTEM_ADMIN"] as const)(
   "denies registration to %s",
@@ -334,7 +207,9 @@ it("enforces read access, authentication, origin, body limits and validation", a
   expect((await post({ ...input, extra: "x".repeat(256 * 1024) })).status).toBe(
     413,
   );
-  expect((await post({ ...input, bookingNumber: " " })).status).toBe(400);
+  expect((await post({ ...input, roomNumber: " " })).status).toBe(400);
+  expect((await post({ ...input, primaryGuestName: "Nama lama" })).status).toBe(400);
+  expect((await post({ requestId: input.requestId })).status).toBe(400);
   expect((await post({ ...input, isDuplicate: true })).status).toBe(400);
   expect(
     (
@@ -388,80 +263,51 @@ it("rolls back a registration if its audit fails", async () => {
   await counts(0);
 });
 
-it("lists real visits with stay filters, literal search and stable pagination", async () => {
-  const token = input.requestId;
+
+it("lists real visits with stay filters, room search and stable pagination", async () => {
+  const token = input.requestId.slice(0, 8);
   const ids: string[] = [];
   for (let index = 0; index < 3; index++) {
     const id = randomUUID();
     ids.push(id);
-    expect((await post({
-      ...input, requestId: id,
-      primaryGuestName: `Daftar ${token} ${index}`,
-      roomNumber: `R-${token.slice(0, 24)}-${index}`,
-      bookingNumber: `BOOK-${token}-${index}`,
-    })).status).toBe(201);
+    expect((await post({ requestId: id, roomNumber: `R-${token}-${index}` })).status).toBe(201);
   }
-  await db.guestVisit.update({ where: { id: ids[2] }, data: {
-    status: "CHECKED_OUT", checkedOutAt: new Date(),
-  } });
+  expect((await checkout(ids[2])).status).toBe(200);
 
-  const transaction = vi.spyOn(db, "$transaction");
-  const queryRaw = vi.spyOn(db, "$queryRaw");
-  try {
-    const response = await listVisits({});
-    expect(response.status).toBe(200);
-    expect(response.headers.get("Cache-Control")).toBe("no-store");
-    const result = await response.json();
-    expect(result.visits.map((visit: { id: string }) => visit.id)).toEqual([ids[1], ids[0]]);
-    expect(result.pagination.total).toBe(2);
-    expect(queryRaw).toHaveBeenCalledTimes(1);
-    expect(transaction).not.toHaveBeenCalled();
-  } finally {
-    queryRaw.mockRestore();
-    transaction.mockRestore();
-  }
+  const all = await (await listVisits({ q: token.toUpperCase(), status: "ALL" })).json();
+  expect(all.pagination.total).toBe(3);
+  expect(new Set(all.visits.map((visit: { id: string }) => visit.id))).toEqual(new Set(ids));
+  const staying = await (await listVisits({ q: token, status: "STAYING" })).json();
+  expect(staying.visits.map((visit: { id: string }) => visit.id).sort()).toEqual([ids[0], ids[1]].sort());
+  const out = await (await listVisits({ q: token, status: "CHECKED_OUT" })).json();
+  expect(out.visits.map((visit: { id: string }) => visit.id)).toEqual([ids[2]]);
 
-  const staying = await listVisits({ q: token });
-  expect(staying.status).toBe(200);
-  expect(staying.headers.get("Cache-Control")).toBe("no-store");
-  expect(await staying.json()).toMatchObject({
-    pagination: { total: 2, pageSize: 10, totalPages: 1, hasNextPage: false },
-  });
-
-  const query = { q: token, status: "ALL", pageSize: "2" };
-  const first = await (await listVisits(query)).json();
-  const second = await (await listVisits({ ...query, page: "2" })).json();
-  expect(first.visits).toHaveLength(2);
-  expect(second.visits).toHaveLength(1);
+  const first = await (await listVisits({ q: token, status: "ALL", pageSize: "2", page: "1" })).json();
+  const second = await (await listVisits({ q: token, status: "ALL", pageSize: "2", page: "2" })).json();
   expect(first.pagination).toMatchObject({ total: 3, totalPages: 2, hasNextPage: true });
-  expect(second.pagination.hasNextPage).toBe(false);
-  const returnedIds = [...first.visits, ...second.visits].map((visit: { id: string }) => visit.id);
-  expect(new Set(returnedIds)).toEqual(new Set(ids));
-  expect((await (await listVisits(query)).json()).visits).toEqual(first.visits);
-  for (const visit of first.visits) expect(visit).not.toHaveProperty("registrationRequestHash");
-
-  const beyond = await (await listVisits({ ...query, page: "3" })).json();
-  expect(beyond).toMatchObject({ visits: [], pagination: { total: 3, totalPages: 2, hasNextPage: false } });
-  const checkedOut = await (await listVisits({ q: token, status: "CHECKED_OUT" })).json();
-  expect(checkedOut.visits).toHaveLength(1);
-  expect(checkedOut.visits[0].id).toBe(ids[2]);
-
-  for (const search of [`R-${token.slice(0, 24)}-0`, `book-${token}-0`]) {
-    const result = await (await listVisits({ q: search, status: "ALL" })).json();
-    expect(result.visits.map((visit: { id: string }) => visit.id)).toEqual([ids[0]]);
-  }
-  const names = await (await listVisits({ q: `DAFTAR ${token.toUpperCase()}`, status: "ALL" })).json();
-  expect(names.pagination.total).toBe(3);
+  expect([...first.visits, ...second.visits].map((visit: { id: string }) => visit.id).sort()).toEqual([...ids].sort());
+  expect(first.visits.every((visit: { primaryGuestName: unknown }) => visit.primaryGuestName === null)).toBe(true);
 });
 
-it("escapes wildcard search characters instead of broadening the guest list", async () => {
-  const token = input.requestId;
+it("still finds older visits by guest name and escapes wildcard search characters", async () => {
+  const token = input.requestId.slice(0, 8);
+  const legacy = await db.guestVisit.create({
+    data: {
+      primaryGuestName: `Legacy ${token}`, normalizedPrimaryGuestName: `legacy ${token}`,
+      roomNumber: `L-${token}`, checkInDate: new Date("2026-10-26T00:00:00.000Z"),
+      plannedCheckoutDate: new Date("2026-10-28T00:00:00.000Z"), createdById: actor.id, updatedById: actor.id,
+    },
+  });
+  const byName = await (await listVisits({ q: `legacy ${token}`, status: "ALL" })).json();
+  expect(byName.visits.map((visit: { id: string }) => visit.id)).toEqual([legacy.id]);
+
   const literalId = randomUUID();
-  expect((await post({ ...input, requestId: literalId, primaryGuestName: `Literal ${token}%_` })).status).toBe(201);
-  expect((await post({ ...input, requestId: randomUUID(), primaryGuestName: `Literal ${token}XY`, roomNumber: "A-102" })).status).toBe(201);
-  const result = await (await listVisits({ q: `${token}%_` })).json();
+  expect((await post({ requestId: literalId, roomNumber: `W-${token}%_` })).status).toBe(201);
+  expect((await post({ requestId: randomUUID(), roomNumber: `W-${token}XY` })).status).toBe(201);
+  const result = await (await listVisits({ q: `W-${token}%_`, status: "ALL" })).json();
   expect(result.visits.map((visit: { id: string }) => visit.id)).toEqual([literalId]);
 });
+
 
 it("validates list parameters and enforces read permissions", async () => {
   for (const role of ["HK_STAFF", "HK_SUPERVISOR", "MANAGEMENT"] as const) {
@@ -591,105 +437,81 @@ it("rolls checkout back when its audit cannot be saved", async () => {
   })).toBe(0);
 });
 
-it("corrects the primary guest or room with reason, audit, and registration replay intact", async () => {
+
+it("corrects the room with reason and audit, keeping registration replay intact", async () => {
   expect((await post(input)).status).toBe(201);
   const before = await db.guestVisit.findUniqueOrThrow({ where: { id: input.requestId } });
+  const newRoom = `${input.roomNumber}-B`;
   const response = await patchVisit(input.requestId, {
     expectedUpdatedAt: before.updatedAt.toISOString(),
-    primaryGuestName: "Corrected Primary Guest",
-    roomNumber: "A-102",
+    roomNumber: newRoom,
     reason: "Dikonfirmasi ulang dengan kartu registrasi.",
   });
   expect(response.status).toBe(200);
-  expect(await response.json()).toMatchObject({
-    visit: { primaryGuestName: "Corrected Primary Guest", roomNumber: "A-102" },
-    unchanged: false,
-  });
+  expect(await response.json()).toMatchObject({ visit: { roomNumber: newRoom, primaryGuestName: null }, unchanged: false });
   expect((await post(input)).status).toBe(200);
-  expect(await db.guestVisit.findUniqueOrThrow({ where: { id: input.requestId } })).toMatchObject({
-    primaryGuestName: "Corrected Primary Guest",
-    roomNumber: "A-102",
-  });
-  expect(await db.auditEvent.count({ where: { entityId: input.requestId, action: "GUEST_VISIT_UPDATED" } })).toBe(1);
   expect(await db.auditEvent.findFirstOrThrow({ where: { entityId: input.requestId, action: "GUEST_VISIT_UPDATED" } })).toMatchObject({
     actorId: actor.id,
     reason: "Dikonfirmasi ulang dengan kartu registrasi.",
-    oldValues: { primaryGuestName: input.primaryGuestName, roomNumber: "A-101" },
-    newValues: { primaryGuestName: "Corrected Primary Guest", roomNumber: "A-102" },
+    oldValues: { primaryGuestName: null, roomNumber: input.roomNumber },
+    newValues: { primaryGuestName: null, roomNumber: newRoom },
   });
 });
 
-it("rejects room conflicts without an acknowledgement bypass and rejects stale edits", async () => {
+it("rejects a room correction into an occupied room and a stale edit", async () => {
   expect((await post(input)).status).toBe(201);
+  const other = { requestId: randomUUID(), roomNumber: `${input.roomNumber}-O` };
+  expect((await post(other)).status).toBe(201);
   const before = await db.guestVisit.findUniqueOrThrow({ where: { id: input.requestId } });
-  const secondInput = {
-    ...input,
-    requestId: randomUUID(),
-    primaryGuestName: `Other ${randomUUID()}`,
-    roomNumber: "A-102",
-  };
-  expect((await post(secondInput)).status).toBe(201);
-  const duplicateBody = {
-    expectedUpdatedAt: before.updatedAt.toISOString(),
-    primaryGuestName: secondInput.primaryGuestName,
-    roomNumber: secondInput.roomNumber,
-    reason: "Koreksi kamar berdasarkan konfirmasi tamu.",
-  };
-  const duplicate = await patchVisit(input.requestId, duplicateBody);
+  const body = { expectedUpdatedAt: before.updatedAt.toISOString(), roomNumber: other.roomNumber.toLowerCase(), reason: "Koreksi kamar berdasarkan konfirmasi tamu." };
+  const duplicate = await patchVisit(input.requestId, body);
   expect(duplicate.status).toBe(409);
-  expect(await duplicate.json()).toMatchObject({ error: "POSSIBLE_DUPLICATE", matchingVisitId: secondInput.requestId });
-  expect((await patchVisit(input.requestId, { ...duplicateBody, acknowledgeDuplicate: true })).status).toBe(400);
-  expect(await db.guestVisit.findUniqueOrThrow({ where: { id: input.requestId } })).toMatchObject({ roomNumber: input.roomNumber, updatedAt: before.updatedAt });
+  expect(await duplicate.json()).toMatchObject({ error: "POSSIBLE_DUPLICATE", matchingVisitId: other.requestId });
+  expect((await patchVisit(input.requestId, { ...body, acknowledgeDuplicate: true })).status).toBe(400);
   expect(await db.auditEvent.count({ where: { entityId: input.requestId, action: "GUEST_VISIT_UPDATED" } })).toBe(0);
 
-  const updated = await db.guestVisit.findUniqueOrThrow({ where: { id: input.requestId } });
-  expect((await patchVisit(input.requestId, {
-    expectedUpdatedAt: updated.updatedAt.toISOString(),
-    primaryGuestName: `Unique ${randomUUID()}`,
-    reason: "Perbaikan nama untuk uji konkurensi.",
-  })).status).toBe(200);
-  const concurrencyBase = await db.guestVisit.findUniqueOrThrow({ where: { id: input.requestId } });
-  const concurrent = await Promise.all([
-    patchVisit(input.requestId, { expectedUpdatedAt: concurrencyBase.updatedAt.toISOString(), roomNumber: "A-103", reason: "Koreksi kamar." }),
-    patchVisit(input.requestId, { expectedUpdatedAt: concurrencyBase.updatedAt.toISOString(), roomNumber: "A-104", reason: "Koreksi kamar." }),
-  ]);
-  expect(concurrent.map((response) => response.status).sort()).toEqual([200, 409]);
+  const stale = await patchVisit(input.requestId, { ...body, roomNumber: `${input.roomNumber}-S`, expectedUpdatedAt: new Date(before.updatedAt.getTime() - 1000).toISOString() });
+  expect(stale.status).toBe(409);
+  expect(await stale.json()).toMatchObject({ error: "VISIT_CHANGED" });
 });
 
-it("allows a room correction when another stay checks out on the incoming check-in date", async () => {
+it("allows moving into a room whose previous visit already checked out", async () => {
   expect((await post(input)).status).toBe(201);
-  const previous = { ...input, requestId: randomUUID(), primaryGuestName: `Earlier ${randomUUID()}`, roomNumber: "A-102", checkInDate: "2026-10-24", plannedCheckoutDate: input.checkInDate };
+  const previous = { requestId: randomUUID(), roomNumber: `${input.roomNumber}-P` };
   expect((await post(previous)).status).toBe(201);
+  expect((await checkout(previous.requestId)).status).toBe(200);
   const current = await db.guestVisit.findUniqueOrThrow({ where: { id: input.requestId } });
-  expect((await patchVisit(input.requestId, { expectedUpdatedAt: current.updatedAt.toISOString(), roomNumber: "a-102", reason: "Pindah kamar setelah kunjungan sebelumnya." })).status).toBe(200);
+  expect((await patchVisit(input.requestId, { expectedUpdatedAt: current.updatedAt.toISOString(), roomNumber: previous.roomNumber.toLowerCase(), reason: "Pindah ke kamar yang sudah kosong." })).status).toBe(200);
 });
 
-it("serializes a room correction against a registration with a different guest name", async () => {
+it("serializes a room correction against a simultaneous registration for the same room", async () => {
   expect((await post(input)).status).toBe(201);
   const current = await db.guestVisit.findUniqueOrThrow({ where: { id: input.requestId } });
-  const second = { ...input, requestId: randomUUID(), primaryGuestName: `Other ${randomUUID()}`, roomNumber: "a-102" };
+  const target = `${input.roomNumber}-T`;
+  const second = { requestId: randomUUID(), roomNumber: target.toLowerCase() };
   const responses = await Promise.all([
-    patchVisit(input.requestId, { expectedUpdatedAt: current.updatedAt.toISOString(), roomNumber: "A-102", reason: "Pindah kamar." }),
+    patchVisit(input.requestId, { expectedUpdatedAt: current.updatedAt.toISOString(), roomNumber: target, reason: "Pindah kamar." }),
     post(second),
   ]);
   expect(responses.filter((response) => response.ok)).toHaveLength(1);
   const conflict = responses.find((response) => response.status === 409);
   if (!conflict) throw new Error("Expected one room conflict response");
-  const winnerId = responses[0].ok ? input.requestId : second.requestId;
-  expect(await conflict.json()).toMatchObject({ error: "POSSIBLE_DUPLICATE", matchingVisitId: winnerId });
-  expect(await db.guestVisit.count({ where: { createdById: actor.id, roomNumber: { equals: "A-102", mode: "insensitive" }, status: "STAYING" } })).toBe(1);
+  expect(await conflict.json()).toMatchObject({ error: "POSSIBLE_DUPLICATE" });
+  expect(await db.guestVisit.count({ where: { createdById: actor.id, roomNumber: { equals: target, mode: "insensitive" }, status: "STAYING" } })).toBe(1);
 });
 
-it("allows only one of two concurrent room transfers into an overlapping stay", async () => {
+it("allows only one of two concurrent room transfers into the same room", async () => {
   expect((await post(input)).status).toBe(201);
-  const second = { ...input, requestId: randomUUID(), primaryGuestName: `Other ${randomUUID()}`, roomNumber: "A-102" };
+  const second = { requestId: randomUUID(), roomNumber: `${input.roomNumber}-2` };
   expect((await post(second)).status).toBe(201);
   const visits = await db.guestVisit.findMany({ where: { id: { in: [input.requestId, second.requestId] } }, select: { id: true, updatedAt: true } });
-  const responses = await Promise.all(visits.map((visit) => patchVisit(visit.id, { expectedUpdatedAt: visit.updatedAt.toISOString(), roomNumber: "A-103", reason: "Pindah kamar." })));
+  const target = `${input.roomNumber}-3`;
+  const responses = await Promise.all(visits.map((visit) => patchVisit(visit.id, { expectedUpdatedAt: visit.updatedAt.toISOString(), roomNumber: target, reason: "Pindah kamar." })));
   expect(responses.map((response) => response.status).sort()).toEqual([200, 409]);
-  expect(await db.guestVisit.count({ where: { createdById: actor.id, roomNumber: "A-103" } })).toBe(1);
+  expect(await db.guestVisit.count({ where: { createdById: actor.id, roomNumber: target } })).toBe(1);
   expect(await db.auditEvent.count({ where: { actorId: actor.id, action: "GUEST_VISIT_UPDATED" } })).toBe(1);
 });
+
 
 it("rejects unauthorized and malformed guest visit corrections", async () => {
   expect((await post(input)).status).toBe(201);

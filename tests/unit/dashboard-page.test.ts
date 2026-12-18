@@ -6,6 +6,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 import DashboardPage from "../../src/app/(workspace)/dashboard/page";
 import DashboardError from "../../src/app/(workspace)/dashboard/error";
 import DashboardLayout from "../../src/app/(workspace)/dashboard/layout";
+import DashboardLoading from "../../src/app/(workspace)/dashboard/loading";
 import { getDashboardSummary } from "../../src/server/dashboard-summary";
 import { requireActiveUser } from "../../src/server/require-active-user";
 
@@ -28,22 +29,43 @@ const user = { id: "reader", name: "Petugas uji", isActive: true as const };
 
 const summary: Awaited<ReturnType<typeof getDashboardSummary>> = {
   inventory: {
-    registeredUnits: 1234,
-    readyUnits: 751,
-    retiredUnits: 8,
-    onHoldUnits: 26,
-    pendingInspectionUnits: 4,
-    pendingVerificationUnits: 6,
-    missingUnits: 5,
-    lostUnits: 11,
+    registeredQuantity: 1234,
+    ready: 751,
+    borrowed: 23,
+    inCare: 26,
+    pendingVerification: 6,
+    missing: 5,
+    lost: 11,
+    retired: 8,
   },
-  borrowings: { outstandingUnits: 23 },
+  legacyOutstandingUnits: 0,
+  audits: {
+    frozenItems: 3,
+    active: [
+      {
+        id: "audit-1",
+        sessionCode: "AUD-2026-001",
+        department: "HK",
+        auditDate: new Date("2026-12-17T00:00:00Z"),
+        itemCount: 3,
+      },
+    ],
+  },
+  recentMovements: [
+    {
+      id: "move-1",
+      type: "BORROW",
+      quantity: 2,
+      createdAt: new Date("2026-12-17T03:00:00Z"),
+      itemName: "Handuk <b>",
+    },
+  ],
 };
 
 function displayedCounts(html: string) {
   return Object.fromEntries(
     Array.from(
-      html.matchAll(/<dt[^>]*>([^<]+)<\/dt><dd[^>]*>([^<]+)<\/dd>/gu),
+      html.matchAll(/<dt[^>]*>(?:<span[^>]*><\/span>)?([^<]+)<\/dt><dd[^>]*>([^<]+)<\/dd>/gu),
       ([, label, count]) => [label, count],
     ),
   );
@@ -83,50 +105,84 @@ it.each([
   expect(displayedCounts(html)["Siap dipinjam"]).toBe("751");
 });
 
-it("displays the nine service counts without treating them as a breakdown", async () => {
+it("asks the service only for the caller's departments", async () => {
+  renderToStaticMarkup(await DashboardPage());
+  expect(mockSummary).toHaveBeenLastCalledWith(["HK"], { includeActivity: true });
+
+  mockUser.mockResolvedValueOnce({ ...user, roles: ["HK_STAFF", "FB_SUPERVISOR"] });
+  renderToStaticMarkup(await DashboardPage());
+  expect(mockSummary).toHaveBeenLastCalledWith(["HK", "FB"], { includeActivity: true });
+});
+
+it("displays quantity counts from the stock model without unit-level or demo figures", async () => {
   const html = renderToStaticMarkup(await DashboardPage());
 
   expect(displayedCounts(html)).toEqual({
     "Siap dipinjam": "751",
-    "Unit fisik terdaftar": "1.234",
-    "Unit dengan pinjaman terbuka": "23",
-    "Belum siap": "26",
-    "Perlu pemeriksaan": "4",
-    "Menunggu verifikasi": "6",
-    "Belum ditemukan": "5",
+    "Sedang dipinjam": "23",
+    "Dalam maintenance": "26",
+    "Pending verifikasi": "6",
+    "Hilang": "5",
+    "Total stok tercatat": "1.234",
     "Dikonfirmasi hilang": "11",
-    Dipensiunkan: "8",
+    "Barang Pensiun": "8",
   });
-  expect(html).not.toMatch(/Data demonstrasi|Okupansi hotel|Permintaan baru/iu);
+  expect(html).not.toMatch(/Data demonstrasi|Okupansi hotel|Permintaan baru|Unit fisik terdaftar/iu);
+  expect(html).not.toContain("model lama");
 });
 
-it("links to inventory, all guest visits, and loss activity history", async () => {
-  const html = renderToStaticMarkup(await DashboardPage());
-
+it("shows shortcuts only for permitted destinations", async () => {
+  let html = renderToStaticMarkup(await DashboardPage());
   expect(html).toContain('href="/inventory"');
   expect(html).toContain('href="/guests?status=ALL"');
-  expect(html).toContain('href="/history?activity=LOSS"');
+  expect(html).toContain('href="/maintenance"');
+  expect(html).toContain('href="/inventory/stock-loss"');
+  expect(html).not.toContain('href="/audit"');
+
+  mockUser.mockResolvedValueOnce({ ...user, roles: ["AUDIT"] });
+  html = renderToStaticMarkup(await DashboardPage());
+  expect(html).toContain('href="/audit"');
+  expect(html).toContain('href="/inventory/stock-loss"');
 });
 
-it("shows real zero counts when no physical units have been registered", async () => {
+it("lists active audit freezes and the latest stock movements", async () => {
+  const html = renderToStaticMarkup(await DashboardPage());
+
+  expect(html).toContain("AUD-2026-001");
+  expect(html).toContain("barang sedang di-freeze");
+  expect(html).toContain("Dipinjam");
+  expect(html).toContain("Handuk &lt;b&gt;");
+  expect(html).not.toContain("<b>");
+});
+
+it("shows an empty audit state and warns about open unit-model borrowings", async () => {
   mockSummary.mockResolvedValueOnce({
-    inventory: {
-      registeredUnits: 0,
-      readyUnits: 0,
-      retiredUnits: 0,
-      onHoldUnits: 0,
-      pendingInspectionUnits: 0,
-      pendingVerificationUnits: 0,
-      missingUnits: 0,
-      lostUnits: 0,
-    },
-    borrowings: { outstandingUnits: 0 },
+    ...summary,
+    legacyOutstandingUnits: 4,
+    audits: { frozenItems: 0, active: [] },
+    recentMovements: [],
   });
 
   const html = renderToStaticMarkup(await DashboardPage());
 
-  expect(html).toContain("Belum ada unit fisik terdaftar.");
-  expect(Object.values(displayedCounts(html))).toEqual(Array(9).fill("0"));
+  expect(html).toContain("Tidak ada audit stok yang sedang berjalan.");
+  expect(html).toContain("Belum ada pergerakan stok.");
+  expect(html).toContain("4 unit dari peminjaman model lama");
+});
+
+it("shows real zero counts when no stock has been recorded", async () => {
+  mockSummary.mockResolvedValueOnce({
+    ...summary,
+    inventory: {
+      registeredQuantity: 0, ready: 0, borrowed: 0, inCare: 0,
+      pendingVerification: 0, missing: 0, lost: 0, retired: 0,
+    },
+  });
+
+  const html = renderToStaticMarkup(await DashboardPage());
+
+  expect(html).toContain("Belum ada stok tercatat.");
+  expect(Object.values(displayedCounts(html))).toEqual(Array(8).fill("0"));
 });
 
 it("lets unexpected read failures reach the route error boundary", async () => {
@@ -135,26 +191,17 @@ it("lets unexpected read failures reach the route error boundary", async () => {
   await expect(DashboardPage()).rejects.toThrow("dashboard unavailable");
 });
 
-it("streams accessible loading feedback for document navigation", async () => {
-  vi.mocked(headers).mockResolvedValue(new Headers({ "sec-fetch-mode": "navigate" }));
-  const children = createElement("p", null, "Dashboard results");
-  const layout = await DashboardLayout({ children });
-  if (!isValidElement<{ fallback: ReactElement; children: ReactElement }>(layout)) {
-    throw new Error("Expected a document Suspense boundary");
-  }
-  expect(layout.type).toBe(Suspense);
-  expect(layout.props.children).toBe(children);
-  const html = renderToStaticMarkup(layout.props.fallback);
+it("renders accessible loading feedback via route loading.tsx", () => {
+  const html = renderToStaticMarkup(createElement(DashboardLoading));
 
   expect(html).toContain('aria-busy="true"');
   expect(html).toContain('role="status"');
   expect(html).toContain("Memuat ringkasan operasional…");
 });
 
-it("renders the dashboard RSC response without a loading boundary", async () => {
-  vi.mocked(headers).mockResolvedValue(new Headers({ "sec-fetch-mode": "cors" }));
+it("keeps DashboardLayout as a static passthrough without blocking headers()", () => {
   const children = createElement("p", null, "Dashboard results");
-  await expect(DashboardLayout({ children })).resolves.toBe(children);
+  expect(DashboardLayout({ children })).toBe(children);
 });
 
 it("shows a safe retry state after summary errors", () => {

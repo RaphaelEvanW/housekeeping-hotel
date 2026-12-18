@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { getAccessibleDepartments } from "@/lib/permissions";
 import { authorizeApi } from "@/server/authorize-api";
 import { getItemUnits } from "@/server/item-units";
 
@@ -59,6 +60,7 @@ export async function GET(
     parsed.data.itemId,
     parsed.data.after,
     parsed.data.borrowableOnly,
+    getAccessibleDepartments(authorization.user.roles),
   );
 
   if (!result) {

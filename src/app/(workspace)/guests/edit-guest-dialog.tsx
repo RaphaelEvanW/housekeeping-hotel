@@ -18,11 +18,12 @@ import {
   updateGuestVisitInputSchema,
 } from "@/server/guest-visit-input";
 
+import { guestVisitLabel } from "@/lib/guest-visit-label";
+
 type VisitIdentity = {
   id: string;
-  primaryGuestName: string;
+  primaryGuestName: string | null;
   roomNumber: string;
-  bookingNumber: string | null;
   updatedAt: string;
 };
 
@@ -31,9 +32,7 @@ type UpdatePayload = z.infer<typeof updateGuestVisitInputSchema>;
 const successSchema = z.object({
   visit: z.object({
     id: guestVisitIdSchema,
-    primaryGuestName: z.string().min(1),
     roomNumber: z.string().min(1),
-    bookingNumber: z.string().nullable(),
     updatedAt: z.iso.datetime(),
   }),
   unchanged: z.boolean(),
@@ -118,7 +117,7 @@ export function EditGuestDialog({ visit }: { visit: VisitIdentity }) {
     const field = event.target;
     if (
       field instanceof HTMLInputElement &&
-      (field.name === "primaryGuestName" || field.name === "roomNumber")
+      field.name === "roomNumber"
     ) {
       setDuplicate(false);
       setMatchingVisitId("");
@@ -134,23 +133,17 @@ export function EditGuestDialog({ visit }: { visit: VisitIdentity }) {
     const values = new FormData(form);
     const parsed = updateGuestVisitInputSchema.safeParse({
       expectedUpdatedAt: baseline.updatedAt,
-      primaryGuestName: String(values.get("primaryGuestName") ?? ""),
       roomNumber: String(values.get("roomNumber") ?? ""),
-      bookingNumber: String(values.get("bookingNumber") ?? ""),
       reason: String(values.get("reason") ?? ""),
       acknowledgeDuplicate: false,
     });
     if (!parsed.success) {
-      setError("Periksa kembali nama, nomor kamar, nomor booking, dan alasan perubahan.");
+      setError("Periksa kembali nomor kamar dan alasan perubahan.");
       return;
     }
 
     const payload = parsed.data;
-    if (
-      payload.primaryGuestName === baseline.primaryGuestName &&
-      payload.roomNumber === baseline.roomNumber &&
-      payload.bookingNumber === baseline.bookingNumber
-    ) {
+    if (payload.roomNumber === baseline.roomNumber) {
       setError("Belum ada perubahan pada data kunjungan.");
       return;
     }
@@ -177,9 +170,7 @@ export function EditGuestDialog({ visit }: { visit: VisitIdentity }) {
         if (
           !result.success ||
           result.data.visit.id !== visit.id ||
-          result.data.visit.primaryGuestName !== payload.primaryGuestName ||
           result.data.visit.roomNumber !== payload.roomNumber ||
-          result.data.visit.bookingNumber !== payload.bookingNumber ||
           !Number.isFinite(savedAt) ||
           savedAt < baselineAt ||
           (!result.data.unchanged && savedAt <= baselineAt)
@@ -335,7 +326,7 @@ export function EditGuestDialog({ visit }: { visit: VisitIdentity }) {
                 </div>
                 <div className="mt-3 border-t border-ws-divider pt-3">
                   <p className="break-words text-sm font-medium text-ws-strong">
-                    {baseline.primaryGuestName}
+                    {guestVisitLabel(baseline)}
                   </p>
                   <p className="mt-1 text-xs text-ws-text">
                     Kamar {baseline.roomNumber}
@@ -357,29 +348,11 @@ export function EditGuestDialog({ visit }: { visit: VisitIdentity }) {
                   </p>
                   <fieldset disabled={locked} className="space-y-5">
                     <div>
-                      <label htmlFor="edit-guest-name" className="text-sm font-medium">
-                        Nama tamu utama <span aria-hidden="true">*</span>
-                      </label>
-                      <input
-                        ref={nameInput}
-                        id="edit-guest-name"
-                        name="primaryGuestName"
-                        type="text"
-                        autoComplete="off"
-                        required
-                        maxLength={200}
-                        defaultValue={attempted?.primaryGuestName ?? baseline.primaryGuestName}
-                        aria-invalid={Boolean(validation.errors["edit-guest-name"])}
-                        aria-describedby={validation.errors["edit-guest-name"] ? "edit-guest-name-error" : undefined}
-                        className={inputClass}
-                      />
-                      <FieldError id="edit-guest-name-error" message={validation.errors["edit-guest-name"]} />
-                    </div>
-                    <div>
                       <label htmlFor="edit-guest-room" className="text-sm font-medium">
                         Nomor kamar <span aria-hidden="true">*</span>
                       </label>
                       <input
+                        ref={nameInput}
                         id="edit-guest-room"
                         name="roomNumber"
                         type="text"
@@ -392,22 +365,6 @@ export function EditGuestDialog({ visit }: { visit: VisitIdentity }) {
                         className={inputClass}
                       />
                       <FieldError id="edit-guest-room-error" message={validation.errors["edit-guest-room"]} />
-                    </div>
-                    <div>
-                      <label htmlFor="edit-guest-booking" className="text-sm font-medium">
-                        Nomor booking <span aria-hidden="true">*</span>
-                      </label>
-                      <input
-                        id="edit-guest-booking"
-                        name="bookingNumber"
-                        required
-                        maxLength={100}
-                        defaultValue={attempted?.bookingNumber ?? baseline.bookingNumber ?? ""}
-                        aria-invalid={Boolean(validation.errors["edit-guest-booking"])}
-                        aria-describedby={validation.errors["edit-guest-booking"] ? "edit-guest-booking-error" : undefined}
-                        className={inputClass}
-                      />
-                      <FieldError id="edit-guest-booking-error" message={validation.errors["edit-guest-booking"]} />
                     </div>
                     <div>
                       <label htmlFor="edit-guest-reason" className="text-sm font-medium">

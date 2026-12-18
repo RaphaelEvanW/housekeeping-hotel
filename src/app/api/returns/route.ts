@@ -1,6 +1,8 @@
 import { ZodError } from "zod";
 
 import { authorizeApi } from "@/server/authorize-api";
+import { getOperableDepartments } from "@/lib/permissions";
+import { departmentForbidden, legacyUnitBodyOutsideDepartments } from "@/server/department-scope";
 import { receiveReturn, ReceiveReturnError } from "@/server/receive-return";
 import { receiveReturnInputSchema } from "@/server/receive-return-input";
 import { PayloadTooLargeError } from "@/server/read-json-body";
@@ -27,6 +29,9 @@ export async function POST(request: Request) {
     );
     body = parsed.body;
     photos = parsed.photos;
+    if (await legacyUnitBodyOutsideDepartments(body, getOperableDepartments(authorization.user.roles))) {
+      return departmentForbidden();
+    }
   } catch (error) {
     const tooLarge = error instanceof PayloadTooLargeError;
     if (

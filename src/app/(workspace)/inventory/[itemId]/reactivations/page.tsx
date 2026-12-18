@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PendingLink } from "@/components/pending-link";
 import { notFound, redirect } from "next/navigation";
 
 import { WorkspacePageHeading } from "@/components/workspace-page-heading";
@@ -109,23 +109,23 @@ export default async function ItemReactivationsPage({
         className="flex flex-wrap items-center gap-3 text-sm"
       >
         {page > 1 ? (
-          <Link
+          <PendingLink
             href={`${path}?page=${page - 1}`}
             className="ws-button-secondary"
           >
             Sebelumnya
-          </Link>
+          </PendingLink>
         ) : null}
         <span>
           Halaman {page} dari {lastPage}
         </span>
         {pagination.hasNextPage && page < 1000 ? (
-          <Link
+          <PendingLink
             href={`${path}?page=${page + 1}`}
             className="ws-button-secondary"
           >
             Berikutnya
-          </Link>
+          </PendingLink>
         ) : null}
       </nav>
     </main>

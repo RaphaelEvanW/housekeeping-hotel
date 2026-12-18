@@ -41,7 +41,7 @@ const primaryClass =
   "inline-flex min-h-11 items-center justify-center rounded-md border border-ws-primary bg-ws-primary px-4 text-sm font-medium tracking-[0.01em] text-white hover:bg-ws-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-primary disabled:cursor-not-allowed disabled:opacity-60";
 
 type Props = {
-  visit: { id: string; primaryGuestName: string; roomNumber: string };
+  visit: { id: string; primaryGuestName: string | null; roomNumber: string };
   line: { id: string; displayName: string; itemName: string; unitCode: string };
   review?: { id: string; notes: string };
 };
@@ -258,7 +258,7 @@ export function ReportBorrowingLossDialog({ visit, line, review }: Props) {
                 {line.itemName} · {line.unitCode}
               </p>
               <p className="mt-2 break-words text-xs">
-                {visit.primaryGuestName} · Kamar {visit.roomNumber}
+                {visit.primaryGuestName ? `${visit.primaryGuestName} · ` : ""}Kamar {visit.roomNumber}
               </p>
             </div>
           </header>

@@ -7,6 +7,7 @@ import {
   guestVisitIdSchema,
 } from "@/server/guest-visit-input";
 import { guestVisitSelect } from "@/server/guest-visits";
+import { countUnmirroredLegacyOutstanding } from "@/server/legacy-outstanding";
 
 export class GuestVisitCheckoutError extends Error {
   constructor(
@@ -44,9 +45,16 @@ export async function checkoutGuestVisit(
         where: { id },
         select: guestVisitSelect,
       });
-      const outstandingLines = await tx.borrowingLine.count({
-        where: { borrowing: { guestVisitId: id }, status: "OUTSTANDING" },
+      const legacyOutstanding = await countUnmirroredLegacyOutstanding(tx, id);
+      const stockOutstanding = await tx.stockBorrowingLine.aggregate({
+        where: {
+          borrowing: { guestVisitId: id },
+          outstandingQuantity: { gt: 0 },
+        },
+        _sum: { outstandingQuantity: true },
       });
+      const outstandingLines =
+        legacyOutstanding + (stockOutstanding._sum.outstandingQuantity ?? 0);
 
       if (visit.status === "CHECKED_OUT") {
         return { visit, outstandingLines, alreadyCheckedOut: true };

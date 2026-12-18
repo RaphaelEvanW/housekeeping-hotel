@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { WorkspaceFilterDropdown, closeFilterDropdown, filterOptionClass } from "@/components/workspace-filter-dropdown";
+import { useLiveFilterForm } from "@/components/live-filters";
 import { PaginationChevron } from "@/components/pagination-chevron";
 import { ITEM_FILTER_PAGE_SIZE, parseItemFilterOptions, type ItemFilterOptions } from "@/lib/item-filter-options";
 
@@ -13,6 +14,7 @@ type Result = { query: Query } & (
 
 export function ItemFilter({ initialItem, onSelect, activeOnly = false }: { initialItem: Item | null; onSelect?: (item: Item) => void; activeOnly?: boolean }) {
   const [selected, setSelected] = useState(initialItem);
+  const live = useLiveFilterForm();
   const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState<Query>({ q: "", page: 1, revision: 0 });
   const [result, setResult] = useState<Result | null>(null);
@@ -49,6 +51,7 @@ export function ItemFilter({ initialItem, onSelect, activeOnly = false }: { init
   function choose(item: Item | null) {
     setSelected(item);
     if (item) onSelect?.(item);
+    if (!onSelect) live?.apply({ itemId: item?.id ?? "" });
   }
 
   return (

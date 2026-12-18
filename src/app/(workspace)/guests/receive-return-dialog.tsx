@@ -1,5 +1,7 @@
 "use client";
 
+import { guestVisitLabel } from "@/lib/guest-visit-label";
+
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
@@ -18,7 +20,7 @@ type Draft = { line: ReturnUnitChoice; condition: ReturnPayload["lines"][number]
 type Attempt = { payload: ReturnPayload; photos: File[][] };
 
 export function ReceiveReturnDialog({ visit, locations }: {
-  visit: { id: string; primaryGuestName: string; roomNumber: string };
+  visit: { id: string; primaryGuestName: string | null; roomNumber: string };
   locations: { id: string; name: string }[];
 }) {
   const router = useRouter();
@@ -175,7 +177,7 @@ export function ReceiveReturnDialog({ visit, locations }: {
       <form noValidate onSubmit={submit} onInput={validation.onInput} className="flex min-h-0 flex-1 flex-col">
         <header className="shrink-0 border-b border-ws-divider px-5 py-4 sm:px-7">
           <div className="flex items-center justify-between gap-3"><h2 id="receive-return-heading" className="text-sm">Terima pengembalian</h2><button type="button" aria-label="Tutup pengembalian" disabled={locked} onClick={() => setOpen(false)} className="ws-button-secondary size-11 shrink-0 border-transparent bg-transparent p-0"><WorkspaceControlIcon name="close" /></button></div>
-          <div className="mt-3 border-t border-ws-divider pt-4"><p className="break-words text-lg font-semibold text-ws-strong">{visit.primaryGuestName}</p><p className="mt-1 text-sm">Kamar {visit.roomNumber}</p></div>
+          <div className="mt-3 border-t border-ws-divider pt-4"><p className="break-words text-lg font-semibold text-ws-strong">{guestVisitLabel(visit)}</p><p className="mt-1 text-sm">Kamar {visit.roomNumber}</p></div>
         </header>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-7">
           <fieldset disabled={locked} className="min-w-0 space-y-5 disabled:opacity-70"><legend className="sr-only">Pilih unit dan catat penerimaannya</legend>
@@ -192,7 +194,7 @@ export function ReceiveReturnDialog({ visit, locations }: {
                 <div className="space-y-4 border-t border-ws-divider p-4">
                   <p className="text-xs leading-5">Kondisi tercatat: <span className="font-medium text-ws-strong">{conditions[draft.line.unit.condition]}</span>. Pemulihan kondisi dicatat melalui maintenance.</p>
                   <div className="grid gap-4 sm:grid-cols-2"><div><label htmlFor={`return-condition-${index}`} className="block text-sm font-medium text-ws-strong">Kondisi diterima <span aria-hidden="true">*</span></label><select id={`return-condition-${index}`} value={draft.condition} onChange={event => update(draft.line.id, { condition: event.target.value as Draft["condition"] })} className="mt-2 min-h-11 w-full rounded-md border border-ws-control bg-ws-surface px-3 text-sm">{Object.entries(conditions).filter(([value]) => draft.line.unit.condition === "GOOD" || value !== "GOOD").map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></div><div><label htmlFor={`return-location-${index}`} className="block text-sm font-medium text-ws-strong">Lokasi unit <span className="font-normal">(opsional)</span></label><select id={`return-location-${index}`} value={draft.locationId} onChange={event => update(draft.line.id, { locationId: event.target.value })} className="mt-2 min-h-11 w-full rounded-md border border-ws-control bg-ws-surface px-3 text-sm"><option value="">Ikuti lokasi penerimaan</option>{locations.map(location => <option key={location.id} value={location.id}>{location.name}</option>)}</select></div></div>
-                  {draft.condition !== "GOOD" ? <p className="text-xs leading-5 text-ws-warning">Unit diterima kembali dan perlu pemeriksaan Supervisor.</p> : null}
+                  {draft.condition !== "GOOD" ? <p className="text-xs leading-5 text-ws-warning">Unit diterima kembali dan perlu pengecheckan Supervisor.</p> : null}
                   <UnitPhotoField index={index} purpose="return" required={draft.condition !== "GOOD"} error={validation.errors[`return-unit-photo-${index}`]} />
                   <button type="button" className="ws-button-secondary" onClick={() => toggle(draft.line)}>Hapus dari pilihan</button>
                 </div>

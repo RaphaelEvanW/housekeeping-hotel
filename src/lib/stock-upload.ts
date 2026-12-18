@@ -24,7 +24,7 @@ export async function prepareStockUpload<T extends { quantity: number; photos: F
 export async function prepareUnitPhotoUpload(
   data: object,
   photos: File[][],
-  { allowEmptyPhotos = false }: { allowEmptyPhotos?: boolean } = {},
+  { allowEmptyPhotos = false, signature }: { allowEmptyPhotos?: boolean; signature?: Blob } = {},
 ) {
   if (photos.length === 0 || photos.some(files => files.length === 0 ? !allowEmptyPhotos : stockPhotoError(files))) {
     throw new Error("Setiap unit wajib memiliki foto JPEG, PNG, atau WebP maksimal 2 MiB.");
@@ -39,6 +39,7 @@ export async function prepareUnitPhotoUpload(
   const form = new FormData();
   form.set("data", metadata);
   photos.forEach((files, index) => files.forEach(file => form.append(`photo-${index}`, file)));
+  if (signature) form.append("signature", signature, "signature.png");
   const response = new Response(form);
   const contentType = response.headers.get("Content-Type");
   if (!contentType) throw new Error("Unggahan belum dapat disiapkan. Coba lagi.");

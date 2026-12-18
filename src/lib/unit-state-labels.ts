@@ -8,8 +8,8 @@ export const conditionLabels = {
 export const readinessLabels = {
   CLEAR: "Siap",
   ON_HOLD: "Belum siap",
-  PENDING_INSPECTION: "Perlu pemeriksaan",
-  PENDING_VERIFICATION: "Menunggu verifikasi",
+  PENDING_INSPECTION: "Perlu pengecheckan",
+  PENDING_VERIFICATION: "Pending verifikasi",
 } as const;
 
 export const custodyLabels = {

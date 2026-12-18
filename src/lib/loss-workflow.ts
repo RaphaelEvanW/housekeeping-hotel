@@ -2,7 +2,7 @@ import { z } from "zod";
 import { prepareUnitPhotoUpload } from "@/lib/stock-upload";
 
 export const methodLabels = {
-  COMPENSATION: "Kompensasi", REPLACEMENT: "Barang pengganti", WRITE_OFF: "Penghapusan kewajiban",
+  COMPENSATION: "Kompensasi", REPLACEMENT: "Barang pengganti", WRITE_OFF: "Write-off",
 } as const;
 export const lossStatusLabels = {
   PENDING: "Menunggu keputusan", APPROVED: "Disetujui", REJECTED: "Ditolak", CANCELLED: "Dibatalkan",

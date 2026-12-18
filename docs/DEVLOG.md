@@ -1608,3 +1608,72 @@ Retrospective entry based on the implementation and verification recorded when S
 - Saat buka ulang, jeda dari respons selesai sampai daftar tampil turun dari 245 ke 20 ms pada Kehilangan dan dari 224 ke 16 ms pada Perawatan. Kedua daftar masih membutuhkan satu RSC tujuan dan median seluruh request turun dari dua ke satu. Buka dokumen lebih bervariasi. Sampel ini tidak cukup untuk menyimpulkan percepatan dokumen yang konsisten.
 - Browser memverifikasi kedua daftar, fallback dokumen, redirect login tanpa sesi, detail Kehilangan dan formulir Mulai perawatan. Data QA tidak punya catatan yang bisa dibuka sebagai detail Perawatan.
 - Build produksi, typecheck, lint terfokus dan 278 tes unit/integrasi di enam file lulus.
+
+## 2026-12-17 — Model stok kuantitas: Tahap 2b–5b
+
+Konteks: penyelarasan dengan AppSheet v1.000228 dan model stok kuantitas (revisi 5 November 2026). Tidak ada impor atau koneksi ke AppSheet; semua data lokal.
+
+- **2b Backfill lokal:** `scripts/legacy-stock-backfill-plan.ts` (planner murni, ada tes) dan `scripts/backfill-legacy-stock.ts` (dry-run default, `--execute` hanya `housekeeping_dev` localhost, satu transaksi Serializable, menolak jalan ulang). Hasil di DB dev: READY 15 + IN_CARE 6 = 21, 7 baris `stock_borrowing_line` total 33; 21 + 33 = 54 unit. Anti hitung ganda lewat `server/legacy-outstanding.ts`.
+- **3 Inventaris:** filter Department (`getAccessibleDepartments`, `getDefaultDepartment`), kartu dirapikan, panel detail memprioritaskan ringkasan stok; tabel unit lama dilipat.
+- **4a/4b Dialog pinjam dan retur:** `/api/stock-borrowings`, `/api/stock-returns`, `/outstanding-stock`; retur per baris dengan kondisi dan "Perlu maintenance", foto wajib bila ada barang rusak.
+- **4c Registrasi hanya Nomor Kamar:** kolom tamu/tanggal nullable, constraint booking-wajib dilepas, konflik kamar `STAYING`, label `Kamar <nomor>`, PROJECT.md bagian 4 diperbarui. Tes `guest-visits-api` ditulis ulang (24 tes).
+- **5a Maintenance stok:** alur Mulai → Selesai maintenance → Verifikasi Supervisor (pending verifikasi), `requestId` idempoten, `release` langsung dibatasi Supervisor, halaman `/maintenance` terhubung. Riwayat global membaca `StockMovement`. Migrasi `20261217070000`.
+- **Istilah UI:** revisi pemilik (maintenance, Hilang, Pending verifikasi, Write-off, Teknisi, Stock Opname, Barang Pensiun, dll.) dicatat di PROJECT.md bagian 1 dan diterapkan di UI, pesan server, dan tes.
+- **Logo Mövenpick** dipasang di sidebar, login, dan access-denied.
+- **5b Guard dan tes:** `server/department-scope.ts` + guard Department di mutasi stok, maintenance, item, dan foto item; `seed.test.ts` diperbarui ke 9 role + FB_MAIN_STORAGE dan log seed diperbaiki; tes baru `stock-maintenance` (8), `department-mutation-guard` (8), `issue-stock-borrowing` (6), `role-matrix` (22).
+- **Verifikasi:** typecheck bersih; eslint 0 error (9 warning lama); `npm.cmd test -- --no-file-parallelism tests/unit tests/integration` → 94 file, 1464 tes lulus.
+- **Belum dibuktikan:** tampilan browser untuk `/maintenance` baru, registrasi kamar-saja, 409 di UI, dan mobile 390px, karena server dev yang berjalan dimulai sebelum perubahan skema. Rute `item-unit-*` lama dan keputusan deactivation berdasarkan `requestId` belum dijaga Department. Riwayat tamu di detail kunjungan masih membaca pinjaman unit lama.
+
+## 2026-12-17 — Guard rute unit lama + kolom Tamu
+
+- Guard Department ditambahkan ke semua rute unit lama dan keputusan/pembatalan deactivation (`server/department-scope.ts`); detail/history/foto unit lain Department mengembalikan 404, mutasi 403 `DEPARTMENT_FORBIDDEN`. Tes `department-mutation-guard` jadi 10.
+- Daftar tamu: kolom Tamu dihapus, kolom pertama Kamar.
+- Verifikasi: typecheck bersih, eslint bersih, 94 file / 1466 tes lulus. Cek browser dev: registrasi kamar-saja 201, 409 kamar ganda, `/maintenance` dan mobile 375px normal.
+
+## 2026-12-17 — Tanda tangan tamu + peminjaman per nomor kamar
+
+- Migrasi `20261217080000_borrowing_return_signature`; `server/signature.ts`; route baca tanda tangan; field `signature` wajib di peminjaman/pengembalian stok; `SignaturePad` (canvas, layar penuh) di dialog pinjam dan retur.
+- Peminjaman: satu form nomor kamar + barang dari header; kunjungan dibuka otomatis; Daftarkan tamu dihapus dari `/guests`.
+- Tes: signature helper, 3 tes peminjaman per kamar, tes tanda tangan di route pinjam/retur. Verifikasi: typecheck bersih, eslint 0 error, 94 file / 1469 tes lulus. Belum dicek di browser.
+- Detail kunjungan menampilkan daftar peminjaman/pengembalian stok dengan tanda tangan (`listVisitStockTransactions`, tes integrasi). Perbaikan: `SignaturePad` mempertahankan gambar saat masuk/keluar layar penuh. Cek browser: pinjam per kamar 201, retur bertanda tangan 201, tanda tangan terbaca, 375px muat. Verifikasi: typecheck bersih, eslint 0 error, 95 file / 1470 tes lulus.
+
+## 2026-12-17 — Filter live (soft navigation)
+
+- `components/live-filters.tsx` baru; semua form filter `method="get"` diganti. Tombol Terapkan dan `key` remount dihapus sehingga input tak kehilangan fokus dan halaman tidak reload penuh; daftar diredupkan saat transisi.
+- Aturan: teks tertunda 200 ms, Enter langsung; select/dropdown/tanggal langsung; ubah filter reset ke halaman 1; riwayat `replace` kecuali ≥2 filter aktif (`push`); default (mis. status ALL) tidak ditulis ke URL. Tanggal Riwayat divalidasi sebelum navigasi; pesan galat hilang saat filter terapan berubah.
+- Tes: mock `next/navigation` di inventory/history/deactivation unit test dilengkapi; asersi form GET dan tombol Terapkan diganti. Verifikasi: typecheck bersih, eslint 0 error, 95 file / 1470 tes lulus. Browser: guests, inventory, history, stock-loss, deactivation-requests diuji (debounce, fokus, tanpa reload, hapus filter, Back). Belum: /administration, filter detail kunjungan/peminjaman di browser.
+
+## 2026-12-17 — Paket penutup sebelum checkpoint
+
+- Keputusan: tanda tangan hanya tamu; Release → Rilis; Engineering, Vendor eksternal, Dashboard Operasional tetap. PROJECT.md bagian 1 dan alur peminjaman diperbarui; pesan API maintenance memakai kata rilis.
+- KPI "Dikembalikan" di detail tamu menjumlah buah dari `stock_return_line` (tes integrasi baru di `list-visit-stock-transactions`).
+- Logo putih `Mövenpick_Logo_white.svg` (hanya warna merah → #FFFFFF); `BrandLogo` tanpa `bg-white`; teks sidebar jadi "Inventaris dan peminjaman".
+- Ekstrak logika filter live ke `lib/live-filter-query.ts` + tes unit (debounce 200 ms, restart tiap ketikan, cancel, reset page, default, override, replace vs push) dan tes render `/administration`.
+- Cek browser: filter di detail kunjungan dan detail peminjaman tanpa reload; KPI Dikembalikan 0 → 1 pada kunjungan QA-SIG; sidebar memakai logo putih tanpa latar. `/administration` hanya dicek lewat tes render (akun uji tak punya izin IT).
+
+- Verifikasi akhir paket: typecheck bersih, eslint 0 error (9 warning lama), `npm.cmd test -- --no-file-parallelism tests/unit tests/integration` 97 file / 1483 tes lulus. Ringkasan Tahap 2b-5b ada di entri "Model stok kuantitas" dan di CONTEXT.md.
+
+## 2026-12-17 — Temuan code-trace + loading paginasi + refine kartu inventaris
+
+- Departemen dipisah VIEW vs OPERATE (`getViewableDepartments` / `getOperableDepartments`); semua mutasi memakai operable, baca memakai viewable. Guard Department ditambah di outstanding-stock, detail/foto stock-returns, dan semua rute/daftar/halaman loss report. `loss:view` kini juga untuk Audit, Front Office, Duty Manager.
+- Audit stok: snapshot maintenance = in-care + pending verifikasi; `completeStockAudit` menolak selisih minus melebihi READY (`INSUFFICIENT_READY_STOCK`); ringkasan stok memakai transaksi yang sama. Maintenance stok: lock advisory/baris, validasi replay (`REQUEST_MISMATCH`).
+- `POST /api/items` menerima `department` (harus operable); dropdown hanya untuk pengguna multi-departemen. `requestHash` pinjam/retur memuat hash tanda tangan.
+- Loading paginasi: `components/pending-link.tsx` (spinner di dalam tombol + daftar meredup lewat `LiveFilterScope`), dipakai di semua tautan paginasi.
+- Kartu inventaris: pil "Siap N" dihapus; foto abu-abu + badge "Stok kosong"/"Nonaktif"; tombol Detail barang biru tema dan satu baris; seluruh kartu dan baris tabel bisa diklik ke detail (tombol Tambah stok tetap terpisah); ringkasan stok di tabel berupa chip.
+- Tes baru di `department-mutation-guard` (multi-peran, outstanding-stock, return batch + foto, loss report). Belum ada tes khusus untuk snapshot audit, `INSUFFICIENT_READY_STOCK`, replay maintenance, dan validasi `department` di `POST /api/items`.
+- Verifikasi: typecheck bersih, eslint 0 error (9 warning lama), 97 file / 1488 tes lulus; cek browser paginasi, kartu, klik baris/kartu. Belum di-commit.
+
+## 2026-12-18 — Tes sisa paket code-trace + akun uji per role
+
+- Tes baru: `stock-audit-ledger` (snapshot maintenance = in-care + pending, `INSUFFICIENT_READY_STOCK` tanpa efek samping, koreksi plus/minus + ledger), `stock-maintenance` (replay `REQUEST_MISMATCH` untuk create/complete/verify, dua complete bersamaan hanya satu berhasil), `items-api` (validasi `department` pada `POST /api/items`), `role-matrix` (operable vs viewable).
+- Akun dev: password semua akun login di DB dev diganti ke nilai uji yang sama (di luar repo); 5 akun uji role FB/Audit/Front Office/Duty Manager ditambah dan masuk daftar `scripts/create-dev-user.ts`.
+- DB test dibuat ulang setelah Docker dinyalakan ulang; `db:migrate:test` dijalankan.
+- Verifikasi: typecheck bersih, eslint 0 error (9 warning lama), 98 file / 1510 tes lulus.
+
+## 2026-12-18 — Cek browser alur FB
+
+- Akun uji FB staff: login berhasil; `/inventory` kosong untuk FB (semua barang lama HK); dialog tambah barang tanpa dropdown departemen; barang FB uji dibuat dan tampil dengan badge Stok kosong; `/audit` mengarah ke access-denied; URL `?item=` milik barang HK menampilkan "Barang tidak ditemukan".
+- Perbaikan: label header "Divisi Housekeeping" yang tertulis mati kini mengikuti departemen pengguna (`departmentLabel` di `lib/permissions.ts`; inventaris, tamu, dashboard).
+- Belum dicek: tambah stok FB (butuh unggah foto), pinjam/retur FB, dan akun Audit/Front Office/Duty Manager.
+- Keputusan owner: lokasi penerimaan stok tetap dipakai bersama lintas Department (tidak dibatasi per Department); dicatat di `PROJECT.md` bagian 1.
+- Cek browser akun Audit, Front Office, Duty Manager: ketiganya melihat semua divisi (label "Semua divisi"), inventaris dan tamu tanpa tombol tambah/pinjam; `/audit` hanya untuk Audit (Front Office diarahkan ke access-denied); `/loss` terbuka untuk Front Office. Audit membuat draft sesi FB (201, sekitar 6 detik) dan dialog Mulai Audit memakai `confirm()` yang tidak bisa dijawab di panel browser, jadi start/complete audit hanya terbukti lewat tes integrasi.

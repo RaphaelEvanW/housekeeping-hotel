@@ -1,6 +1,8 @@
 import { ZodError } from "zod";
 
 import { authorizeApi } from "@/server/authorize-api";
+import { getOperableDepartments } from "@/lib/permissions";
+import { departmentForbidden, legacyUnitBodyOutsideDepartments } from "@/server/department-scope";
 import { listStockMissingReports } from "@/server/list-stock-missing-reports";
 import { PayloadTooLargeError, readJsonBody } from "@/server/read-json-body";
 import { reportStockMissing, StockMissingError } from "@/server/report-stock-missing";
@@ -54,7 +56,11 @@ export async function POST(request: Request) {
   if (rejected) return rejected;
 
   try {
-    const result = await reportStockMissing(await readJsonBody(request), authorization.user.id);
+    const body = await readJsonBody(request);
+    if (await legacyUnitBodyOutsideDepartments(body, getOperableDepartments(authorization.user.roles))) {
+      return departmentForbidden();
+    }
+    const result = await reportStockMissing(body, authorization.user.id);
     return Response.json(result, { status: result.replayed ? 200 : 201, headers });
   } catch (error) {
     if (error instanceof PayloadTooLargeError) {

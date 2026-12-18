@@ -47,7 +47,7 @@ async function fixture(tx: Prisma.TransactionClient) {
   const borrowingData = {
     guestVisitId: visit.id,
     requestHash: "a".repeat(64),
-    primaryGuestNameSnapshot: visit.primaryGuestName,
+    primaryGuestNameSnapshot: visit.primaryGuestName ?? "Tamu",
     roomNumberSnapshot: visit.roomNumber,
     issuedById: user.id,
   };

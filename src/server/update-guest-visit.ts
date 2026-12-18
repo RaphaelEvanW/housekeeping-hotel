@@ -7,7 +7,7 @@ import {
   updateGuestVisitInputSchema,
 } from "@/server/guest-visit-input";
 import {
-  findOverlappingGuestVisit,
+  findStayingVisitInRoom,
   guestVisitSelect,
   lockGuestVisitRoom,
 } from "@/server/guest-visits";
@@ -89,19 +89,12 @@ export async function updateGuestVisit(
 
       const suspected =
         current.status === "STAYING"
-          ? await findOverlappingGuestVisit(tx, {
-              roomNumber,
-              checkInDate: current.checkInDate.toISOString().slice(0, 10),
-              plannedCheckoutDate: current.plannedCheckoutDate
-                .toISOString()
-                .slice(0, 10),
-              excludeVisitId: id,
-            })
+          ? await findStayingVisitInRoom(tx, { roomNumber, excludeVisitId: id })
           : null;
       if (suspected) {
         throw new GuestVisitUpdateError(
           "POSSIBLE_DUPLICATE",
-          "Kamar sudah terdaftar pada kunjungan aktif dengan rentang menginap yang bertumpang tindih.",
+          "Kamar ini sudah memiliki kunjungan aktif. Buka kunjungan tersebut atau checkout lebih dulu.",
           suspected.id,
         );
       }
@@ -113,7 +106,7 @@ export async function updateGuestVisit(
         where: { id },
         data: {
           primaryGuestName,
-          normalizedPrimaryGuestName: primaryGuestName.toLowerCase(),
+          normalizedPrimaryGuestName: primaryGuestName?.toLowerCase() ?? null,
           roomNumber,
           bookingNumber,
           updatedById: actorId,

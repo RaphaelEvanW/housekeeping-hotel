@@ -1,22 +1,25 @@
 import type { Metadata } from "next";
+import { PendingLink } from "@/components/pending-link";
 import Link from "next/link";
 import Image from "next/image";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
-import { hasPermission } from "@/lib/permissions";
+import { departmentLabel, getAccessibleDepartments, getOperableDepartments, hasPermission } from "@/lib/permissions";
 import { getItemUnits } from "@/server/item-units";
+import { getItemStockSummaries } from "@/server/item-stock-summary";
 import { listItems } from "@/server/list-items";
 import { listItemsInputSchema } from "@/server/list-items-input";
 import { requireActiveUser } from "@/server/require-active-user";
 
+import { LiveFilterClear, LiveFilterForm, LiveFilterPending, LiveFilterScope } from "@/components/live-filters";
 import { InventoryView } from "./inventory-view";
 import { InventoryItemDetail, InventorySelectionLink } from "./inventory-item-detail";
 import { CreateItemDialog } from "./create-item-dialog";
 import { AddStockButton, StockRegistrationProvider } from "./add-stock-dialog";
 import { getStockLocations } from "@/server/stock-locations";
 import { WorkspacePageHeading } from "@/components/workspace-page-heading";
-import { WorkspaceControlIcon } from "@/components/workspace-control-icon";
+import { StockQuantitySummary } from "./stock-quantity-summary";
 
 export const metadata: Metadata = { title: "Inventaris | Housekeeping" };
 
@@ -42,6 +45,7 @@ export default async function InventoryPage({
   const user = await requireActiveUser();
   if (!hasPermission(user.roles, "inventory:view")) redirect("/access-denied");
 
+  const departments = getAccessibleDepartments(user.roles);
   const raw = await searchParams;
   const query = listItemsInputSchema.safeParse({
     q: raw.q,
@@ -76,8 +80,8 @@ export default async function InventoryPage({
   const { q, page } = query.data;
   const { item: selectedId, after } = selection.data;
   const [result, selected, stockLocations] = await Promise.all([
-    listItems(query.data, { includeGallery: false }),
-    selectedId ? getItemUnits(selectedId, after) : Promise.resolve(null),
+    listItems(query.data, { includeGallery: false, departments }),
+    selectedId ? getItemUnits(selectedId, after, false, departments) : Promise.resolve(null),
     hasPermission(user.roles, "inventory:stock:add") ||
     hasPermission(user.roles, "maintenance:receive")
       ? getStockLocations()
@@ -87,6 +91,11 @@ export default async function InventoryPage({
   if (page > 1 && page > Math.max(1, result.pagination.totalPages)) {
     redirect(`/inventory?${new URLSearchParams({ q, page: "1" })}`);
   }
+
+  const stockSummaries = await getItemStockSummaries(
+    result.items.map((item) => item.id),
+    departments,
+  );
 
   function href(values: { page?: number; item?: string; after?: number }) {
     const params = new URLSearchParams();
@@ -109,7 +118,7 @@ export default async function InventoryPage({
         <header className="flex shrink-0 flex-wrap items-start justify-between gap-3">
           <WorkspacePageHeading className="flex-1 basis-80">
             <p className="mb-1 text-[11px] font-medium tracking-wide text-ws-primary uppercase">
-              Divisi Housekeeping
+              {departmentLabel(departments)}
             </p>
             <h1 className="font-heading text-xl leading-7 font-semibold tracking-normal text-ws-strong sm:text-[22px]">
               Katalog & Ketersediaan Aset
@@ -125,14 +134,15 @@ export default async function InventoryPage({
               </Link>
             ) : null}
             <Link href="/inventory/deactivation-requests" prefetch={false} className="inline-flex min-h-11 items-center justify-center rounded-md border border-ws-sidebar bg-ws-sidebar px-3 text-sm leading-5 font-medium tracking-[0.01em] text-white transition-colors duration-150 hover:bg-ws-sidebar/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-primary sm:min-h-9 sm:text-xs motion-reduce:transition-none">
-              Pengajuan penonaktifan
+              Permintaan nonaktif
             </Link>
             {hasPermission(user.roles, "inventory:item:create") ? (
-              <CreateItemDialog />
+              <CreateItemDialog departments={getOperableDepartments(user.roles)} />
             ) : null}
           </div>
         </header>
 
+        <LiveFilterScope>
         <section aria-labelledby="item-list-heading" className="@container flex min-h-0 flex-1 flex-col">
           <div className="mb-3 flex shrink-0 flex-col gap-3 rounded-lg bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,0.05)] sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -146,16 +156,11 @@ export default async function InventoryPage({
                 {result.pagination.total} hasil{q ? ` untuk “${q}”` : ""}
               </p>
             </div>
-            <form
-              action="/inventory"
-              method="get"
-              className="flex w-full gap-2 sm:max-w-md"
-            >
+            <LiveFilterForm className="flex w-full gap-2 sm:max-w-md">
               <label htmlFor="item-search" className="sr-only">
                 Cari nama barang
               </label>
               <input
-                key={q}
                 id="item-search"
                 name="q"
                 defaultValue={q}
@@ -163,17 +168,11 @@ export default async function InventoryPage({
                 placeholder="Cari nama barang"
                 className="min-h-11 min-w-0 flex-1 rounded-md border border-ws-control bg-ws-inset px-3 text-sm text-ws-strong placeholder:text-ws-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-primary sm:min-h-9"
               />
-              <button type="submit" className={`${buttonClass} sm:min-h-9! sm:text-xs!`}>
-                Cari
-              </button>
-              {q ? (
-                <Link href="/inventory" aria-label="Hapus pencarian" title="Hapus pencarian" className={`${buttonClass} size-11 shrink-0 p-0! sm:size-9 sm:min-h-9!`}>
-                  <WorkspaceControlIcon name="close" />
-                </Link>
-              ) : null}
-            </form>
+              {q ? <LiveFilterClear label="Hapus pencarian" className={`${buttonClass} size-11 shrink-0 p-0! sm:size-9 sm:min-h-9!`} /> : null}
+            </LiveFilterForm>
           </div>
 
+          <LiveFilterPending className="flex min-h-0 flex-1 flex-col">
           {result.items.length === 0 ? (
             <div className="min-h-0 flex-1 overflow-y-auto px-5 py-12 text-center">
               <h3 className="font-medium text-ws-strong">
@@ -197,34 +196,41 @@ export default async function InventoryPage({
                   aria-label="Katalog jenis barang"
                   className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,264px),264px))] items-start justify-center gap-4"
                 >
-                  {result.items.map((item) => (
+                  {result.items.map((item) => {
+                    // An inactive item or one with nothing ready cannot be borrowed: grey its photo and say why.
+                    const outOfStock = item.isActive && (stockSummaries.get(item.id)?.ready ?? 0) === 0;
+                    const unavailable = !item.isActive || outOfStock;
+                    return (
                     <li
                       key={item.id}
-                      className={`flex min-w-0 flex-col overflow-hidden rounded-lg bg-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] has-[a[aria-current=true]]:ring-2 has-[a[aria-current=true]]:ring-ws-primary`}
+                      className={`relative flex min-w-0 flex-col overflow-hidden rounded-lg border border-ws-divider bg-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] has-[a[aria-current=true]]:border-ws-primary has-[a[aria-current=true]]:ring-2 has-[a[aria-current=true]]:ring-ws-primary`}
                     >
                       <div className="relative flex aspect-[4/3] items-center justify-center bg-ws-inset">
-                        {item.photoUrl ? (
-                          <Image
-                            src={item.photoUrl}
-                            alt={item.name}
-                            fill
-                            unoptimized
-                            sizes="264px"
-                            className="object-cover"
-                          />
-                        ) : (
-                          <span className="text-xs text-ws-text">
-                            Foto belum tersedia
-                          </span>
-                        )}
+                        <div className={`absolute inset-0 flex items-center justify-center ${unavailable ? "opacity-60 grayscale" : ""}`}>
+                          {item.photoUrl ? (
+                            <Image
+                              src={item.photoUrl}
+                              alt={item.name}
+                              fill
+                              unoptimized
+                              sizes="264px"
+                              className="object-cover"
+                            />
+                          ) : (
+                            <span className="text-xs text-ws-text">
+                              Foto belum tersedia
+                            </span>
+                          )}
+                        </div>
                         <span
-                          className={`absolute top-3 right-3 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold ${item.isActive ? "text-ws-success" : "text-ws-text"}`}
+                          className={`absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[11px] leading-4 font-semibold shadow-[0_1px_2px_rgba(0,0,0,0.15)] ${!item.isActive ? "text-ws-text" : outOfStock ? "text-ws-danger" : "text-ws-success"}`}
                         >
-                          {item.isActive ? "Aktif" : "Nonaktif"}
+                          <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
+                          {!item.isActive ? "Nonaktif" : outOfStock ? "Stok kosong" : "Aktif"}
                         </span>
                       </div>
                       <div className="flex flex-1 flex-col p-4">
-                        <div className="flex h-10 items-center">
+                        <div className="flex min-h-10 items-center">
                           <h3
                             title={item.name}
                             className="line-clamp-2 break-words font-heading text-[15px] leading-5 font-medium tracking-normal text-ws-strong"
@@ -232,13 +238,14 @@ export default async function InventoryPage({
                             {item.name}
                           </h3>
                         </div>
-                        <div className="mt-4 flex items-center gap-2">
+                        <StockQuantitySummary summary={stockSummaries.get(item.id)!} />
+                        <div className="mt-auto flex items-stretch gap-2 pt-4 [&>button]:relative [&>button]:z-10 [&>button]:min-w-0 [&>button]:flex-1 [&>button]:whitespace-nowrap">
                           <InventorySelectionLink
                             markSelected
                             href={href({ item: item.id })}
                             scroll={false}
                             aria-label={`Detail barang ${item.name}`}
-                            className={`${buttonClass} min-w-0 flex-1`}
+                            className={`${buttonClass} min-w-0 flex-1 border-ws-sidebar! bg-ws-sidebar! whitespace-nowrap text-white! hover:bg-ws-strong! after:absolute after:inset-0 after:content-['']`}
                           >
                             Detail barang
                           </InventorySelectionLink>
@@ -251,7 +258,8 @@ export default async function InventoryPage({
                         </div>
                       </div>
                     </li>
-                  ))}
+                    );
+                  })}
                 </ul>
               }
               table={
@@ -280,7 +288,7 @@ export default async function InventoryPage({
                     {result.items.map((item) => (
                       <tr
                         key={item.id}
-                        className={`border-t border-ws-divider hover:bg-ws-inset/40 has-[a[aria-current=true]]:bg-ws-inset`}
+                        className={`relative border-t border-ws-divider hover:bg-ws-inset/40 has-[a[aria-current=true]]:bg-ws-inset`}
                       >
                         <th
                           scope="row"
@@ -290,6 +298,7 @@ export default async function InventoryPage({
                           <span className="mt-1 block text-xs font-normal text-ws-text md:hidden">
                             {item.isActive ? "Aktif" : "Nonaktif"}
                           </span>
+                          <StockQuantitySummary summary={stockSummaries.get(item.id)!} variant="row" />
                         </th>
                         <td className="hidden px-4 py-3 md:table-cell">
                           <span
@@ -309,16 +318,18 @@ export default async function InventoryPage({
                               href={href({ item: item.id })}
                               scroll={false}
                               aria-label={`Detail barang ${item.name}`}
-                              className={`${buttonClass} min-h-9! shrink-0 px-2.5! text-xs! whitespace-nowrap`}
+                              className={`${buttonClass} min-h-9! shrink-0 px-2.5! text-xs! whitespace-nowrap after:absolute after:inset-0 after:content-['']`}
                             >
                               Detail barang
                             </InventorySelectionLink>
                             {item.isActive &&
                             hasPermission(user.roles, "inventory:stock:add") ? (
-                              <AddStockButton
-                                item={{ id: item.id, name: item.name }}
-                                compact
-                              />
+                              <span className="relative z-10 inline-flex">
+                                <AddStockButton
+                                  item={{ id: item.id, name: item.name }}
+                                  compact
+                                />
+                              </span>
                             ) : null}
                           </div>
                         </td>
@@ -329,6 +340,7 @@ export default async function InventoryPage({
               }
             />
           )}
+          </LiveFilterPending>
 
           <nav
             aria-label="Halaman jenis barang"
@@ -340,9 +352,9 @@ export default async function InventoryPage({
             </p>
             <div className="flex items-center gap-2">
               {page > 1 ? (
-                <Link href={href({ page: page - 1 })} className={buttonClass}>
+                <PendingLink href={href({ page: page - 1 })} className={buttonClass}>
                   Sebelumnya
-                </Link>
+                </PendingLink>
               ) : (
                 <button
                   disabled
@@ -358,9 +370,9 @@ export default async function InventoryPage({
                 {page}
               </span>
               {result.pagination.hasNextPage ? (
-                <Link href={href({ page: page + 1 })} className={buttonClass}>
+                <PendingLink href={href({ page: page + 1 })} className={buttonClass}>
                   Berikutnya
-                </Link>
+                </PendingLink>
               ) : (
                 <button
                   disabled
@@ -372,10 +384,12 @@ export default async function InventoryPage({
             </div>
           </nav>
         </section>
+        </LiveFilterScope>
 
         <InventoryItemDetail initialItem={selectedId} initialAfter={after} initialDetail={selected}
           items={result.items.map(({ id, name, photoUrl, updatedAt }) => ({ id, name, photoUrl, updatedAt }))}
-          q={q} page={page} user={{ id: user.id, roles: user.roles }} stockLocations={stockLocations} />
+          q={q} page={page} user={{ id: user.id, roles: user.roles }} stockLocations={stockLocations}
+          stockSummaries={Object.fromEntries(stockSummaries)} />
       </main>
     </StockRegistrationProvider>
   );

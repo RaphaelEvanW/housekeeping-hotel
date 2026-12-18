@@ -413,7 +413,7 @@ export function UnitMaintenanceDialog({
                             <dt className="text-xs">Kondisi unit</dt>
                             <dd className="mt-1 text-sm text-ws-strong">{conditionLabels[event.after.condition]}</dd>
                           </div>
-                          {"performedBy" in event.after && event.after.performedBy ? <div><dt className="text-xs">Pelaksana perbaikan</dt><dd className="mt-1 text-sm text-ws-strong">{event.after.performedBy}</dd></div> : null}
+                          {"performedBy" in event.after && event.after.performedBy ? <div><dt className="text-xs">Teknisi</dt><dd className="mt-1 text-sm text-ws-strong">{event.after.performedBy}</dd></div> : null}
                           {"workCompletedAt" in event.after && event.after.workCompletedAt ? <div><dt className="text-xs">Pekerjaan selesai</dt><dd className="mt-1 text-sm text-ws-strong">{dateFormat.format(new Date(event.after.workCompletedAt))} WIB</dd></div> : null}
                         </dl>
                         <p className="mt-3 whitespace-pre-wrap text-sm leading-6 [overflow-wrap:anywhere]">{event.notes}</p>
@@ -459,7 +459,7 @@ export function UnitMaintenanceDialog({
                           <FieldError id={`${headingId}-occurred-at-error`} message={validation.errors[`${headingId}-occurred-at`]} />
                         </div>
                         <div>
-                          <label htmlFor={`${headingId}-performed-by`} className="text-sm font-medium text-ws-strong">Pelaksana perbaikan{workRequired ? <span aria-hidden="true"> *</span> : <span className="font-normal text-ws-text"> (jika ada)</span>}</label>
+                          <label htmlFor={`${headingId}-performed-by`} className="text-sm font-medium text-ws-strong">Teknisi{workRequired ? <span aria-hidden="true"> *</span> : <span className="font-normal text-ws-text"> (jika ada)</span>}</label>
                           <input id={`${headingId}-performed-by`} name="performedBy" required={workRequired} maxLength={100} autoComplete="off" aria-invalid={Boolean(validation.errors[`${headingId}-performed-by`])} aria-describedby={`${headingId}-work-requirement`} className={inputClass} />
                           <FieldError id={`${headingId}-performed-by-error`} message={validation.errors[`${headingId}-performed-by`]} />
                         </div>
@@ -469,7 +469,7 @@ export function UnitMaintenanceDialog({
                           <FieldError id={`${headingId}-work-completed-at-error`} message={validation.errors[`${headingId}-work-completed-at`]} />
                         </div>
                       </div>
-                      <p id={`${headingId}-work-requirement`} className="text-xs leading-5">Pelaksana dan waktu selesai diisi jika hasil perbaikan mengubah kondisi unit.</p>
+                      <p id={`${headingId}-work-requirement`} className="text-xs leading-5">Teknisi dan waktu selesai diisi jika hasil perbaikan mengubah kondisi unit.</p>
                       <div>
                         <label htmlFor={`${headingId}-work-performed`} className="text-sm font-medium text-ws-strong">Hasil pemeriksaan dan pekerjaan <span aria-hidden="true">*</span></label>
                         <textarea id={`${headingId}-work-performed`} name="workPerformed" required maxLength={2000} rows={4} aria-invalid={Boolean(validation.errors[`${headingId}-work-performed`])} className={`${inputClass} resize-none py-3`} />

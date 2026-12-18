@@ -1,6 +1,7 @@
-import { WorkspaceControlIcon } from "@/components/workspace-control-icon";
 import type { Metadata } from "next";
+import { PendingLink } from "@/components/pending-link";
 import Link from "next/link";
+import { LiveFilterClear, LiveFilterForm, LiveFilterScope } from "@/components/live-filters";
 import { notFound, redirect } from "next/navigation";
 
 import { WorkspacePageHeading } from "@/components/workspace-page-heading";
@@ -133,16 +134,12 @@ export default async function BorrowingDetailPage({
         aria-labelledby="borrowing-units"
         className="rounded-lg border border-ws-divider bg-ws-surface"
       >
+        <LiveFilterScope>
         <div className="space-y-3 border-b border-ws-divider p-4">
           <h2 id="borrowing-units" className="font-semibold text-ws-strong">
             Unit dalam transaksi
           </h2>
-          <form
-            key={status}
-            method="get"
-            action={path}
-            className="flex flex-wrap items-end gap-3"
-          >
+          <LiveFilterForm defaults={{ status: "ALL" }} className="flex flex-wrap items-end gap-3">
             <div>
               <label htmlFor="borrowing-status" className="block text-xs">
                 Status unit
@@ -160,13 +157,8 @@ export default async function BorrowingDetailPage({
                 ))}
               </select>
             </div>
-            <button type="submit" className="ws-button-gold">
-              Terapkan
-            </button>
-            {status !== "ALL" ? (
-              <Link href={path} aria-label="Hapus filter" title="Hapus filter" className="ws-button-secondary size-11 shrink-0 p-0!"><WorkspaceControlIcon name="close" /></Link>
-            ) : null}
-          </form>
+            {status !== "ALL" ? <LiveFilterClear className="ws-button-secondary size-11 shrink-0 p-0!" /> : null}
+          </LiveFilterForm>
         </div>
 
         {lines.length === 0 ? (
@@ -250,22 +242,23 @@ export default async function BorrowingDetailPage({
           className="flex flex-wrap items-center gap-3 border-t border-ws-divider p-4 text-xs"
         >
           {page > 1 ? (
-            <Link href={href(page - 1)} className="ws-button-secondary">
+            <PendingLink href={href(page - 1)} className="ws-button-secondary">
               Sebelumnya
-            </Link>
+            </PendingLink>
           ) : null}
           <span className="tabular-nums">
             Halaman {page} dari {lastPage} · {pagination.total} unit
           </span>
           {pagination.hasNextPage && page < 1000 ? (
-            <Link href={href(page + 1)} className="ws-button-secondary">
+            <PendingLink href={href(page + 1)} className="ws-button-secondary">
               Berikutnya
-            </Link>
+            </PendingLink>
           ) : null}
           {pagination.hasNextPage && page === 1000 ? (
             <span>Persempit filter untuk melihat unit lain.</span>
           ) : null}
         </nav>
+        </LiveFilterScope>
       </section>
     </main>
   );

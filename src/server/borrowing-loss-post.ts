@@ -1,9 +1,15 @@
 import "server-only";
 
 import { ZodError } from "zod";
-import type { Permission } from "@/lib/permissions";
+import { getAccessibleDepartments, getOperableDepartments, type Permission } from "@/lib/permissions";
 import { authorizeApi } from "@/server/authorize-api";
 import { BorrowingLossError } from "@/server/borrowing-loss";
+import {
+  departmentForbidden,
+  isLossReportOutsideDepartments,
+  legacyUnitBodyOutsideDepartments,
+  lossReportIdFromRequest,
+} from "@/server/department-scope";
 import { PayloadTooLargeError, readJsonBody } from "@/server/read-json-body";
 import { validateMutationRequest } from "@/server/validate-mutation-request";
 
@@ -36,6 +42,19 @@ export function createBorrowingLossPost(
         },
         { status: tooLarge ? 413 : 400, headers },
       );
+    }
+
+    // The report in the URL, or the borrowing line named in the body of a new report, must be in the actor's department.
+    // Write-off approval is a Management decision across departments; every other step needs an operated department.
+    const departments = permission === "write-off:approve"
+      ? getAccessibleDepartments(authorization.user.roles)
+      : getOperableDepartments(authorization.user.roles);
+    const reportId = lossReportIdFromRequest(request);
+    if (
+      (reportId && (await isLossReportOutsideDepartments(reportId, departments))) ||
+      (await legacyUnitBodyOutsideDepartments(body, departments))
+    ) {
+      return departmentForbidden();
     }
 
     try {

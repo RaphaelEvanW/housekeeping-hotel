@@ -6,7 +6,7 @@ import { confirmedUnitReceipt } from "@/lib/unit-maintenance-view";
 import { prepareUnitPhotoUpload } from "@/lib/stock-upload";
 export const maintenanceLabels = {
   MAINTENANCE: "Maintenance", WORK_COMPLETED: "Selesai maintenance",
-  WAITING_VERIFICATION: "Menunggu verifikasi", DONE: "Selesai",
+  WAITING_VERIFICATION: "Pending verifikasi", DONE: "Selesai",
 } as const;
 export type MaintenanceStatus = keyof typeof maintenanceLabels;
 export type MaintenanceCondition = "GOOD" | "MINOR_DAMAGE" | "DAMAGED" | "MISSING_PART";

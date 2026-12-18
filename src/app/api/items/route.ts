@@ -6,6 +6,8 @@ import {
   readJsonBody,
 } from "@/server/read-json-body";
 
+import { getAccessibleDepartments, getDefaultDepartment, getOperableDepartments } from "@/lib/permissions";
+import { departmentForbidden } from "@/server/department-scope";
 import { authorizeApi } from "@/server/authorize-api";
 import {
   createItem,
@@ -46,7 +48,9 @@ export async function GET(request: Request) {
     );
   }
 
-  const result = await listItems(parsed.data);
+  const result = await listItems(parsed.data, {
+    departments: getAccessibleDepartments(authorization.user.roles),
+  });
 
   return Response.json(result, {
     headers: { "Cache-Control": "no-store" },
@@ -73,9 +77,9 @@ export async function POST(request: Request) {
   try {
     if (multipart) {
       const form = await readItemForm(request, MAX_CATALOG_FORM_BYTES);
-      if (["name", "description"].some(key => form.getAll(key).length > 1)) throw new SyntaxError("Duplicate fields");
-      if (Array.from(form.keys()).some(key => !["name", "description", "photo"].includes(key))) throw new SyntaxError("Unknown field");
-      body = { name: form.get("name"), description: form.get("description") ?? undefined };
+      if (["name", "description", "department"].some(key => form.getAll(key).length > 1)) throw new SyntaxError("Duplicate fields");
+      if (Array.from(form.keys()).some(key => !["name", "description", "department", "photo"].includes(key))) throw new SyntaxError("Unknown field");
+      body = { name: form.get("name"), description: form.get("description") ?? undefined, department: form.get("department") || undefined };
       const entries = form.getAll("photo");
       if (entries.length > MAX_CATALOG_PHOTOS) throw new SyntaxError("Too many catalog photos");
       for (const entry of entries) {
@@ -119,10 +123,15 @@ export async function POST(request: Request) {
     );
   }
 
+  // The department must be one the actor operates; accounts with a single department never need to send it.
+  const operable = getOperableDepartments(authorization.user.roles);
+  const department = parsed.data.department ?? getDefaultDepartment(authorization.user.roles);
+  if (!operable.includes(department)) return departmentForbidden();
+
   try {
     const preparedPhotos: Buffer[] = [];
     for (const photo of photos) preparedPhotos.push(await prepareItemPhoto(photo));
-    const { photoKey, photos: storedPhotos, ...created } = await createItem(parsed.data.name, authorization.user.id, { description: parsed.data.description, photos: preparedPhotos });
+    const { photoKey, photos: storedPhotos, ...created } = await createItem(parsed.data.name, authorization.user.id, { description: parsed.data.description, photos: preparedPhotos, department });
     const item = { ...created, photoUrl: photoKey ? `/api/items/${created.id}/photo` : null, photos: itemPhotoUrls(created.id, storedPhotos) };
 
     return Response.json(

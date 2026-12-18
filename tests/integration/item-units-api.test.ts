@@ -454,7 +454,7 @@ it("excludes outstanding obligations and allows resolved historical lines", asyn
       data: {
         guestVisitId: visit.id,
         requestHash: "a".repeat(64),
-        primaryGuestNameSnapshot: visit.primaryGuestName,
+        primaryGuestNameSnapshot: visit.primaryGuestName ?? "Tamu",
         roomNumberSnapshot: visit.roomNumber,
         issuedById: actor.id,
         lines: {

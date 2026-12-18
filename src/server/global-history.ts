@@ -38,17 +38,29 @@ const activityActions = {
   INVENTORY: ["STOCK_UNIT_CREATED", "ITEM_UNIT_DETAILS_UPDATED", "ITEM_UNIT_RETIRED"],
 } as const;
 
+const movementTypes = {
+  BORROWING: ["BORROW"],
+  RETURN: ["RETURN"],
+  LOSS: [],
+  MAINTENANCE: ["CONDITION_TRANSFER", "MAINTENANCE_RELEASE"],
+  INVENTORY: ["OPENING", "STOCK_IN", "STOCK_ADJUSTMENT"],
+} as const;
+
 type HistoryRecord = {
   id: string;
   action: string;
   createdAt: Date;
   actorName: string;
-  unitId: string;
+  unitId: string | null;
   itemId: string;
   itemName: string;
   unitName: string | null;
   serialNumber: string | null;
-  unitNumber: number;
+  unitNumber: number | null;
+  movementFrom: string | null;
+  movementTo: string | null;
+  movementQuantity: number | null;
+  movementNotes: string | null;
   guestVisitId: string | null;
   lossReportId: string | null;
   handoverId: string | null;
@@ -79,16 +91,26 @@ function detailFor(row: HistoryRecord): HistoryRow["detail"] {
   return { type: "maintenance", id: value! };
 }
 
-export async function listGlobalHistory(rawInput: unknown) {
+export async function listGlobalHistory(
+  rawInput: unknown,
+  scope: { departments?: readonly ("HK" | "FB")[] } = {},
+) {
+  const departments = [...(scope.departments ?? ["HK", "FB"])];
   const input = globalHistoryInputSchema.parse(rawInput);
   const actions = input.activity === "ALL"
     ? Object.values(activityActions).flat()
     : activityActions[input.activity];
   const { from, toExclusive } = historyDateBounds(input.from, input.to);
+  const types = input.activity === "ALL"
+    ? Object.values(movementTypes).flat()
+    : movementTypes[input.activity];
+  const departmentScope = Prisma.sql`i.department::text = ANY(${departments}::text[])`;
   const conditions: Prisma.Sql[] = [
     Prisma.sql`e."entityType" = 'ITEM_UNIT'`,
-      Prisma.sql`e.action IN (${Prisma.join([...actions])})`,
+    Prisma.sql`e.action IN (${Prisma.join([...actions])})`,
+    departmentScope,
   ];
+  const movementConditions: Prisma.Sql[] = [departmentScope];
 
   if (input.q) {
     const pattern = `%${input.q.replace(/[\\%_]/gu, "\\$&")}%`;
@@ -99,10 +121,48 @@ export async function listGlobalHistory(rawInput: unknown) {
       OR ('HK-' || LPAD(u."unitNumber"::text, GREATEST(6, LENGTH(u."unitNumber"::text)), '0')) ILIKE ${pattern}
     )`);
   }
-  if (from) conditions.push(Prisma.sql`e."createdAt" >= ${from}`);
-  if (toExclusive) conditions.push(Prisma.sql`e."createdAt" < ${toExclusive}`);
+  if (input.q) {
+    const pattern = `%${input.q.replace(/[\\%_]/gu, "\\$&")}%`;
+    movementConditions.push(Prisma.sql`(i.name ILIKE ${pattern} OR m.notes ILIKE ${pattern})`);
+  }
+  if (from) {
+    conditions.push(Prisma.sql`e."createdAt" >= ${from}`);
+    movementConditions.push(Prisma.sql`m."createdAt" >= ${from}`);
+  }
+  if (toExclusive) {
+    conditions.push(Prisma.sql`e."createdAt" < ${toExclusive}`);
+    movementConditions.push(Prisma.sql`m."createdAt" < ${toExclusive}`);
+  }
 
   const where = Prisma.join(conditions, " AND ");
+  const movementWhere = Prisma.join(movementConditions, " AND ");
+  const movementBranch = types.length
+    ? Prisma.sql`
+      UNION ALL
+      SELECT
+        m.id,
+        'STOCK_' || m."movementType"::text AS action,
+        m."createdAt",
+        actor.name AS "actorName",
+        NULL::text AS "unitId",
+        m."itemId",
+        i.name AS "itemName",
+        NULL::text AS "unitName",
+        NULL::text AS "serialNumber",
+        NULL::int AS "unitNumber",
+        m."fromStatus"::text AS "movementFrom",
+        m."toStatus"::text AS "movementTo",
+        m.quantity AS "movementQuantity",
+        m.notes AS "movementNotes",
+        NULL::text AS "guestVisitId",
+        NULL::text AS "lossReportId",
+        NULL::text AS "handoverId",
+        NULL::text AS "maintenanceHandoverId"
+      FROM stock_movement m
+      INNER JOIN item i ON i.id = m."itemId"
+      INNER JOIN "user" actor ON actor.id = m."createdById"
+      WHERE m."movementType"::text IN (${Prisma.join([...types])}) AND ${movementWhere}`
+    : Prisma.empty;
   const offset = (input.page - 1) * input.pageSize;
 
   const records = await db.$queryRaw<({ total: bigint } & (HistoryRecord | { id: null }))[]>`
@@ -118,6 +178,10 @@ export async function listGlobalHistory(rawInput: unknown) {
         u.name AS "unitName",
         u."serialNumber",
         u."unitNumber",
+        NULL::text AS "movementFrom",
+        NULL::text AS "movementTo",
+        NULL::int AS "movementQuantity",
+        NULL::text AS "movementNotes",
         e."newValues"->>'guestVisitId' AS "guestVisitId",
         e."newValues"->>'lossReportId' AS "lossReportId",
         e."newValues"->>'handoverId' AS "handoverId",
@@ -127,6 +191,7 @@ export async function listGlobalHistory(rawInput: unknown) {
       INNER JOIN item i ON i.id = u."itemId"
       INNER JOIN "user" actor ON actor.id = e."actorId"
       WHERE ${where}
+      ${movementBranch}
     )
     SELECT totals.total, page.*
     FROM (SELECT COUNT(*) AS total FROM matching) totals
@@ -142,20 +207,29 @@ export async function listGlobalHistory(rawInput: unknown) {
   const rows: HistoryRow[] = [];
   for (const row of records) {
     if (row.id === null) continue;
+    const isStock = row.unitId === null;
     rows.push({
       id: row.id,
       action: row.action,
       createdAt: row.createdAt.toISOString(),
       actorName: row.actorName,
-      unit: {
-        id: row.unitId,
+      unit: isStock ? null : {
+        id: row.unitId!,
         itemId: row.itemId,
         itemName: row.itemName,
         name: row.unitName,
         serialNumber: row.serialNumber,
         unitCode: `HK-${String(row.unitNumber).padStart(6, "0")}`,
       },
-      detail: detailFor(row),
+      stock: isStock ? {
+        itemId: row.itemId,
+        itemName: row.itemName,
+        from: row.movementFrom ?? "",
+        to: row.movementTo ?? "",
+        quantity: Number(row.movementQuantity ?? 0),
+        notes: row.movementNotes,
+      } : undefined,
+      detail: isStock ? null : detailFor(row),
     });
   }
 

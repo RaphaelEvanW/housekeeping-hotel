@@ -337,7 +337,7 @@ export async function verifyUnits(
             const maintenanceId = await maintenanceVerificationContext(tx, unit.id);
             if (line.maintenanceHandoverId &&
               (unit.custody !== "HOUSEKEEPING" || maintenanceId !== line.maintenanceHandoverId)) {
-              throw new VerifyUnitsError("UNIT_STATE_CONFLICT", "Perawatan atau penerimaan unit sudah berubah. Muat ulang sebelum verifikasi.");
+              throw new VerifyUnitsError("UNIT_STATE_CONFLICT", "Maintenance atau penerimaan unit sudah berubah. Muat ulang sebelum verifikasi.");
             }
             if (maintenanceId) maintenanceByUnit.set(unit.id, maintenanceId);
           }

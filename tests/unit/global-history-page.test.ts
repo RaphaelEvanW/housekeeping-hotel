@@ -5,6 +5,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 
 import HistoryPage from "../../src/app/(workspace)/history/page";
 import HistoryLayout from "../../src/app/(workspace)/history/layout";
+import HistoryLoading from "../../src/app/(workspace)/history/loading";
 import HistoryError from "../../src/app/(workspace)/history/error";
 import {
   globalHistoryTitle,
@@ -26,6 +27,9 @@ vi.mock("next/navigation", () => ({
   redirect: (path: string): never => {
     throw new Error(`REDIRECT:${path}`);
   },
+  useRouter: () => ({ replace: vi.fn(), push: vi.fn() }),
+  usePathname: () => "/history",
+  useSearchParams: () => new URLSearchParams(),
 }));
 vi.mock("next/headers", () => ({ headers: vi.fn() }));
 
@@ -122,7 +126,7 @@ it.each(["HK_STAFF", "HK_SUPERVISOR", "MANAGEMENT"] as const)(
       to: "",
       page: "1",
       pageSize: "10",
-    });
+    }, { departments: expect.arrayContaining(["HK"]) });
     expect(html).toContain("Unit dipinjamkan");
     expect(html).toContain("Menampilkan 1–1 dari 1 aktivitas");
   },
@@ -166,7 +170,7 @@ it("normalizes filters and preserves the service input format", async () => {
     to: "2026-11-03",
     page: "2",
     pageSize: "10",
-  });
+  }, { departments: expect.arrayContaining(["HK"]) });
   expect(html).toContain('value="setrika seri"');
   expect(html).toContain('value="2026-11-01"');
   expect(html).toContain('value="2026-11-03"');
@@ -174,8 +178,9 @@ it("normalizes filters and preserves the service input format", async () => {
     'href="/history?q=setrika+seri&amp;activity=RETURN&amp;from=2026-11-01&amp;to=2026-11-03"',
   );
   expect(html).toContain("Menampilkan 11–11 dari 11 aktivitas");
-  expect(html).toContain('action="/history"');
-  expect(html).toContain('method="get"');
+  // Filters apply live (soft navigation): no submit button and no native GET form.
+  expect(html).not.toContain('method="get"');
+  expect(html).not.toContain('type="submit"');
   expect(html).not.toContain('name="page"');
 });
 
@@ -320,24 +325,15 @@ it("propagates unexpected service errors to the route error boundary", async () 
   await expect(renderPage()).rejects.toThrow("database unavailable");
 });
 
-it("streams loading feedback for document navigation", async () => {
-  vi.mocked(headers).mockResolvedValue(new Headers({ "sec-fetch-mode": "navigate" }));
-  const children = createElement("p", null, "History results");
-  const layout = await HistoryLayout({ children });
-  if (!isValidElement<{ fallback: ReactElement; children: ReactElement }>(layout)) {
-    throw new Error("Expected a document Suspense boundary");
-  }
-  expect(layout.type).toBe(Suspense);
-  expect(layout.props.children).toBe(children);
-  const loading = renderToStaticMarkup(layout.props.fallback);
+it("renders accessible loading feedback via route loading.tsx", () => {
+  const loading = renderToStaticMarkup(createElement(HistoryLoading));
   expect(loading).toContain('aria-busy="true"');
   expect(loading).toContain('role="status"');
 });
 
-it("keeps the current page visible until the history RSC response is ready", async () => {
-  vi.mocked(headers).mockResolvedValue(new Headers({ "sec-fetch-mode": "cors" }));
+it("keeps HistoryLayout as a static passthrough without blocking headers()", () => {
   const children = createElement("p", null, "History results");
-  await expect(HistoryLayout({ children })).resolves.toBe(children);
+  expect(HistoryLayout({ children })).toBe(children);
 });
 
 it("renders a safe error boundary", () => {
@@ -376,7 +372,7 @@ it("encodes detail identifiers and accepts an absent detail", () => {
 });
 
 it.each([
-  ["ITEM_UNIT_MISSING_REPORTED", "Stok dilaporkan tidak ditemukan"],
+  ["ITEM_UNIT_MISSING_REPORTED", "Stok dilaporkan hilang"],
   ["ITEM_UNIT_LOST_CONFIRMED", "Stok dikonfirmasi hilang"],
   ["ITEM_UNIT_PHYSICALLY_RECOVERED", "Stok diterima kembali"],
   ["ITEM_UNIT_RETIRED", "Unit dipensiunkan"],

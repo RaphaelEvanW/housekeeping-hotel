@@ -1,6 +1,8 @@
 import { z } from "zod";
+import { getAccessibleDepartments } from "@/lib/permissions";
 import { authorizeApi } from "@/server/authorize-api";
 import { db } from "@/server/db";
+import { isLossReportOutsideDepartments } from "@/server/department-scope";
 import { readUnitPhoto } from "@/server/unit-photo";
 
 const paramsSchema = z.object({
@@ -19,6 +21,9 @@ export async function GET(
   const parsed = paramsSchema.safeParse(await context.params);
   if (!parsed.success) return new Response(null, { status: 404, headers: privateHeaders });
   const { reportId, settlementId, photoId } = parsed.data;
+  if (await isLossReportOutsideDepartments(reportId, getAccessibleDepartments(authorization.user.roles))) {
+    return new Response(null, { status: 404, headers: privateHeaders });
+  }
   const photo = await db.borrowingLossSettlementPhoto.findFirst({
     where: { id: photoId, settlementId, settlement: { lossReportId: reportId, method: "REPLACEMENT" } },
     select: { photoKey: true },

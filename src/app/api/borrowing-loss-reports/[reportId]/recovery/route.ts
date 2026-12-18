@@ -1,5 +1,7 @@
 import { ZodError } from "zod";
 
+import { getAccessibleDepartments } from "@/lib/permissions";
+import { isLossReportOutsideDepartments } from "@/server/department-scope";
 import { authorizeApi } from "@/server/authorize-api";
 import { BorrowingLossError } from "@/server/borrowing-loss";
 import { recoverBorrowedUnitInputSchema } from "@/server/borrowing-loss-input";
@@ -49,7 +51,8 @@ export async function GET(_request: Request, context: Context) {
 
   try {
     const { reportId } = await context.params;
-    const result = await getBorrowingRecovery(reportId);
+    const outside = await isLossReportOutsideDepartments(reportId, getAccessibleDepartments(authorization.user.roles));
+    const result = outside ? null : await getBorrowingRecovery(reportId);
     if (!result) {
       return Response.json(
         {

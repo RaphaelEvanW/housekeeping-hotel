@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
-import { hasPermission } from "@/lib/permissions";
+import { getAccessibleDepartments, hasPermission } from "@/lib/permissions";
 import { listGlobalHistory } from "@/server/global-history";
 import { globalHistoryInputSchema } from "@/server/global-history-input";
 import { requireActiveUser } from "@/server/require-active-user";
@@ -34,7 +34,7 @@ export default async function HistoryPage({
     to,
     page: String(page),
     pageSize: "10",
-  });
+  }, { departments: getAccessibleDepartments(user.roles) });
 
   return <GlobalHistoryView state={{ status: "ready", ...result }} />;
 }

@@ -1,5 +1,7 @@
 import { ZodError } from "zod";
 
+import { departmentForbidden, isItemOutsideDepartments } from "@/server/department-scope";
+import { getOperableDepartments } from "@/lib/permissions";
 import { authorizeApi } from "@/server/authorize-api";
 import {
   ItemReactivationError,
@@ -59,6 +61,9 @@ export async function POST(request: Request, context: Context) {
 
   try {
     const { itemId } = await context.params;
+    if (await isItemOutsideDepartments(itemId, getOperableDepartments(authorization.user.roles))) {
+      return departmentForbidden();
+    }
     const result = await reactivateItem(
       itemId,
       await readJsonBody(request),

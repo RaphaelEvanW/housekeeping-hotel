@@ -12,7 +12,7 @@ export function UnitPhotoField({
 }: {
   index: number;
   error?: string;
-    purpose?: "initial" | "issue" | "return" | "condition" | "verification" | "handover" | "receipt";
+    purpose?: "initial" | "issue" | "return" | "condition" | "verification" | "handover" | "receipt" | "stockReceipt";
   required?: boolean;
 }) {
   const { input, previews, error: selectionError, append, remove, reset } =
@@ -21,16 +21,17 @@ export function UnitPhotoField({
   const id = `${purpose === "initial" ? "stock" : purpose}-unit-photo-${index}`;
   const labels = {
     initial: "Foto awal unit",
-    issue: "Foto saat dipinjamkan",
+    issue: "Foto barang saat dipinjamkan",
     return: "Foto pengembalian",
     condition: "Foto kondisi unit",
     verification: "Foto verifikasi",
     handover: "Foto bukti kerusakan",
     receipt: "Foto penerimaan unit",
+    stockReceipt: "Foto awal barang",
   } as const;
   const helpers = {
     initial: "Minimal satu foto kondisi awal.",
-    issue: "Foto kondisi unit saat diserahkan ke tamu.",
+    issue: "Foto kondisi barang saat diserahkan ke tamu (berlaku untuk seluruh daftar).",
     return: required
       ? "Minimal satu foto wajib untuk kondisi selain baik."
       : "Foto boleh dilampirkan untuk kondisi baik.",
@@ -38,6 +39,7 @@ export function UnitPhotoField({
     verification: "Minimal satu foto hasil pemeriksaan untuk setiap unit.",
     handover: "Minimal satu foto kondisi unit saat diserahkan ke Engineering.",
     receipt: "Minimal satu foto kondisi unit saat diterima kembali.",
+    stockReceipt: "Minimal satu foto kondisi awal untuk penerimaan stok ini.",
   } as const;
   const label = labels[purpose];
 
@@ -95,7 +97,7 @@ export function UnitPhotoField({
             <li key={photo.url} className="w-24 min-w-0">
               <Image
                 src={photo.url}
-                alt={`Pratinjau unit ${index + 1}, foto ${photoIndex + 1}`}
+                alt={`${label}, foto ${photoIndex + 1}`}
                 width={96}
                 height={80}
                 unoptimized

@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const deactivationActions = {
   APPROVE: {
-    label: "Setujui", heading: "Setujui penonaktifan", confirm: "Setujui penonaktifan",
+    label: "Setujui", heading: "Setujui nonaktif", confirm: "Setujui nonaktif",
     status: "APPROVED", success: "Pengajuan disetujui. Jenis barang sudah nonaktif.",
     effect: "Persetujuan akan menonaktifkan jenis barang. Unit fisik dan riwayatnya tetap tersimpan; status unit tidak diubah.",
   },

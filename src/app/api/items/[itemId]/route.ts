@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { departmentForbidden, isItemOutsideDepartments } from "@/server/department-scope";
+import { getOperableDepartments } from "@/lib/permissions";
 import { authorizeApi } from "@/server/authorize-api";
 import { updateItemInputSchema } from "@/server/item-input";
 import {
@@ -70,6 +72,10 @@ export async function PATCH(
         headers: responseHeaders,
       },
     );
+  }
+
+  if (await isItemOutsideDepartments(parsedId.data, getOperableDepartments(authorization.user.roles))) {
+    return departmentForbidden();
   }
 
   const parsed = updateItemInputSchema.safeParse(body);

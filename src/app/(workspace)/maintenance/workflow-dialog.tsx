@@ -21,7 +21,7 @@ export type MaintenanceUnit = {
 export type CompletedWork = {
   condition: MaintenanceCondition; performedBy: string; workCompletedAt: string; workPerformed: string;
 };
-const labels = { HANDOVER: "Serahkan unit untuk perawatan", COMPLETE: "Selesai maintenance",
+const labels = { HANDOVER: "Serahkan unit untuk maintenance", COMPLETE: "Selesai maintenance",
   RECEIVE: "Catat penerimaan", VERIFY: "Verifikasi" };
 const conditionSchema = z.enum(["GOOD", "MINOR_DAMAGE", "DAMAGED", "MISSING_PART"]);
 const text = (data: FormData, name: string) => String(data.get(name) ?? "").trim();
@@ -70,12 +70,12 @@ export function MaintenanceActionDialog({ kind, unit, handoverId, completedWork,
           command = { kind, payload: { requestId, expectedUpdatedAt, unitId: unit.id, condition,
             occurredAt: time(data, "occurredAt", id), handedOverTo: text(data, "handedOverTo"), notes: text(data, "notes") } };
         } else if (kind === "COMPLETE") {
-          if (!handoverId) throw new Error("Catatan perawatan belum tersedia. Muat ulang halaman.");
+          if (!handoverId) throw new Error("Catatan maintenance belum tersedia. Muat ulang halaman.");
           command = { kind, unitId: unit.id, payload: { requestId, expectedUpdatedAt, handoverId, condition,
             performedBy: text(data, "performedBy"), workPerformed: text(data, "workPerformed"),
             workCompletedAt: time(data, "workCompletedAt", id) } };
         } else {
-          if (!handoverId || !completedWork) throw new Error("Hasil perawatan belum tersedia. Muat ulang halaman.");
+          if (!handoverId || !completedWork) throw new Error("Hasil maintenance belum tersedia. Muat ulang halaman.");
           command = { kind, unitId: unit.id, payload: { requestId, expectedUpdatedAt, handoverId, condition,
             occurredAt: time(data, "occurredAt", id), receivedFrom: text(data, "receivedFrom"),
             locationId: text(data, "locationId"), performedBy: completedWork.performedBy,
@@ -101,7 +101,7 @@ export function MaintenanceActionDialog({ kind, unit, handoverId, completedWork,
             <select id={field("result")} name="result" required defaultValue="" className={workspaceInputClass}
               aria-invalid={Boolean(errors[field("result")])} aria-describedby={field("result") + "-error"}>
               <option value="">Pilih hasil</option><option value="FIT_FOR_USE">Layak digunakan</option>
-              <option value="UNFIT_FOR_USE">Belum layak digunakan</option>
+              <option value="UNFIT_FOR_USE">Belum layak pakai</option>
             </select><FieldError id={field("result") + "-error"} message={errors[field("result")]} />
           </div>
           <Notes {...view} name="notes" label="Catatan pemeriksaan" />
@@ -118,19 +118,19 @@ export function MaintenanceActionDialog({ kind, unit, handoverId, completedWork,
           </select><FieldError id={field("condition") + "-error"} message={errors[field("condition")]} />
         </div>}
         {kind === "HANDOVER" ? <>
-          {input("handedOverTo", "Penerima di Engineering")}
+          {input("handedOverTo", "Diterima oleh Engineering")}
           {input("occurredAt", "Waktu mulai (WIB)", true)}
           <Notes {...view} name="notes" label="Catatan masalah" />
         </> : kind === "COMPLETE" ? <>
-          {input("performedBy", "Pelaksana perawatan")}
+          {input("performedBy", "Teknisi")}
           {input("workCompletedAt", "Waktu selesai pekerjaan (WIB)", true)}
           <Notes {...view} name="workPerformed" label="Pekerjaan dan hasilnya" />
-          <p className="text-xs leading-5">Unit tetap tidak dapat dipinjam. Penerimaan kembali dan verifikasi dicatat dari perawatan ini.</p>
+          <p className="text-xs leading-5">Unit tetap tidak dapat dipinjam. Penerimaan kembali dan verifikasi dicatat dari maintenance ini.</p>
         </> : kind === "RECEIVE" ? <>
           {completedWork ? <div className="space-y-2 rounded-md bg-ws-inset p-3 text-sm">
-            <p className="font-medium text-ws-strong">Hasil perawatan tercatat</p>
+            <p className="font-medium text-ws-strong">Hasil maintenance tercatat</p>
             <p className="whitespace-pre-wrap break-words">{completedWork.workPerformed}</p>
-            <p>Pelaksana: {completedWork.performedBy}</p>
+            <p>Teknisi: {completedWork.performedBy}</p>
           </div> : null}
           {input("receivedFrom", "Diserahkan oleh")}
           {input("occurredAt", "Waktu penerimaan (WIB)", true)}

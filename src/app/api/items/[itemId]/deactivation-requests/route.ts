@@ -1,5 +1,7 @@
 import { z, ZodError } from "zod";
 
+import { departmentForbidden, isItemOutsideDepartments } from "@/server/department-scope";
+import { getOperableDepartments } from "@/lib/permissions";
 import { authorizeApi } from "@/server/authorize-api";
 import {
   ItemDeactivationError,
@@ -46,6 +48,10 @@ export async function POST(
         headers: responseHeaders,
       },
     );
+  }
+
+  if (await isItemOutsideDepartments(parsedId.data, getOperableDepartments(authorization.user.roles))) {
+    return departmentForbidden();
   }
 
   let body: unknown;

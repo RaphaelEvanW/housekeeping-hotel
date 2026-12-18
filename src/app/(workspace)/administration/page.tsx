@@ -1,8 +1,9 @@
-import { WorkspaceControlIcon } from "@/components/workspace-control-icon";
+import { LiveFilterClear, LiveFilterForm, LiveFilterPending, LiveFilterScope } from "@/components/live-filters";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
+import { PendingLink } from "@/components/pending-link";
 import { WorkspacePageHeading } from "@/components/workspace-page-heading";
 import { hasPermission } from "@/lib/permissions";
 import { getAccount, listAccounts } from "@/server/account-administration";
@@ -60,10 +61,10 @@ function Pagination({ label, page, totalPages, href }: {
 
   return (
     <nav aria-label={label} className="flex flex-wrap items-center gap-3 text-sm">
-      {page > 1 ? <Link href={href(page - 1)} className="ws-button-secondary">Sebelumnya</Link> : null}
+      {page > 1 ? <PendingLink href={href(page - 1)} className="ws-button-secondary">Sebelumnya</PendingLink> : null}
       <span className="tabular-nums">Halaman {page} dari {last}</span>
       {page < last && page < 1000 ? (
-        <Link href={href(page + 1)} className="ws-button-secondary">Berikutnya</Link>
+        <PendingLink href={href(page + 1)} className="ws-button-secondary">Berikutnya</PendingLink>
       ) : null}
     </nav>
   );
@@ -184,8 +185,8 @@ export default async function AdministrationPage({
 
       <section aria-labelledby="accounts-title" className="space-y-4">
         <h2 id="accounts-title" className="font-semibold text-ws-strong">Daftar akun</h2>
-        <form key={`${q}:${status}:${role ?? ""}`} method="get" action={path}
-          className="flex flex-wrap items-end gap-3">
+        <LiveFilterScope>
+        <LiveFilterForm defaults={{ status: "ALL" }} className="flex flex-wrap items-end gap-3">
           <label className="min-w-0 flex-1 basis-56 text-sm">
             Nama atau email
             <input type="search" name="q" maxLength={200} defaultValue={q}
@@ -208,12 +209,10 @@ export default async function AdministrationPage({
               ))}
             </select>
           </label>
-          <button type="submit" className="ws-button-gold">Terapkan</button>
-          {q || status !== "ALL" || role ? (
-            <Link href={path} aria-label="Hapus filter" title="Hapus filter" className="ws-button-secondary size-11 shrink-0 p-0!"><WorkspaceControlIcon name="close" /></Link>
-          ) : null}
-        </form>
+          {q || status !== "ALL" || role ? <LiveFilterClear className="ws-button-secondary size-11 shrink-0 p-0!" /> : null}
+        </LiveFilterForm>
 
+        <LiveFilterPending>
         {users.length ? (
           <ul className="divide-y divide-ws-divider rounded-lg border border-ws-divider bg-ws-surface">
             {users.map(user => (
@@ -229,9 +228,11 @@ export default async function AdministrationPage({
             ))}
           </ul>
         ) : <p className="text-sm">Tidak ada akun yang sesuai.</p>}
+        </LiveFilterPending>
 
         <Pagination label="Halaman daftar akun" page={page}
           totalPages={pagination.totalPages} href={href} />
+        </LiveFilterScope>
       </section>
     </main>
   );

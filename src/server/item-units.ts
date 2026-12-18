@@ -1,6 +1,7 @@
 import "server-only";
 
 import { Prisma } from "@/generated/prisma/client";
+import type { Department } from "@/generated/prisma/enums";
 import { db } from "@/server/db";
 import { updateItemUnitInputSchema } from "@/server/item-unit-input";
 import { catalogPhotoSelect, itemPhotoUrls } from "@/server/item-catalog-view";
@@ -11,7 +12,15 @@ export async function getItemUnits(
   itemId: string,
   after?: number,
   borrowableOnly = false,
+  departments?: readonly Department[],
 ) {
+  if (departments) {
+    const visible = await db.item.findFirst({
+      where: { id: itemId, department: { in: [...departments] } },
+      select: { id: true },
+    });
+    if (!visible) return null;
+  }
   const item = borrowableOnly
     ? await readBorrowableItem(itemId, after)
     : await readInventoryItem(itemId, after);

@@ -10,6 +10,11 @@ const testingAccounts = [
   { name: "Testing HK Supervisor", email: "supervisor@housekeeping.test", roleCode: "HK_SUPERVISOR" },
   { name: "Testing Management", email: "management@housekeeping.test", roleCode: "MANAGEMENT" },
   { name: "Testing System Admin", email: "admin@housekeeping.test", roleCode: "SYSTEM_ADMIN" },
+  { name: "Testing FB Staff", email: "fb-staff@housekeeping.test", roleCode: "FB_STAFF" },
+  { name: "Testing FB Supervisor", email: "fb-supervisor@housekeeping.test", roleCode: "FB_SUPERVISOR" },
+  { name: "Testing Audit", email: "audit@housekeeping.test", roleCode: "AUDIT" },
+  { name: "Testing Front Office", email: "front-office@housekeeping.test", roleCode: "FRONT_OFFICE" },
+  { name: "Testing Duty Manager", email: "duty-manager@housekeeping.test", roleCode: "DUTY_MANAGER" },
 ] as const satisfies readonly DevAccount[];
 
 async function main() {

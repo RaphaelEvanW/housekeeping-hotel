@@ -9,7 +9,7 @@ export const POST = createUnitConditionPost({
     if (photos.length) throw new UnitMaintenanceError("INVALID_WORK_RESULT", "Foto unit dicatat pada penerimaan kembali.");
     return completeMaintenance(input, actorId);
   },
-  invalidInputMessage: "Periksa hasil pekerjaan, pelaksana, kondisi, dan waktu selesai.",
+  invalidInputMessage: "Periksa hasil pekerjaan, teknisi, kondisi, dan waktu selesai.",
   mapError: error => error instanceof UnitMaintenanceError ? {
     error: error.code, message: error.message,
     status: error.code === "INVALID_TIME" || error.code === "INVALID_WORK_RESULT" ? 400 :

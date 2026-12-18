@@ -15,7 +15,7 @@ const MAX_CATALOG_PHOTOS = 10;
 const primaryClass =
   "inline-flex min-h-11 items-center justify-center rounded-md bg-ws-primary px-4 text-sm leading-5 font-medium tracking-[0.01em] text-white hover:bg-ws-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-primary disabled:cursor-wait disabled:opacity-60";
 
-export function CreateItemDialog() {
+export function CreateItemDialog({ departments = [] }: { departments?: readonly ("HK" | "FB")[] }) {
   const router = useRouter();
   const validation = useInventoryForm();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -218,6 +218,20 @@ export function CreateItemDialog() {
             className="mt-2 min-h-11 w-full min-w-0 rounded-md border border-ws-control bg-ws-inset px-3 text-sm text-ws-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-primary disabled:cursor-wait"
           />
           <FieldError id="create-item-name-error" message={validation.errors["create-item-name"]} />
+          {departments.length > 1 ? (
+            <div className="mt-4">
+              <label htmlFor="create-item-department" className="block text-sm font-medium text-ws-strong">Department</label>
+              <select
+                id="create-item-department"
+                name="department"
+                defaultValue={departments[0]}
+                disabled={pending}
+                className="mt-2 min-h-11 w-full min-w-0 rounded-md border border-ws-control bg-ws-inset px-3 text-sm text-ws-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-primary disabled:cursor-wait"
+              >
+                {departments.map((value) => <option key={value} value={value}>{value === "HK" ? "Housekeeping (HK)" : "Food & Beverage (FB)"}</option>)}
+              </select>
+            </div>
+          ) : null}
           <p id="create-item-help" className="mt-2 text-xs leading-5">
             Maksimal 100 karakter. Contoh: Hair dryer. Hindari membuat jenis
             yang sudah terdaftar.

@@ -1,6 +1,7 @@
 import "server-only";
 
 import { Prisma } from "@/generated/prisma/client";
+import type { Department } from "@/generated/prisma/enums";
 import {
   createItemInputSchema,
   itemNameSchema,
@@ -27,7 +28,7 @@ export function prepareItemName(input: string) {
   };
 }
 
-export async function createItem(name: string, actorId: string, details: { description?: string; photos?: Buffer[] } = {}) {
+export async function createItem(name: string, actorId: string, details: { description?: string; photos?: Buffer[]; department?: Department } = {}) {
   const input = createItemInputSchema.parse({ name, description: details.description });
   const preparedName = prepareItemName(name);
   if ((details.photos?.length ?? 0) > MAX_CATALOG_PHOTOS) throw new InvalidItemPhotoError("Maksimal 10 foto katalog.");
@@ -44,6 +45,7 @@ export async function createItem(name: string, actorId: string, details: { descr
         const item = await tx.item.create({
           data: {
             ...preparedName,
+            ...(details.department ? { department: details.department } : {}),
             description: input.description || null,
             photoKey,
             photos: { create: photoKeys.map((key, position) => ({ photoKey: key, position })) },

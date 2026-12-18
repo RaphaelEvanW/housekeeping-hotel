@@ -843,3 +843,45 @@ it.each([
     ).toBe(0);
   },
 );
+
+it("creates an item in the actor's own department when none is given", async () => {
+  mockGetActiveUser.mockResolvedValue({ ...actor, roles: ["FB_STAFF"] });
+  const response = await postItem({ name: `Default dept ${randomUUID()}` });
+
+  expect(response.status).toBe(201);
+  const { item } = await response.json();
+  expect((await db.item.findUniqueOrThrow({ where: { id: item.id } })).department).toBe("FB");
+});
+
+it("lets a multi-department actor choose the department of a new item", async () => {
+  mockGetActiveUser.mockResolvedValue({ ...actor, roles: ["HK_STAFF", "FB_STAFF"] });
+  const response = await postItem({ name: `Chosen dept ${randomUUID()}`, department: "FB" });
+
+  expect(response.status).toBe(201);
+  const { item } = await response.json();
+  expect((await db.item.findUniqueOrThrow({ where: { id: item.id } })).department).toBe("FB");
+});
+
+it("rejects a department the actor cannot operate and creates nothing", async () => {
+  const name = `Foreign dept ${randomUUID()}`;
+  const response = await postItem({ name, department: "FB" });
+
+  expect(response.status).toBe(403);
+  await expect(response.json()).resolves.toMatchObject({ error: "DEPARTMENT_FORBIDDEN" });
+  expect(await db.item.count({ where: { normalizedName: name.toLowerCase() } })).toBe(0);
+});
+
+it("does not let a view-only department role create items in the other department", async () => {
+  mockGetActiveUser.mockResolvedValue({ ...actor, roles: ["SYSTEM_ADMIN", "HK_STAFF"] });
+  const name = `Viewer dept ${randomUUID()}`;
+  const response = await postItem({ name, department: "FB" });
+
+  expect(response.status).toBe(403);
+  expect(await db.item.count({ where: { normalizedName: name.toLowerCase() } })).toBe(0);
+});
+
+it("rejects an unknown department value", async () => {
+  const response = await postItem({ name: `Bad dept ${randomUUID()}`, department: "XX" });
+
+  expect(response.status).toBe(400);
+});

@@ -1,10 +1,11 @@
 const pages = [
   { href: "/dashboard", label: "Dashboard Operasional" },
   { href: "/inventory", label: "Inventaris" },
-  { href: "/inventory/deactivation-requests", label: "Pengajuan penonaktifan" },
+  { href: "/inventory/deactivation-requests", label: "Permintaan nonaktif" },
   { href: "/guests", label: "Tamu" },
   { href: "/loss", label: "Kehilangan" },
-  { href: "/maintenance", label: "Inspeksi & Perawatan" },
+  { href: "/maintenance", label: "Inspeksi & Maintenance" },
+  { href: "/audit", label: "Audit Stok" },
   { href: "/history", label: "Riwayat" },
   { href: "/administration", label: "Administrasi" },
 ] as const;
@@ -26,7 +27,8 @@ export function workspaceBreadcrumbs(pathname: string) {
     );
   }
   if (/^\/loss\/[^/]+\/?$/.test(pathname)) trail.push({ href: pathname, label: "Detail kehilangan" });
-  if (pathname === "/maintenance/new") trail.push({ href: pathname, label: "Mulai perawatan unit" });
-  else if (/^\/maintenance\/[^/]+\/?$/.test(pathname)) trail.push({ href: pathname, label: "Detail perawatan" });
+  if (pathname === "/maintenance/new") trail.push({ href: pathname, label: "Mulai maintenance unit" });
+  else if (/^\/maintenance\/[^/]+\/?$/.test(pathname)) trail.push({ href: pathname, label: "Detail maintenance" });
+  if (/^\/audit\/[^/]+\/?$/.test(pathname)) trail.push({ href: pathname, label: "Detail sesi audit" });
   return trail;
 }

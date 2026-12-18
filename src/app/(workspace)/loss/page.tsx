@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { PendingLink } from "@/components/pending-link";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { WorkspacePageHeading } from "@/components/workspace-page-heading";
-import { hasPermission } from "@/lib/permissions";
+import { getAccessibleDepartments, hasPermission } from "@/lib/permissions";
 import { lossStatusLabels } from "@/lib/loss-workflow";
 import { unitDisplayName } from "@/lib/unit-display-name";
 import { listBorrowingLossReportsInputSchema } from "@/server/borrowing-loss-input";
@@ -49,7 +50,7 @@ export default async function LossPage({
     status,
     page: String(page),
     pageSize: "10",
-  });
+  }, getAccessibleDepartments(user.roles));
   const href = (target: number) =>
     "/loss?" + new URLSearchParams({ q, status, page: String(target) });
   const { total, totalPages, hasNextPage } = result.pagination;
@@ -168,9 +169,9 @@ export default async function LossPage({
             className="flex items-center gap-3"
           >
             {page > 1 ? (
-              <Link className="ws-button-secondary" href={href(page - 1)}>
+              <PendingLink className="ws-button-secondary" href={href(page - 1)}>
                 Sebelumnya
-              </Link>
+              </PendingLink>
             ) : (
               <button disabled className="ws-button-secondary">
                 Sebelumnya
@@ -180,9 +181,9 @@ export default async function LossPage({
               {page} / {Math.max(1, totalPages)}
             </span>
             {hasNextPage && page < 1000 ? (
-              <Link className="ws-button-secondary" href={href(page + 1)}>
+              <PendingLink className="ws-button-secondary" href={href(page + 1)}>
                 Berikutnya
-              </Link>
+              </PendingLink>
             ) : (
               <button disabled className="ws-button-secondary">
                 Berikutnya

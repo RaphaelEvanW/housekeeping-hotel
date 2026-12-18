@@ -7,6 +7,8 @@ import { useEffect, useState, type ComponentProps } from "react";
 import type { RoleCode } from "@/generated/prisma/enums";
 import { hasPermission } from "@/lib/permissions";
 import type { getItemUnits } from "@/server/item-units";
+import type { ItemStockSummary } from "@/server/item-stock-summary";
+import { StockQuantitySummary } from "./stock-quantity-summary";
 import { InventoryDrawer } from "./inventory-drawer";
 import { AddStockButton } from "./add-stock-dialog";
 import { EditItemDialog } from "./edit-item-dialog";
@@ -50,6 +52,7 @@ type InventoryItemDetailProps = {
   page: number;
   user: { id: string; roles: RoleCode[] };
   stockLocations: { id: string; name: string }[];
+  stockSummaries: Record<string, ItemStockSummary>;
 };
 
 export function InventoryItemDetail(props: InventoryItemDetailProps) {
@@ -61,7 +64,7 @@ export function InventoryItemDetail(props: InventoryItemDetailProps) {
     : null;
 }
 
-function SelectedItem({ selectedId, after, initialItem, initialAfter, initialDetail, items, q, page, user, stockLocations }: InventoryItemDetailProps & {
+function SelectedItem({ selectedId, after, initialItem, initialAfter, initialDetail, items, q, page, user, stockLocations, stockSummaries }: InventoryItemDetailProps & {
   selectedId: string;
   after?: number;
 }) {
@@ -94,6 +97,11 @@ function SelectedItem({ selectedId, after, initialItem, initialAfter, initialDet
   const loading = !isInitial && current === null;
   const failed = !isInitial && current?.failed;
   const selectedCatalogItem = items.find(item => item.id === selectedId);
+  const stockSummary = stockSummaries[selectedId];
+  const stockTotal = stockSummary
+    ? stockSummary.ready + stockSummary.borrowed + stockSummary.inCare + stockSummary.pendingVerification +
+      stockSummary.missing + stockSummary.lost + stockSummary.retired
+    : 0;
   const displayItem = selected?.item ?? (loading || failed ? selectedCatalogItem : undefined);
   function retry() {
     setResult(null);
@@ -175,9 +183,9 @@ function SelectedItem({ selectedId, after, initialItem, initialAfter, initialDet
               {selected ? (
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-ws-divider pt-3">
                   <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                    <span className="text-xs">Unit fisik terdaftar</span>
-                    <strong className="text-base font-semibold text-ws-strong tabular-nums">
-                      {selected.totalRegistered}
+                    <span className="text-xs font-semibold tracking-wide uppercase">Total stok</span>
+                    <strong className="font-heading text-2xl leading-8 font-semibold text-ws-strong tabular-nums">
+                      {stockTotal}
                     </strong>
                   </div>
 
@@ -211,7 +219,7 @@ function SelectedItem({ selectedId, after, initialItem, initialAfter, initialDet
                 href={`/inventory/deactivation-requests?${new URLSearchParams({ itemId: selected.item.id, status: "ALL" })}`}
                 className="ws-button-secondary min-w-0 justify-center px-1.5! py-1! text-center text-xs! leading-4!"
               >
-                Pengajuan penonaktifan
+                Permintaan nonaktif
               </Link>
 
               <Link
@@ -240,14 +248,26 @@ function SelectedItem({ selectedId, after, initialItem, initialAfter, initialDet
                 </p>
               ) : null}
             </div>
+            {selected && stockSummary ? (
+              <section aria-label="Ringkasan stok" className="min-w-0">
+                <StockQuantitySummary summary={stockSummary} />
+              </section>
+            ) : null}
             {selected ? (
-              <div className="min-w-0">
+              <details className="group mt-4 min-w-0 border-t border-ws-divider pt-3">
+                <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-sm text-xs font-semibold tracking-wide uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-primary">
+                  <span>Riwayat unit fisik (data lama)</span>
+                  <span className="font-normal tracking-normal normal-case tabular-nums">{selected.totalRegistered} unit</span>
+                </summary>
+                <p className="mb-3 text-xs leading-5">
+                  Hanya informasi historis. Stok baru dan transaksi memakai jumlah per jenis barang.
+                </p>
                 <div role="region" aria-label="Daftar unit fisik" tabIndex={0} className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-primary">
                 <table className="w-full table-fixed text-left text-xs">
                   <caption className="sr-only">
                     Unit fisik barang terpilih
                   </caption>
-                  <thead className="sticky top-0 z-10 border-b border-ws-divider bg-white text-ws-text">
+                  <thead className="sticky top-0 z-10 border-b border-ws-divider bg-ws-inset text-[11px] tracking-wide text-ws-text uppercase">
                     <tr>
                       <th scope="col" className="w-8 py-3 pr-2 font-medium">
                         No.
@@ -273,7 +293,7 @@ function SelectedItem({ selectedId, after, initialItem, initialAfter, initialDet
                     {selected.units.map((unit, index) => (
                       <tr
                         key={unit.id}
-                        className="align-top [overflow-wrap:anywhere]"
+                        className="align-top hover:bg-ws-inset/40 [overflow-wrap:anywhere]"
                       >
                         <td className="py-3 pr-2 align-top leading-5 text-ws-text tabular-nums">
                           {index + 1}
@@ -316,8 +336,8 @@ function SelectedItem({ selectedId, after, initialItem, initialAfter, initialDet
                               createdAt: new Date(unit.createdAt).toISOString(),
                               updatedAt: new Date(unit.updatedAt).toISOString(),
                               condition: unit.condition,
-                              statusLabel: unit.lossState === "LOST" ? "Hilang"
-                                : unit.lossState === "MISSING" ? "Belum ditemukan"
+                              statusLabel: unit.lossState === "LOST" ? "Dikonfirmasi hilang"
+                                : unit.lossState === "MISSING" ? "Hilang"
                                 : unit.custody === "GUEST" ? "Dipinjam"
                                 : unit.lifecycle !== "ACTIVE" ? "Dipensiunkan"
                                 : unit.custody === "ENGINEERING" ? "Di Engineering"
@@ -330,7 +350,7 @@ function SelectedItem({ selectedId, after, initialItem, initialAfter, initialDet
                                   value: conditionLabels[unit.condition],
                                 },
                                 {
-                                  label: "Kesiapan",
+                                  label: "Status siap",
                                   value: readinessLabels[unit.readiness],
                                 },
                                 {
@@ -342,7 +362,7 @@ function SelectedItem({ selectedId, after, initialItem, initialAfter, initialDet
                                   value: unit.location?.name ?? "Belum dicatat",
                                 },
                                 {
-                                  label: "Siklus unit",
+                                  label: "Status unit",
                                   value:
                                     unit.lifecycle === "ACTIVE"
                                       ? "Aktif"
@@ -354,8 +374,8 @@ function SelectedItem({ selectedId, after, initialItem, initialAfter, initialDet
                                     unit.lossState === "NONE"
                                       ? "Tidak ada laporan"
                                       : unit.lossState === "LOST"
-                                        ? "Hilang"
-                                        : "Belum ditemukan",
+                                        ? "Dikonfirmasi hilang"
+                                        : "Hilang",
                                 },
                               ],
                             }}
@@ -405,13 +425,13 @@ function SelectedItem({ selectedId, after, initialItem, initialAfter, initialDet
                           <p
                             className={`mt-1 text-xs ${unit.readiness === "CLEAR" ? "text-ws-text" : "text-ws-warning"}`}
                           >
-                            Kesiapan: {readinessLabels[unit.readiness]}
+                            Status siap: {readinessLabels[unit.readiness]}
                           </p>
                           {unit.lossState !== "NONE" ? (
                             <p className="mt-1 text-xs text-ws-danger">
                               {unit.lossState === "LOST"
-                                ? "Hilang"
-                                : "Belum ditemukan"}
+                                ? "Dikonfirmasi hilang"
+                                : "Hilang"}
                             </p>
                           ) : null}
                           <p className="mt-1 break-words">
@@ -446,7 +466,7 @@ function SelectedItem({ selectedId, after, initialItem, initialAfter, initialDet
                     </InventorySelectionLink>
                   ) : null}
                 </div>
-              </div>
+              </details>
             ) : null}
           </InventoryDrawer>
   );

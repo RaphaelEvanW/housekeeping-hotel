@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { WorkspacePageHeading } from "@/components/workspace-page-heading";
-import { hasPermission } from "@/lib/permissions";
+import { getAccessibleDepartments, hasPermission } from "@/lib/permissions";
 import {
   lossStatusLabels,
   methodLabels,
@@ -17,6 +17,7 @@ import {
 import { borrowingLossReportIdSchema } from "@/server/borrowing-loss-input";
 import { getBorrowingRecovery } from "@/server/recover-borrowed-unit";
 import { db } from "@/server/db";
+import { isLossReportOutsideDepartments } from "@/server/department-scope";
 import { requireActiveUser } from "@/server/require-active-user";
 import { getStockLocations } from "@/server/stock-locations";
 import { ReportBorrowingLossDialog } from "../../guests/report-borrowing-loss-dialog";
@@ -44,6 +45,7 @@ export default async function LossDetailPage({
   if (!hasPermission(user.roles, "loss:view")) redirect("/access-denied");
   const { reportId } = await params;
   if (!borrowingLossReportIdSchema.safeParse(reportId).success) notFound();
+  if (await isLossReportOutsideDepartments(reportId, getAccessibleDepartments(user.roles))) notFound();
   const result = await getBorrowingRecovery(reportId);
   if (!result) notFound();
   const { report, recovery } = result;
@@ -199,7 +201,7 @@ export default async function LossDetailPage({
                       : unit.lossState === "LOST"
                         ? "Barang belum diterima kembali"
                         : unit.lossState === "MISSING"
-                          ? "Barang belum ditemukan"
+                          ? "Barang hilang"
                           : "Tidak ada kehilangan aktif"}
             </dd>
           </div>
@@ -216,7 +218,7 @@ export default async function LossDetailPage({
             </dd>
           </div>
           <div>
-            <dt>Kesiapan tercatat</dt>
+            <dt>Status siap tercatat</dt>
             <dd className="mt-1 text-ws-strong">
               {readinessLabels[unit.readiness]}
             </dd>

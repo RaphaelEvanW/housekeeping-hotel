@@ -508,7 +508,7 @@ export function ReportUnitDamageDialog({
                           htmlFor={recipientId}
                           className="text-sm font-medium text-ws-strong"
                         >
-                          Penerima di Engineering <span aria-hidden="true">*</span>
+                          Diterima oleh Engineering <span aria-hidden="true">*</span>
                         </label>
                         <input
                           id={recipientId}

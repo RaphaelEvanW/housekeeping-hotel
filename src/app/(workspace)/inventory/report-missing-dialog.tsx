@@ -21,8 +21,8 @@ export function ReportMissingDialog({ unitId, unitCode, updatedAt }: {
 }) {
   return (
     <WorkspaceOperationDialog
-      title="Laporkan unit belum ditemukan"
-      trigger="Laporkan belum ditemukan"
+      title="Laporkan unit hilang"
+      trigger="Laporkan hilang"
       triggerClassName="inline-flex min-h-11 items-center text-left text-xs font-medium text-ws-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ws-primary"
       description={`Konfirmasi laporan untuk ${unitCode}. Unit akan ditahan sampai statusnya ditindaklanjuti.`}
       build={async (data, id) => {

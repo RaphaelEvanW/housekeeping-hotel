@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getNavigationItems } from "@/lib/navigation";
 import { requireActiveUser } from "@/server/require-active-user";
 
+import { BrandLogo } from "@/components/brand-logo";
 import { LogoutButton } from "@/components/logout-button";
 
 export default async function AccessDeniedPage() {
@@ -15,6 +16,7 @@ export default async function AccessDeniedPage() {
   return (
     <main className="grid min-h-svh place-items-center bg-stone-50 px-6 py-10 text-stone-900">
       <div className="w-full max-w-md">
+        <BrandLogo className="mb-6 block" />
         <h1 className="text-2xl font-semibold">
           Akses tidak tersedia
         </h1>

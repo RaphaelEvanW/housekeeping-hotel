@@ -1,5 +1,6 @@
 import { ZodError } from "zod";
 
+import { getAccessibleDepartments } from "@/lib/permissions";
 import { authorizeApi } from "@/server/authorize-api";
 import { createBorrowingLossPost } from "@/server/borrowing-loss-post";
 import { reportBorrowingLoss } from "@/server/borrowing-loss";
@@ -24,7 +25,7 @@ export async function GET(request: Request) {
       pageSize: query.get("pageSize") ?? undefined,
       q: query.get("q") ?? undefined,
       status: query.get("status") ?? undefined,
-    });
+    }, getAccessibleDepartments(authorization.user.roles));
 
     return Response.json(result, { headers });
   } catch (error) {

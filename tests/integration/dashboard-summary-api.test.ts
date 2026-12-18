@@ -31,10 +31,12 @@ beforeEach(async () => {
 afterEach(async () => {
   if (!userId) return;
   await db.$transaction([
-    db.borrowingLine.deleteMany({ where: { borrowing: { issuedById: userId } } }),
+    db.stockAudit.deleteMany({ where: { createdById: userId } }),
+    db.stockBorrowingLine.deleteMany({ where: { item: { createdById: userId } } }),
     db.borrowing.deleteMany({ where: { issuedById: userId } }),
     db.guestVisit.deleteMany({ where: { createdById: userId } }),
-    db.itemUnit.deleteMany({ where: { createdById: userId } }),
+    db.stockBalance.deleteMany({ where: { item: { createdById: userId } } }),
+    db.location.deleteMany({ where: { code: { startsWith: "DASH-" + userId } } }),
     db.item.deleteMany({ where: { createdById: userId } }),
     db.user.delete({ where: { id: userId } }),
   ]);
@@ -56,83 +58,93 @@ it("authorizes dashboard roles and disables response caching", async () => {
   }
 });
 
-it("counts physical states and keeps settled lost units out of outstanding", async () => {
+it("counts quantity stock by status, scopes by department, and keeps unit borrowings visible", async () => {
   await db.$transaction(async (tx) => {
     // Both counts and fixtures share a snapshot, excluding parallel test writes.
     const snapshotQuery = tx.$queryRaw.bind(tx);
-    const summaryQuery = vi.spyOn(db, "$queryRaw")
-      .mockImplementation(snapshotQuery);
+    const summaryQuery = vi.spyOn(db, "$queryRaw").mockImplementation(snapshotQuery);
     try {
+      mockUser.mockResolvedValue({ ...actor, roles: ["HK_STAFF", "FB_STAFF"] });
       const before = await readSummary();
+      mockUser.mockResolvedValue({ ...actor, roles: ["HK_STAFF"] });
+      const beforeHk = await readSummary();
+
       const name = "Dashboard " + randomUUID();
-      const item = await tx.item.create({
-        data: { name, normalizedName: name.toLowerCase(), createdById: actor.id, updatedById: actor.id },
-      });
-      const inactiveName = name + " inactive";
-      const inactiveItem = await tx.item.create({
-        data: {
-          name: inactiveName,
-          normalizedName: inactiveName.toLowerCase(),
-          isActive: false,
-          createdById: actor.id,
-          updatedById: actor.id,
-        },
-      });
-      const ids = Object.fromEntries(
-        ["ready", "inactive", "retired", "lost", "storage", "inspection", "verification", "missing", "settled"]
-          .map(key => [key, randomUUID()]),
-      ) as Record<string, string>;
-      const base = { itemId: item.id, createdById: actor.id, updatedById: actor.id };
-      await tx.itemUnit.createMany({ data: [
-        { ...base, id: ids.ready },
-        { ...base, id: ids.inactive, itemId: inactiveItem.id },
-        { ...base, id: ids.retired, lifecycle: "RETIRED" },
-        { ...base, id: ids.lost, custody: "GUEST", lossState: "LOST", readiness: "ON_HOLD" },
-        { ...base, id: ids.storage },
-        { ...base, id: ids.inspection, readiness: "PENDING_INSPECTION" },
-        { ...base, id: ids.verification, readiness: "PENDING_VERIFICATION" },
-        { ...base, id: ids.missing, lossState: "MISSING", readiness: "ON_HOLD" },
-        { ...base, id: ids.settled, lossState: "LOST", readiness: "ON_HOLD" },
+      const make = (suffix: string, extra: Record<string, unknown> = {}) =>
+        tx.item.create({ data: {
+          name: name + suffix, normalizedName: (name + suffix).toLowerCase(),
+          createdById: actor.id, updatedById: actor.id, ...extra,
+        } });
+      const hk = await make(" hk");
+      const fb = await make(" fb", { department: "FB" });
+      const inactive = await make(" inactive", { isActive: false });
+      const active = await tx.location.create({ data: { code: "DASH-" + userId + "-a", name: "Aktif " + name } });
+      const closed = await tx.location.create({ data: { code: "DASH-" + userId + "-c", name: "Nonaktif " + name, isActive: false } });
+      await tx.stockBalance.createMany({ data: [
+        { itemId: hk.id, locationId: active.id, status: "READY", quantity: 10 },
+        { itemId: hk.id, locationId: closed.id, status: "READY", quantity: 4 },
+        { itemId: hk.id, locationId: active.id, status: "IN_CARE", quantity: 3 },
+        { itemId: hk.id, locationId: active.id, status: "PENDING_VERIFICATION", quantity: 2 },
+        { itemId: hk.id, locationId: active.id, status: "MISSING", quantity: 1 },
+        { itemId: hk.id, locationId: active.id, status: "LOST", quantity: 5 },
+        { itemId: hk.id, locationId: active.id, status: "RETIRED", quantity: 6 },
+        { itemId: fb.id, locationId: active.id, status: "READY", quantity: 7 },
+        { itemId: inactive.id, locationId: active.id, status: "READY", quantity: 9 },
       ] });
       const visit = await tx.guestVisit.create({ data: {
-        primaryGuestName: name,
-        normalizedPrimaryGuestName: name.toLowerCase(),
+        primaryGuestName: name, normalizedPrimaryGuestName: name.toLowerCase(),
         roomNumber: "TEST-" + randomUUID(),
         checkInDate: new Date("2026-10-28T00:00:00.000Z"),
         plannedCheckoutDate: new Date("2026-10-30T00:00:00.000Z"),
-        createdById: actor.id,
-        updatedById: actor.id,
+        createdById: actor.id, updatedById: actor.id,
       } });
       await tx.borrowing.create({ data: {
-        guestVisitId: visit.id,
-        requestHash: "a".repeat(64),
-        primaryGuestNameSnapshot: name,
-        roomNumberSnapshot: visit.roomNumber,
-        issuedById: actor.id,
-        lines: { create: [
-          { unitId: ids.lost, conditionAtIssue: "GOOD" },
-          { unitId: ids.storage, conditionAtIssue: "GOOD" },
-          {
-            unitId: ids.settled,
-            conditionAtIssue: "GOOD",
-            status: "SETTLED",
-            resolutionMethod: "COMPENSATION",
-            resolvedAt: new Date(),
-          },
-        ] },
+        guestVisitId: visit.id, requestHash: "b".repeat(64),
+        primaryGuestNameSnapshot: name, roomNumberSnapshot: visit.roomNumber, issuedById: actor.id,
+        stockLines: { create: [{ itemId: hk.id, issuedQuantity: 8, outstandingQuantity: 5 }] },
       } });
+
+      mockUser.mockResolvedValue({ ...actor, roles: ["HK_STAFF", "FB_STAFF"] });
       const after = await readSummary();
-      expect(after.inventory.registeredUnits - before.inventory.registeredUnits).toBe(9);
-      expect(after.inventory.readyUnits - before.inventory.readyUnits).toBe(1);
-      expect(after.inventory.retiredUnits - before.inventory.retiredUnits).toBe(1);
-      expect(after.inventory.onHoldUnits - before.inventory.onHoldUnits).toBe(3);
-      expect(after.inventory.pendingInspectionUnits - before.inventory.pendingInspectionUnits).toBe(1);
-      expect(after.inventory.pendingVerificationUnits - before.inventory.pendingVerificationUnits).toBe(1);
-      expect(after.inventory.missingUnits - before.inventory.missingUnits).toBe(1);
-      expect(after.inventory.lostUnits - before.inventory.lostUnits).toBe(2);
-      expect(after.borrowings.outstandingUnits - before.borrowings.outstandingUnits).toBe(2);
+      const inv = (summary: Summary) => summary.inventory;
+      // HK + FB: HK ready (10) + FB ready (7); closed location and inactive item are not ready.
+      expect(inv(after).ready - inv(before).ready).toBe(17);
+      expect(inv(after).inCare - inv(before).inCare).toBe(3);
+      expect(inv(after).pendingVerification - inv(before).pendingVerification).toBe(2);
+      expect(inv(after).missing - inv(before).missing).toBe(1);
+      expect(inv(after).lost - inv(before).lost).toBe(5);
+      expect(inv(after).retired - inv(before).retired).toBe(6);
+      expect(inv(after).borrowed - inv(before).borrowed).toBe(5);
+      // Registered = every balance (incl. closed location, inactive item) + outstanding loans.
+      expect(inv(after).registeredQuantity - inv(before).registeredQuantity).toBe(10 + 4 + 3 + 2 + 1 + 5 + 6 + 7 + 9 + 5);
+
+      mockUser.mockResolvedValue({ ...actor, roles: ["HK_STAFF"] });
+      const afterHk = await readSummary();
+      expect(inv(afterHk).ready - inv(beforeHk).ready).toBe(10);
+      expect(inv(afterHk).borrowed - inv(beforeHk).borrowed).toBe(5);
     } finally {
       summaryQuery.mockRestore();
     }
   }, { isolationLevel: "RepeatableRead", timeout: 15_000 });
+});
+
+it("reports active audit freezes only for the caller departments", async () => {
+  const name = "Dashboard audit " + randomUUID();
+  const item = await db.item.create({ data: {
+    name, normalizedName: name.toLowerCase(), department: "FB", createdById: actor.id, updatedById: actor.id,
+  } });
+  await db.stockAudit.create({ data: {
+    sessionCode: "DASH-" + randomUUID(), department: "FB", auditDate: new Date("2026-12-17T00:00:00.000Z"),
+    status: "ACTIVE", startedAt: new Date(), createdById: actor.id,
+    scopeItems: { create: [{ itemId: item.id, reservedQty: 2 }] },
+  } });
+
+  mockUser.mockResolvedValue({ ...actor, roles: ["FB_STAFF"] });
+  const fb = await readSummary();
+  expect(fb.audits.frozenItems).toBeGreaterThanOrEqual(1);
+  expect(fb.audits.active.some((audit) => audit.department === "FB" && audit.itemCount === 1)).toBe(true);
+
+  mockUser.mockResolvedValue({ ...actor, roles: ["HK_STAFF"] });
+  const hk = await readSummary();
+  expect(hk.audits.active.every((audit) => audit.department === "HK")).toBe(true);
 });

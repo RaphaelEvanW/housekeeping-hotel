@@ -1,6 +1,8 @@
 import { z } from "zod";
 
 import { authorizeApi } from "@/server/authorize-api";
+import { getAccessibleDepartments } from "@/lib/permissions";
+import { isUnitOutsideDepartments } from "@/server/department-scope";
 import { db } from "@/server/db";
 import { readUnitPhoto } from "@/server/unit-photo";
 
@@ -25,6 +27,9 @@ export async function GET(
   const parsed = paramsSchema.safeParse(await context.params);
 
   if (!parsed.success) {
+    return new Response(null, { status: 404, headers: privateHeaders });
+  }
+  if (await isUnitOutsideDepartments(parsed.data.unitId, getAccessibleDepartments(authorization.user.roles))) {
     return new Response(null, { status: 404, headers: privateHeaders });
   }
 

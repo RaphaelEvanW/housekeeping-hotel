@@ -148,7 +148,7 @@ export function RequestItemDeactivationDialog({
           response.status === 401
             ? "Sesi Anda berakhir. Masuk kembali untuk melanjutkan."
             : response.status === 403
-              ? "Anda tidak memiliki izin mengajukan penonaktifan."
+              ? "Anda tidak memiliki izin mengajukan nonaktif."
               : response.status === 404
                 ? "Jenis barang tidak ditemukan. Muat ulang data."
                 : "Periksa alasan pengajuan. Gunakan 1–1000 karakter.",
@@ -179,7 +179,7 @@ export function RequestItemDeactivationDialog({
         className={triggerClassName ?? "inline-flex min-h-11 max-w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-ws-danger bg-ws-danger px-3 text-sm leading-5 font-medium tracking-[0.01em] text-white transition-colors duration-150 hover:bg-ws-danger/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-danger motion-reduce:transition-none"}
       >
         <WorkspaceControlIcon name="prohibit" />
-        Ajukan penonaktifan
+        Nonaktifkan barang
       </button>
 
       {open
@@ -205,12 +205,12 @@ export function RequestItemDeactivationDialog({
                     id={`${prefix}-heading`}
                     className="text-sm font-medium text-ws-strong"
                   >
-                    Pengajuan penonaktifan
+                    Permintaan nonaktif
                   </h2>
 
                   <button
                     type="button"
-                    aria-label="Tutup pengajuan penonaktifan"
+                    aria-label="Tutup permintaan nonaktif"
                     disabled={pending}
                     onClick={close}
                     className="inline-flex size-11 shrink-0 items-center justify-center rounded-md text-ws-strong hover:bg-ws-inset focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ws-primary disabled:cursor-wait disabled:opacity-60"
@@ -263,15 +263,15 @@ export function RequestItemDeactivationDialog({
                 >
                   <div className="min-h-0 overflow-y-auto overscroll-contain p-6">
                   <p className="text-sm leading-6">
-                    Pengajuan ini berlaku untuk jenis barang. Penonaktifan
-                    dilakukan setelah disetujui Supervisor.
+                    Pengajuan ini berlaku untuk jenis barang. Barang baru dinonaktifkan
+                    setelah disetujui Supervisor.
                   </p>
 
                   <label
                     htmlFor={reasonId}
                     className="mt-5 block text-sm font-medium text-ws-strong"
                   >
-                    Alasan penonaktifan <span aria-hidden="true">*</span>
+                    Alasan nonaktif <span aria-hidden="true">*</span>
                   </label>
 
                   <textarea

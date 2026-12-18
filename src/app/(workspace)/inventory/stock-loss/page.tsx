@@ -1,4 +1,5 @@
-import { WorkspaceControlIcon } from "@/components/workspace-control-icon";
+import { LiveFilterClear, LiveFilterForm, LiveFilterPending, LiveFilterScope } from "@/components/live-filters";
+import { PendingLink } from "@/components/pending-link";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -14,7 +15,7 @@ import { InventoryAction } from "../inventory-action";
 const path = "/inventory/stock-loss";
 const statuses = {
   ALL: "Semua status",
-  MISSING: "Belum ditemukan",
+  MISSING: "Hilang",
   LOST: "Dikonfirmasi hilang",
   RECOVERED: "Diterima kembali",
 };
@@ -92,12 +93,8 @@ export default async function StockLossPage({
   return (
     <main className="mx-auto max-w-[1440px] space-y-6 p-4 md:p-6 lg:p-8">
       {heading}
-      <form
-        key={`${q}:${status}`}
-        method="get"
-        action={path}
-        className="flex flex-wrap items-end gap-3"
-      >
+      <LiveFilterScope>
+      <LiveFilterForm defaults={{ status: "ALL" }} className="flex flex-wrap items-end gap-3">
         <label className="min-w-0 flex-1 basis-56 text-xs">
           Cari barang atau kode unit
           <input
@@ -122,14 +119,10 @@ export default async function StockLossPage({
             ))}
           </select>
         </label>
-        <button type="submit" className="ws-button-gold">
-          Terapkan
-        </button>
-        {q || status !== "ALL" ? (
-          <Link href={path} aria-label="Hapus filter" title="Hapus filter" className="ws-button-secondary size-11 shrink-0 p-0!"><WorkspaceControlIcon name="close" /></Link>
-        ) : null}
-      </form>
+        {q || status !== "ALL" ? <LiveFilterClear className="ws-button-secondary size-11 shrink-0 p-0!" /> : null}
+      </LiveFilterForm>
 
+      <LiveFilterPending>
       {result.reports.length ? (
         <ol className="divide-y divide-ws-divider rounded-lg border border-ws-divider bg-ws-surface">
           {result.reports.map((report) => {
@@ -222,25 +215,27 @@ export default async function StockLossPage({
       ) : (
         <p className="text-sm">Tidak ada laporan yang sesuai.</p>
       )}
+      </LiveFilterPending>
 
       <nav
         aria-label="Halaman laporan stok"
         className="flex flex-wrap items-center gap-3 text-sm"
       >
         {page > 1 ? (
-          <Link href={href(page - 1)} className="ws-button-secondary">
+          <PendingLink href={href(page - 1)} className="ws-button-secondary">
             Sebelumnya
-          </Link>
+          </PendingLink>
         ) : null}
         <span>
           Halaman {page} dari {lastPage}
         </span>
         {result.pagination.hasNextPage && page < 1000 ? (
-          <Link href={href(page + 1)} className="ws-button-secondary">
+          <PendingLink href={href(page + 1)} className="ws-button-secondary">
             Berikutnya
-          </Link>
+          </PendingLink>
         ) : null}
       </nav>
+      </LiveFilterScope>
     </main>
   );
 }

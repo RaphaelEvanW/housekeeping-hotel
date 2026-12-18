@@ -1,6 +1,8 @@
 import { ZodError } from "zod";
 
+import { getOperableDepartments } from "@/lib/permissions";
 import { authorizeApi } from "@/server/authorize-api";
+import { departmentForbidden, isItemOutsideDepartments } from "@/server/department-scope";
 import { addStock, AddStockError } from "@/server/add-stock";
 import { readStockRequest } from "@/server/read-stock-request";
 import { InvalidUnitPhotoError } from "@/server/unit-photo";
@@ -52,6 +54,14 @@ export async function POST(request: Request) {
         headers: { "Cache-Control": "no-store" },
       },
     );
+  }
+
+  const requestedItem = (body as { itemId?: unknown } | null)?.itemId;
+  if (
+    typeof requestedItem === "string" &&
+    (await isItemOutsideDepartments(requestedItem, getOperableDepartments(authorization.user.roles)))
+  ) {
+    return departmentForbidden();
   }
 
   try {

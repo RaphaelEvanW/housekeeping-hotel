@@ -133,10 +133,6 @@ const invalidUpdates: {
     data: { registrationRequestHash: "invalid" },
   },
   {
-    name: "registration hash without booking number",
-    data: { registrationRequestHash: "a".repeat(64) },
-  },
-  {
     name: "blank primary guest name",
     data: { primaryGuestName: " \t\n " },
   },

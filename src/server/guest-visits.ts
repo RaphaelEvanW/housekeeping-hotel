@@ -37,17 +37,11 @@ export async function lockGuestVisitRoom(
   await tx.$queryRaw`SELECT 1 AS locked FROM pg_advisory_xact_lock(hashtextextended('guest-visit-room:' || lower(${roomNumber}), 0))`;
 }
 
-export async function findOverlappingGuestVisit(
+/** A room can only have one STAYING visit at a time (no stay dates are recorded). */
+export async function findStayingVisitInRoom(
   tx: Prisma.TransactionClient,
-  input: {
-    roomNumber: string;
-    checkInDate: string;
-    plannedCheckoutDate: string;
-    excludeVisitId?: string;
-  },
+  input: { roomNumber: string; excludeVisitId?: string },
 ) {
-  // Checkout is exclusive; a same-day stay has no overnight occupancy interval.
-  if (input.checkInDate === input.plannedCheckoutDate) return null;
   const excludedId =
     input.excludeVisitId ?? "00000000-0000-0000-0000-000000000000";
   const [match] = await tx.$queryRaw<{ id: string }[]>`
@@ -56,9 +50,6 @@ export async function findOverlappingGuestVisit(
     WHERE "status" = 'STAYING'
       AND "id" <> ${excludedId}
       AND lower("roomNumber") = lower(${input.roomNumber})
-      AND "checkInDate" < "plannedCheckoutDate"
-      AND "checkInDate" < ${input.plannedCheckoutDate}::date
-      AND "plannedCheckoutDate" > ${input.checkInDate}::date
     ORDER BY "createdAt" ASC, "id" ASC
     LIMIT 1
   `;
@@ -67,19 +58,8 @@ export async function findOverlappingGuestVisit(
 
 export async function registerGuestVisit(rawInput: unknown, actorId: string) {
   const input = registerGuestVisitInputSchema.parse(rawInput);
-  const normalizedName = input.primaryGuestName.toLowerCase();
   const requestHash = createHash("sha256")
-    .update(
-      JSON.stringify({
-        primaryGuestName: input.primaryGuestName,
-        roomNumber: input.roomNumber,
-        bookingNumber: input.bookingNumber,
-        checkInDate: input.checkInDate,
-        plannedCheckoutDate: input.plannedCheckoutDate,
-        // Preserve fingerprints of existing registrations without an override.
-        duplicateOverrideReason: null,
-      }),
-    )
+    .update(JSON.stringify({ operation: "register-room-visit", roomNumber: input.roomNumber }))
     .digest("hex");
 
   async function replay(client: Prisma.TransactionClient) {
@@ -109,19 +89,11 @@ export async function registerGuestVisit(rawInput: unknown, actorId: string) {
         const existing = await replay(tx);
         if (existing) return existing;
 
-        const checkInDate = new Date(`${input.checkInDate}T00:00:00.000Z`);
-        const plannedCheckoutDate = new Date(
-          `${input.plannedCheckoutDate}T00:00:00.000Z`,
-        );
-        const suspected = await findOverlappingGuestVisit(tx, {
-          roomNumber: input.roomNumber,
-          checkInDate: input.checkInDate,
-          plannedCheckoutDate: input.plannedCheckoutDate,
-        });
+        const suspected = await findStayingVisitInRoom(tx, { roomNumber: input.roomNumber });
         if (suspected) {
           throw new GuestVisitRegistrationError(
             "POSSIBLE_DUPLICATE",
-            "Kamar sudah terdaftar pada kunjungan aktif dengan rentang menginap yang bertumpang tindih.",
+            "Kamar ini sudah memiliki kunjungan aktif. Buka kunjungan tersebut atau checkout lebih dulu.",
             suspected.id,
           );
         }
@@ -129,13 +101,8 @@ export async function registerGuestVisit(rawInput: unknown, actorId: string) {
         const visit = await tx.guestVisit.create({
           data: {
             id: input.requestId,
-            primaryGuestName: input.primaryGuestName,
-            normalizedPrimaryGuestName: normalizedName,
             roomNumber: input.roomNumber,
-            bookingNumber: input.bookingNumber,
             registrationRequestHash: requestHash,
-            checkInDate,
-            plannedCheckoutDate,
             status: "STAYING",
             isDuplicate: false,
             createdById: actorId,
@@ -150,11 +117,7 @@ export async function registerGuestVisit(rawInput: unknown, actorId: string) {
             entityType: "GUEST_VISIT",
             entityId: visit.id,
             newValues: {
-              primaryGuestName: visit.primaryGuestName,
               roomNumber: visit.roomNumber,
-              bookingNumber: visit.bookingNumber,
-              checkInDate: input.checkInDate,
-              plannedCheckoutDate: input.plannedCheckoutDate,
               status: visit.status,
               isDuplicate: visit.isDuplicate,
             },

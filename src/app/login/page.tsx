@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Image, { getImageProps } from "next/image";
+import { getImageProps } from "next/image";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
+import { BrandLogo } from "@/components/brand-logo";
 import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = {
@@ -83,13 +84,7 @@ export default async function LoginPage() {
           className="w-full max-w-[400px] justify-self-center rounded-lg border border-white/20 bg-ws-sidebar/95 p-6 shadow-[0_12px_32px_#00000040] backdrop-blur-md supports-[backdrop-filter:blur(1px)]:bg-ws-sidebar/40 md:justify-self-end md:p-8"
         >
           <header className="mb-8 text-center">
-            <Image
-              src="/images/login/housekeeping-emblem.png"
-              alt=""
-              width={56}
-              height={56}
-              className="mx-auto mb-4 h-14 w-14 object-contain brightness-0 invert"
-            />
+            <BrandLogo onDark className="mb-4" />
 
             <h2
               id="login-heading"

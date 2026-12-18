@@ -16,7 +16,7 @@ import { getStockLocations } from "@/server/stock-locations";
 import { UnitHistoryPhoto } from "../../inventory/unit-history-photo";
 import { UnitHistory } from "../../inventory/unit-history";
 import { MaintenanceActionDialog } from "../workflow-dialog";
-export const metadata: Metadata = { title: "Detail perawatan | Housekeeping" };
+export const metadata: Metadata = { title: "Detail maintenance | Housekeeping" };
 const time = new Intl.DateTimeFormat("id-ID", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Jakarta" });
 const box = "space-y-4 rounded-lg border border-ws-divider bg-ws-surface p-4 md:p-5";
 export default async function MaintenanceDetailPage({ params }: { params: Promise<{ handoverId: string }> }) {
@@ -44,7 +44,7 @@ export default async function MaintenanceDetailPage({ params }: { params: Promis
     unit.custody === "HOUSEKEEPING" && unit.readiness !== "CLEAR";
   return <main className="mx-auto max-w-[1440px] space-y-6 p-4 md:p-6 lg:p-8">
     <WorkspacePageHeading fallbackHref="/maintenance">
-      <h1 className="font-heading text-2xl leading-9 font-semibold text-ws-strong sm:text-[28px]">Detail perawatan</h1>
+      <h1 className="font-heading text-2xl leading-9 font-semibold text-ws-strong sm:text-[28px]">Detail maintenance</h1>
       <p className="mt-1 break-words text-sm">{unitDisplayName(unitProps)} · {code}</p>
     </WorkspacePageHeading>
     <section aria-labelledby="maintenance-current" className={box}>
@@ -53,8 +53,8 @@ export default async function MaintenanceDetailPage({ params }: { params: Promis
         <span className="rounded bg-ws-inset px-2 py-1 text-xs text-ws-strong">{maintenanceLabels[row.status]}</span>
       </div>
       <p className="text-sm">Kondisi unit tercatat: {conditionLabels[unit.condition]} · {readinessLabels[unit.readiness]}</p>
-      {row.verificationResult === "UNFIT_FOR_USE" ? <p className="text-sm leading-6 text-ws-danger">Hasil verifikasi terakhir: belum layak digunakan. Unit tetap ditahan dari peminjaman.</p> : null}
-      {!row.latest ? <p className="text-sm leading-6">Unit memiliki catatan perawatan yang lebih baru. Halaman ini menampilkan riwayat perawatan sebelumnya.</p> : null}
+      {row.verificationResult === "UNFIT_FOR_USE" ? <p className="text-sm leading-6 text-ws-danger">Hasil verifikasi terakhir: belum layak pakai. Unit belum dapat dipinjam.</p> : null}
+      {!row.latest ? <p className="text-sm leading-6">Unit memiliki catatan maintenance yang lebih baru. Halaman ini menampilkan riwayat maintenance sebelumnya.</p> : null}
       <div className="flex flex-wrap gap-3">
         {inEngineering && !pair.after && !completion && hasPermission(user.roles, "maintenance:receive")
           ? <MaintenanceActionDialog kind="COMPLETE" unit={unitProps} handoverId={handoverId} /> : null}
@@ -66,7 +66,7 @@ export default async function MaintenanceDetailPage({ params }: { params: Promis
       </div>
     </section>
     <section aria-labelledby="maintenance-timeline" className={box}>
-      <h2 id="maintenance-timeline" className="font-medium text-ws-strong">Riwayat perawatan</h2>
+      <h2 id="maintenance-timeline" className="font-medium text-ws-strong">Riwayat maintenance</h2>
       <ol className="space-y-5">
         <li className="space-y-2 border-l-2 border-ws-control pl-3">
           <h3 className="text-sm font-semibold text-ws-strong">Maintenance</h3>
@@ -74,7 +74,7 @@ export default async function MaintenanceDetailPage({ params }: { params: Promis
           {typeof pair.before.after.occurredAt === "string" ? <p className="text-xs">Mulai {time.format(new Date(pair.before.after.occurredAt))} WIB</p> : null}
           {typeof pair.before.after.handedOverTo === "string" ? <p className="text-sm">Penerima: {pair.before.after.handedOverTo}</p> : null}
           <p className="whitespace-pre-wrap break-words text-sm leading-6">{pair.before.notes}</p>
-          <ul className="flex flex-wrap gap-3">{pair.before.photos.map((photo, index) => <UnitHistoryPhoto key={photo.id} url={photo.url} label={"Bukti awal perawatan " + (index + 1)} />)}</ul>
+          <ul className="flex flex-wrap gap-3">{pair.before.photos.map((photo, index) => <UnitHistoryPhoto key={photo.id} url={photo.url} label={"Bukti awal maintenance " + (index + 1)} />)}</ul>
         </li>
         {completion && work?.success ? <li className="space-y-2 border-l-2 border-ws-control pl-3">
           <h3 className="text-sm font-semibold text-ws-strong">Selesai maintenance</h3>
@@ -84,14 +84,14 @@ export default async function MaintenanceDetailPage({ params }: { params: Promis
           <p className="whitespace-pre-wrap break-words text-sm leading-6">{work.data.workPerformed}</p>
         </li> : null}
         {pair.after ? <li className="space-y-2 border-l-2 border-ws-control pl-3">
-          <h3 className="text-sm font-semibold text-ws-strong">Menunggu verifikasi</h3>
+          <h3 className="text-sm font-semibold text-ws-strong">Pending verifikasi</h3>
           <p className="text-xs">Penerimaan dicatat {time.format(pair.after.recordedAt)} WIB · {pair.after.recordedBy.name}</p>
           {typeof pair.after.after.occurredAt === "string" ? <p className="text-xs">Diterima {time.format(new Date(pair.after.after.occurredAt))} WIB</p> : null}
           <p className="whitespace-pre-wrap break-words text-sm leading-6">{pair.after.notes}</p>
-          <ul className="flex flex-wrap gap-3">{pair.after.photos.map((photo, index) => <UnitHistoryPhoto key={photo.id} url={photo.url} label={"Bukti penerimaan perawatan " + (index + 1)} />)}</ul>
+          <ul className="flex flex-wrap gap-3">{pair.after.photos.map((photo, index) => <UnitHistoryPhoto key={photo.id} url={photo.url} label={"Bukti penerimaan maintenance " + (index + 1)} />)}</ul>
         </li> : null}
         {row.verificationResult ? <li className="border-l-2 border-ws-control pl-3 text-sm">
-          Hasil verifikasi terakhir: {row.verificationResult === "FIT_FOR_USE" ? "Layak digunakan · Selesai" : "Belum layak digunakan"}
+          Hasil verifikasi terakhir: {row.verificationResult === "FIT_FOR_USE" ? "Layak digunakan · Selesai" : "Belum layak pakai"}
         </li> : null}
       </ol>
     </section>

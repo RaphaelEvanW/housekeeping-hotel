@@ -1,5 +1,7 @@
 "use client";
 
+import { guestVisitLabel } from "@/lib/guest-visit-label";
+
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
@@ -11,7 +13,7 @@ const failureSchema = z.object({ error: z.string(), message: z.string().optional
 const warningSchema = z.object({ error: z.literal("OUTSTANDING_BORROWINGS"), outstandingLines: z.number().int().nonnegative() });
 
 export function CheckoutGuestDialog({ visit, outstandingLines }: {
-  visit: { id: string; primaryGuestName: string; roomNumber: string };
+  visit: { id: string; primaryGuestName: string | null; roomNumber: string };
   outstandingLines: number;
 }) {
   const router = useRouter();
@@ -115,7 +117,7 @@ export function CheckoutGuestDialog({ visit, outstandingLines }: {
     {completed ? <p role="status" className="py-3 text-sm text-ws-success">Checkout berhasil dicatat.</p> : <button type="button" className="ws-button-secondary" onClick={show}><WorkspaceControlIcon name="logout" />Checkout</button>}
     {open ? <dialog ref={dialog} aria-labelledby="checkout-guest-heading" className="fixed inset-0 m-auto max-h-[calc(100svh-2rem)] w-[calc(100%-2rem)] max-w-[480px] flex-col overflow-hidden rounded-lg bg-ws-surface p-0 text-ws-text backdrop:bg-black/40 open:flex" onCancel={event => { event.preventDefault(); if (!locked) setOpen(false); }}>
       <form noValidate onSubmit={submit} className="flex min-h-0 flex-col">
-        <header className="shrink-0 px-5 pt-4 sm:px-7"><div className="flex items-center justify-between gap-3"><h2 id="checkout-guest-heading" className="text-sm">Checkout tamu</h2><button type="button" aria-label="Tutup checkout" disabled={locked} onClick={() => setOpen(false)} className="ws-button-secondary size-11 shrink-0 border-transparent bg-transparent p-0"><WorkspaceControlIcon name="close" /></button></div><div className="mt-3 border-t border-ws-divider pt-4"><p className="break-words text-lg font-semibold text-ws-strong">{visit.primaryGuestName}</p><p className="mt-1 text-sm">Kamar {visit.roomNumber}</p></div></header>
+        <header className="shrink-0 px-5 pt-4 sm:px-7"><div className="flex items-center justify-between gap-3"><h2 id="checkout-guest-heading" className="text-sm">Checkout tamu</h2><button type="button" aria-label="Tutup checkout" disabled={locked} onClick={() => setOpen(false)} className="ws-button-secondary size-11 shrink-0 border-transparent bg-transparent p-0"><WorkspaceControlIcon name="close" /></button></div><div className="mt-3 border-t border-ws-divider pt-4"><p className="break-words text-lg font-semibold text-ws-strong">{guestVisitLabel(visit)}</p><p className="mt-1 text-sm">Kamar {visit.roomNumber}</p></div></header>
         <div className="min-h-0 space-y-4 overflow-y-auto overscroll-contain px-5 py-5 sm:px-7">
           <p className="text-sm leading-6">Catat bahwa masa menginap tamu sudah berakhir. Tamu tidak dapat menerima pinjaman baru untuk kunjungan ini.</p>
           {count > 0 ? <div className="rounded-md border border-ws-warning/30 bg-ws-warning/5 p-4"><p className="text-sm font-medium text-ws-strong">{count} unit belum dikembalikan</p><p className="mt-1 text-sm leading-6">Pinjaman tetap aktif dan pengembaliannya masih dapat diterima setelah checkout.</p><label className="mt-3 flex min-h-11 cursor-pointer items-start gap-3 text-sm leading-6"><input type="checkbox" checked={acknowledged} disabled={locked} onChange={event => { setAcknowledged(event.target.checked); setError(""); }} className="mt-1 size-4 shrink-0 accent-ws-primary" /><span>Saya sudah meninjau pinjaman yang belum kembali dan tetap melanjutkan checkout.</span></label></div> : <p className="text-sm text-ws-success">Tidak ada unit yang masih dipinjam.</p>}

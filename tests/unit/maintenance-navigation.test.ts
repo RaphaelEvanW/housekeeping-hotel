@@ -12,7 +12,7 @@ it("keeps borrowing/return in guest detail and exposes maintenance to operationa
   expect(getNavigationItems(["SYSTEM_ADMIN"]).some(item => item.href === "/maintenance")).toBe(false);
 });
 it("distinguishes creation/detail breadcrumb labels", () => {
-  expect(workspaceBreadcrumbs("/maintenance/new").at(-1)?.label).toBe("Mulai perawatan unit");
-  expect(workspaceBreadcrumbs("/maintenance/example").at(-1)?.label).toBe("Detail perawatan");
+  expect(workspaceBreadcrumbs("/maintenance/new").at(-1)?.label).toBe("Mulai maintenance unit");
+  expect(workspaceBreadcrumbs("/maintenance/example").at(-1)?.label).toBe("Detail maintenance");
   expect(workspaceBreadcrumbs("/maintenance-other")).toEqual([]);
 });

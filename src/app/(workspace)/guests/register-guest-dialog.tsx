@@ -17,7 +17,7 @@ const failureSchema = z.object({
   issues: z.array(z.object({ path: z.string(), message: z.string() })).optional(),
 });
 const successSchema = z.object({
-  visit: z.object({ id: guestVisitIdSchema, primaryGuestName: z.string() }),
+  visit: z.object({ id: guestVisitIdSchema, roomNumber: z.string() }),
   replayed: z.boolean(),
 });
 type Registration = z.infer<typeof registerGuestVisitInputSchema>;
@@ -78,7 +78,7 @@ export function RegisterGuestDialog() {
         delete next[field.name];
         return next;
       });
-      if (["primaryGuestName", "roomNumber", "checkInDate", "plannedCheckoutDate"].includes(field.name)) {
+      if (field.name === "roomNumber") {
         setDuplicate(false);
         setMatchingVisitId("");
       }
@@ -104,7 +104,7 @@ export function RegisterGuestDialog() {
           setError("Respons penyimpanan belum dapat dipastikan. Periksa penyimpanan dengan mencoba lagi.");
           return;
         }
-        const query = new URLSearchParams({ q: success.data.visit.primaryGuestName, status: "ALL", page: "1" });
+        const query = new URLSearchParams({ q: success.data.visit.roomNumber, status: "ALL", page: "1" });
         attempt.current = null;
         dialog.current?.close();
         document.body.style.overflow = previousOverflow.current;
@@ -124,7 +124,7 @@ export function RegisterGuestDialog() {
         attempt.current = null;
         setDuplicate(true);
         setMatchingVisitId(data.matchingVisitId ?? "");
-        setError("Kunjungan yang sesuai sudah terdaftar. Buka kunjungan tersebut untuk melanjutkan, atau perbaiki data registrasi.");
+        setError("Kamar ini sudah memiliki kunjungan aktif. Buka kunjungan tersebut untuk melanjutkan, atau checkout lebih dulu.");
         return;
       }
       if (response.status === 400 && data.error === "INVALID_INPUT" && data.issues) {
@@ -161,28 +161,18 @@ export function RegisterGuestDialog() {
     const data = new FormData(form);
     const payload = {
       requestId: crypto.randomUUID(),
-      primaryGuestName: String(data.get("primaryGuestName") ?? ""),
       roomNumber: String(data.get("roomNumber") ?? ""),
-      bookingNumber: String(data.get("bookingNumber") ?? ""),
-      checkInDate: String(data.get("checkInDate") ?? ""),
-      plannedCheckoutDate: String(data.get("plannedCheckoutDate") ?? ""),
     };
     const parsed = registerGuestVisitInputSchema.safeParse(payload);
     if (!parsed.success) {
       const next: Record<string, string> = {};
-      const requiredMessages: Record<string, string> = {
-        primaryGuestName: "Nama tamu utama wajib diisi.",
-        roomNumber: "Nomor kamar wajib diisi.",
-        bookingNumber: "Nomor booking wajib diisi.",
-        checkInDate: "Tanggal check-in wajib diisi.",
-        plannedCheckoutDate: "Rencana tanggal checkout wajib diisi.",
-      };
+      const requiredMessages: Record<string, string> = { roomNumber: "Nomor kamar wajib diisi." };
       for (const issue of parsed.error.issues) {
         const key = String(issue.path[0] ?? "");
         if (key) next[key] = requiredMessages[key] && issue.code === "too_small" ? requiredMessages[key] : issue.message;
       }
       setFieldErrors(next);
-      setError("Lengkapi field wajib dan periksa kembali tanggal kunjungan.");
+      setError("Isi nomor kamar.");
       requestAnimationFrame(() => form.querySelector<HTMLElement>("[aria-invalid='true']")?.focus());
       return;
     }
@@ -210,13 +200,9 @@ export function RegisterGuestDialog() {
         </div>
         <form ref={formRef} noValidate onInput={clearFieldError} onSubmit={submit} className="flex min-h-0 flex-col">
           <div className="min-h-0 overflow-y-auto overscroll-contain space-y-4 p-6">
-          <p className="text-sm leading-6">Gunakan form ini saat tamu akan meminjam barang.</p>
+          <p className="text-sm leading-6">Cukup isi nomor kamar saat tamu akan meminjam barang.</p>
           {([
-            ["primaryGuestName", "Nama tamu utama", "text", 200],
             ["roomNumber", "Nomor kamar", "text", 30],
-            ["bookingNumber", "Nomor booking", "text", 100],
-            ["checkInDate", "Tanggal check-in", "date", undefined],
-            ["plannedCheckoutDate", "Rencana tanggal checkout", "date", undefined],
           ] as const).map(([name, label, type, maxLength]) => (
             <label key={name} htmlFor={`guest-${name}`} className="block text-sm font-medium text-ws-strong">
               {label} <span aria-hidden="true" className="text-ws-danger">*</span>

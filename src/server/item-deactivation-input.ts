@@ -6,7 +6,7 @@ export const requestItemDeactivationSchema = z
     reason: z
       .string()
       .trim()
-      .min(1, "Alasan penonaktifan wajib diisi.")
+      .min(1, "Alasan nonaktif wajib diisi.")
       .max(1000, "Alasan maksimal 1000 karakter."),
   })
   .strict();

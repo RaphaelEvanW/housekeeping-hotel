@@ -263,7 +263,7 @@ function getSettlementPhoto(reportId: string, settlementId: string, photoId: str
 }
 
 function writeOffInput() {
-  return { requestId: randomUUID(), notes: "Diajukan penghapusan kewajiban atas kehilangan yang telah dikonfirmasi." };
+  return { requestId: randomUUID(), notes: "Diajukan write-off atas kehilangan yang telah dikonfirmasi." };
 }
 
 function postWriteOff(reportId: string, body: unknown) {
@@ -3110,7 +3110,7 @@ it("records photo evidence at handover and receipt, then requires Supervisor ver
           unitId: unit.id,
           expectedUpdatedAt: unit.updatedAt.toISOString(),
           result: "FIT_FOR_USE",
-          notes: "Unit telah diperiksa dan layak digunakan.",
+          notes: "Unit telah diperiksa dan layak pakai.",
         },
       ],
     },
@@ -3715,8 +3715,8 @@ it("returns only card fields for the loss page while preserving filtered totals"
   const { listBorrowingLossCards, listBorrowingLossReports } = await import("../../src/server/list-borrowing-loss-reports");
   const input = { status: "APPROVED", pageSize: "10" };
   const [cards, full] = await Promise.all([
-    listBorrowingLossCards(input),
-    listBorrowingLossReports(input),
+    listBorrowingLossCards(input, ["HK", "FB"]),
+    listBorrowingLossReports(input, ["HK", "FB"]),
   ]);
   expect(cards.pagination).toEqual(full.pagination);
   const card = cards.lossReports.find((entry) => entry.id === reportId);
@@ -4320,7 +4320,7 @@ it("allows Management to approve exactly one obligation after checkout while pre
   const proposal = writeOffInput();
   expect((await postWriteOff(reportId, proposal)).status).toBe(201);
   mockUser.mockResolvedValue({ ...actor, roles: ["MANAGEMENT"] });
-  const decision = { requestId: randomUUID(), decision: "APPROVE", notes: "Penghapusan kewajiban disetujui berdasarkan hasil peninjauan." };
+  const decision = { requestId: randomUUID(), decision: "APPROVE", notes: "Write-off disetujui berdasarkan hasil peninjauan." };
   const response = await postWriteOffDecision(reportId, proposal.requestId, decision);
   expect(response.status).toBe(200);
   const { settlement } = await response.json();
@@ -4532,7 +4532,7 @@ async function verifyMaintenanceCycle(handoverId: string, result: "FIT_FOR_USE" 
   const unit = await db.itemUnit.findUniqueOrThrow({ where: { id: unitIds[0] } });
   return postVerification({ requestId: randomUUID(), units: [{
     unitId: unit.id, expectedUpdatedAt: unit.updatedAt.toISOString(),
-    maintenanceHandoverId: handoverId, result, notes: "Pemeriksaan hasil perawatan.",
+    maintenanceHandoverId: handoverId, result, notes: "Pemeriksaan hasil maintenance.",
   }] }, [files[0]]);
 }
 

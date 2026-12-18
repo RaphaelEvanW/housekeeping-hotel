@@ -293,7 +293,7 @@ it("shows the return snapshot, received time, condition and return photos", () =
       },
       {
         key: "readiness",
-        label: "Kesiapan setelah kejadian",
+        label: "Status siap setelah kejadian",
         value: "Belum siap",
       },
       { key: "receivedAt", label: "Diterima kembali" },
@@ -323,7 +323,7 @@ it("shows damage and verification state transitions without changing physical co
       { key: "condition", label: "Kondisi tercatat", value: "Rusak" },
       {
         key: "readiness",
-        label: "Kesiapan setelah kejadian",
+        label: "Status siap setelah kejadian",
         value: "Belum siap",
       },
     ],
@@ -334,7 +334,7 @@ it("shows damage and verification state transitions without changing physical co
     { key: "condition", label: "Kondisi", before: "Baik", after: "Rusak" },
     {
       key: "readiness",
-      label: "Kesiapan",
+      label: "Status siap",
       before: "Siap",
       after: "Belum siap",
     },
@@ -354,15 +354,15 @@ it("shows damage and verification state transitions without changing physical co
     facts: [
       { key: "result", label: "Hasil verifikasi", value: "Layak digunakan" },
       { key: "condition", label: "Kondisi tercatat", value: "Rusak ringan" },
-      { key: "readiness", label: "Kesiapan setelah kejadian", value: "Siap" },
+      { key: "readiness", label: "Status siap setelah kejadian", value: "Siap" },
     ],
     photoLabel: "Foto verifikasi",
   });
   expect(historyChanges(verification)).toEqual([
     {
       key: "readiness",
-      label: "Kesiapan",
-      before: "Menunggu verifikasi",
+      label: "Status siap",
+      before: "Pending verifikasi",
       after: "Siap",
     },
   ]);
@@ -392,11 +392,11 @@ it("shows Engineering handover and receipt as separate maintenance history event
   );
   expect(historyEventDetails(handover)).toMatchObject({
     facts: [
-      { key: "handedOverTo", label: "Penerima di Engineering" },
+      { key: "handedOverTo", label: "Diterima oleh Engineering" },
       { key: "condition", label: "Kondisi tercatat", value: "Rusak" },
       {
         key: "readiness",
-        label: "Kesiapan setelah kejadian",
+        label: "Status siap setelah kejadian",
         value: "Belum siap",
       },
       { key: "occurredAt", label: "Waktu penyerahan" },
@@ -438,12 +438,12 @@ it("shows Engineering handover and receipt as separate maintenance history event
   expect(historyEventDetails(receipt)).toMatchObject({
     facts: [
       { key: "receivedFrom", label: "Diserahkan oleh" },
-      { key: "performedBy", label: "Pelaksana perbaikan" },
+      { key: "performedBy", label: "Teknisi" },
       { key: "condition", label: "Kondisi tercatat", value: "Baik" },
       {
         key: "readiness",
-        label: "Kesiapan setelah kejadian",
-        value: "Menunggu verifikasi",
+        label: "Status siap setelah kejadian",
+        value: "Pending verifikasi",
       },
       { key: "occurredAt", label: "Waktu penerimaan" },
       { key: "workCompletedAt", label: "Pekerjaan selesai" },
@@ -455,9 +455,9 @@ it("shows Engineering handover and receipt as separate maintenance history event
     { key: "condition", label: "Kondisi", before: "Rusak", after: "Baik" },
     {
       key: "readiness",
-      label: "Kesiapan",
+      label: "Status siap",
       before: "Belum siap",
-      after: "Menunggu verifikasi",
+      after: "Pending verifikasi",
     },
     {
       key: "custody",

@@ -6,7 +6,7 @@ async function main() {
   const { db } = await import("../src/server/db");
   try {
     await db.$transaction(seedReferenceData);
-    console.log("Reference seed completed: four role codes and HK Main Storage ensured.");
+    console.log("Reference seed completed: nine role codes, HK/FB main storage and the guest location ensured.");
   } finally {
     await db.$disconnect();
   }

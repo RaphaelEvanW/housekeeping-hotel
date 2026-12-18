@@ -1,6 +1,8 @@
 import { ZodError } from "zod";
 
 import { authorizeApi } from "@/server/authorize-api";
+import { getAccessibleDepartments } from "@/lib/permissions";
+import { isUnitOutsideDepartments } from "@/server/department-scope";
 import { getItemUnitHistory } from "@/server/item-unit-history";
 
 const responseHeaders = {
@@ -18,6 +20,9 @@ export async function GET(
   }
 
   const { unitId } = await context.params;
+  if (await isUnitOutsideDepartments(unitId, getAccessibleDepartments(authorization.user.roles))) {
+    return Response.json({ error: "ITEM_UNIT_NOT_FOUND", message: "Unit barang tidak ditemukan." }, { status: 404, headers: responseHeaders });
+  }
   const searchParams = new URL(request.url).searchParams;
 
   try {

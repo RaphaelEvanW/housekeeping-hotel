@@ -31,9 +31,19 @@ export async function readUnitPhotoForm<T>(
   const body = parse(JSON.parse(data[0]));
   const count = unitCount(body);
   const photos: File[][] = Array.from({ length: count }, () => []);
+  let signature: File | null = null;
 
   for (const [key, value] of form.entries()) {
     if (key === "data") continue;
+
+    if (key === "signature") {
+      if (!(value instanceof File) || signature) {
+        throw new SyntaxError("Field tanda tangan tidak valid.");
+      }
+
+      signature = value;
+      continue;
+    }
 
     const match = /^photo-(0|[1-9]\d*)$/u.exec(key);
     const index = match ? Number(match[1]) : -1;
@@ -47,6 +57,7 @@ export async function readUnitPhotoForm<T>(
 
   return {
     body,
+    signature,
     photos: photos.some(files => files.length > 0) ? photos : [],
   };
 }

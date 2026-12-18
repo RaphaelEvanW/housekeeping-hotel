@@ -61,7 +61,7 @@ export async function confirmStockLoss(rawInput: unknown, actorId: string) {
         select: { action: true, entityType: true, entityId: true },
       });
       if (!report || report.action !== STOCK_MISSING_ACTION || report.entityType !== "ITEM_UNIT") {
-        throw new StockMissingError("REPORT_NOT_FOUND", "Laporan unit belum ditemukan tidak ditemukan.");
+        throw new StockMissingError("REPORT_NOT_FOUND", "Laporan unit hilang tidak ditemukan.");
       }
 
       await tx.$queryRaw`
@@ -93,7 +93,7 @@ export async function confirmStockLoss(rawInput: unknown, actorId: string) {
         select: { id: true },
       });
       if (latestReport?.id !== input.missingReportId) {
-        throw new StockMissingError("REPORT_NOT_FOUND", "Laporan unit belum ditemukan sudah tidak berlaku.");
+        throw new StockMissingError("REPORT_NOT_FOUND", "Laporan unit hilang sudah tidak berlaku.");
       }
 
       const outstanding = await tx.borrowingLine.findFirst({

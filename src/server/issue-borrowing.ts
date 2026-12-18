@@ -187,7 +187,7 @@ export async function issueBorrowing(
             status: string;
           }[]
         >`
-        SELECT "id", "primaryGuestName", "roomNumber", "status"
+        SELECT "id", COALESCE("primaryGuestName", 'Kamar ' || "roomNumber") AS "primaryGuestName", "roomNumber", "status"
         FROM "guest_visit"
         WHERE "id" = ${input.guestVisitId}
         FOR SHARE

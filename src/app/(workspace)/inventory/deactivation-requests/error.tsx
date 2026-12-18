@@ -6,7 +6,7 @@ export default function DeactivationError({ retry }: { retry: () => void }) {
   return (
     <main className="mx-auto max-w-[1440px] p-4 md:p-6 lg:p-8">
       <WorkspacePageHeading fallbackHref="/inventory">
-        <h1 className="text-2xl font-semibold text-ws-strong">Pengajuan penonaktifan</h1>
+        <h1 className="text-2xl font-semibold text-ws-strong">Permintaan nonaktif</h1>
       </WorkspacePageHeading>
       <div role="alert" className="mt-6 rounded-lg border border-ws-divider bg-ws-surface p-5">
         <h2 className="font-medium text-ws-strong">Daftar pengajuan belum berhasil dimuat</h2>

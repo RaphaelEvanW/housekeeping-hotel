@@ -1,6 +1,6 @@
 import "server-only";
 
-import { Prisma } from "@/generated/prisma/client";
+import { Prisma, type Department } from "@/generated/prisma/client";
 import { db } from "@/server/db";
 import { borrowingLossReportSelect, borrowingLossReportView } from "@/server/borrowing-loss";
 import { listBorrowingLossReportsInputSchema } from "@/server/borrowing-loss-input";
@@ -18,16 +18,18 @@ const lossCardSelect = {
   },
 } as const satisfies Prisma.BorrowingLossReportSelect;
 
-async function readLossPage<Select extends Prisma.BorrowingLossReportSelect>(rawInput: unknown, select: Select) {
+async function readLossPage<Select extends Prisma.BorrowingLossReportSelect>(rawInput: unknown, departments: readonly Department[], select: Select) {
   const { page, pageSize, q, status } =
     listBorrowingLossReportsInputSchema.parse(rawInput);
   const search = q.replace(/[\\%_]/gu, "\\$&");
   const contains = { contains: search, mode: "insensitive" as const };
   const where: Prisma.BorrowingLossReportWhereInput = {
+    borrowingLine: { unit: { item: { department: { in: [...departments] } } } },
     ...(status === "ALL" ? {} : { status }),
     ...(q
       ? {
-          borrowingLine: {
+          AND: {
+            borrowingLine: {
             OR: [
               { borrowing: { primaryGuestNameSnapshot: contains } },
               { borrowing: { roomNumberSnapshot: contains } },
@@ -35,6 +37,7 @@ async function readLossPage<Select extends Prisma.BorrowingLossReportSelect>(raw
               { unit: { serialNumber: contains } },
               { unit: { item: { name: contains } } },
             ],
+            },
           },
         }
       : {}),
@@ -66,8 +69,8 @@ async function readLossPage<Select extends Prisma.BorrowingLossReportSelect>(raw
   };
 }
 
-export async function listBorrowingLossCards(rawInput: unknown) {
-  const { reports, pagination } = await readLossPage(rawInput, lossCardSelect);
+export async function listBorrowingLossCards(rawInput: unknown, departments: readonly Department[]) {
+  const { reports, pagination } = await readLossPage(rawInput, departments, lossCardSelect);
   return {
     lossReports: reports.map((report) => ({
       ...report,
@@ -83,8 +86,8 @@ export async function listBorrowingLossCards(rawInput: unknown) {
   };
 }
 
-export async function listBorrowingLossReports(rawInput: unknown) {
-  const { reports, pagination } = await readLossPage(rawInput, {
+export async function listBorrowingLossReports(rawInput: unknown, departments: readonly Department[]) {
+  const { reports, pagination } = await readLossPage(rawInput, departments, {
     ...borrowingLossReportSelect,
     borrowingLine: {
       select: {

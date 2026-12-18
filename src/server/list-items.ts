@@ -1,6 +1,7 @@
 import "server-only";
 
 import { Prisma } from "@/generated/prisma/client";
+import type { Department } from "@/generated/prisma/enums";
 import { db } from "@/server/db";
 import { catalogPhotoSelect, itemPhotoUrls } from "@/server/item-catalog-view";
 import {
@@ -20,10 +21,15 @@ const catalogItemSelect = {
 
 type CatalogItem = Prisma.ItemGetPayload<{ select: typeof catalogItemSelect }>;
 
-async function readCatalogPage(page: number, pageSize: number, search: string) {
-  const where = search
-    ? Prisma.sql`WHERE "normalizedName" LIKE ${`%${search}%`}`
-    : Prisma.empty;
+async function readCatalogPage(
+  page: number,
+  pageSize: number,
+  search: string,
+  departments: readonly Department[],
+) {
+  const conditions = [Prisma.sql`department::text = ANY(${[...departments]}::text[])`];
+  if (search) conditions.push(Prisma.sql`"normalizedName" LIKE ${`%${search}%`}`);
+  const where = Prisma.sql`WHERE ${Prisma.join(conditions, " AND ")}`;
   const rows = await db.$queryRaw<({ total: number } & (CatalogItem | { id: null }))[]>`
     WITH matching AS NOT MATERIALIZED (
       SELECT id, name, "isActive", description, "photoKey", "createdAt", "updatedAt"
@@ -47,7 +53,13 @@ async function readCatalogPage(page: number, pageSize: number, search: string) {
   return [items, total] as const;
 }
 
-export async function listItems(input: ListItemsInput, { includeGallery = true } = {}) {
+export async function listItems(
+  input: ListItemsInput,
+  {
+    includeGallery = true,
+    departments = ["HK", "FB"],
+  }: { includeGallery?: boolean; departments?: readonly Department[] } = {},
+) {
   const { page, pageSize, q } = listItemsInputSchema.parse({
     page: String(input.page),
     pageSize: String(input.pageSize),
@@ -56,13 +68,10 @@ export async function listItems(input: ListItemsInput, { includeGallery = true }
 
   const search = q.replace(/[\\%_]/gu, "\\$&");
 
-  const where: Prisma.ItemWhereInput = q
-    ? {
-        normalizedName: {
-          contains: search,
-        },
-      }
-    : {};
+  const where: Prisma.ItemWhereInput = {
+    department: { in: [...departments] },
+    ...(q ? { normalizedName: { contains: search } } : {}),
+  };
 
   const [items, total] = includeGallery ? await db.$transaction(
     [
@@ -85,7 +94,7 @@ export async function listItems(input: ListItemsInput, { includeGallery = true }
     {
       isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead,
     },
-  ) : await readCatalogPage(page, pageSize, search);
+  ) : await readCatalogPage(page, pageSize, search, departments);
 
   return {
     items: items.map(({ photoKey, photos, ...item }) => ({

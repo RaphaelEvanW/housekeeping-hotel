@@ -1,5 +1,6 @@
 import { ZodError } from "zod";
 
+import { getAccessibleDepartments } from "@/lib/permissions";
 import { authorizeApi } from "@/server/authorize-api";
 import { listGlobalHistory } from "@/server/global-history";
 
@@ -19,7 +20,9 @@ export async function GET(request: Request) {
 
   try {
     return Response.json(
-      await listGlobalHistory(Object.fromEntries(searchParams)),
+      await listGlobalHistory(Object.fromEntries(searchParams), {
+        departments: getAccessibleDepartments(authorization.user.roles),
+      }),
       { headers: responseHeaders },
     );
   } catch (error) {

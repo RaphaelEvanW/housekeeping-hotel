@@ -1,6 +1,8 @@
 import { z, ZodError } from "zod";
 
 import { authorizeApi } from "@/server/authorize-api";
+import { getAccessibleDepartments, getOperableDepartments } from "@/lib/permissions";
+import { departmentForbidden, isUnitOutsideDepartments } from "@/server/department-scope";
 import { getItemUnitDetail } from "@/server/item-unit-detail";
 import {
   ItemUnitNotFoundError,
@@ -39,6 +41,10 @@ export async function GET(
       },
       { status: 400, headers: responseHeaders },
     );
+  }
+
+  if (await isUnitOutsideDepartments(parsedId.data, getAccessibleDepartments(authorization.user.roles))) {
+    return Response.json({ error: "ITEM_UNIT_NOT_FOUND", message: "Unit barang tidak ditemukan." }, { status: 404, headers: responseHeaders });
   }
 
   const unit = await getItemUnitDetail(parsedId.data);
@@ -89,6 +95,10 @@ export async function PATCH(
         headers: responseHeaders,
       },
     );
+  }
+
+  if (await isUnitOutsideDepartments(parsedId.data, getOperableDepartments(authorization.user.roles))) {
+    return departmentForbidden();
   }
 
   let body: unknown;

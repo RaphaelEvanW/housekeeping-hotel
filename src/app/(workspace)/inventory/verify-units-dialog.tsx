@@ -339,7 +339,7 @@ export function VerifyUnitsDialog({ item }: { item: { id: string; name: string }
                             <select id={`verification-result-${unit.id}`} name={`result-${unit.id}`} required data-required-message="Pilih hasil pemeriksaan." aria-invalid={Boolean(validation.errors[`verification-result-${unit.id}`])} aria-describedby={`verification-result-${unit.id}-error`} className={inputClass} defaultValue="">
                               <option value="" disabled>Pilih hasil</option>
                               <option value="FIT_FOR_USE">Layak digunakan</option>
-                              <option value="UNFIT_FOR_USE">Belum layak digunakan</option>
+                              <option value="UNFIT_FOR_USE">Belum layak pakai</option>
                             </select>
                             <FieldError id={`verification-result-${unit.id}-error`} message={validation.errors[`verification-result-${unit.id}`]} />
                           </div>

@@ -7,37 +7,25 @@ import {
 
 const input = {
   requestId: "1c884ffe-af17-42fc-8547-bebfbc6cfba0",
-  primaryGuestName: "  Tamu   Pengujian  ",
   roomNumber: "  A-101 ",
-  bookingNumber: " BOOK-001 ",
-  checkInDate: "2026-10-26",
-  plannedCheckoutDate: "2026-10-28",
 };
 
-it("normalizes clerical whitespace and permits same-day stays", () => {
-  expect(
-    registerGuestVisitInputSchema.parse({
-      ...input,
-      plannedCheckoutDate: input.checkInDate,
-    }),
-  ).toMatchObject({
-    primaryGuestName: "Tamu Pengujian",
+it("registers with the room number only and normalizes whitespace", () => {
+  expect(registerGuestVisitInputSchema.parse(input)).toEqual({
+    requestId: input.requestId,
     roomNumber: "A-101",
-    bookingNumber: "BOOK-001",
   });
 });
 
 it.each([
-  { bookingNumber: " " },
-  { primaryGuestName: " " },
   { roomNumber: " " },
-  { checkInDate: "2026-02-30" },
-  { checkInDate: "26/10/2026" },
-  { plannedCheckoutDate: "2026-10-25" },
+  { roomNumber: "x".repeat(31) },
   { requestId: "invalid" },
-  { duplicateOverrideReason: " " },
+  { primaryGuestName: "Tamu Pengujian" },
+  { bookingNumber: "BOOK-001" },
+  { checkInDate: "2026-10-26" },
+  { plannedCheckoutDate: "2026-10-28" },
   { duplicateOverrideReason: "Tetap buat kunjungan baru." },
-  { bookingNumber: "x".repeat(101) },
   { status: "CHECKED_OUT" },
   { createdById: "untrusted" },
   { isDuplicate: true },
@@ -45,6 +33,10 @@ it.each([
   expect(
     registerGuestVisitInputSchema.safeParse({ ...input, ...change }).success,
   ).toBe(false);
+});
+
+it("requires the room number", () => {
+  expect(registerGuestVisitInputSchema.safeParse({ requestId: input.requestId }).success).toBe(false);
 });
 
 it("requires explicit confirmation to acknowledge outstanding loans at checkout", () => {
